@@ -28,12 +28,13 @@ interface GuideRevision {
 const currentGuideReview = "2026-11-28T13:08:45.000Z";
 const settingsGuideReview = "2026-11-29T04:13:27.000Z";
 const settingsGuideBatteryReview = "2026-11-29T13:20:00.000Z";
+const settingsGuideDowngradeReview = "2026-11-29T17:04:00.000Z";
 
 export const publishedGuideRevisions: Record<string, GuideRevision> = {
   "best-gta-6-settings-ps5": {
     originalTitle: "Best GTA 6 Settings for PS5: HDR, Audio & Controls",
     marker: "What to inspect inside GTA VI after release",
-    reviewedAt: settingsGuideBatteryReview,
+    reviewedAt: settingsGuideDowngradeReview,
     title: "GTA 6 PS5 Settings for HDR, Audio and Controls",
     description: "Set up GTA 6 on base PS5. Find the retail HDR calibration, motion blur, subtitles, audio and DualSense settings, and understand the 30 FPS target.",
     content: `On base PS5, open **Settings → Display → HDR Calibration** inside GTA 6 to set up the picture. Use **Controller** for stick response and DualSense effects, and **UI** for subtitles. The console version targets **30 FPS** and has no selectable 60 FPS performance mode as of 29 November 2026. See [Rockstar’s console announcement](${ROCKSTAR_CONSOLE_PERFORMANCE}) and the [retail PS5 Display menu captures](${RETAIL_HDR_MENU}).
@@ -60,6 +61,19 @@ Start with the change that solves the problem you notice, then repeat the same a
 ## DualSense battery: about 4.5 hours, and how to stretch it
 
 GTA 6 leans on every DualSense feature at once — adaptive triggers, haptics and the controller speaker — and the battery shows it. [Game Informer tested it on 26 November 2026](https://gameinformer.com/psa/2026/11/26/is-your-dualsense-running-low-playing-gta-vi): a fully charged standard DualSense lasted about 4 hours and 30 minutes, while a DualSense Edge averaged about 3 hours and 40 minutes from player reports. The same controller lasts roughly twice as long in Phantom Blade 0. That is normal drain, not a failing battery, and times vary with controller age and what you are doing in the game. To stretch a charge, lower the vibration and trigger effect intensity in the PS5's controller settings and mute the controller speaker — at the cost of some of the feedback — or keep a USB-C cable handy and play wired.
+
+## If the picture looks worse after update 01.002.002
+
+Some PS5 players say GTA 6 looks hazier, blurrier or flatter since Rockstar's first patch, update 01.002.002 (23 November 2026). That downgrade has not been proven - nobody has published a measured before-and-after comparison, and Rockstar has not confirmed any graphics change. The patch notes list bug and crash fixes only. Treat everything below as player reports, not confirmed facts.
+
+Players are passing around a settings trick that some say brings back the launch look. It is a workaround, not a Rockstar fix, and results are mixed - some players say the lighting and reflections came back, others saw no change:
+
+1. Close GTA 6 completely.
+2. On the PS5 home screen, open **Settings → Screen and Video → Video Output**. Turn **HDR off** and set **Resolution to 1080p**.
+3. Restart the console fully (not Rest Mode).
+4. Launch GTA 6 once, then quit, turn HDR back on and restore your normal resolution.
+
+Before trying that, check two simpler things. A full power-off restart - not Rest Mode - fixed the haze for several players, and at least one player found their TV had dropped its HDMI port to a lower mode, which pushed the console to 1080p with HDR on its own. [Dexerto's report](https://www.dexerto.com/gta/gta-6-players-say-simple-ps5-settings-trick-fixes-graphics-downgrade-after-first-patch-3431987/) and [MAX WANTED's write-up](https://maxwanted.com/news/gta-6-graphics-downgrade-patch-ps5/) describe the same trick and the mixed results, and [GTA6BUGS](https://gta6bugs.com/bugs/gta-6-low-res-textures-freezing-after-update-01-002-002) lists it among player-reported fixes for the same patch.
 
 ## What the 30 FPS target means on PS5
 
