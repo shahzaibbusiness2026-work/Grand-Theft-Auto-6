@@ -5,6 +5,8 @@
  */
 import records from "./catalog-evidence.json";
 import { canonicalCatalogSlug } from "./catalog-url-state";
+import { reviewedCatalogImage, type ReviewedCatalogImage } from "./catalog-image-evidence";
+export { indexReady } from "./catalog-detail-availability";
 export type CatalogKind = "vehicles" | "weapons";
 export interface EvidenceClaim {
   kind: CatalogKind;
@@ -22,6 +24,7 @@ export interface EvidenceEntry {
   name: string;
   category: string;
   img: string;
+  reviewedImage?: ReviewedCatalogImage;
   claims: EvidenceClaim[];
 }
 export function validClaim(c: EvidenceClaim): boolean {
@@ -45,7 +48,7 @@ export function validClaim(c: EvidenceClaim): boolean {
 }
 export function claimsFor(kind: CatalogKind, id: string, slug = id): EvidenceClaim[] {
   const claims = (records as EvidenceClaim[]).filter(
-    (c) => c.kind === kind && (c.id === id || c.id === slug) && validClaim(c),
+    (c) => c.kind === kind && (c.id === id || c.id === slug) && validClaim(c) && !/\bREPORTED\b/.test(c.locator),
   );
   const fieldsById = new Set(claims.filter((claim) => claim.id === id).map((claim) => claim.field));
   return claims.filter((claim) => claim.id === id || !fieldsById.has(claim.field));
@@ -56,6 +59,7 @@ export function publicCatalogEntry(
   row: { id: string; slug?: string; name: string; klass: string; img?: string },
 ): EvidenceEntry {
   const slug = canonicalCatalogSlug(kind, row.slug || row.id);
+  const reviewedImage = reviewedCatalogImage(kind, slug);
   const claims = claimsFor(kind, row.id, slug);
   const name =
     claims.find((claim) => claim.field === "Official name")?.value ??
@@ -68,12 +72,10 @@ export function publicCatalogEntry(
     slug,
     name,
     category: editorialCategory(category),
-    img: row.img || "",
+    img: reviewedImage?.src || row.img || "",
+    reviewedImage,
     claims: claims.filter((claim) => claim.field !== "Editorial label"),
   };
-}
-export function indexReady(entry: EvidenceEntry): boolean {
-  return entry.claims.some((c) => c.field === "GTA VI appearance");
 }
 export function editorialCategory(value: string): string {
   const aliases: Record<string, string> = {

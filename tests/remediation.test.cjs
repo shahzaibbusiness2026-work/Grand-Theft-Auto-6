@@ -30,6 +30,8 @@ const {
   extractHeadings,
 } = require("../src/lib/toc.ts");
 const { validClaim, claimsFor } = require("../src/lib/catalog-evidence.ts");
+const { catalogEntryPath, indexReady } = require("../src/lib/catalog-detail-availability.ts");
+const { reviewedCatalogImage } = require("../src/lib/catalog-image-evidence.ts");
 const {
   correctPublishedArticle,
   correctPublishedGuide,
@@ -87,6 +89,39 @@ test("priority editorial corrections target the current public version and prese
   };
   assert.equal(correctPublishedArticle(newer), newer);
   assert.doesNotThrow(() => correctPublishedArticle({ ...wildlife, slug: "constructor" }));
+});
+
+test("the launch bugs update distinguishes official fixes from save-specific reports", () => {
+  const story = {
+    slug: "gta-6-launch-bugs",
+    title: "GTA 6 Launch Bugs: Prologue Crashes, Lucia Softlock and What to Do",
+    excerpt: "Launch problems",
+    content: "Reports of crashes while Rockstar stays silent.\n\n## What to try before Rockstar patches it",
+    updated_at: "2026-11-27T16:06:27.688061Z",
+  };
+  const revised = correctPublishedArticle(story);
+  assert.match(revised.content, /What Rockstar fixed in the November 23 update/);
+  assert.match(revised.content, /case-specific check/);
+  assert.doesNotMatch(revised.content, /while Rockstar stays silent/);
+  const newer = { ...story, updated_at: "2026-12-01T00:00:00Z" };
+  assert.equal(correctPublishedArticle(newer), newer);
+});
+
+test("a catalog detail needs a matched item image, appearance and useful evidence", () => {
+  const entry = {
+    slug: "assassin-nipper-38",
+    name: "Assassin Nipper .38",
+    img: "/img/placeholder.png",
+    claims: [{ field: "GTA VI appearance" }, { field: "Acquisition method" }],
+  };
+  assert.equal(indexReady(entry), false);
+  assert.equal(catalogEntryPath("weapons", entry), "/weapons?q=Assassin%20Nipper%20.38");
+  const reviewedImage = reviewedCatalogImage("weapons", entry.slug);
+  assert.ok(reviewedImage?.sourceUrl.startsWith("https://"));
+  assert.ok(fs.existsSync(new URL("../public" + reviewedImage.src, require("node:url").pathToFileURL(__filename))));
+  assert.equal(indexReady({ ...entry, reviewedImage, claims: [{ field: "GTA VI appearance" }] }), false);
+  assert.equal(catalogEntryPath("weapons", { ...entry, reviewedImage }), "/weapons/assassin-nipper-38");
+  assert.equal(reviewedCatalogImage("weapons", "constructor"), undefined);
 });
 
 test("the beginner guide accepts the audited apostrophe variants and removes launch-era instructions", () => {

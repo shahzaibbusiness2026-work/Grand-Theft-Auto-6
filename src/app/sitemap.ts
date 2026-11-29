@@ -87,13 +87,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/disclaimer",
     "/cookies",
     "/tools/character-quiz",
-    // Indexed 12 Nov 2026 (commit 39baaa3): these four were flipped to
-    // index,follow but left out of the sitemap. A sitemap must list every
-    // indexable URL, so they belong here now that they are indexable.
     "/tools/loadout-builder",
     "/tools/money-maker",
-    "/tools/photo-spot-finder",
-    "/tools/wanted-level-guide",
   ];
   // Detail URLs use their own recorded update dates. Unrelated article edits
   // do not establish when static pages were substantively changed.
@@ -130,16 +125,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: lm,
       });
     }
-  // Detail URLs: only entries with reviewed "GTA VI appearance" evidence
-  // belong in the sitemap (15 Nov 2026, reversing the 8 Nov 2026 blanket
-  // index). Provisional entries are noindex and must not be listed.
-  // lastModified is the evidence claim's reviewedAt — the last date the
-  // entry's evidence was actually reviewed, not an invented date.
+  // Standalone catalog URLs require a matched image and field-specific evidence.
   const evidenceLastModified = (e: {
-    claims?: { field?: string; reviewedAt?: string }[];
+    claims?: { reviewedAt?: string }[];
   }) => {
     const dates = (e.claims || [])
-      .filter((c) => c.field === "GTA VI appearance")
       .map((c) => realDate(c.reviewedAt))
       .filter((d): d is Date => !!d);
     return dates.length

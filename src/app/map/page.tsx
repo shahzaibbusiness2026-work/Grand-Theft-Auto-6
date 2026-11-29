@@ -65,7 +65,7 @@ export default async function MapPage({ searchParams }: MapPageProps) {
           Leonida regions and locations
         </h2>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          Rockstar introduces six featured destinations in <a href={ROCKSTAR_LEONIDA_PLACES_URL} className="font-semibold text-primary underline">Only in Leonida</a>.
+          Rockstar introduces six featured destinations in <a href={ROCKSTAR_LEONIDA_PLACES_URL} className="font-semibold text-primary underline">Only in Leonida</a>. See them in the <a href="https://www.rockstargames.com/VI/media/screenshots" className="font-semibold text-primary underline">official GTA VI screenshot gallery</a>.
         </p>
         <ul className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
           {REGION_PAGES.map((region) => (

@@ -14,7 +14,7 @@ const center = ({ width, height }: MapSize) => ({ x: width / 2, y: height / 2 })
 const midpoint = (a: MapPoint, b: MapPoint) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const distance = (a: MapPoint, b: MapPoint) => Math.hypot(a.x - b.x, a.y - b.y);
 
-function PlaceImage({ place }: { place: Place }) {
+function PlaceImage({ place, className = "" }: { place: Place; className?: string }) {
   const frameSide = 130;
   const position = (value: number) =>
     100 * Math.max(0, Math.min(MAP_CANVAS - frameSide, value - frameSide / 2)) /
@@ -22,14 +22,34 @@ function PlaceImage({ place }: { place: Place }) {
   return (
     <span
       role="img"
-      aria-label={`${place.name} on the Leonida community map`}
-      className="block aspect-square w-full rounded-lg bg-[#2C66A5] bg-no-repeat"
+      aria-label={place.preview?.imageAlt ?? `${place.name} on the Leonida community map`}
+      className={`block aspect-square w-full rounded-lg bg-[#2C66A5] bg-no-repeat ${className}`}
       style={{
         backgroundImage: `url(${MAP_OVERVIEW})`,
         backgroundSize: `${MAP_CANVAS / frameSide * 100}%`,
         backgroundPosition: `${position(place.x)}% ${position(place.y)}%`,
       }}
     />
+  );
+}
+
+function PlacePreview({ place }: { place: Place }) {
+  const { preview } = place;
+  if (!preview) return null;
+  return (
+    <div className="space-y-2 px-2 pb-3 pt-2 text-xs">
+      <figure className="space-y-1">
+        <div className="relative aspect-video overflow-hidden rounded-lg">
+          <PlaceImage place={place} className="absolute inset-x-0 top-1/2 -translate-y-1/2" />
+        </div>
+        <figcaption className="text-muted-foreground">Community map crop</figcaption>
+      </figure>
+      <p>{preview.directions}</p>
+      <a className="block font-semibold text-primary underline" href={preview.guide.href}>{preview.guide.label}</a>
+      {preview.screenshots && (
+        <a className="block font-semibold text-primary underline" href={preview.screenshots.href}>{preview.screenshots.label}</a>
+      )}
+    </div>
   );
 }
 
@@ -48,6 +68,7 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
+  const resultsList = useRef<HTMLDivElement>(null);
   const measuredSize = useRef(size);
   const pointers = useRef(new Map<number, MapPoint>());
   const fit = mapFit(size);
@@ -123,6 +144,7 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
   function selectPlace(next?: Place) {
     setPlace(next);
     setCamera(next ? placeCamera(next, size, fit) : undefined);
+    if (next?.preview && resultsList.current) resultsList.current.scrollTop = 0;
     const url = new URL(window.location.href);
     if (next) url.searchParams.set("place", next.id);
     else url.searchParams.delete("place");
@@ -266,24 +288,28 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
             className="w-full rounded-lg border border-border bg-card py-2 pl-9 pr-3 text-base" placeholder="Search Leonida" />
         </div>
         <p className="py-2 text-xs text-muted-foreground">
-          Pins use community estimates. Area images are cropped from this map.
+          Pins use community estimates. Area previews are community map crops.
         </p>
-        <div className="min-h-[5rem] overflow-y-auto overscroll-contain">
+        <div ref={resultsList} className="min-h-[5rem] overflow-y-auto overscroll-contain">
           {results.length === 0 && <p className="py-3 text-sm">No matching places with community coordinates. Try a nearby town or landmark.</p>}
           <ul>
             {visibleResults.slice(0, 48).map((item) => (
               <li key={item.id} className="border-b border-border last:border-b-0">
                 <button type="button" aria-label={item.name} aria-pressed={place?.id === item.id}
+                  aria-describedby={item.preview ? `map-pin-${item.id}` : undefined}
                   className="flex min-h-[64px] w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm font-medium hover:bg-muted aria-pressed:bg-muted"
                   onClick={() => selectPlace(item)}
                 >
                   <span className="w-12 shrink-0"><PlaceImage place={item} /></span>
                   <span className="grow">
                     {item.name}
-                    {item.area && <small className="block text-muted-foreground">{item.area}</small>}
+                    {item.preview ? (
+                      <small id={`map-pin-${item.id}`} className="block text-muted-foreground">{item.preview.pinLabel}</small>
+                    ) : item.area && <small className="block text-muted-foreground">{item.area}</small>}
                   </span>
                   <MapPin aria-hidden size={16} className="shrink-0 text-primary" />
                 </button>
+                {place?.id === item.id && <PlacePreview place={item} />}
               </li>
             ))}
           </ul>

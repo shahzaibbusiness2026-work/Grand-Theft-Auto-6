@@ -11,6 +11,7 @@ import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { serializeJsonLd } from "@/lib/utils";
 import { absoluteUrl, itemListJsonLd } from "@/lib/page-metadata";
 import { catalogListingMetadata } from "@/lib/catalog-metadata";
+import { indexReady } from "@/lib/catalog-detail-availability";
 import {
   CATALOG_PAGE_SIZE,
   catalogPageEntries,
@@ -43,7 +44,7 @@ export default async function CatalogPage({ searchParams }: PageProps) {
               itemListJsonLd(
                 `GTA 6 Weapons Catalog${state.page > 1 ? ` – Page ${state.page}` : ""}`,
                 "Editorial GTA 6 weapon identifications and field-specific evidence.",
-                catalogPageEntries(entries, state, CATALOG_PAGE_SIZE, "weapons").map((entry) => ({
+                catalogPageEntries(entries, state, CATALOG_PAGE_SIZE, "weapons").filter(indexReady).map((entry) => ({
                   name: entry.name,
                   url: absoluteUrl(`/weapons/${entry.slug}`),
                 })),

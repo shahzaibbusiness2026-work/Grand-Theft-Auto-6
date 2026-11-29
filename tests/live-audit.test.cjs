@@ -124,7 +124,7 @@ test("draft location confidence cannot publish unsupported mechanics or spawn as
   );
 });
 test("public catalog URL round-trips filters and cumulative page without exposing collections", () => {
-  const state = { q: "Entry", category: "Boat", sort: "reverse", page: 2, from: 1 };
+  const state = { q: "Entry", category: "Boat", tab: "", sort: "reverse", page: 2, from: 1 };
   const url = catalogStateUrl(
     new URL(
       "https://www.taishgaming.com/vehicles?ids=entry-1&saved=1&recent=1",

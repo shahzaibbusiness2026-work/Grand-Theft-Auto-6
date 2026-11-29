@@ -5,10 +5,12 @@ const wildlifeFeature = "https://gameinformer.com/exclusive/2026/09/28/exclusive
 const rockstarMedia = "https://www.rockstargames.com/VI/media/artwork-wallpapers";
 const rockstarLocations = "https://www.rockstargames.com/VI/only-in-leonida";
 const bowlingWalkthrough = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/";
+const rockstarLaunchUpdates = "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s";
 
 interface NewsRevision {
   originalTitles: readonly string[];
   marker: string;
+  reviewedAt?: string;
   title: string;
   seoTitle: string;
   description: string;
@@ -16,6 +18,44 @@ interface NewsRevision {
 }
 
 export const publishedNewsRevisions: Record<string, NewsRevision> = {
+  "gta-6-launch-bugs": {
+    originalTitles: [
+      "GTA 6 Launch Bugs: Prologue Crashes, Lucia Softlock and What to Do",
+      "GTA 6 Launch Bugs: Crashes and Softlock",
+    ],
+    marker: "What to try before Rockstar patches it",
+    reviewedAt: "2026-11-28T19:44:00.000Z",
+    title: "GTA 6 Launch Bugs: What Rockstar Fixed and What to Check",
+    seoTitle: "GTA 6 Launch Bugs: Patch Fixes and Stuck Missions",
+    description: "See what Rockstar’s November 23 GTA 6 update addressed, which launch issues remain player reports, and what to check if your mission is stuck.",
+    content: `Rockstar’s **November 23 launch update** for GTA 6 addresses crashes, autosave failures, stalled weather, and phone calls that can block story progression. If you are stuck, check for a game update first. The [official notes](${rockstarLaunchUpdates}) describe the affected systems and leave individual mission names unspecified.
+
+## What Rockstar fixed in the November 23 update
+
+| If you saw this | What the notes cover |
+| --- | --- |
+| The game closed unexpectedly | Several sources of crashes. |
+| Progress was missing after loading | An issue that interfered with autosaving. |
+| An objective or mission never appeared | Phone calls that failed to play, including some that unlock story content. |
+| Weather stayed the same over long sessions | An issue that prevented normal weather changes. |
+| A Wanted Level would not clear | A problem that prevented players from losing it. |
+
+The notes also cover the gym’s deadlift bar and partners failing to hand over bags intended for fences. See our [version and patch notes coverage](/news/gta-6-update-1-002-002-patch-notes-size) for the release history.
+
+## Which launch reports still need a case-specific check?
+
+Players reported prologue crashes, falling through the map and missions that stopped advancing. Some players call a mission that stops advancing while the game still runs a **softlock**. The official notes cover some triggers that can block progression. For a specific objective, record the mission name and the point where it stops so you can match it to a documented fix.
+
+This is especially useful for reports involving Lucia or the Missing Persons activity. A general fix for phone calls does not establish that your save’s problem has the same cause. Treat older workarounds as player reports unless they have been reproduced on your current build.
+
+## What to check before replaying a mission
+
+1. Check the console’s game-update screen and let any download finish. Relaunch GTA 6 after the update installs.
+2. If the game opens, identify your most recent usable save. Use a separate slot if you choose to test an earlier save or replay a mission.
+3. If the issue repeats, note the installed game version, console, mission or objective, and exact error code if one was displayed. Send those details to [Rockstar Support](https://support.rockstargames.com/).
+
+If your issue is low frame rate and the game keeps running, see the [console performance guide](/news/gta-6-fps-performance) for platform-specific findings. If the game will not open at all, check that the download is complete and use the [installation and storage guide](/news/gta-6-file-size-210-gb-ps5-storage-guide) to confirm there is enough room.`,
+  },
   "gta-6-watercraft-aircraft-guide": {
     originalTitles: [
       "From Airboats to Executive Jets: Every GTA 6 Boat, Plane & Helicopter Spotted So Far",

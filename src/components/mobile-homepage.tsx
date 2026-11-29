@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Car, Crosshair, Users, Wrench } from "lucide-react";
 import { SafeImage } from "@/components/safe-image";
-import { YouTubeLite } from "@/components/youtube-lite";
 import { NewsletterForm } from "@/components/newsletter-form";
-import { DeferredHome } from "@/components/deferred-home";
-import { HOME_TRAILERS } from "@/lib/home-content";
 import type { Article, Character } from "@/lib/data";
-import type { AdminMapMarker } from "@/lib/admin-store";
 import { toIsoDate } from "@/lib/utils";
 
 const QUICK = [
@@ -48,12 +44,10 @@ export function MobileHomepage({
   articles,
   characters,
   sections,
-  markers = [],
 }: {
   articles: Pick<Article, "slug" | "title" | "img" | "date" | "category" | "excerpt">[];
   characters: Character[];
   sections: string[];
-  markers?: AdminMapMarker[];
 }) {
   const show = (section: string) => sections.includes(section);
   const ranks = ["jason", "lucia", "cal", "brian-heder"];
@@ -130,43 +124,6 @@ export function MobileHomepage({
               </Link>
             ))}
           </div>
-        </section>
-      )}
-      {show("trailers") && (
-        <section aria-labelledby="mobile-trailer-heading">
-          <Heading
-            id="mobile-trailer-heading"
-            title="Latest trailers"
-            href="/news"
-            label="Coverage"
-          />
-          <div className="space-y-4">
-            {HOME_TRAILERS.map((trailer) => (
-              <figure
-                key={trailer.id}
-                className="card-surface overflow-hidden rounded-2xl"
-              >
-                <YouTubeLite
-                  videoId={trailer.id}
-                  title={"GTA 6 " + trailer.title}
-                />
-                <figcaption className="px-4 py-3 text-sm font-bold">
-                  {trailer.title}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
-      {show("map") && (
-        <section aria-labelledby="mobile-map-heading">
-          <Heading
-            id="mobile-map-heading"
-            title="Interactive World Map"
-            href="/map"
-            label="Open full map"
-          />
-          <DeferredHome kind="map" markers={markers} />
         </section>
       )}
       {show("characters") && cast.length > 0 && (

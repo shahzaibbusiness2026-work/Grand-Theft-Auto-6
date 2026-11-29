@@ -93,7 +93,8 @@ export function correctPublishedArticle<
   if (content !== article.content) article = { ...article, content };
 
   const priority = Object.hasOwn(publishedNewsRevisions, slug) ? publishedNewsRevisions[slug] : undefined;
-  if (priority && article.updated_at && !(Date.parse(article.updated_at) <= Date.parse(priorityEditorialRefresh))) {
+  const reviewedAt = priority?.reviewedAt ?? priorityEditorialRefresh;
+  if (priority && article.updated_at && !(Date.parse(article.updated_at) <= Date.parse(reviewedAt))) {
     return article;
   }
   if (priority &&
@@ -107,7 +108,7 @@ export function correctPublishedArticle<
       excerpt: priority.description,
       subtitle: null,
       content: priority.content,
-      updated_at: priorityEditorialRefresh,
+      updated_at: reviewedAt,
     };
   }
 

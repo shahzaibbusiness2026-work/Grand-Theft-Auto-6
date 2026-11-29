@@ -13,7 +13,7 @@ export function CatalogArtwork({
   showLabel = true,
 }: {
   kind: CatalogKind;
-  entry: { id: string; name: string; img: string };
+  entry: Parameters<typeof catalogArtwork>[1];
   sizes: string;
   priority?: boolean;
   showLabel?: boolean;
@@ -40,7 +40,7 @@ export function CatalogArtwork({
             kind === "weapons" && !art.contextual ? "contain" : "cover",
         }}
         onError={() => {
-          if (art.contextual) setUnavailableSrc(initial.src);
+          if (art.contextual || entry.reviewedImage) setUnavailableSrc(initial.src);
           else setFailedSrc(initial.src);
         }}
       />

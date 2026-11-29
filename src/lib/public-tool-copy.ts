@@ -32,8 +32,6 @@ export const PUBLIC_TOOL_COPY: Record<string, string> = {
     "Explore a hypothetical tuning budget with example prices and performance multipliers. GTA VI upgrade costs and gains are unverified.",
   "/tools/garage-planner":
     "Organize a fictional vehicle collection on this device. Garage capacities, vehicle prices and ownership rules are example assumptions.",
-  "/tools/photo-spot-finder":
-    "Browse fan photography concepts for Leonida. Locations, camera access, lighting and suggested times are unverified examples.",
   "/tools/money-calculator":
     "Plan a fictional GTA VI budget using amounts you choose. Verified game prices, payouts and required play time are not available.",
   "/tools/business-profit-calculator":
@@ -54,8 +52,6 @@ export const PUBLIC_TOOL_COPY: Record<string, string> = {
     "The full settings menu is documented from the live game. This page is a settings reference, not a tested recommendation.",
   "/controls":
     "A PS5 and Xbox reference checked against the live game, with verified rows marked. Rockstar has not published an official control chart.",
-  "/tools/wanted-level-guide":
-    "Verified GTA VI police-response data is unavailable here. The displayed star levels, units, escape times and tactics are fictional examples.",
   "/tools/business-income-calculator":
     "Model hypothetical business income and expenses with example inputs. GTA VI businesses, costs and yields are unverified.",
   "/tools/heist-payout-splitter":

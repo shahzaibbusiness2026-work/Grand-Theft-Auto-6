@@ -18,6 +18,17 @@ async function check(name, run) {
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.match(html, /<h1[^>]*>Taish Gaming/);
   });
+  await check("homepage shares trailer and map sections and links to play guides", async () => {
+    const html = await page("/");
+    const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] || "";
+    assert.equal((main.match(/>Latest Trailers<\/h2>/gi) || []).length, 1);
+    assert.equal((main.match(/>Interactive World Map<\/h2>/gi) || []).length, 1);
+    assert.equal((main.match(/aria-label="Play GTA 6 Official Trailer 1"/g) || []).length, 1);
+    assert.ok(!main.includes("News, leaks and analysis"));
+    for (const path of ["/guides/gta-6-beginners-guide", "/controls", "/guides/vice-city-map-guide", "/regions/vice-city", "/regions/leonida-keys", "/regions/port-gellhorn"]) {
+      assert.ok(main.includes(`href="${path}"`), path);
+    }
+  });
   await check("map answers place and size questions without inventing a playable-area measurement", async () => {
     const html = await page("/map");
     assert.match(html, /<title>GTA 6 Interactive Fan Map: Leonida &amp; Vice City/);
@@ -40,7 +51,7 @@ async function check(name, run) {
     assert.ok(hrefs.length > 0);
     for (const id of hrefs) assert.ok(html.includes(`id="${id}"`), id);
   });
-  for (const slug of ["vehicle-upgrade-calculator", "garage-planner", "photo-spot-finder", "wanted-level-guide", "business-income-calculator", "heist-payout-splitter"]) {
+  for (const slug of ["vehicle-upgrade-calculator", "garage-planner", "business-income-calculator", "heist-payout-splitter"]) {
     await check(slug + " aligns search metadata, visible scope and application schema", async () => {
       const html = await page("/tools/" + slug);
       const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
@@ -55,11 +66,19 @@ async function check(name, run) {
       assert.ok(html.includes(`rel="canonical" href="https://www.taishgaming.com/tools/${slug}"`));
     });
   }
-  await check("unavailable police-response data is noindex, follow and absent from sitemap", async () => {
-    const html = await page("/tools/wanted-level-guide");
-    assert.match(html, /<meta name="robots" content="noindex, follow"/);
+  await check("retired tools permanently redirect and leave public listings", async () => {
+    const directory = await page("/tools");
     const sitemap = await page("/sitemap.xml");
-    assert.ok(!sitemap.includes("/tools/wanted-level-guide"));
+    for (const [from, to] of [
+      ["/tools/wanted-level-guide", "/news/gta-6-gameplay-confirmed-features-mechanics"],
+      ["/tools/photo-spot-finder", "/regions"],
+    ]) {
+      const response = await fetch(base + from, { redirect: "manual", signal: AbortSignal.timeout(30000) });
+      assert.equal(response.status, 308, from);
+      assert.equal(new URL(response.headers.get("location"), base).pathname, to);
+      assert.ok(!directory.includes(from), from);
+      assert.ok(!sitemap.includes(from), from);
+    }
   });
   await check("settings title is focused and keeps a self canonical", async () => {
     const html = await page("/settings-guide");
@@ -135,12 +154,12 @@ async function check(name, run) {
     assert.ok(!xml.includes("/tools/photo-spot-finder"));
     assert.ok(!xml.includes("/weapons/girardi-es9"));
     assert.ok(!xml.includes("/tools/wanted-level-guide"));
-    for (const path of ["/businesses", "/achievements", "/settings-guide", "/easter-eggs", "/activities", "/site-map", "/tools/photo-spot-finder"])
+    for (const path of ["/businesses", "/achievements", "/settings-guide", "/easter-eggs", "/activities", "/site-map"])
       assert.ok(!xml.includes(path), path);
     assert.ok(!xml.includes("?ids="));
   });
   await check("speculative gameplay hubs are clearly disclosed and excluded from indexing", async () => {
-    for (const path of ["/businesses", "/achievements", "/settings-guide", "/easter-eggs", "/activities", "/site-map", "/tools/photo-spot-finder"]) {
+    for (const path of ["/businesses", "/achievements", "/settings-guide", "/easter-eggs", "/activities", "/site-map"]) {
       const html = await page(path);
       assert.match(html, /<meta name="robots" content="noindex, follow"/);
     }

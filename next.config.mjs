@@ -59,6 +59,9 @@ const nextConfig = {
       { source: "/vehicle", destination: "/vehicles", permanent: true },
       { source: "/maps", destination: "/map", permanent: true },
       { source: "/cheats", destination: "/guides", permanent: true },
+      // Retired placeholder tools lead to their relevant editorial references.
+      { source: "/tools/wanted-level-guide", destination: "/news/gta-6-gameplay-confirmed-features-mechanics", permanent: true },
+      { source: "/tools/photo-spot-finder", destination: "/regions", permanent: true },
       // Trailer 2 consolidation: also mirrored here (not only the CMS rule)
       // because the middleware CMS fetch can time out and drop the 301.
       { source: "/news/gta-6-trailer-2-breakdown", destination: "/news/trailer-2-breakdown-analysis", permanent: true },

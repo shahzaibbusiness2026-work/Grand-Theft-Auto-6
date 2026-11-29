@@ -60,85 +60,48 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/**
- * "Popular on Taish Gaming" — Design 2 (image cards).
- * Every card image is distinct within the section AND is not used
- * anywhere else on the homepage (hero, map preview, characters,
- * protagonist showcase, news/articles, newsletter), so no image
- * appears twice on the page. All are real Rockstar trailer frames
- * or official art — no AI illustrations, no fan-made maps.
- * Replacements vs the first draft: map card uses the Leonida
- * wetlands sunset (satellite-map-hd.jpg is already the map
- * section's image); map-size card uses the Vice City beach
- * (gta6-hero-official.webp was near-identical to the key art and
- * is already two articles' cover); money card uses the nightclub
- * (cache-chest.jpg is a 140x76 thumbnail); gameplay card uses
- * Lucia boxing (trailer-keys-marina.webp was flagged AI in the
- * 14 Nov cover audit, so it is not used).
- */
-const POPULAR_PAGES = [
+const STARTER_GUIDES = [
   {
-    href: "/map",
-    title: "Explore the GTA 6 interactive fan map",
-    desc: "Leonida regions, cities and locations, with fan-map pins.",
-    img: "/img/world-evidence/gta-6-leonida-wetlands-sunset-trailer-1.webp",
-    tag: "Map",
-  },
-  {
-    href: "/tools/download-time-calculator",
-    title: "Estimate GTA 6 download time",
-    desc: "How long the up-to-212 GB pre-load takes at your speed.",
+    href: "/guides/gta-6-beginners-guide",
+    title: "GTA 6 first-session guide",
+    desc: "Check your installation and get through your first drive and opening story.",
     img: "/img/gta6-hero-clean-hd.jpg",
-    tag: "Tool",
-  },
-  {
-    href: "/news/map-size-comparison-gtav-rdr2",
-    title: "GTA 6 map size compared",
-    desc: "Why there is no official km² number yet.",
-    img: "/img/world-evidence/gta-6-vice-city-beach-sunny-weather-trailer-1.webp",
-    tag: "News",
-  },
-  {
-    href: "/tools/day-night-converter",
-    title: "GTA time to real time converter",
-    desc: "Convert game time to real time and back.",
-    img: "/img/hero-dark.jpg",
-    tag: "Tool",
+    tag: "Guide",
   },
   {
     href: "/controls",
-    title: "GTA 6 controls",
-    desc: "Provisional PS5 and Xbox controller layout.",
+    title: "GTA 6 controls for PS5 and Xbox",
+    desc: "Look up the default controls for moving, driving and using the in-game phone.",
     img: "/img/hero-artwork-right.jpg",
     tag: "Guide",
   },
   {
-    href: "/news/gta-6-gameplay-confirmed-features-mechanics",
-    title: "GTA 6 gameplay mechanics",
-    desc: "Shown versus unverified mechanics, separated.",
-    img: "/img/world-evidence/gta-6-lucia-boxing-trailer-2.webp",
-    tag: "News",
+    href: "/guides/vice-city-map-guide",
+    title: "GTA 6 map guide",
+    desc: "Find your bearings across Leonida and learn which map to use for your next waypoint.",
+    img: "/img/world-evidence/gta-6-leonida-wetlands-sunset-trailer-1.webp",
+    tag: "Guide",
   },
   {
-    href: "/tools/money-calculator",
-    title: "GTA 6 money calculator",
-    desc: "Plan fictional earnings with custom inputs.",
-    img: "/img/world-evidence/gta-6-nightclub-dj-dancefloor-trailer-1.webp",
-    tag: "Tool",
+    href: "/regions/vice-city",
+    title: "Vice City location guide",
+    desc: "Get to know Ocean Beach, Little Cuba and VC Port.",
+    img: "/img/world-evidence/gta-6-vice-city-beach-sunny-weather-trailer-1.webp",
+    tag: "Location",
   },
   {
-    href: "/weapons",
-    title: "GTA 6 weapons",
-    desc: "The full weapon database.",
-    img: "/img/weapons-phil-ammu-nation.jpg",
-    tag: "Database",
+    href: "/regions/leonida-keys",
+    title: "Leonida Keys location guide",
+    desc: "Explore the bridges, marinas and waters around the islands.",
+    img: "/img/regions/leonida-keys-boats.webp",
+    tag: "Location",
   },
   {
-    href: "/news",
-    title: "Latest GTA 6 news",
-    desc: "Official updates and announcements.",
-    img: "/img/heli.jpg",
-    tag: "News",
+    href: "/regions/port-gellhorn",
+    title: "Port Gellhorn location guide",
+    desc: "Find the landmarks that define Leonida’s forgotten coast.",
+    img: "/img/regions/port-gellhorn-starlet-motel.webp",
+    tag: "Location",
   },
 ];
 
@@ -187,82 +150,49 @@ export default async function HomePage() {
         }))}
         characters={allCharacters}
         sections={sectionToggles}
-        markers={mapMarkers}
       />
-      <div className="hidden sm:block" data-desktop-home>
-        {/* QUICK STATS LEONIDA STRIP */}
-        <section className="container-site pt-1 sm:pt-2">
-          <FloatingStats stats={stats} />
+      <section className="container-site hidden pt-2 sm:block">
+        <FloatingStats stats={stats} />
+      </section>
+
+      {showSection("trailers") && (
+        <section aria-labelledby="trailers-heading" className="container-site pt-6 sm:pt-8">
+          <SectionHeader
+            id="trailers-heading"
+            title="Latest Trailers"
+            viewAllHref="/news"
+            viewAllLabel="Trailer Coverage"
+          />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {TRAILERS.map((trailer) => (
+              <figure key={trailer.id} className="card-surface overflow-hidden">
+                <YouTubeLite videoId={trailer.id} title={`GTA 6 ${trailer.title}`} />
+                <figcaption className="px-5 py-4">
+                  <h3 className="font-display text-sm font-bold uppercase tracking-wide text-foreground">
+                    {trailer.title}
+                  </h3>
+                  <p className="text-[13px] text-muted-foreground">{trailer.caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
+      )}
 
-        {showSection("trailers") && (
-          <>
-            {/* 2 — LATEST TRAILERS */}
-            <section
-              aria-labelledby="trailers-heading"
-              className="container-site pt-6 sm:pt-8"
-            >
-              <SectionHeader
-                id="trailers-heading"
-                title="Latest Trailers"
-                subtitle="Watch the official reveals"
-                viewAllHref="/news"
-                viewAllLabel="View All Trailers"
-              />
-              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {TRAILERS.map((t) => (
-                  <figure
-                    key={t.id}
-                    className="card-surface group overflow-hidden"
-                  >
-                    <YouTubeLite videoId={t.id} title={`GTA 6 ${t.title}`} />
-                    <figcaption className="flex items-center gap-3 px-5 py-4">
-                      <span
-                        className="icon-tile h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-primary to-accent text-white shadow-sm"
-                        aria-hidden="true"
-                      >
-                        <svg
-                          className="h-3.5 w-3.5 fill-current"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </span>
-                      <div>
-                        <h3 className="font-display text-sm font-bold uppercase tracking-wide text-foreground">
-                          {t.title}
-                        </h3>
-                        <p className="text-[13px] text-muted-foreground">
-                          {t.caption}
-                        </p>
-                      </div>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          </>
-        )}
+      {showSection("map") && (
+        <section aria-labelledby="map-heading" className="container-site pt-6">
+          <SectionHeader
+            id="map-heading"
+            title="Interactive World Map"
+            subtitle="Explore points of interest across Vice City and Leonida"
+            viewAllHref="/map"
+            viewAllLabel="Open Full Map"
+          />
+          <DeferredHome kind="map" markers={mapMarkers} />
+        </section>
+      )}
 
-        {showSection("map") && (
-          <>
-            {/* 3 — INTERACTIVE MAP */}
-            <section
-              aria-labelledby="map-heading"
-              className="container-site pt-6"
-            >
-              <SectionHeader
-                id="map-heading"
-                title="Interactive World Map"
-                subtitle="Explore points of interest across Vice City and Leonida"
-                viewAllHref="/map"
-                viewAllLabel="Open Fullscreen Map"
-              />
-              <DeferredHome kind="map" markers={mapMarkers} />
-            </section>
-          </>
-        )}
-
+      <div className="hidden sm:block" data-desktop-home>
         {showSection("characters") && (
           <>
             {/* 4 — CHARACTERS */}
@@ -437,15 +367,12 @@ export default async function HomePage() {
         )}
 
       </div>
-      <section className="container-site py-6 sm:py-8" aria-labelledby="popular-heading">
-        <h2 id="popular-heading" className="font-display text-2xl font-bold">
-          Popular on Taish Gaming
+      <section className="container-site py-6 sm:py-8" aria-labelledby="starter-guides-heading">
+        <h2 id="starter-guides-heading" className="font-display text-2xl font-bold">
+          GTA 6 Guides and Locations
         </h2>
-        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-          The pages readers open most: the map, the size comparison, the tools and the controls.
-        </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {POPULAR_PAGES.map((p) => (
+          {STARTER_GUIDES.map((p) => (
             <Link
               key={p.href}
               href={p.href}
@@ -454,7 +381,7 @@ export default async function HomePage() {
               <div className="relative h-40 overflow-hidden">
                 <SafeImage
                   src={p.img}
-                  alt={p.title}
+                  alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-110"

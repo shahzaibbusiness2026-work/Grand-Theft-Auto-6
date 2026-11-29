@@ -106,7 +106,7 @@ export function EvidenceDetail({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Official trailer source
+                  Image source
                 </a>
                 .
               </>
@@ -119,21 +119,17 @@ export function EvidenceDetail({
           ? "Sources below show which details have been documented in GTA VI. Shop prices, mission locations and menu ratings describe the context shown by each source."
           : "The exact GTA VI identification is still provisional. Any footage or reported sightings are listed with their limits below."}
       </p>
-      <section className="rounded-xl border border-border bg-card p-6 space-y-4">
-        <h2 className="text-2xl font-bold">Verified in-game stats</h2>
-        {stats.length ? (
-          <>
-            <p className="text-sm text-muted-foreground">
-              {kind === "vehicles"
-                ? "Vehicle-menu ratings use a 10-point scale. Measured top speeds are listed separately when verified."
-                : "Weapon-menu ratings use a 10-point scale. Magazine and ammo counts describe the specific item or loadout shown."}
-            </p>
-            <EvidenceFields claims={stats} />
-          </>
-        ) : (
-          <p>Verified performance figures are unavailable for this entry.</p>
-        )}
-      </section>
+      {stats.length > 0 && (
+        <section className="rounded-xl border border-border bg-card p-6 space-y-4">
+          <h2 className="text-2xl font-bold">Documented in-game stats</h2>
+          <p className="text-sm text-muted-foreground">
+            {kind === "vehicles"
+              ? "Vehicle-menu ratings use a 10-point scale. Measured top speeds are listed separately when verified."
+              : "Weapon-menu ratings use a 10-point scale. Magazine and ammo counts describe the specific item or loadout shown."}
+          </p>
+          <EvidenceFields claims={stats} />
+        </section>
+      )}
       <section className="rounded-xl border border-border bg-card p-6 space-y-4">
         <h2 className="text-2xl font-bold">Evidence and sources</h2>
         {details.length ? (
