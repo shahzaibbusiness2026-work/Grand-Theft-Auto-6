@@ -87,7 +87,7 @@ export default async function MapPage({ searchParams }: MapPageProps) {
         </Link>{" "}
         and hunt the{" "}
         <Link href="/guides/gta-6-easter-eggs-found-first-24-hours" className="font-semibold text-primary underline">
-          7 Easter eggs found in the first 24 hours
+          GTA 6 Easter egg locations
         </Link>
         .
       </p>

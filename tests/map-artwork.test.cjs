@@ -57,3 +57,34 @@ test("old map links stay on-site and zoom retains its anchor", () => {
   assert.equal(zoomed.zoom, MAP_NATIVE_ZOOM);
   assert.ok(Math.abs((anchor.x - zoomed.x) / zoomed.zoom - (anchor.x - camera.x) / camera.zoom) < 1e-6);
 });
+
+test("Vice City opens a focused street view with distinct icons and source-aligned pins", () => {
+  const { mapView, mapFit, explorerPlaces, searchExplorerPlaces, explorerPins } = require("../src/lib/map-explorer.ts");
+  const { viceCityExplorerPlaces } = require("../src/lib/vice-city-map.ts");
+  const { explorerLocationSymbol } = require("../src/lib/map-icons.ts");
+  const rows = require("../src/lib/community-map-data.json");
+  const allPlaces = explorerPlaces(rows);
+  const viceCityPlaces = viceCityExplorerPlaces(allPlaces);
+  const featured = viceCityPlaces.filter((place) => place.preview);
+  assert.equal(mapView({ view: "vice-city", place: "ocean-beach" }), "vice-city");
+  assert.equal(viceCityPlaces.length, new Set(viceCityPlaces.map(({ id }) => id)).size);
+  assert.equal(featured.length, 9);
+  assert.ok(featured.every(({ preview }) => preview.imageAlt && preview.guide.href && preview.directions));
+  const positions = new Map(allPlaces.map((place) => [place.record, place]));
+  for (const place of viceCityPlaces) {
+    assert.deepEqual([place.x, place.y], [positions.get(place.record).x, positions.get(place.record).y]);
+  }
+  assert.equal(searchExplorerPlaces(viceCityPlaces, "Burger Shot")[0].id, "ocean-beach");
+  assert.equal(searchExplorerPlaces(viceCityPlaces, "Marbelle")[0].id, "crosstown");
+  for (const [id, symbol] of [["vcia", "airport"], ["ocean-beach", "beach"], ["vc-port", "marina"], ["starfish-island", "island"]]) {
+    const place = featured.find((place) => place.id === id);
+    assert.equal(explorerLocationSymbol(place.name, place.types).id, symbol);
+  }
+  assert.equal(explorerLocationSymbol("Downtown Metro Station", ["enterable"]).id, "metro");
+  const size = { width: 1024, height: 650 };
+  const cityView = mapFit(size, "vice-city");
+  assert.ok(cityView.zoom > mapFit(size).zoom * 2);
+  const rendered = explorerPins([...featured, { ...featured[0], id: "duplicate" }], cityView, size);
+  assert.ok(rendered.some(({ id }) => id === "vcia"));
+  assert.ok(!rendered.some(({ id }) => id === "duplicate"));
+});

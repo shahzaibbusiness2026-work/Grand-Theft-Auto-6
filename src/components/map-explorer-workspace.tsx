@@ -1,21 +1,23 @@
 "use client";
 
-import { Maximize, Minimize, Minus, Plus, RotateCcw, MapPin, Search } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowUp, Maximize, Minimize, Minus, Plus, RotateCcw, Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import {
-  findExplorerPlace, keepMapVisible, mapFit, MAP_CANVAS, MAP_NATIVE_ZOOM, MAP_OVERVIEW, searchExplorerPlaces, zoomAt,
+  explorerPins, findExplorerPlace, keepMapVisible, mapFit, MAP_CANVAS, MAP_NATIVE_ZOOM, MAP_OVERVIEW,
+  searchExplorerPlaces, zoomAt,
 } from "@/lib/map-explorer";
-import type { ExplorerPlace, MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
+import type { ExplorerMode, ExplorerPlace, MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
+import { explorerLocationSymbol } from "@/lib/map-icons";
 import { CommunityMapTiles } from "./community-map-tiles";
+import styles from "./map-explorer.module.css";
 
 type Place = ExplorerPlace;
 const center = ({ width, height }: MapSize) => ({ x: width / 2, y: height / 2 });
 const midpoint = (a: MapPoint, b: MapPoint) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const distance = (a: MapPoint, b: MapPoint) => Math.hypot(a.x - b.x, a.y - b.y);
 
-function PlaceImage({ place, className = "" }: { place: Place; className?: string }) {
-  const frameSide = 130;
+function PlaceImage({ place, frameSide, className = "" }: { place: Place; frameSide: number; className?: string }) {
   const position = (value: number) =>
     100 * Math.max(0, Math.min(MAP_CANVAS - frameSide, value - frameSide / 2)) /
     (MAP_CANVAS - frameSide);
@@ -33,20 +35,21 @@ function PlaceImage({ place, className = "" }: { place: Place; className?: strin
   );
 }
 
-function PlacePreview({ place }: { place: Place }) {
+function PlacePreview({ place, frameSide }: { place: Place; frameSide: number }) {
   const { preview } = place;
-  if (!preview) return null;
   return (
     <div className="space-y-2 px-2 pb-3 pt-2 text-xs">
       <figure className="space-y-1">
         <div className="relative aspect-video overflow-hidden rounded-lg">
-          <PlaceImage place={place} className="absolute inset-x-0 top-1/2 -translate-y-1/2" />
+          <PlaceImage place={place} frameSide={frameSide} className="absolute inset-x-0 top-1/2 -translate-y-1/2" />
         </div>
         <figcaption className="text-muted-foreground">Community map crop</figcaption>
       </figure>
-      <p>{preview.directions}</p>
-      <a className="block font-semibold text-primary underline" href={preview.guide.href}>{preview.guide.label}</a>
-      {preview.screenshots && (
+      {preview && <>
+        <p>{preview.directions}</p>
+        <a className="block font-semibold text-primary underline" href={preview.guide.href}>{preview.guide.label}</a>
+      </>}
+      {preview?.screenshots && (
         <a className="block font-semibold text-primary underline" href={preview.screenshots.href}>{preview.screenshots.label}</a>
       )}
     </div>
@@ -54,12 +57,19 @@ function PlacePreview({ place }: { place: Place }) {
 }
 
 function placeCamera(place: Place, size: MapSize, fallback: MapCamera) {
-  const zoom = Math.max(fallback.zoom, Math.min(MAP_NATIVE_ZOOM, 3));
+  const zoom = Math.max(fallback.zoom, 3);
   const { x, y } = center(size);
   return keepMapVisible({ x: x - place.x * zoom, y: y - place.y * zoom, zoom }, size);
 }
 
-export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: string; places: Place[] }) {
+export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }: {
+  initialPlace?: string;
+  places: Place[];
+  mode?: ExplorerMode;
+}) {
+  const viceCity = mode === "vice-city";
+  const mapName = viceCity ? "Vice City street map" : "Leonida community map";
+  const frameSide = viceCity ? 90 : 130;
   const [place, setPlace] = useState(() => initialPlace ? findExplorerPlace(places, initialPlace) : undefined);
   const [query, setQuery] = useState(() => initialPlace && !place ? initialPlace.replaceAll("-", " ") : "");
   const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
@@ -71,13 +81,13 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
   const resultsList = useRef<HTMLDivElement>(null);
   const measuredSize = useRef(size);
   const pointers = useRef(new Map<number, MapPoint>());
-  const fit = mapFit(size);
+  const fit = mapFit(size, mode);
   const view = camera ?? (place ? placeCamera(place, size, fit) : fit);
-  const results = searchExplorerPlaces(places, query);
-  const activeResult = results.find(({ id }) => id === place?.id);
-  const visibleResults = activeResult
-    ? [activeResult, ...results.filter(({ id }) => id !== activeResult.id)]
-    : results;
+  const results = useMemo(() => searchExplorerPlaces(places, query), [places, query]);
+  const featured = useMemo(() => places.filter(({ id }) => !id.startsWith("gtadb-")), [places]);
+  const visibleResults = place ? [place, ...results.filter(({ id }) => id !== place.id)] : results;
+  const pins = explorerPins(query.trim() || view.zoom > fit.zoom * (viceCity ? 1.45 : 2)
+    ? results : featured, view, size, place);
 
   useEffect(() => {
     const element = canvas.current;
@@ -88,19 +98,19 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
       measuredSize.current = next;
       setSize(next);
       setCamera((previous) => {
-        if (!previous || previous.zoom <= mapFit(last).zoom) return undefined;
+        if (!previous || previous.zoom <= mapFit(last, mode).zoom) return undefined;
         const adjusted = {
           ...previous,
           x: previous.x + (next.width - last.width) / 2,
           y: previous.y + (next.height - last.height) / 2,
         };
-        const minimum = mapFit(next).zoom;
+        const minimum = mapFit(next, mode).zoom;
         return keepMapVisible(zoomAt(adjusted, adjusted.zoom, center(next), minimum), next);
       });
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [mode]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -141,15 +151,15 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
     };
   }, [expanded]);
 
-  function selectPlace(next?: Place) {
+  function selectPlace(next?: Place, centerPlace = true) {
     setPlace(next);
-    setCamera(next ? placeCamera(next, size, fit) : undefined);
-    if (next?.preview && resultsList.current) resultsList.current.scrollTop = 0;
+    setCamera(next ? (centerPlace ? placeCamera(next, size, fit) : view) : undefined);
+    if (next && resultsList.current) resultsList.current.scrollTop = 0;
     const url = new URL(window.location.href);
     if (next) url.searchParams.set("place", next.id);
     else url.searchParams.delete("place");
     window.history.replaceState(null, "", url);
-    if (next && window.matchMedia("(max-width: 1023px)").matches) {
+    if (next && centerPlace && window.matchMedia("(max-width: 1023px)").matches) {
       canvas.current?.scrollIntoView({ block: "start" });
     }
   }
@@ -227,12 +237,12 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
       ref={shell}
       className={`flex flex-col overflow-auto border border-border bg-background lg:flex-row ${expanded ? "fixed inset-0 z-[100]" : fullscreen ? "h-full w-full" : "rounded-2xl"}`}
     >
-      <div className={`relative min-w-0 grow overflow-hidden bg-[#10282e] ${fullscreen ? "min-h-[58dvh] lg:min-h-0" : "h-[56dvh] min-h-[360px] lg:h-[72dvh] lg:min-h-[560px]"}`}>
+      <div className={`relative min-w-0 grow overflow-hidden bg-[#2c66a5] ${fullscreen ? "min-h-[58dvh] lg:min-h-0" : "h-[50dvh] min-h-[360px] lg:h-[72dvh] lg:min-h-[560px]"}`}>
         <div
           ref={canvas}
           tabIndex={0}
           role="region"
-          aria-label="Leonida community map. Use arrows to pan, plus and minus to zoom, or zero to reset."
+          aria-label={`${mapName}. Use arrows to pan, plus and minus to zoom, or zero to reset.`}
           className="absolute inset-0 scroll-mt-20 touch-none cursor-grab overflow-hidden focus-visible:outline focus-visible:-outline-offset-4 focus-visible:outline-white active:cursor-grabbing"
           onKeyDown={handleKey}
           onPointerDown={handlePointerDown}
@@ -252,14 +262,34 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
               style={{ width: MAP_CANVAS, height: MAP_CANVAS, transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.zoom})` }}
             >
               <CommunityMapTiles zoom={view.zoom} pan={view} viewport={size} mode="standard" />
-              {place && (
-                <span
-                  className="absolute z-10 text-white"
-                  style={{ left: place.x, top: place.y, transform: `translate(-50%, -100%) scale(${1 / view.zoom})`, transformOrigin: "bottom center" }}
-                >
-                  <MapPin aria-hidden className="h-9 w-9 fill-[#ba125e] drop-shadow-[0_2px_3px_#111]" />
-                </span>
-              )}
+              {pins.map((pin) => {
+                const symbol = explorerLocationSymbol(pin.name, pin.types);
+                const Icon = symbol.icon;
+                const selected = place?.id === pin.id;
+                return (
+                  <button key={pin.id} type="button"
+                    className={`pointer-events-auto absolute grid h-11 w-11 cursor-pointer place-items-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${selected ? "z-20" : "z-10"}`}
+                    data-map-pin={pin.id}
+                    data-symbol={symbol.id}
+                    title={`${pin.name} · ${symbol.label}`}
+                    aria-label={`Show ${pin.name} on map`}
+                    aria-pressed={selected}
+                    style={{ left: pin.x, top: pin.y, transform: `translate(-50%, -100%) scale(${1 / view.zoom})`, transformOrigin: "bottom center" }}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onDoubleClick={(event) => event.stopPropagation()}
+                    onClick={() => selectPlace(pin, false)}
+                  >
+                    <span className={`${styles.symbol} ${styles.pin}`} data-tone={symbol.tone}>
+                      <Icon size={21} strokeWidth={2.25} aria-hidden />
+                    </span>
+                    {(selected || (viceCity && !pin.id.startsWith("gtadb-"))) && (
+                      <span aria-hidden className={`pointer-events-none absolute left-1/2 top-11 w-max max-w-[106px] -translate-x-1/2 rounded-md bg-[#102531]/95 px-1.5 py-0.5 text-center text-[11px] font-semibold leading-tight text-white ${selected ? "" : "hidden lg:block"}`}>
+                        {pin.name}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element -- matches the tiled view's local overview
@@ -267,51 +297,65 @@ export function MapExplorerWorkspace({ initialPlace, places }: { initialPlace?: 
               className="pointer-events-none absolute inset-0 h-full w-full object-contain p-3" />
           )}
         </div>
-        <div className="absolute right-3 top-3 grid gap-1 rounded-xl border border-white/20 bg-[#10282e] p-1.5 text-white shadow-lg">
+        {viceCity && (
+          <span aria-label="North is up" className="pointer-events-none absolute left-3 top-3 grid h-10 w-10 place-content-center justify-items-center rounded-lg bg-[#10282e] text-[10px] font-bold leading-none text-white">
+            <ArrowUp size={15} aria-hidden /> N
+          </span>
+        )}
+        <div className="absolute right-3 top-3 flex gap-1 rounded-xl border border-white/20 bg-[#10282e] p-1.5 text-white shadow-lg lg:grid">
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" aria-label="Zoom in" onClick={() => zoomBy(1.33)} disabled={view.zoom >= MAP_NATIVE_ZOOM}><Plus size={20} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" aria-label="Zoom out" onClick={() => zoomBy(0.75)} disabled={view.zoom <= fit.zoom}><Minus size={20} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15" aria-label="Reset map view" onClick={() => selectPlace()}><RotateCcw size={18} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15" aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={toggleFullscreen}>{fullscreen ? <Minimize size={18} /> : <Maximize size={18} />}</button>
         </div>
-        <p className="absolute bottom-3 left-3 rounded-md bg-[#10282e] px-2 py-1 text-xs font-medium text-white">
-          <a href="https://map.gtadb.org/" className="underline">GTADB, Yanis and contributors</a>{" · "}
-          <a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>{" · "}
-          <a href="/maps/gtadb-yanis17/source.json" className="underline">Changes</a>
-        </p>
+        <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end gap-2 text-xs font-medium text-white">
+          <p className="rounded-md bg-[#10282e] px-2 py-1">
+            <a href="https://map.gtadb.org/" className="underline">GTADB, Yanis and contributors</a>{" · "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>{" · "}
+            <a href="/maps/gtadb-yanis17/source.json" className="underline">Changes</a>
+          </p>
+          {place && <p className="rounded-md bg-[#10282e] px-2 py-1 text-[#b7e4e3]">{place.name}</p>}
+        </div>
       </div>
-      <aside aria-label="Search the Leonida community map" className={`flex w-full shrink-0 flex-col border-t border-border p-4 lg:w-[19rem] lg:border-l lg:border-t-0 ${fullscreen ? "max-h-[42dvh] lg:max-h-none" : "max-h-[440px] lg:max-h-[72dvh]"}`}>
+      <aside aria-label={`Search the ${mapName}`} className={`flex w-full shrink-0 flex-col border-t border-border p-4 lg:w-[20rem] lg:border-l lg:border-t-0 ${fullscreen ? "max-h-[42dvh] lg:max-h-none" : "max-h-[440px] lg:max-h-[72dvh]"}`}>
         <label className="mb-2 text-sm font-semibold" htmlFor="leonida-map-search">Find a place</label>
         <div className="relative">
           <Search aria-hidden size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input id="leonida-map-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => { if (event.key === "Enter" && query.trim() && results[0]) selectPlace(results[0]); }}
-            className="w-full rounded-lg border border-border bg-card py-2 pl-9 pr-3 text-base" placeholder="Search Leonida" />
+            className="w-full rounded-lg border border-border bg-card py-2 pl-9 pr-3 text-base" placeholder={viceCity ? "Search Vice City" : "Search Leonida"} />
         </div>
         <p className="py-2 text-xs text-muted-foreground">
-          Pins use community estimates. Area previews are community map crops.
+          Pins use community estimates. Thumbnails show the surrounding map area.
         </p>
         <div ref={resultsList} className="min-h-[5rem] overflow-y-auto overscroll-contain">
-          {results.length === 0 && <p className="py-3 text-sm">No matching places with community coordinates. Try a nearby town or landmark.</p>}
+          {results.length === 0 && <p className="py-3 text-sm">No matching places. Try a nearby town or landmark.</p>}
           <ul>
-            {visibleResults.slice(0, 48).map((item) => (
-              <li key={item.id} className="border-b border-border last:border-b-0">
-                <button type="button" aria-label={item.name} aria-pressed={place?.id === item.id}
-                  aria-describedby={item.preview ? `map-pin-${item.id}` : undefined}
-                  className="flex min-h-[64px] w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm font-medium hover:bg-muted aria-pressed:bg-muted"
-                  onClick={() => selectPlace(item)}
-                >
-                  <span className="w-12 shrink-0"><PlaceImage place={item} /></span>
-                  <span className="grow">
-                    {item.name}
-                    {item.preview ? (
-                      <small id={`map-pin-${item.id}`} className="block text-muted-foreground">{item.preview.pinLabel}</small>
-                    ) : item.area && <small className="block text-muted-foreground">{item.area}</small>}
-                  </span>
-                  <MapPin aria-hidden size={16} className="shrink-0 text-primary" />
-                </button>
-                {place?.id === item.id && <PlacePreview place={item} />}
-              </li>
-            ))}
+            {visibleResults.slice(0, 48).map((item) => {
+              const symbol = explorerLocationSymbol(item.name, item.types);
+              const Icon = symbol.icon;
+              return (
+                <li key={item.id} className="border-b border-border last:border-b-0">
+                  <button type="button" aria-label={item.name} aria-pressed={place?.id === item.id}
+                    aria-describedby={`map-detail-${item.id}`}
+                    className="flex min-h-[64px] w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm font-medium hover:bg-muted aria-pressed:bg-muted"
+                    onClick={() => selectPlace(item)}
+                  >
+                    <span className="w-12 shrink-0"><PlaceImage place={item} frameSide={frameSide} /></span>
+                    <span className="grow">
+                      {item.name}
+                      <small id={`map-detail-${item.id}`} className="block text-muted-foreground">
+                        {item.preview?.pinLabel || item.area || symbol.label}
+                      </small>
+                    </span>
+                    <span className={`${styles.symbol} ${styles.resultSymbol}`} data-tone={symbol.tone} title={symbol.label}>
+                      <Icon size={16} strokeWidth={2.25} aria-hidden />
+                    </span>
+                  </button>
+                  {place?.id === item.id && <PlacePreview place={item} frameSide={frameSide} />}
+                </li>
+              );
+            })}
           </ul>
         </div>
         <p role="status" className="sr-only">{place ? `Showing ${place.name}` : `${results.length} map places`}</p>

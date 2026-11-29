@@ -1,0 +1,66 @@
+.symbol {
+  --marker-color: #a9dcdf;
+  color: var(--marker-color);
+}
+
+.symbol[data-tone="nature"] { --marker-color: #b6e9a4; }
+.symbol[data-tone="transport"] { --marker-color: #bdd3ff; }
+.symbol[data-tone="water"] { --marker-color: #81def0; }
+.symbol[data-tone="food"] { --marker-color: #ffd18f; }
+.symbol[data-tone="lodging"] { --marker-color: #f1b9f3; }
+
+.pin {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.pin::before,
+.pin::after {
+  position: absolute;
+  z-index: -1;
+  background: #152c38;
+  content: "";
+}
+
+.pin::before {
+  inset: 2px 2px 4px;
+  border: 1px solid var(--marker-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #071923b3;
+}
+
+.pin::after {
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--marker-color);
+  border-bottom: 1px solid var(--marker-color);
+  transform: rotate(45deg);
+}
+
+.pin:hover::before,
+.pin:hover::after,
+button[aria-pressed="true"] > .pin::before,
+button[aria-pressed="true"] > .pin::after {
+  background: var(--marker-color);
+}
+
+.pin:hover,
+button[aria-pressed="true"] > .pin {
+  color: #132a35;
+}
+
+.resultSymbol {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: none;
+  place-items: center;
+  border: 1px solid #47616a;
+  border-radius: 8px;
+  background: #18303d;
+}

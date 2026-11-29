@@ -4,7 +4,7 @@ export type RegionImage = {
   caption: string;
 };
 
-export const ROCKSTAR_LEONIDA_MAP_URL = "https://www.rockstargames.com/VI/media";
+export const ROCKSTAR_LEONIDA_MAP_URL = "https://www.rockstargames.com/VI/media/artwork-wallpapers";
 export const ROCKSTAR_LEONIDA_PLACES_URL = "https://www.rockstargames.com/VI/only-in-leonida";
 export const ROCKSTAR_LEONIDA_SCREENSHOTS_URL = "https://www.rockstargames.com/VI/media/screenshots";
 
@@ -61,6 +61,7 @@ export const REGION_PAGES: RegionPage[] = [
       { label: "GTA VI World: Nature & Environment", href: "/gta-6-world/nature-environment" },
       { label: "Where to order food in Vice City", href: "/gta-6-world/restaurants-food" },
       { label: "Hotel interiors and access", href: "/gta-6-world/hotels-motels" },
+      { label: "Interactive Vice City map", href: "/map?view=vice-city" },
       { label: "Locations", href: "/locations" },
     ],
   },

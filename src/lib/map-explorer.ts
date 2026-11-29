@@ -4,6 +4,8 @@ import type { CommunityLandmark } from "./community-map";
 export const MAP_CANVAS = 1400;
 export const MAP_NATIVE_ZOOM = (artwork.tileSize * 4 * 2 ** 5) / MAP_CANVAS;
 export const MAP_OVERVIEW = `${artwork.directory}/overview.webp?v=${artwork.artworkVersion}`;
+export const VICE_CITY_VIEWPORT = { x: 683, y: 663, width: 283, height: 274 };
+export type ExplorerMode = "explore" | "vice-city";
 
 export type MapPoint = { x: number; y: number };
 export type MapSize = { width: number; height: number };
@@ -12,20 +14,23 @@ type MapParams = Record<string, string | string[] | undefined>;
 
 export function mapView(params: MapParams) {
   if (params.edition === "legacy" || params.view === "community") return "planner";
+  if (params.view === "vice-city") return "vice-city";
   if (params.place || params.style === "official") return "explore";
   const plannerKeys = ["poi", "q", "category", "categories", "unnamed", "top", "left"];
   return params.style === "community" || params.style === "streets" ||
     plannerKeys.some((key) => params[key]) ? "planner" : "explore";
 }
 
-export function mapFit(size: MapSize): MapCamera {
-  // Fit the land area in the square artwork, which leaves ocean on either side.
-  const scaleX = (size.width - 24) / (MAP_CANVAS * 0.42);
-  const scaleY = (size.height - 24) / (MAP_CANVAS * 0.60);
+export function mapFit(size: MapSize, mode: ExplorerMode = "explore"): MapCamera {
+  const area = mode === "vice-city"
+    ? VICE_CITY_VIEWPORT
+    : { x: MAP_CANVAS * 0.40, y: MAP_CANVAS * 0.48, width: MAP_CANVAS * 0.42, height: MAP_CANVAS * 0.60 };
+  const scaleX = (size.width - 24) / area.width;
+  const scaleY = (size.height - 24) / area.height;
   const zoom = Math.max(0.01, Math.min(scaleX, scaleY, MAP_NATIVE_ZOOM));
   return {
-    x: size.width / 2 - MAP_CANVAS * 0.40 * zoom,
-    y: size.height / 2 - MAP_CANVAS * 0.48 * zoom,
+    x: size.width / 2 - area.x * zoom,
+    y: size.height / 2 - area.y * zoom,
     zoom,
   };
 }
@@ -60,6 +65,7 @@ export type ExplorerPlace = MapPoint & {
   name: string;
   area: string;
   record: string;
+  types: string[];
   preview?: PlacePreview;
 };
 
@@ -89,15 +95,15 @@ const placePreviews: Partial<Record<string, PlacePreview>> = {
 
 // Use a named community landmark to give each broad area a representative map position.
 const featuredPlaces = [
-  ["vice-city", "Vice City", "gtadb-L441"],
-  ["leonida-keys", "Leonida Keys", "gtadb-L328"],
-  ["grassrivers", "Grassrivers", "gtadb-L625"],
-  ["port-gellhorn", "Port Gellhorn", "gtadb-L538"],
-  ["ambrosia", "Ambrosia", "gtadb-L591"],
-  ["mount-kalaga", "Mount Kalaga National Park", "gtadb-L530"],
-  ["vcia", "Vice City International Airport", "gtadb-L345"],
+  ["vice-city", "Vice City", "gtadb-L441", ["city"]],
+  ["leonida-keys", "Leonida Keys", "gtadb-L328", ["island"]],
+  ["grassrivers", "Grassrivers", "gtadb-L625", ["wetland"]],
+  ["port-gellhorn", "Port Gellhorn", "gtadb-L538", ["city"]],
+  ["ambrosia", "Ambrosia", "gtadb-L591", ["industrial"]],
+  ["mount-kalaga", "Mount Kalaga National Park", "gtadb-L530", ["mountain"]],
+  ["vcia", "Vice City International Airport", "gtadb-L345", ["airport"]],
   // The guard booth places the viewer on Goose Key. The boatworks turnoff is in the linked guide.
-  ["southwind", "Southwind", "gtadb-L277", "Goose Key, Leonida Keys"],
+  ["southwind", "Southwind", "gtadb-L277", ["marina"], "Goose Key, Leonida Keys"],
 ] as const;
 
 export function explorerPlaces(landmarks: CommunityLandmark[]) {
@@ -105,12 +111,12 @@ export function explorerPlaces(landmarks: CommunityLandmark[]) {
     if (!row.position || !row.name || row.name.startsWith("Unnamed ")) return [];
     const { left, top } = row.position;
     if (!(left > 0 && left < artwork.artworkRight * 100 && top > 0 && top < 100)) return [];
-    return [{ id: row.id, name: row.name, area: row.area, record: row.id, x: left * 14, y: top * 14 }];
+    return [{ id: row.id, name: row.name, area: row.area, record: row.id, types: row.types, x: left * 14, y: top * 14 }];
   });
   const byId = new Map(located.map((row) => [row.id, row]));
-  const featured = featuredPlaces.flatMap(([id, name, record, area]) => {
+  const featured = featuredPlaces.flatMap(([id, name, record, types, area]) => {
     const row = byId.get(record);
-    return row ? [{ ...row, id, name, area: area ?? `Near ${row.name}`, preview: placePreviews[id] }] : [];
+    return row ? [{ ...row, id, name, types: [...types], area: area ?? `Near ${row.name}`, preview: placePreviews[id] }] : [];
   });
   return [...featured, ...located.sort((a, b) => a.name.localeCompare(b.name))];
 }
@@ -128,7 +134,27 @@ export function findExplorerPlace(places: ExplorerPlace[], id: string) {
 
 export function searchExplorerPlaces(places: ExplorerPlace[], query: string) {
   const term = normalize(query);
-  return places.filter((place) => normalize(
-    `${place.name} ${place.area} ${place.preview?.searchTerms ?? ""}`,
-  ).includes(term));
+  if (!term) return places;
+  const byName: ExplorerPlace[] = [];
+  const byContext: ExplorerPlace[] = [];
+  for (const place of places) {
+    if (normalize(place.name).includes(term)) byName.push(place);
+    else if (normalize(`${place.area} ${place.types.join(" ")} ${place.preview?.searchTerms ?? ""}`).includes(term)) byContext.push(place);
+  }
+  return [...byName, ...byContext];
+}
+
+export function explorerPins(places: ExplorerPlace[], view: MapCamera, size: MapSize, selected?: ExplorerPlace) {
+  const pins: ExplorerPlace[] = selected ? [selected] : [];
+  const separation = size.width < 600 ? 44 : 48;
+  for (const place of places) {
+    if (pins.length >= 36) break;
+    const x = view.x + place.x * view.zoom;
+    const y = view.y + place.y * view.zoom;
+    if (x < 24 || y < 48 || x > size.width - 24 || y > size.height - 40) continue;
+    if (pins.some((pin) => pin.record === place.record ||
+        Math.hypot(place.x - pin.x, place.y - pin.y) * view.zoom < separation)) continue;
+    pins.push(place);
+  }
+  return pins;
 }

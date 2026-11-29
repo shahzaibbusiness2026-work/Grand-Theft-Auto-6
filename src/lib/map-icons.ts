@@ -4,9 +4,12 @@ import {
   Bike,
   Briefcase,
   Brush,
+  Building2,
   BusFront,
   Car,
   Clapperboard,
+  Coffee,
+  Compass,
   Cross,
   Crosshair,
   Disc3,
@@ -24,6 +27,8 @@ import {
   Lock,
   MapPin,
   Martini,
+  Mountain,
+  Palmtree,
   PartyPopper,
   Pill,
   Pizza,
@@ -33,6 +38,7 @@ import {
   Shield,
   Shirt,
   ShoppingBag,
+  ShoppingBasket,
   ShoppingCart,
   Sparkles,
   SprayCan,
@@ -46,8 +52,10 @@ import {
   Tv,
   UtensilsCrossed,
   Volleyball,
+  Waves,
   Wine,
   Wrench,
+  createLucideIcon,
   type LucideIcon,
 } from "lucide-react";
 
@@ -221,6 +229,54 @@ export function locationSubcategoryForTypes(
     if (sub.tokens.some((token) => tokens.includes(token))) return sub;
   }
   return FALLBACK_SUBCATEGORY;
+}
+
+const IslandIcon = createLucideIcon("Island", [
+  ["path", { d: "M3 16c2-1.8 4.7-2.7 9-2.7s7 .9 9 2.7M7 13.6c.5-3 2.3-5.5 5-7.5M12 6c-2.5-.6-4.7 0-6 1.7M12 6c.4-1.8 1.7-3 3.4-3.4M12 6c2.1-.2 3.8 1 4.5 3", key: "island" }],
+  ["path", { d: "M3 20c1.5 0 2.4-.7 3-.7s1.5.7 3 .7 2.4-.7 3-.7 1.5.7 3 .7 2.4-.7 3-.7 1.5.7 3 .7", key: "water" }],
+]);
+
+const explorerSymbols = [
+  { id: "city", label: "City or town", icon: Building2, tone: "city", match: /\bcity hall\b/i },
+  { id: "district", label: "District", icon: Landmark, tone: "city" },
+  { id: "beach", label: "Beach", icon: Palmtree, tone: "nature" },
+  { id: "island", label: "Island", icon: IslandIcon, tone: "water" },
+  { id: "wetland", label: "Wetlands", icon: Waves, tone: "water" },
+  { id: "mountain", label: "Mountain or park", icon: Mountain, tone: "nature" },
+  { id: "market", label: "Market", icon: ShoppingBasket, tone: "food", match: /\b(?:flea market|market hall)\b/i },
+  { id: "cafe", label: "Café", icon: Coffee, tone: "food", match: /\b(?:coffee|caf[eé])\b/i },
+] as const;
+
+const explorerTones: Record<string, string> = {
+  airport: "transport", train: "transport", metro: "transport", bus: "transport", transportation: "transport",
+  marina: "water", restaurant: "food", fastfood: "food", bar: "food", supermarket: "food",
+  natural: "nature", hotel: "lodging", safehouse: "lodging", residential: "lodging",
+};
+
+// Some imported records only have an access flag or a generic retail tag.
+const namedLandmarkTypes = [
+  [/\b(?:airfield|air station|airport|vcia|control tower)\b/i, "airport"],
+  [/\b(?:tunnel|bridge|highway)\b/i, "transportation"],
+  [/\b(?:marina|boatworks|boatyard|docks?|cruise terminal|port vice city)\b/i, "marina"],
+  [/\b(?:hotel|motel|inn|resort)\b/i, "hotel"],
+  [/\bmetro(?:mover)? station\b/i, "metro"],
+  [/\b(?:train|railway) station\b/i, "train"],
+  [/\b(?:burger shot|pizzeria|pizza)\b/i, "fastfood"],
+  [/\b(?:waffles|restaurant|diner|grill)\b/i, "restaurant"],
+  [/\b(?:pharmacy|drugstore)\b/i, "pharmacy"],
+] as const;
+
+export function explorerLocationSymbol(name: string, types: string[]) {
+  const explicit = explorerSymbols.find((symbol) =>
+    types.includes(symbol.id) || ("match" in symbol && symbol.match.test(name)));
+  if (explicit) return explicit;
+
+  const tag = namedLandmarkTypes.find(([pattern]) => pattern.test(name))?.[1];
+  const subcategory = locationSubcategoryForTypes(tag ? [tag, ...types] : types);
+  if (subcategory.id === "poi" || subcategory.id === "public") {
+    return { id: subcategory.id, label: "Landmark", icon: Compass, tone: "city" };
+  }
+  return { ...subcategory, tone: explorerTones[subcategory.id] ?? "city" };
 }
 
 /**
