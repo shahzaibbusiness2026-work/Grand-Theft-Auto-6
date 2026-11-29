@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, Maximize, Minimize, Minus, Plus, RotateCcw, Search } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import {
@@ -37,13 +38,17 @@ function PlaceImage({ place, frameSide, className = "" }: { place: Place; frameS
 
 function PlacePreview({ place, frameSide }: { place: Place; frameSide: number }) {
   const { preview } = place;
+  const photo = preview?.photo;
   return (
     <div className="space-y-2 px-2 pb-3 pt-2 text-xs">
       <figure className="space-y-1">
         <div className="relative aspect-video overflow-hidden rounded-lg">
-          <PlaceImage place={place} frameSide={frameSide} className="absolute inset-x-0 top-1/2 -translate-y-1/2" />
+          {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 270px, 90vw" className="object-cover" />
+            : <PlaceImage place={place} frameSide={frameSide} className="absolute inset-x-0 top-1/2 -translate-y-1/2" />}
         </div>
-        <figcaption className="text-muted-foreground">Community map crop</figcaption>
+        <figcaption className="text-muted-foreground">
+          {photo ? <a className="underline" href={photo.source.href}>{photo.source.label}</a> : "Community map crop"}
+        </figcaption>
       </figure>
       {preview && <>
         <p>{preview.directions}</p>

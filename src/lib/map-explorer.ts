@@ -57,6 +57,11 @@ type PlacePreview = {
   directions: string;
   guide: PreviewLink;
   screenshots?: PreviewLink;
+  photo?: {
+    src: string;
+    alt: string;
+    source: PreviewLink;
+  };
   searchTerms?: string;
 };
 
@@ -70,6 +75,18 @@ export type ExplorerPlace = MapPoint & {
 };
 
 const placePreviews: Partial<Record<string, PlacePreview>> = {
+  "jasons-house": {
+    imageAlt: "The Key Lento waterfront by Jason’s house on the community map",
+    pinLabel: "Key Lento, Leonida Keys · Approximate community pin",
+    directions: "Jason’s Chapter 1 safehouse is the green stilt house on Key Lento’s northwest waterfront, beside Gambit Bay. In the game, open the map’s Personal list and select Jason’s House. Look for his roadside mailbox and the outside stairs to the deck.",
+    guide: { label: "In-game map and approach to Jason’s house", href: "https://gitm.gg/guides/gta-6-jason-house/" },
+    photo: {
+      src: "/img/world-evidence/gta-6-jason-house-porch-trailer-2.webp",
+      alt: "Jason on the porch of his green wooden house, beside a yellow ladder",
+      source: { label: "Trailer 2 · © Rockstar Games", href: "https://www.rockstargames.com/VI/trailer-2" },
+    },
+    searchTerms: "Jason house Jasons house Jason Duval Leonida Keys Safehouse Gambit Bay waterfront",
+  },
   southwind: {
     imageAlt: "Goose Key and Mile Zero Air Station on the Leonida community map",
     pinLabel: "Approximate area on Goose Key near Mile Zero Air Station",
@@ -93,10 +110,11 @@ const placePreviews: Partial<Record<string, PlacePreview>> = {
   },
 };
 
-// Use a named community landmark to give each broad area a representative map position.
+// Reuse the community snapshot for featured landmarks and representative area pins.
 const featuredPlaces = [
   ["vice-city", "Vice City", "gtadb-L441", ["city"]],
   ["leonida-keys", "Leonida Keys", "gtadb-L328", ["island"]],
+  ["jasons-house", "Jason's House", "gtadb-L266", ["safehouse"], "Key Lento, Leonida Keys"],
   ["grassrivers", "Grassrivers", "gtadb-L625", ["wetland"]],
   ["port-gellhorn", "Port Gellhorn", "gtadb-L538", ["city"]],
   ["ambrosia", "Ambrosia", "gtadb-L591", ["industrial"]],
@@ -118,7 +136,8 @@ export function explorerPlaces(landmarks: CommunityLandmark[]) {
     const row = byId.get(record);
     return row ? [{ ...row, id, name, types: [...types], area: area ?? `Near ${row.name}`, preview: placePreviews[id] }] : [];
   });
-  return [...featured, ...located.sort((a, b) => a.name.localeCompare(b.name))];
+  const repeatedNames = new Set(featured.filter((place) => byId.get(place.record)?.name === place.name).map(({ record }) => record));
+  return [...featured, ...located.filter(({ id }) => !repeatedNames.has(id)).sort((a, b) => a.name.localeCompare(b.name))];
 }
 
 function normalize(text: string) {
@@ -127,7 +146,8 @@ function normalize(text: string) {
 
 export function findExplorerPlace(places: ExplorerPlace[], id: string) {
   const direct = places.find((place) => place.id === id);
-  if (direct || id.startsWith("gtadb-")) return direct;
+  if (direct) return direct;
+  if (id.startsWith("gtadb-")) return places.find((place) => place.record === id);
   const matches = places.filter((place) => normalize(place.name) === normalize(id));
   return matches.length === 1 ? matches[0] : undefined;
 }

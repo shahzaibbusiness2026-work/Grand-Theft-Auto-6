@@ -71,7 +71,7 @@ export const REGION_PAGES: RegionPage[] = [
     title: "Leonida Keys in GTA 6",
     seoTitle: "GTA 6 Leonida Keys: Official Details",
     seoDescription:
-      "Rockstar describes the Leonida Keys as a tropical archipelago and says Jason's story begins there. Exact island locations remain unconfirmed.",
+      "Explore GTA 6’s Leonida Keys, including Jason’s Chapter 1 safehouse on the Key Lento waterfront. See the region and open the house pin.",
     hero: "/img/regions/leonida-keys-boats.webp",
     heroAlt: "Boats and yachts on the water in the Leonida Keys",
     heroSource: "IGTA screenshot archive — official GTA VI screenshot",
@@ -79,6 +79,7 @@ export const REGION_PAGES: RegionPage[] = [
     intro: [
       "“Life in this tropical archipelago isn't flashy but it's easy… you are right on the doorstep of some of the most beautiful and dangerous waters in all of America.” That is Rockstar's description of the Leonida Keys.",
       "Jason's story begins here, working for local drug runners, and Brian Heder — “a classic drug runner from the golden age of smuggling in the Keys” — keeps a boat yard here, per Rockstar's character copy.",
+      "Jason’s Chapter 1 safehouse is the green stilt house on Key Lento’s northwest shore, beside Gambit Bay.",
     ],
     images: [
       {
@@ -95,12 +96,12 @@ export const REGION_PAGES: RegionPage[] = [
       "Jason's story begins in the Keys; Brian Heder's boat yard is here — Rockstar character copy.",
     ],
     notConfirmed: [
-      "“Key Lento” — tracker naming for the Keys base where Trailer 2 opens, not Rockstar text.",
       "Community pin coordinates and proposed identifications for islands remain unverified here.",
       "Individual named Keys bars — none named by Rockstar.",
     ],
     related: [
       { label: "All six regions", href: "/regions" },
+      { label: "Jason’s house on the map", href: "/map?place=jasons-house" },
       { label: "Vice City", href: "/regions/vice-city" },
       { label: "Grassrivers", href: "/regions/grassrivers" },
       { label: "GTA VI World: Nature & Environment", href: "/gta-6-world/nature-environment" },

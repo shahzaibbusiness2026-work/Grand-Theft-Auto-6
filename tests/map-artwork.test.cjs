@@ -44,6 +44,24 @@ test("the explorer only pins positions supplied by the selected community snapsh
   assert.equal(findExplorerPlace(removed, "vice-city"), undefined);
 });
 
+test("Jason's safehouse is searchable with a single pin and a reviewed preview", () => {
+  const { explorerPlaces, findExplorerPlace, searchExplorerPlaces } = require("../src/lib/map-explorer.ts");
+  const { explorerLocationSymbol } = require("../src/lib/map-icons.ts");
+  const rows = require("../src/lib/community-map-data.json");
+  const places = explorerPlaces(rows);
+  const house = findExplorerPlace(places, "jasons-house");
+  assert.equal(house?.area, "Key Lento, Leonida Keys");
+  assert.equal(findExplorerPlace(places, "gtadb-L266"), house);
+  for (const term of ["Jason house", "Jason’s House", "Leonida Keys Safehouse"]) {
+    assert.equal(searchExplorerPlaces(places, term)[0], house);
+  }
+  assert.equal(places.filter(({ record }) => record === "gtadb-L266").length, 1);
+  assert.equal(explorerLocationSymbol(house.name, house.types).id, "safehouse");
+  assert.match(house.preview.pinLabel, /Approximate community pin/);
+  assert.ok(fs.existsSync(path.join(root, "public", house.preview.photo.src)));
+  assert.match(house.preview.photo.source.href, /rockstargames\.com\/VI\/trailer-2$/);
+});
+
 test("old map links stay on-site and zoom retains its anchor", () => {
   const { mapView, mapFit, zoomAt, MAP_NATIVE_ZOOM } = require("../src/lib/map-explorer.ts");
   assert.equal(mapView({}), "explore");
