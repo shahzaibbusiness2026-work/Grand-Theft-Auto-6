@@ -172,6 +172,9 @@ const nextConfig = {
       { source: "/weapons/hunting-combat-knife", destination: "/weapons/hunting-knife", permanent: true },
       { source: "/vehicles/bravado-banshee-gts", destination: "/vehicles/bravado-banshee", permanent: true },
       { source: "/vehicles/vapid-bobcat-xl", destination: "/vehicles/declasse-bobcat-xl-84", permanent: true },
+      // Vehicle rename (29 Nov 2026): WAiNK scan reads the manufacturer —
+      // the tracked excavator is the HVY B3000, not a bare "B3000".
+      { source: "/vehicles/b3000-excavator", destination: "/vehicles/hvy-b3000-excavator", permanent: true },
       { source: "/vehicles/commercial-airliner", destination: "/vehicles/bottcher-015a", permanent: true },
       { source: "/vehicles/biplane", destination: "/vehicles/bottcher-duster", permanent: true },
       { source: "/vehicles/airboat", destination: "/vehicles/airboat-09", permanent: true },

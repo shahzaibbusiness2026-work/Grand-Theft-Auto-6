@@ -20,6 +20,15 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "shitzu-squalo": { src: "/img/gta6/shitzu-squalo.jpg", sourceUrl: ultimateEdition },
     "vapid-dominator-buggy-67": { src: "/img/catalog/vapid-dominator-buggy-67.jpg", sourceUrl: vehicleScans },
     "mammoth-dodo-seaplane": { src: "/img/gta6/mammoth-dodo.webp", sourceUrl: "https://www.youtube.com/watch?v=3PiR0G3rVw8" },
+    // Shahzaib's own PS5 captures (29 Nov 2026, Car 1 video) — no public
+    // source URL exists for these; provenance is in the evidence claims'
+    // locators ("Shahzaib's PS5 capture, Car 1 video, ..."). sourceUrl is
+    // intentionally empty so no outbound link renders on the page.
+    "vapid-jasons-ganado-70": { src: "/img/catalog/vapid-jasons-ganado-70.jpg", sourceUrl: "" },
+    "whiffler-dashound": { src: "/img/catalog/whiffler-dashound.jpg", sourceUrl: "" },
+    "bravado-bison-3800": { src: "/img/catalog/bravado-bison-3800.jpg", sourceUrl: "" },
+    "coil-raiden": { src: "/img/catalog/coil-raiden.jpg", sourceUrl: "" },
+    "hvy-b3000-excavator": { src: "/img/catalog/hvy-b3000-excavator.jpg", sourceUrl: "" },
   },
   weapons: {
     "assassin-nipper-38": { src: "/img/catalog/assassin-nipper-38.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/nov20-assassin-nipper-38.webp" },
