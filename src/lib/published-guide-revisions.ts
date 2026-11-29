@@ -27,12 +27,13 @@ interface GuideRevision {
 
 const currentGuideReview = "2026-11-28T13:08:45.000Z";
 const settingsGuideReview = "2026-11-29T04:13:27.000Z";
+const settingsGuideBatteryReview = "2026-11-29T13:20:00.000Z";
 
 export const publishedGuideRevisions: Record<string, GuideRevision> = {
   "best-gta-6-settings-ps5": {
     originalTitle: "Best GTA 6 Settings for PS5: HDR, Audio & Controls",
     marker: "What to inspect inside GTA VI after release",
-    reviewedAt: settingsGuideReview,
+    reviewedAt: settingsGuideBatteryReview,
     title: "GTA 6 PS5 Settings for HDR, Audio and Controls",
     description: "Set up GTA 6 on base PS5. Find the retail HDR calibration, motion blur, subtitles, audio and DualSense settings, and understand the 30 FPS target.",
     content: `On base PS5, open **Settings → Display → HDR Calibration** inside GTA 6 to set up the picture. Use **Controller** for stick response and DualSense effects, and **UI** for subtitles. The console version targets **30 FPS** and has no selectable 60 FPS performance mode as of 29 November 2026. See [Rockstar’s console announcement](${ROCKSTAR_CONSOLE_PERFORMANCE}) and the [retail PS5 Display menu captures](${RETAIL_HDR_MENU}).
@@ -55,6 +56,10 @@ export const publishedGuideRevisions: Record<string, GuideRevision> = {
 | Default, Classic or Left-Handed layout | **Control Scheme** |
 
 Start with the change that solves the problem you notice, then repeat the same action to judge it. See ${accessibilitySource} for the documented options and the [PS5 controls guide](/guides/gta-6-ps5-controls) for the button bindings.
+
+## DualSense battery: about 4.5 hours, and how to stretch it
+
+GTA 6 leans on every DualSense feature at once — adaptive triggers, haptics and the controller speaker — and the battery shows it. [Game Informer tested it on 26 November 2026](https://gameinformer.com/psa/2026/11/26/is-your-dualsense-running-low-playing-gta-vi): a fully charged standard DualSense lasted about 4 hours and 30 minutes, while a DualSense Edge averaged about 3 hours and 40 minutes from player reports. The same controller lasts roughly twice as long in Phantom Blade 0. That is normal drain, not a failing battery, and times vary with controller age and what you are doing in the game. To stretch a charge, lower the vibration and trigger effect intensity in the PS5's controller settings and mute the controller speaker — at the cost of some of the feedback — or keep a USB-C cable handy and play wired.
 
 ## What the 30 FPS target means on PS5
 
