@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowUp, Maximize, Minimize, Minus, Plus, RotateCcw, Search } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import {
@@ -9,7 +8,8 @@ import {
   searchExplorerPlaces, zoomAt,
 } from "@/lib/map-explorer";
 import type { ExplorerMode, ExplorerPlace, MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
-import { explorerLocationSymbol } from "@/lib/map-icons";
+import { explorerLocationSymbol, normalizeMapType } from "@/lib/map-icons";
+import { ROCKSTAR_LEONIDA_MAP_URL } from "@/lib/regions";
 import { CommunityMapTiles } from "./community-map-tiles";
 import styles from "./map-explorer.module.css";
 
@@ -38,21 +38,22 @@ function PlaceImage({ place, frameSide, className = "" }: { place: Place; frameS
 
 function PlacePreview({ place, frameSide }: { place: Place; frameSide: number }) {
   const { preview } = place;
-  const photo = preview?.photo;
   return (
     <div className="space-y-2 px-2 pb-3 pt-2 text-xs">
       <figure className="space-y-1">
         <div className="relative aspect-video overflow-hidden rounded-lg">
-          {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 270px, 90vw" className="object-cover" />
-            : <PlaceImage place={place} frameSide={frameSide} className="absolute inset-x-0 top-1/2 -translate-y-1/2" />}
+          <PlaceImage place={place} frameSide={frameSide} className="absolute inset-x-0 top-1/2 -translate-y-1/2" />
         </div>
-        <figcaption className="text-muted-foreground">
-          {photo ? <a className="underline" href={photo.source.href}>{photo.source.label}</a> : "Community map crop"}
-        </figcaption>
+        <figcaption className="text-muted-foreground">Community map crop</figcaption>
       </figure>
       {preview && <>
         <p>{preview.directions}</p>
-        <a className="block font-semibold text-primary underline" href={preview.guide.href}>{preview.guide.label}</a>
+        {preview.posterGrid && (
+          <p><a className="font-semibold text-primary underline" href={ROCKSTAR_LEONIDA_MAP_URL}>Rockstar poster grid</a>{" "}{preview.posterGrid}</p>
+        )}
+        {(!preview.posterGrid || preview.guide.href !== ROCKSTAR_LEONIDA_MAP_URL) && (
+          <a className="block font-semibold text-primary underline" href={preview.guide.href}>{preview.guide.label}</a>
+        )}
       </>}
       {preview?.screenshots && (
         <a className="block font-semibold text-primary underline" href={preview.screenshots.href}>{preview.screenshots.label}</a>
@@ -338,6 +339,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
           <ul>
             {visibleResults.slice(0, 48).map((item) => {
               const symbol = explorerLocationSymbol(item.name, item.types);
+              const unconfirmed = item.types.some((type) => normalizeMapType(type) === "unconfirmed");
               const Icon = symbol.icon;
               return (
                 <li key={item.id} className="border-b border-border last:border-b-0">
@@ -351,6 +353,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
                       {item.name}
                       <small id={`map-detail-${item.id}`} className="block text-muted-foreground">
                         {item.preview?.pinLabel || item.area || symbol.label}
+                        {unconfirmed && <span className="block">Unverified community listing</span>}
                       </small>
                     </span>
                     <span className={`${styles.symbol} ${styles.resultSymbol}`} data-tone={symbol.tone} title={symbol.label}>

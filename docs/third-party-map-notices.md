@@ -6,6 +6,10 @@ Data and image license: **Creative Commons Attribution 4.0 International**. Lice
 
 Changes: filtered public fields, normalized positions and assigned stable IDs. Removed the reference panel with trailer and screenshot thumbnails from the served tiles, regenerated the overview and used crops of the cleaned map for location previews. Community positions are estimates. Taish Gaming is an independent fan site. Rockstar provides the [official printable map](https://www.rockstargames.com/VI/media/artwork-wallpapers) on its own website.
 
+Featured place details can give a textual poster grid reference. Those references identify an area on Rockstar’s printed map. Interactive positions still use the Yanis community projection. Links to Rockstar’s poster and Trailer 2 point to Rockstar’s own site.
+
+The November 29 landmark refresh synchronized names, areas, categories and positions for the site’s existing landmark IDs with the pinned GTADB revision. The source manifest records the published subset.
+
 The source projection constants and format were consulted from upstream code released under the following MIT license. Taish's interface and React map controls are implemented in this repository.
 
 MIT License

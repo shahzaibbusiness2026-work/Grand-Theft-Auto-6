@@ -62,19 +62,19 @@ If your issue is low frame rate and the game keeps running, see the [console per
       "GTA 6 Seaplanes, Boats and Aircraft: Where They’ve Been Seen",
     ],
     marker: "Where to find seaplanes in GTA 6",
-    reviewedAt: "2026-11-29T04:18:32.000Z",
+    reviewedAt: "2026-11-29T12:16:36.000Z",
     title: "GTA 6 Seaplane Location: Where to Find the Mammoth Dodo",
     seoTitle: "GTA 6 Seaplane Location: Find the Dodo Water Plane",
-    description: "Find the Mammoth Dodo water plane at Sherwin Boatworks in Southwind. Use the Route 1 turnoff, hangar and docks to find it in free roam.",
+    description: "Find the Mammoth Dodo water plane at Sherwin Boatworks in Southwind. Use the Route 1A turnoff, hangar and docks to find it in free roam.",
     content: `The **Mammoth Dodo seaplane** is at Sherwin Boatworks in Southwind, in the Leonida Keys. Look for the small hangar south of the lot and check the nearby docks if the hangar is empty. [PC Gamer’s launch playthrough and map images](${aircraftWalkthrough}) show both spots.
 
 ## How to find the Dodo water plane
 
-1. Follow **Sunbelt Highway (Route 1)** toward Southwind near Mile Zero Air Station.
+1. Follow the Keys highway west toward Southwind near Mile Zero Air Station. [Rockstar’s printable map](${rockstarMedia}) marks this corridor as **Route 1A**.
 2. After the long bridges, follow the north bend. Turn right where the concrete barrier ends, at the **Sherwin Boatworks** and **Chicki’s Tiki Bar** signs.
 3. Face the water and look right, toward the small hangar. Check outside the hangar and along the dock for moored Dodos.
 
-![Southwind route diagram showing the turn off Route 1, the Dodo hangar south of the boatworks lot, and the Maverick dock through a gate to the east](/img/route-diagrams/southwind-dodo-route.png)
+![Southwind route diagram showing the turn off the Keys highway, the Dodo hangar south of the boatworks lot, and the Maverick dock through a gate to the east](/img/route-diagrams/southwind-dodo-route.png?v=1a)
 
 *Approximate route diagram by Taish Gaming, based on [PC Gamer’s retail walkthrough](${aircraftWalkthrough}).*
 

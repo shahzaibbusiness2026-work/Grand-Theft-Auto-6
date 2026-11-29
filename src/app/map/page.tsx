@@ -5,7 +5,7 @@ import { MapClient } from "./map-client";
 import { getSiteSettings } from "@/lib/services/settings";
 import { FeatureDisabled } from "@/components/feature-disabled";
 import { getMapMarkers } from "@/lib/services/map";
-import { REGION_PAGES, ROCKSTAR_LEONIDA_PLACES_URL } from "@/lib/regions";
+import { REGION_PAGES, ROCKSTAR_LEONIDA_MAP_URL, ROCKSTAR_LEONIDA_PLACES_URL } from "@/lib/regions";
 import { MAP_OVERVIEW, mapView } from "@/lib/map-explorer";
 
 const title = "GTA 6 Interactive Map: Explore Leonida Regions & Locations";
@@ -62,8 +62,11 @@ export default async function MapPage({ searchParams }: MapPageProps) {
       <MapClient view={view} initialPlace={initialPlace} markers={await getMapMarkers()} />
       <section className="container-site space-y-4 pb-6" aria-labelledby="map-evidence-heading">
         <h2 id="map-evidence-heading" className="font-display text-2xl font-bold">
-          Leonida regions and locations
+          Map accuracy and sources
         </h2>
+        <p className="max-w-3xl text-sm text-muted-foreground">
+          The interactive map and area previews use the licensed Yanis v18 community reconstruction. Roads, coastlines and pins are estimates. Where a location shows a poster grid reference, that grid is from <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Rockstar’s separate printable map</a>.
+        </p>
         <p className="max-w-3xl text-sm text-muted-foreground">
           Rockstar introduces six featured destinations in <a href={ROCKSTAR_LEONIDA_PLACES_URL} className="font-semibold text-primary underline">Only in Leonida</a>. See them in the <a href="https://www.rockstargames.com/VI/media/screenshots" className="font-semibold text-primary underline">official GTA VI screenshot gallery</a>.
         </p>

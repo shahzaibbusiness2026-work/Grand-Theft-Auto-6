@@ -5,8 +5,10 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "map": "Yanis Community Map v18, via GTADB contributors",
   "landmarks": 3401,
-  "positioned": 3307,
+  "positioned": 3310,
   "importedAt": "2026-11-20",
   "changes": "Yanis v18 map tiles at zoom levels 0–5. Removed the side panel, including trailer and screenshot thumbnails, from the served artwork and regenerated the overview. Positions are community estimates.",
-  "cleanArtworkVersion": "clean-v1"
+  "cleanArtworkVersion": "clean-v1",
+  "landmarksReviewedAt": "2026-11-29",
+  "landmarkSelection": "Locations already published on Taish Gaming, with names, areas, types and positions synchronized to the pinned source revision."
 }

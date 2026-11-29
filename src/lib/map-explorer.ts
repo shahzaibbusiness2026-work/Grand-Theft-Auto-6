@@ -1,5 +1,6 @@
 import artwork from "./community-map-assets.json";
 import type { CommunityLandmark } from "./community-map";
+import { ROCKSTAR_LEONIDA_MAP_URL } from "./regions";
 
 export const MAP_CANVAS = 1400;
 export const MAP_NATIVE_ZOOM = (artwork.tileSize * 4 * 2 ** 5) / MAP_CANVAS;
@@ -57,11 +58,7 @@ type PlacePreview = {
   directions: string;
   guide: PreviewLink;
   screenshots?: PreviewLink;
-  photo?: {
-    src: string;
-    alt: string;
-    source: PreviewLink;
-  };
+  posterGrid?: string;
   searchTerms?: string;
 };
 
@@ -80,18 +77,16 @@ const placePreviews: Partial<Record<string, PlacePreview>> = {
     pinLabel: "Key Lento, Leonida Keys · Approximate community pin",
     directions: "Jason’s Chapter 1 safehouse is the green stilt house on Key Lento’s northwest waterfront, beside Gambit Bay. In the game, open the map’s Personal list and select Jason’s House. Look for his roadside mailbox and the outside stairs to the deck.",
     guide: { label: "In-game map and approach to Jason’s house", href: "https://gitm.gg/guides/gta-6-jason-house/" },
-    photo: {
-      src: "/img/world-evidence/gta-6-jason-house-porch-trailer-2.webp",
-      alt: "Jason on the porch of his green wooden house, beside a yellow ladder",
-      source: { label: "Trailer 2 · © Rockstar Games", href: "https://www.rockstargames.com/VI/trailer-2" },
-    },
+    posterGrid: "K6 (Key Lento)",
+    screenshots: { label: "See Jason’s house in Rockstar’s Trailer 2", href: "https://www.rockstargames.com/VI/trailer-2" },
     searchTerms: "Jason house Jasons house Jason Duval Leonida Keys Safehouse Gambit Bay waterfront",
   },
   southwind: {
     imageAlt: "Goose Key and Mile Zero Air Station on the Leonida community map",
     pinLabel: "Approximate area on Goose Key near Mile Zero Air Station",
-    directions: "On Route 1, look for the turnoff signed for Sherwin Boatworks and Chicki’s Tiki Bar.",
+    directions: "Follow the Keys highway west toward Mile Zero Air Station. Rockstar’s poster marks this corridor as Route 1A. At Southwind, look for the Sherwin Boatworks and Chicki’s Tiki Bar signs.",
     guide: { label: "Sherwin Boatworks turnoff and docks", href: "/news/gta-6-watercraft-aircraft-guide" },
+    posterGrid: "L3–L4 (Southwind and Goose Key)",
     searchTerms: "Sherwin Boatworks Chicki’s Tiki Bar Mammoth Dodo seaplane",
   },
   "port-gellhorn": {
@@ -99,7 +94,16 @@ const placePreviews: Partial<Record<string, PlacePreview>> = {
     pinLabel: "Approximate town pin near Port Gellhorn Train Station",
     directions: "Look for the Starlet Motel’s tall neon sign. The Chapter 2 walkthrough starts at reception.",
     guide: { label: "Starlet Motel reception guide", href: "/news/gta-6-missing-tourists-serial-killer-guide" },
+    posterGrid: "E3 (Port Gellhorn)",
     screenshots: { label: "Port Gellhorn screenshots", href: "/regions/port-gellhorn" },
+  },
+  ambrosia: {
+    imageAlt: "The Allied Crystal industrial area in Ambrosia on the community map",
+    pinLabel: "Approximate area near the Allied Crystal sugar mill",
+    directions: "Look for Allied Crystal south of the Ambrosia label on Rockstar’s map, on the west side of Lake Leonida.",
+    guide: { label: "Rockstar’s printable Leonida map", href: ROCKSTAR_LEONIDA_MAP_URL },
+    posterGrid: "E5–E6 (Allied Crystal area)",
+    searchTerms: "Allied Crystal sugar mill",
   },
   grassrivers: {
     imageAlt: "Wetlands and roads around Grassrivers Visitor Center on the Leonida community map",
@@ -117,7 +121,7 @@ const featuredPlaces = [
   ["jasons-house", "Jason's House", "gtadb-L266", ["safehouse"], "Key Lento, Leonida Keys"],
   ["grassrivers", "Grassrivers", "gtadb-L625", ["wetland"]],
   ["port-gellhorn", "Port Gellhorn", "gtadb-L538", ["city"]],
-  ["ambrosia", "Ambrosia", "gtadb-L591", ["industrial"]],
+  ["ambrosia", "Ambrosia", "gtadb-L399", ["industrial"], "Allied Crystal, Ambrosia"],
   ["mount-kalaga", "Mount Kalaga National Park", "gtadb-L530", ["mountain"]],
   ["vcia", "Vice City International Airport", "gtadb-L345", ["airport"]],
   // The guard booth places the viewer on Goose Key. The boatworks turnoff is in the linked guide.

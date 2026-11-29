@@ -58,8 +58,10 @@ test("Jason's safehouse is searchable with a single pin and a reviewed preview",
   assert.equal(places.filter(({ record }) => record === "gtadb-L266").length, 1);
   assert.equal(explorerLocationSymbol(house.name, house.types).id, "safehouse");
   assert.match(house.preview.pinLabel, /Approximate community pin/);
-  assert.ok(fs.existsSync(path.join(root, "public", house.preview.photo.src)));
-  assert.match(house.preview.photo.source.href, /rockstargames\.com\/VI\/trailer-2$/);
+  assert.equal(house.preview.posterGrid, "K6 (Key Lento)");
+  assert.match(house.preview.screenshots.href, /rockstargames\.com\/VI\/trailer-2$/);
+  assert.equal(findExplorerPlace(places, "ambrosia").record, "gtadb-L399");
+  assert.match(findExplorerPlace(places, "southwind").preview.directions, /Route 1A/);
 });
 
 test("old map links stay on-site and zoom retains its anchor", () => {
@@ -87,7 +89,10 @@ test("Vice City opens a focused street view with distinct icons and source-align
   assert.equal(mapView({ view: "vice-city", place: "ocean-beach" }), "vice-city");
   assert.equal(viceCityPlaces.length, new Set(viceCityPlaces.map(({ id }) => id)).size);
   assert.equal(featured.length, 9);
-  assert.ok(featured.every(({ preview }) => preview.imageAlt && preview.guide.href && preview.directions));
+  assert.ok(featured.every(({ preview }) => preview.imageAlt && preview.guide.href && preview.directions && preview.posterGrid));
+  const port = featured.find(({ id }) => id === "vc-port");
+  assert.equal(port.record, "gtadb-L692");
+  assert.equal(port.preview.posterGrid, "H8");
   const positions = new Map(allPlaces.map((place) => [place.record, place]));
   for (const place of viceCityPlaces) {
     assert.deepEqual([place.x, place.y], [positions.get(place.record).x, positions.get(place.record).y]);
