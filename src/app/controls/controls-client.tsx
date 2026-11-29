@@ -139,34 +139,30 @@ function SectionCard({ section }: { section: Section }) {
     <section id={section.id} className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none">
       <span aria-hidden className="absolute inset-y-0 left-0 hidden w-1 bg-gradient-to-b from-[#FF2E9A] to-violet-500 dark:block" />
       <div className="p-5 pl-6">
-        <div className="grid grid-cols-[minmax(0,1fr)_120px_120px] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_140px_140px]">
-          <h2 className="flex min-w-0 items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
-            <Icon className="h-5 w-5 shrink-0 text-[#FF2E9A]" aria-hidden />
-            <span className="leading-tight">{section.title}</span>
-          </h2>
-          <span className="text-center text-xs font-extrabold tracking-wider text-slate-500 dark:text-slate-400">PS5</span>
-          <span className="text-center text-xs font-extrabold tracking-wider text-slate-500 dark:text-slate-400">Xbox</span>
-        </div>
-        <div className="mt-3">
-          {section.rows.map((r) => (
-            <div
-              key={r.action}
-              className="grid grid-cols-[minmax(0,1fr)_120px_120px] items-center gap-2 border-b border-slate-100 py-3 last:border-b-0 dark:border-white/5 sm:grid-cols-[minmax(0,1fr)_140px_140px]"
-            >
-              <div className="min-w-0">
-                <p className="text-[15px] font-semibold text-slate-800 dark:text-slate-200">
-                  {r.action}
-                </p>
-              </div>
-              <div className="flex justify-center">
-                <ButtonPill label={r.ps5} />
-              </div>
-              <div className="flex justify-center">
-                <ButtonPill label={r.xbox} />
-              </div>
-            </div>
-          ))}
-        </div>
+        <h2 id={`${section.id}-title`} className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
+          <Icon className="h-5 w-5 shrink-0 text-[#FF2E9A]" aria-hidden />
+          <span className="leading-tight">{section.title}</span>
+        </h2>
+        <table aria-labelledby={`${section.id}-title`} className="mt-3 w-full table-fixed">
+          <thead className="border-b border-slate-100 text-xs font-extrabold tracking-wider text-slate-500 dark:border-white/5 dark:text-slate-400">
+            <tr>
+              <th scope="col" className="w-2/5 py-2 pr-2 text-left">Action</th>
+              <th scope="col" className="py-2 text-center">PS5</th>
+              <th scope="col" className="py-2 text-center">Xbox</th>
+            </tr>
+          </thead>
+          <tbody>
+            {section.rows.map((row) => (
+              <tr key={row.action} className="border-b border-slate-100 last:border-b-0 dark:border-white/5">
+                <th scope="row" className="break-words py-3 pr-2 text-left text-[15px] font-semibold text-slate-800 dark:text-slate-200">
+                  {row.action}
+                </th>
+                <td className="break-words text-center"><ButtonPill label={row.ps5} /></td>
+                <td className="break-words text-center"><ButtonPill label={row.xbox} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );
@@ -174,7 +170,6 @@ function SectionCard({ section }: { section: Section }) {
 
 export function ControlsClient() {
   const [filter, setFilter] = useState("all");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const visible =
     filter === "all" ? SECTIONS : SECTIONS.filter((s) => s.id === filter);
 
@@ -226,28 +221,15 @@ export function ControlsClient() {
           FAQs
         </h2>
         <div className="mt-2">
-          {FAQS.map((f, i) => {
-            const open = openFaq === i;
-            return (
-              <div key={f.q} className="border-b border-slate-100 last:border-b-0 dark:border-white/5">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(open ? null : i)}
-                  aria-expanded={open}
-                  className="flex w-full items-center justify-between gap-4 py-3.5 text-left"
-                >
-                  <span className="text-[15px] font-semibold text-slate-800 dark:text-slate-200">{f.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`}
-                    aria-hidden
-                  />
-                </button>
-                {open ? (
-                  <p className="pb-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{f.a}</p>
-                ) : null}
-              </div>
-            );
-          })}
+          {FAQS.map((faq, index) => (
+            <details key={faq.q} name="controls-faq" open={index === 0} className="group border-b border-slate-100 last:border-b-0 dark:border-white/5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left [&::-webkit-details-marker]:hidden">
+                <span className="text-[15px] font-semibold text-slate-800 dark:text-slate-200">{faq.q}</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden />
+              </summary>
+              <p className="pb-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{faq.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </>

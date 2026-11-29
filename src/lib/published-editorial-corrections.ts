@@ -1,6 +1,7 @@
 import { CONTROL_SCREEN_SOURCE, publishedGuideRevisions } from "./published-guide-revisions";
 import { priorityEditorialRefresh, publishedNewsRevisions } from "./published-news-revisions";
 import { articleBodyMarkdown } from "./editorial-quality";
+import { reviseEasterEggGuide } from "./published-easter-revision";
 
 const editorialRefresh = "2026-11-27T17:57:21.000Z";
 const rockstarLaunch = "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available";
@@ -21,13 +22,50 @@ const gamesRadarStatement =
 const editorialDestinations = [
   ["/news/gta-6-robberies-heists-money-guide", "/news/gta-6-money-guide-robberies-fences-economy"],
   ["/news/gta-6-fps-30-fps-ps5-xbox-ps5-pro", "/news/gta-6-fps-performance"],
+  ["/tools/photo-spot-finder", "/guides/gta-6-photo-mode-locations"],
+  ["/tools/wanted-level-guide", "/news/gta-6-gameplay-confirmed-features-mechanics"],
   ["/weapons/moreland-850", "/weapons/moreland-850-shotgun"],
 ] as const;
 
+const retiredCatalogDetails: Record<string, string> = {
+  "/weapons/gutterball-moreland-850": "Gutterball Moreland 850",
+  "/weapons/unpacked-comshot-12": "Unpacked Comshot 12",
+  "/weapons/hellspawn-comshot-12": "Hellspawn Comshot 12",
+  "/weapons/brainwasher-1922": "Brainwasher 1922",
+  "/weapons/hunters-laird-350": "Hunter's Laird 350",
+  "/weapons/swamp-bait-akulus": "Swamp Bait Akulus",
+  "/weapons/marabunta-grande-hobo": "Marabunta Grande Hobo",
+  "/weapons/little-friend-w-10": "Little Friend W-10",
+  "/weapons/kingfishers-w-22": "Kingfishers W-22",
+  "/weapons/killtelligence-sm-69": "Killtelligence SM-69",
+  "/weapons/smuggler-gorse-425": "Smuggler Gorse 425",
+  "/weapons/drug-mule-kz-59": "Drug Mule KZ-59",
+  "/weapons/cruel-huntsmans-sm-69": "Cruel Huntsman's SM-69",
+  "/weapons/hauners-h-at": "Hauners H-AT",
+  "/weapons/crabshack-vf5-smg": "Crabshack VF5",
+  "/weapons/turnt-nipper-38": "Turnt Nipper .38",
+  "/weapons/donnies-h-and-l-38": "Donnie's H&L .38",
+  "/weapons/girardi-es9": "Girardi ES9",
+  "/vehicles/hauners-ridgway": "Hauners Ridgway",
+  "/vehicles/buckingham-maverick": "Buckingham Maverick",
+  "/vehicles/buzzard": "Bottcher Buzzard",
+  "/vehicles/vapid-stanier-55": "’55 Vapid Stanier",
+  "/vehicles/dinka-enduro": "Dinka ’72 Enduro",
+  "/vehicles/vapid-ganado": "Vapid ’70 Ganado",
+  "/vehicles/canis-crawler": "Canis ’82 Crawler",
+  "/vehicles/cheetah-1010": "Cheetah 1010",
+};
+
+const canonicalEditorialLinks = new Map<string, string>(editorialDestinations);
+
 function updateEditorialLinks(content: string) {
-  return editorialDestinations.reduce((result, [from, to]) => result
-    .replaceAll(`](${from})`, `](${to})`)
-    .replaceAll(`](https://www.taishgaming.com${from})`, `](${to})`), content);
+  return content.replace(/\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+)\/?(?=[)\s])/g, (match, path: string) => {
+    const destination = canonicalEditorialLinks.get(path);
+    if (destination) return `](${destination}`;
+    if (!Object.hasOwn(retiredCatalogDetails, path)) return match;
+    const section = path.slice(0, path.lastIndexOf("/"));
+    return `](${section}?q=${encodeURIComponent(retiredCatalogDetails[path])}`;
+  });
 }
 
 function normalizeRevisionText(value: string) {
@@ -38,13 +76,20 @@ export function correctPublishedGuideContent(slug: string, content: string) {
   content = updateEditorialLinks(content);
   const revision = Object.hasOwn(publishedGuideRevisions, slug) ? publishedGuideRevisions[slug] : undefined;
   if (revision && normalizeRevisionText(content).includes(normalizeRevisionText(revision.marker))) {
-    return revision.content;
+    return updateEditorialLinks(revision.content);
+  }
+  if (slug === "gta-6-car-customization") {
+    return content
+      .replace(/the \[vehicle database\]\(\/vehicles\) ranks every car by its in-game tuning stats, and the \[fastest cars guide\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/fastest-cars-in-gta-6\) covers the top end\./,
+        "the [vehicle database](/vehicles) shows available evidence for each model, and the [vehicle comparison tool](/compare/vehicles) lets you check specific models side by side.")
+      .replace(/\[fastest cars guide\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/fastest-cars-in-gta-6\/?\)/g,
+        "[vehicle comparison tool](/compare/vehicles)");
   }
   if (slug !== "gta-6-planes-helicopters-locations") return content;
-  return content.replace(
-    / Our \[stunt jumps guide\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/best-stunt-jumps-locations\/?\) has more on how these jumps work\./,
-    "",
-  );
+  return content
+    .replace(/ Our \[stunt jumps guide\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/best-stunt-jumps-locations\/?\) has more on how these jumps work\./, "")
+    .replace(/A Dodo hangar sits beside it [—–-] see the \[Mammoth Dodo Seaplane\]\((?:https:\/\/www\.taishgaming\.com)?\/vehicles\/mammoth-dodo-seaplane\/?\)\./,
+      "The hangar sits to the south of the lot. Follow the [Southwind Dodo route](/news/gta-6-watercraft-aircraft-guide) for the road signs and a diagram of the two docks.");
 }
 
 export function correctPublishedGuide<T extends {
@@ -54,6 +99,7 @@ export function correctPublishedGuide<T extends {
   content?: string;
   updated_at?: string;
 }>(guide: T): T {
+  guide = reviseEasterEggGuide(guide);
   if (!guide.slug || !guide.content) return guide;
   const revision = Object.hasOwn(publishedGuideRevisions, guide.slug) ? publishedGuideRevisions[guide.slug] : undefined;
   const refresh = revision?.reviewedAt || editorialRefresh;
@@ -62,7 +108,7 @@ export function correctPublishedGuide<T extends {
     !titleMatches ||
     Date.parse(guide.updated_at || "") > Date.parse(refresh)
   ) ? updateEditorialLinks(guide.content) : correctPublishedGuideContent(guide.slug, guide.content);
-  if (revision && content === revision.content && titleMatches) {
+  if (revision && content === updateEditorialLinks(revision.content) && titleMatches) {
     return { ...guide, title: revision.title, description: revision.description, content, updated_at: refresh };
   }
   return content === guide.content ? guide : { ...guide, content };
@@ -83,13 +129,13 @@ export function correctPublishedArticle<
 >(article: T): T {
   if (!article.content) return article;
   const { slug } = article;
-  let content = updateEditorialLinks(article.content).replace(
+  const sourceContent = slug === "gta-6-missables-guide"
+    ? article.content.replace(/\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?\/weapons\/(?:moreland-850|moreland-850-shotgun)\/?(?=\))/g, "](/weapons/gutterball-moreland-850")
+    : article.content;
+  const content = updateEditorialLinks(sourceContent).replace(
     /\[GTA 6 missions series\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/gta-6-missions-series\)/i,
     "[GTA 6 beginner’s guide](/guides/gta-6-beginners-guide)",
   );
-  if (slug === "gta-6-missables-guide") {
-    content = content.replace("](/weapons/moreland-850-shotgun)", "](/weapons/gutterball-moreland-850)");
-  }
   if (content !== article.content) article = { ...article, content };
 
   const priority = Object.hasOwn(publishedNewsRevisions, slug) ? publishedNewsRevisions[slug] : undefined;
@@ -107,7 +153,7 @@ export function correctPublishedArticle<
       seo_description: priority.description,
       excerpt: priority.description,
       subtitle: null,
-      content: priority.content,
+      content: updateEditorialLinks(priority.content),
       updated_at: reviewedAt,
     };
   }

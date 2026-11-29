@@ -1,37 +1,31 @@
-# Taish Gaming — GTA 6 Database, Map & Guides
+# Taish Gaming
 
-> Taish Gaming is an independent GTA 6 (Grand Theft Auto VI) database, map and guide site.
-> It separates Rockstar-confirmed facts, trailer observations, attributed reporting and
-> fan speculation, and labels each claim with its evidence level. Nothing is labelled
-> "Confirmed" unless Rockstar officially confirmed it.
+> An independent Grand Theft Auto VI guide, community map and evidence-based database. Claims link to Rockstar material, firsthand retail reporting or player footage, with actual access and confidence stated where relevant.
 
-## Key facts
+## Play GTA VI
 
-- GTA 6 launches November 19, 2026, on PlayStation 5 and Xbox Series X|S (local midnight).
-- Pre-load opened November 10, 2026; download size up to 212 GB.
-- Standard Edition $79.99; Ultimate Edition $99.99. No early access.
-- No crossplay at launch; single-player only, no online mode announced.
-- 30 FPS target on all consoles (Rockstar, November 10, 2026).
+- [Controls for PS5 and Xbox](https://www.taishgaming.com/controls): Default controller bindings by activity and how to view other presets.
+- [Settings guide](https://www.taishgaming.com/settings-guide): In-game display, control and accessibility menus, with separate PS5, PS5 Pro and Xbox guides.
+- [Installation and storage](https://www.taishgaming.com/news/gta-6-file-size-210-gb-ps5-storage-guide): Platform-specific checks and a link to Rockstar’s installation requirements.
+- [Guides](https://www.taishgaming.com/guides): Walkthroughs, troubleshooting and collectibles.
+- [News](https://www.taishgaming.com/news): Published coverage, reporting and updates.
 
-## Main pages
+## Explore Leonida
 
-- [Home](https://www.taishgaming.com/): GTA 6 database, countdown, news and tools.
-- [GTA 6 Map](https://www.taishgaming.com/map): Interactive Leonida map with markers.
-- [GTA 6 Vehicles](https://www.taishgaming.com/vehicles): Vehicle database with trailer evidence.
-- [GTA 6 Weapons](https://www.taishgaming.com/weapons): Weapon database with trailer evidence.
-- [GTA 6 Characters](https://www.taishgaming.com/characters): Lucia, Jason and the full cast.
-- [GTA 6 News](https://www.taishgaming.com/news): Official updates and analysis.
-- [GTA 6 Guides](https://www.taishgaming.com/guides): Map, characters and release guides.
-- [GTA 6 Tools](https://www.taishgaming.com/tools): Map, comparisons, calculators and trackers.
-- [GTA 6 Regions](https://www.taishgaming.com/regions): The six named destinations of Leonida.
-- [GTA 6 World](https://www.taishgaming.com/gta-6-world): Locations, wildlife, businesses and more.
-- [GTA 6 Money Guide](https://www.taishgaming.com/money-guide): Money-making claims, checked against evidence.
-- [GTA 6 Controls](https://www.taishgaming.com/controls): Provisional control defaults based on the GTA V layout; GTA VI controls unconfirmed.
-- [Compare Vehicles](https://www.taishgaming.com/compare/vehicles): Side-by-side vehicle comparison.
-- [Compare Weapons](https://www.taishgaming.com/compare/weapons): Side-by-side weapon comparison.
+- [Interactive community map](https://www.taishgaming.com/map): Search places, open landmark previews and see the reported precision of a pin.
+- [Regions](https://www.taishgaming.com/regions): Vice City, the Leonida Keys and the other regions announced by Rockstar.
+- [Easter egg locations](https://www.taishgaming.com/guides/gta-6-easter-eggs-found-first-24-hours): Launch discoveries, later finds and practical directions.
+- [Photo Mode and locations](https://www.taishgaming.com/guides/gta-6-photo-mode-locations): Photo Studio controls and documented places to visit.
+- [Restaurants and food](https://www.taishgaming.com/gta-6-world/restaurants-food): Documented food stops and how to order.
+- [Hotels and motels](https://www.taishgaming.com/gta-6-world/hotels-motels): Enterable locations and story restrictions.
+- [Southwind seaplane route](https://www.taishgaming.com/news/gta-6-watercraft-aircraft-guide): Landmarks for the Mammoth Dodo at Sherwin Boatworks.
+- [Wildlife](https://www.taishgaming.com/wildlife): Animals and the sources behind their documented sightings.
 
-## About
+## Reference and editorial
 
+- [Vehicles](https://www.taishgaming.com/vehicles) and [vehicle comparison](https://www.taishgaming.com/compare/vehicles): Browse models and compare the available evidence.
+- [Weapons](https://www.taishgaming.com/weapons) and [weapon comparison](https://www.taishgaming.com/compare/weapons): Browse weapons and compare the available evidence.
 - [About Taish Gaming](https://www.taishgaming.com/about)
-- [Editorial Policy](https://www.taishgaming.com/editorial-policy)
+- [Editorial team](https://www.taishgaming.com/team)
+- [Editorial policy](https://www.taishgaming.com/editorial-policy)
 - [Corrections](https://www.taishgaming.com/corrections)

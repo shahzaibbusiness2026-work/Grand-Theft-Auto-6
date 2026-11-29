@@ -59,6 +59,8 @@ export const REGION_PAGES: RegionPage[] = [
       { label: "All six regions", href: "/regions" },
       { label: "Leonida Keys", href: "/regions/leonida-keys" },
       { label: "GTA VI World: Nature & Environment", href: "/gta-6-world/nature-environment" },
+      { label: "Where to order food in Vice City", href: "/gta-6-world/restaurants-food" },
+      { label: "Hotel interiors and access", href: "/gta-6-world/hotels-motels" },
       { label: "Locations", href: "/locations" },
     ],
   },

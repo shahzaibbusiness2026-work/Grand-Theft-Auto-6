@@ -8,6 +8,7 @@ import { articlePublicationDates, hasArticleBody } from "@/lib/editorial-quality
 import { correctPublishedArticle } from "@/lib/published-editorial-corrections";
 import { indexReady } from "@/lib/catalog-evidence";
 import { characterEvidence, CHARACTER_REVIEWED_AT } from "@/lib/character-evidence";
+import { WORLD_CATEGORIES } from "@/lib/gta-world";
 export const revalidate = 3600;
 const realDate = (value?: string | null) => {
   const date = value ? new Date(value) : null;
@@ -45,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/settings-guide",
     "/money-guide",
     "/guides",
+    "/guides/gta-6-photo-mode-locations",
     "/gta-6-world",
     "/gta-6-world/animals-wildlife",
     "/gta-6-world/birds",
@@ -157,9 +159,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: base + "/characters/" + slug,
     lastModified: characterReviewed,
   }));
-  // Static routes have no per-page record of their last substantive edit.
+  const reviewedWorldPages = new Map(
+    WORLD_CATEGORIES.filter((category) => category.retail)
+      .map((category) => [`/gta-6-world/${category.slug}`, category.retail?.reviewedOn]),
+  );
   const result: MetadataRoute.Sitemap = paths.map((path) => ({
     url: base + path,
+    lastModified: realDate(reviewedWorldPages.get(path)),
   }));
   result.push(...articleEntries, ...guideEntries, ...characterEntries, ...detailEntries);
   return Array.from(new Map(result.map((e) => [e.url, e])).values());

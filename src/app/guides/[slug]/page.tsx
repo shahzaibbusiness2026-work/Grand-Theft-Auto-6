@@ -30,7 +30,7 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "complete-beginner-guide": "GTA 6 Story & Map: Spoiler-Free Guide",
   "gta-6-beginners-guide": "GTA 6 Beginner’s Guide: What to Do First",
   "gta-6-best-early-cars-steal-keep-guide": "GTA 6 Best Early Cars to Steal and Keep",
-  "gta-6-easter-eggs-found-first-24-hours": "GTA 6 Easter Egg Locations: 7 Found",
+  "gta-6-easter-eggs-found-first-24-hours": "GTA 6 Easter Egg Locations & Secrets",
   "gta-6-planes-helicopters-locations": "GTA 6 Planes & Helicopters: Locations",
   "gta-6-ps5-controls": "GTA 6 PS5 Controls: Button Guide",
   "gta-6-standard-vs-ultimate-edition": "GTA 6 Standard vs Ultimate Edition",

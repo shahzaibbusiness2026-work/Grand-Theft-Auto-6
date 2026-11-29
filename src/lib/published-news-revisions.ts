@@ -62,6 +62,7 @@ If your issue is low frame rate and the game keeps running, see the [console per
       "GTA 6 Seaplanes, Boats and Aircraft: Where They’ve Been Seen",
     ],
     marker: "Where to find seaplanes in GTA 6",
+    reviewedAt: "2026-11-29T04:18:32.000Z",
     title: "GTA 6 Seaplane Location: Where to Find the Mammoth Dodo",
     seoTitle: "GTA 6 Seaplane Location: Find the Dodo Water Plane",
     description: "Find the Mammoth Dodo water plane at Sherwin Boatworks in Southwind. Use the Route 1 turnoff, hangar and docks to find it in free roam.",
@@ -70,10 +71,14 @@ If your issue is low frame rate and the game keeps running, see the [console per
 ## How to find the Dodo water plane
 
 1. Follow **Sunbelt Highway (Route 1)** toward Southwind near Mile Zero Air Station.
-2. After the long bridges, look for the **Sherwin Boatworks** and **Chicki’s Tiki Bar** signs where the road bends north. Turn into that parking lot.
+2. After the long bridges, follow the north bend. Turn right where the concrete barrier ends, at the **Sherwin Boatworks** and **Chicki’s Tiki Bar** signs.
 3. Face the water and look right, toward the small hangar. Check outside the hangar and along the dock for moored Dodos.
 
-The Dodo’s floats let it use water as well as land. Start with the [Leonida Keys on our community map](/map?place=leonida-keys) and use the signs in the playthrough to confirm the turnoff.
+![Southwind route diagram showing the turn off Route 1, the Dodo hangar south of the boatworks lot, and the Maverick dock through a gate to the east](/img/route-diagrams/southwind-dodo-route.png)
+
+*Approximate route diagram by Taish Gaming, based on [PC Gamer’s retail walkthrough](${aircraftWalkthrough}).*
+
+The Dodo’s floats let it use water as well as land. Open the [Southwind area preview on the community map](/map?place=southwind), then use the boatworks signs to find the turnoff. The map pin marks the surrounding area.
 
 ## What is parked on the other dock?
 

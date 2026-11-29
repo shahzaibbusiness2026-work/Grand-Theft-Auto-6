@@ -71,7 +71,7 @@ async function check(name, run) {
     const sitemap = await page("/sitemap.xml");
     for (const [from, to] of [
       ["/tools/wanted-level-guide", "/news/gta-6-gameplay-confirmed-features-mechanics"],
-      ["/tools/photo-spot-finder", "/regions"],
+      ["/tools/photo-spot-finder", "/guides/gta-6-photo-mode-locations"],
     ]) {
       const response = await fetch(base + from, { redirect: "manual", signal: AbortSignal.timeout(30000) });
       assert.equal(response.status, 308, from);
@@ -80,10 +80,26 @@ async function check(name, run) {
       assert.ok(!sitemap.includes(from), from);
     }
   });
-  await check("settings title is focused and keeps a self canonical", async () => {
+  await check("Photo Studio guide renders its controls, locations, and canonical discovery links", async () => {
+    const path = "/guides/gta-6-photo-mode-locations";
+    const html = await page(path);
+    const guide = html.match(/<article\b[\s\S]*?<\/article>/)?.[0] || "";
+    assert.match(guide, /Square on PS5/);
+    assert.match(guide, /X on Xbox/);
+    for (const location of ["Ocean Beach, Vice City", "Sherwin Boatworks, Southwind", "Starlet Motel, Port Gellhorn"]) {
+      assert.ok(guide.includes(location), location);
+    }
+    assert.ok(html.includes(`rel="canonical" href="https://www.taishgaming.com${path}"`));
+    assert.ok((await page("/guides")).includes(`href="${path}"`));
+    assert.ok((await page("/sitemap.xml")).includes(`<loc>https://www.taishgaming.com${path}</loc>`));
+  });
+  await check("settings hub exposes retail options and keeps a self canonical", async () => {
     const html = await page("/settings-guide");
-    assert.match(html, /<title>GTA 6 Settings: Display, Audio &amp; Accessibility \| Taish Gaming<\/title>/);
+    assert.match(html, /<title>GTA 6 Settings Guide for PS5 and Xbox \| Taish Gaming<\/title>/);
     assert.ok(html.includes('rel="canonical" href="https://www.taishgaming.com/settings-guide"'));
+    assert.match(html, /HDR Calibration for Max Brightness, Black Levels and Paper White/);
+    assert.ok(html.includes('href="/guides/best-gta-6-settings-ps5-pro"'));
+    assert.ok(html.includes('href="https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings"'));
   });
   await check("file-size article links directly to the HTTPS primary announcement", async () => {
     const html = await page("/news/gta-6-file-size-210-gb-ps5-storage-guide");

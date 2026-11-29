@@ -140,6 +140,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
               <Link className="underline" href="/guides/gta-6-beginners-guide">Start your first session</Link>
               <Link className="underline" href="/controls">Look up PS5 and Xbox controls</Link>
+              <Link className="underline" href="/guides/gta-6-photo-mode-locations">Find Photo Studio controls and photo spots</Link>
               <Link className="underline" href="/guides/100-percent-completion-guide">See the 100% checklist</Link>
             </div>
             <div className="relative mt-5 max-w-md">

@@ -210,6 +210,11 @@ export type WorldEntry = {
   imageAlt?: string;
 };
 
+export type RetailWorldEntry = Omit<WorldEntry, "tier" | "sourceHref"> & {
+  tier: "Observed in retail gameplay";
+  sourceHref: string;
+};
+
 export type WorldCategory = {
   slug: string;
   title: string;
@@ -218,6 +223,11 @@ export type WorldCategory = {
   intro: string;
   image: string;
   imageAlt: string;
+  retail?: {
+    title: string;
+    reviewedOn: string;
+    entries: RetailWorldEntry[];
+  };
   /** Honest boundaries: what is NOT confirmed for this category. */
   notConfirmed: string[];
   entries: WorldEntry[];
@@ -225,9 +235,8 @@ export type WorldCategory = {
 };
 
 /**
- * Category shells. Entries are filled from verified Rockstar-official
- * research only; a category with no verified entries must not be published
- * with invented filler.
+ * World references distinguish official media and community sightings from
+ * entries backed by attributed retail gameplay.
  */
 const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   {
@@ -793,28 +802,50 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     image: "/img/world/restaurants-night-market.jpg",
     imageAlt: "Trailer still: a night street scene in Leonida",
     title: "Restaurants & Food",
-    seoTitle: "Where to Get Food in GTA 6: Restaurants",
+    seoTitle: "Where to Eat in GTA 6: Food Locations",
     seoDescription:
-      "Where to eat in GTA 6: every restaurant and food outlet spotted in official footage, with sources for each venue — no menus or prices confirmed yet.",
+      "Find Burger Shot, Robusta Coffee House and Hank’s Waffles in GTA 6. See how to find food on the map, place an order and eat.",
     intro:
-      "Where can you get food in GTA 6? Seventeen food and drink venues are visible by name or signage in official footage — but no restaurant has a confirmed menu, price, or eat-to-restore function yet. This page lists every venue only where signage or a name is visible in official trailers or on Rockstar's pages. No menus, prices, or store locations are invented, and no venue is claimed as enterable unless footage shows it.",
+      "Open the in-game map and select Food & Drink (the cutlery icon), then Fast Food to find discovered restaurants. At a staffed fast-food counter on PS5, hold L2 to focus on the server, press Triangle for Order, then Cross to buy a meal. Use R1 to take bites. Some meals temporarily buff stats, with icons on the order menu indicating the affected stats.",
+    retail: {
+      title: "Where to buy food in GTA 6",
+      reviewedOn: "2026-11-29",
+      entries: [
+        {
+          name: "Burger Shot · Ocean Beach",
+          observation:
+            "Find Burger Shot in Ocean Beach, Vice-Dale County. Look for the blue burger icon after revealing that part of the map, or select the location in Food & Drink → Fast Food.",
+          source: "PowerPyx fast-food locations",
+          sourceHref: "https://www.powerpyx.com/gta-6-all-fast-food-stores-locations/",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Robusta Coffee House · Ocean Beach",
+          observation:
+            "Enter through the back patio door under the round Robusta sign. At the rack beside the counter, buy Quads Chips for $3 in-game. The walkthrough shows the Eat prompt and a health buff after the bag is finished.",
+          source: "All Things How gameplay screenshots and purchase walkthrough",
+          sourceHref: "https://allthings.how/gta-6-how-to-buy-food-eat/",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Hank’s Waffles · Kelly County",
+          observation:
+            "Look for Hank’s Waffles in the Fast Food map filter in Kelly County. There is a separate Frank’s Waffles listing in Vice-Dale County.",
+          source: "PowerPyx fast-food locations",
+          sourceHref: "https://www.powerpyx.com/gta-6-all-fast-food-stores-locations/",
+          tier: "Observed in retail gameplay",
+        },
+      ],
+    },
     notConfirmed: [
-      "No menus, prices, or eat-to-restore mechanics have been confirmed by Rockstar.",
-      "A visible restaurant is not proof it can be entered.",
-      "Burger Shot and Cluckin’ Bell are NOT in-game: their Kaseya Center presence is a real-world Miami Heat promotion (Nov 18, 2026).",
-      "Lou’s café is leak-only and excluded; Malibu Club is explicitly not confirmed.",
-      "No opening hours or venue functions confirmed for any eatery listed here.",],
+      "Cluckin’ Bell’s Miami Heat concession was a real-world promotion. Its availability as a place to order food in GTA 6 remains unverified here.",
+      "Signage and cutscenes establish a venue sighting. Opening hours, menus and player access need their own gameplay evidence.",
+    ],
         entries: [
       {
             "name": "Prairie",
             "observation": "Parody restaurant ad for a sandwich 'north of 30,000 calories,' legible in high-bitrate trailer footage. No menu, price, or in-game function confirmed.",
             "source": "Trailer (high-bitrate, fan-spotted)",
-            "tier": "Community identification"
-      },
-      {
-            "name": "Hank's Waffles",
-            "observation": "Port Gellhorn waffle restaurant; signage in trailer material. No menu, price, or in-game function confirmed.",
-            "source": "Trailer material (fan-spotted)",
             "tier": "Community identification"
       },
       {
@@ -923,8 +954,9 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
       }
     ],
     related: [
-      { label: "Locations & POIs", href: "/locations" },
       { label: "Interactive Map", href: "/map" },
+      { label: "Vice City region guide", href: "/regions/vice-city" },
+      { label: "Hotels & Motels", href: "/gta-6-world/hotels-motels" },
     ],
   },
   {
@@ -932,17 +964,39 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     image: "/img/world/hotels-vice-city-night.jpg",
     imageAlt: "Trailer still: Vice City skyline at night over the water",
     title: "Hotels & Motels",
-    seoTitle: "GTA 6 Hotels & Motels in Leonida",
+    seoTitle: "GTA 6 Hotels: Marbelle & Starlet Motel",
     seoDescription:
-      "Hotels, resorts and motels visible in official GTA 6 material, with sources and honest limits on what each sighting does and does not confirm about stays.",
+      "Find the Marbelle Hotel rear entrance in Vice City and the Starlet Motel lobby in Port Gellhorn. Check which hotels you can enter in GTA 6.",
     intro:
-      "This page lists accommodations visible by name or unmistakable signage in official material, with district context where footage supports it. A visible hotel is not evidence of bookable rooms, prices, or safehouse access.",
+      "Use the rear entrance to explore the abandoned Marbelle Hotel in Vice City. In Chapter 2, visit the Starlet Motel lobby in Port Gellhorn to start the missing-persons trail. The two locations serve distinct gameplay purposes, and a general room rental option remains unverified here.",
+    retail: {
+      title: "Hotels and motels you can enter",
+      reviewedOn: "2026-11-29",
+      entries: [
+        {
+          name: "Marbelle Hotel · Crosstown, Vice City",
+          observation:
+            "Find the boarded-up hotel on NW 8th Street near the Nine1Nine nightclub. Walk around to the rear door. The ground floor has a safe, and going upstairs leads to the Silent Hill-style encounter.",
+          source: "VGC location and walkthrough",
+          sourceHref: "https://www.videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg/",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Starlet Motel · Port Gellhorn",
+          observation:
+            "Jason and Lucia use a motel room here during Chapter 2. Visit the lobby and inspect the missing-persons posters to add the tip-line number to your phone. Do this while you are still in Chapter 2 if you are following the investigation.",
+          source: "PC Gamer missing-persons walkthrough and map",
+          sourceHref: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-missing-persons-locations/",
+          tier: "Observed in retail gameplay",
+          image: "/img/regions/port-gellhorn-starlet-motel.webp",
+          imageAlt: "The Starlet Motel in Port Gellhorn",
+        },
+      ],
+    },
     notConfirmed: [
-      "No bookable lodging, room prices, or hotel safehouse access has been confirmed by Rockstar.",
-      "Easy Inn (Port Gellhorn) comes from community sources only and is unconfirmed.",
-      "Paradise Garage / Shore Court Garage are edition bonuses, not evidence of a property-purchase system.",
-      "No property-buying, hotel-stay, or room-rental system has been confirmed by Rockstar.",
-      "Grassrivers Hideout is speculation and excluded.",],
+      "General room rental, prices for freely bookable hotels and purchasing a hotel remain unverified here.",
+      "Easy Inn in Port Gellhorn remains a community identification.",
+    ],
         entries: [
       {
             "name": "Port Gellhorn cheap motels",
@@ -958,13 +1012,11 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "tier": "Community identification"
       },
       {
-            "name": "Starlet Motel (Port Gellhorn)",
-            "observation": "Roadside motel; Jason and Lucia's motel room in Trailer 1 (~1:12, the 'Trust?' scene), a parking-lot fight in Trailer 2 (~1:54), the room again (~2:25), and again in the Extended Look (~25:58). Bookable lodging, prices, and safehouse function not confirmed by Rockstar.",
-            "source": "Trailer 1 + Trailer 2 + Extended Look",
+            "name": "Starlet Motel in Trailer 1",
+            "observation": "The motel-room scene with Jason and Lucia appears around 1:12. For Chapter 2 access and the lobby posters, see the gameplay entry above.",
+            "source": "Rockstar Trailer 1 · 1:12",
             "sourceHref": "https://www.youtube.com/watch?v=QdBZY2fkU-0&t=72s",
-            "tier": "Observed in official media",
-            "image": "/img/regions/port-gellhorn-starlet-motel.webp",
-            "imageAlt": "The Starlet Motel in Port Gellhorn"
+            "tier": "Observed in official media"
       },
       {
             "name": "Boardwalk Hotel",
@@ -999,8 +1051,10 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
       }
     ],
     related: [
-      { label: "Locations & POIs", href: "/locations" },
+      { label: "Starlet Motel on the Port Gellhorn map", href: "/map?place=port-gellhorn" },
+      { label: "Marbelle Hotel and other Easter eggs", href: "/guides/gta-6-easter-eggs-found-first-24-hours" },
       { label: "Properties & Safehouses", href: "/properties" },
+      { label: "Restaurants & Food", href: "/gta-6-world/restaurants-food" },
     ],
   },
   {

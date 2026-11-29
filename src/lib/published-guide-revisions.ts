@@ -4,10 +4,17 @@ export const ROCKSTAR_CONTROL_SETTINGS =
   "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings";
 export const ROCKSTAR_ACCESSIBILITY =
   "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features";
+export const ROCKSTAR_CONSOLE_PERFORMANCE =
+  "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now";
+export const RETAIL_HDR_MENU =
+  "https://allthings.how/gta-6-hdr-calibration-display-settings/";
 
 const controllerSource = `[GTA Base’s guide drawn from the retail control menus](${CONTROL_SCREEN_SOURCE})`;
 const settingsSource = `[Rockstar’s settings reference](${ROCKSTAR_CONTROL_SETTINGS})`;
 const accessibilitySource = `[Rockstar’s accessibility reference](${ROCKSTAR_ACCESSIBILITY})`;
+const playStationDisplay = "https://www.playstation.com/en-us/support/hardware/ps5-4k-resolution-guide/";
+const hdrMeasurements = "https://www.hdtvtest.co.uk/news/gta-6-in-hdr-appears-too-dark-but-is-it-broken-or-not";
+const digitalFoundryComparison = "https://www.youtube.com/watch?v=lhx-NZmGAdQ";
 
 interface GuideRevision {
   originalTitle: string;
@@ -19,8 +26,96 @@ interface GuideRevision {
 }
 
 const currentGuideReview = "2026-11-28T13:08:45.000Z";
+const settingsGuideReview = "2026-11-29T04:13:27.000Z";
 
 export const publishedGuideRevisions: Record<string, GuideRevision> = {
+  "best-gta-6-settings-ps5": {
+    originalTitle: "Best GTA 6 Settings for PS5: HDR, Audio & Controls",
+    marker: "What to inspect inside GTA VI after release",
+    reviewedAt: settingsGuideReview,
+    title: "GTA 6 PS5 Settings for HDR, Audio and Controls",
+    description: "Set up GTA 6 on base PS5. Find the retail HDR calibration, motion blur, subtitles, audio and DualSense settings, and understand the 30 FPS target.",
+    content: `On base PS5, open **Settings → Display → HDR Calibration** inside GTA 6 to set up the picture. Use **Controller** for stick response and DualSense effects, and **UI** for subtitles. The console version targets **30 FPS** and has no selectable 60 FPS performance mode as of 29 November 2026. See [Rockstar’s console announcement](${ROCKSTAR_CONSOLE_PERFORMANCE}) and the [retail PS5 Display menu captures](${RETAIL_HDR_MENU}).
+
+## Set up HDR on base PS5
+
+1. From the **PS5 home screen**, open **Settings → Screen and Video → Video Output**. Check the connected display’s HDR support and use **HDR → On When Supported** if you want HDR output for compatible games. [PlayStation video-output guide](${playStationDisplay}).
+2. Pause **GTA 6**, open **Settings → Display**, turn HDR on and select **HDR Calibration**. The retail menu shows **Max Brightness**, **Black Levels** and **Paper White**. Use the bright and dark test scenes, then check the result during play. [Retail calibration screen captures](${RETAIL_HDR_MENU}).
+3. Change one slider at a time. If the picture looks washed out or dark, check that the PlayStation and TV use compatible RGB ranges and compare the same in-game location before changing another setting. HDTVTest’s measurements used specific displays, so adjust to your own screen and room. [HDTVTest’s HDR comparison](${hdrMeasurements}).
+
+## Adjust motion, audio and DualSense
+
+| If you want to change | Open this GTA 6 tab |
+| --- | --- |
+| Motion blur strength or bright flash effects | **Display → Visual Effects** |
+| Subtitle size or contrast | **UI → Subtitles & Captions** |
+| Dialogue volume or mono audio | **Audio** |
+| Camera shake or camera-follow speed | **Camera** |
+| Stick deadzones, aim sensitivity or adaptive triggers | **Controller** |
+| Default, Classic or Left-Handed layout | **Control Scheme** |
+
+Start with the change that solves the problem you notice, then repeat the same action to judge it. See ${accessibilitySource} for the documented options and the [PS5 controls guide](/guides/gta-6-ps5-controls) for the button bindings.
+
+## What the 30 FPS target means on PS5
+
+The PS5’s 120 Hz output and VRR options control how the console sends a signal to your display. GTA 6’s rendering target is set by the game. Digital Foundry’s retail comparison shows occasional dips below the target on base PS5. For separate image-quality and frame-rate measurements, see the [console performance breakdown](/news/gta-6-fps-performance) and [Digital Foundry’s base PS5 test](${digitalFoundryComparison}&t=43s).
+
+Use the [GTA 6 settings hub](/settings-guide) to find other in-game tabs. If you use a Pro, the [PS5 Pro settings guide](/guides/best-gta-6-settings-ps5-pro) explains PSSR and the model’s shadow rendering.`,
+  },
+  "best-gta-6-settings-ps5-pro": {
+    originalTitle: "GTA 6 PS5 Pro Settings: PSSR, Ray Tracing & FPS",
+    marker: "After release: how to judge the actual Pro advantage",
+    reviewedAt: settingsGuideReview,
+    title: "GTA 6 PS5 Pro Settings: PSSR, Shadows and HDR",
+    description: "See what PS5 Pro adds to GTA 6, how its 30 FPS target held up in Digital Foundry’s retail test and where to adjust HDR and Sony’s PSSR setting.",
+    content: `GTA 6 on PS5 Pro uses **PlayStation Spectral Super Resolution (PSSR)** for image reconstruction and adds ray-traced shadows. Rockstar targets **30 FPS**, and the retail game has no selectable 60 FPS performance mode as of 29 November 2026. For HDR calibration, open **Settings → Display → HDR Calibration** inside GTA 6. [Rockstar’s PS5 Pro announcement](${ROCKSTAR_CONSOLE_PERFORMANCE}) and [retail Display menu captures](${RETAIL_HDR_MENU}).
+
+## What Digital Foundry measured on PS5 Pro
+
+In its **24 November 2026** retail comparison, Digital Foundry counted an internal image of about **1440p**, reconstructed by PSSR to a 4K-like result. The Pro held **30 FPS** more consistently than base PS5 in the comparison. Those results describe the tested game and scenes. A 4K signal in the PS5 Video Output menu shows the display output resolution. [Digital Foundry’s PS5 Pro test at 7:56](${digitalFoundryComparison}&t=476s).
+
+Rockstar specifies **ray-traced shadows** as Pro-only. For other rendering features and differences across the four console versions, see the [measured performance comparison](/news/gta-6-fps-performance).
+
+## Set up PS5 Pro video output
+
+From the PS5 home screen, go to **Settings → Screen and Video → Video Output**. Check **Current Video Output Signal** and leave **Resolution** on **Automatic** if the console detects the expected display modes.
+
+Sony’s **Enhance PSSR Image Quality** option sits in that same **Video Output** menu. Sony lists it as enabled by default for supported games. Rockstar confirms that GTA 6 uses PSSR on Pro, and Digital Foundry reports its results for the tested configuration. The effect of manually changing Sony’s system toggle in GTA 6 has not been established here. [PlayStation video-output and PSSR reference](${playStationDisplay}).
+
+## Calibrate HDR inside GTA 6
+
+Pause the game and open **Settings → Display → HDR Calibration**. The three sliders are **Max Brightness**, **Black Levels** and **Paper White**. Start from a known baseline, check a bright scene and a darker scene, and confirm both during gameplay before settling on a value. HDTVTest documents why the result varies by display and room conditions. [Retail menu captures](${RETAIL_HDR_MENU}) and [HDTVTest’s comparison](${hdrMeasurements}).
+
+The [base PS5 settings guide](/guides/best-gta-6-settings-ps5) covers the shared HDR, audio and DualSense steps in more detail. Use the [GTA 6 settings hub](/settings-guide) for accessibility paths or the [PS5 controls guide](/guides/gta-6-ps5-controls) for button inputs.`,
+  },
+  "best-gta-6-settings-xbox-series-x": {
+    originalTitle: "Best GTA 6 Xbox Settings: Series X|S & Cloud Play",
+    marker: "What graphics and control settings remain unconfirmed?",
+    reviewedAt: settingsGuideReview,
+    title: "GTA 6 Xbox Settings for Series X|S and Cloud Play",
+    description: "Find GTA 6’s HDR, controller and display settings on Xbox Series X|S, compare the native versions and check how Xbox One cloud play works.",
+    content: `On Xbox Series X or Series S, press **Menu**, then open **Settings** in GTA 6. Select **Display** for picture controls, **Controller** for stick response or **Control Scheme** for button layouts. The native versions target **30 FPS**, with no selectable 60 FPS performance mode as of 29 November 2026. See ${settingsSource} and [Rockstar’s console announcement](${ROCKSTAR_CONSOLE_PERFORMANCE}).
+
+## Check Xbox output and in-game HDR
+
+Start in **Profile & system → Settings → General → TV & display options** on the Xbox itself. Check the display’s supported modes and choose an output your TV accepts. The refresh rate you choose controls the display signal. Rockstar sets GTA 6’s frame-rate target in the game. [Xbox display support](https://support.xbox.com/help/hardware-network/display-sound/tv-resolutions).
+
+Inside the game, open **Settings → Display → HDR Calibration** with HDR available on your setup. Adjust **Max Brightness**, **Black Levels** and **Paper White** one at a time. Recheck bright and dark scenes in play as well as the calibration preview. [HDTVTest’s display measurements](${hdrMeasurements}).
+
+## Change controls and accessibility options
+
+Use **Control Scheme** to preview Default, Classic and Left-Handed. In **Controller**, adjust look and aim sensitivity and stick deadzones. Use **UI → Subtitles & Captions** for readability and **Camera** for camera shake. The [Xbox button guide](/guides/gta-6-xbox-controls) lists the inputs. The [GTA 6 settings hub](/settings-guide) links to Rockstar’s accessibility documentation.
+
+## Native Series X and S versus cloud play
+
+| How you play | What to expect |
+| --- | --- |
+| Series X native | Digital Foundry’s retail comparison found it generally held the 30 FPS target more steadily than Series S. |
+| Series S native | The same 30 FPS target applies. Digital Foundry measured more frequent dips under load. |
+| Xbox Cloud Gaming | Xbox says the stream uses **Series S graphics settings**, including on Xbox One. Network conditions and video compression can affect what you see and how quickly controls respond. |
+
+Xbox One access is through cloud streaming in eligible markets. Check the game purchase and account requirements in [Xbox Wire’s cloud play guide](https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/). The [Digital Foundry Series S test](${digitalFoundryComparison}&t=780s) and our [console performance breakdown](/news/gta-6-fps-performance) cover the native builds.`,
+  },
   "gta-6-beginners-guide": {
     originalTitle: "GTA 6 Beginner’s Guide: 10 Things to Do First",
     marker: "Before your first session: practical checklist",

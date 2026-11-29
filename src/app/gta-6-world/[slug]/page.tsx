@@ -8,7 +8,10 @@ import {
   WORLD_SECTIONS,
   getWorldCategory,
   type EvidenceTier,
+  type RetailWorldEntry,
+  type WorldEntry,
 } from "@/lib/gta-world";
+import { formatArticleDate } from "@/lib/editorial-quality";
 import { serializeJsonLd } from "@/lib/utils";
 import { SafeImage } from "@/components/safe-image";
 import { WorldMediaFigure } from "@/components/world-media-figure";
@@ -65,6 +68,59 @@ const TIER_STYLES: Record<EvidenceTier, string> = {
     "border-amber-400/40 bg-amber-400/10 text-amber-300",
 };
 
+const RETAIL_TIER_STYLE = "border-teal-400/40 bg-teal-400/10 text-teal-300";
+
+function WorldEntryCard({
+  entry,
+  heading: Heading,
+}: {
+  entry: WorldEntry | RetailWorldEntry;
+  heading: "h2" | "h3";
+}) {
+  const tierStyle = entry.tier === "Observed in retail gameplay"
+    ? RETAIL_TIER_STYLE
+    : TIER_STYLES[entry.tier];
+  return (
+    <article className="rounded-xl border border-white/10 bg-white/5 p-5">
+      {entry.image && (
+        <figure className="mb-4 overflow-hidden rounded-lg border border-white/10">
+          <SafeImage
+            src={entry.image}
+            alt={entry.imageAlt ?? entry.name}
+            width={600}
+            height={338}
+            className="h-32 w-full object-cover"
+          />
+        </figure>
+      )}
+      <div className={`flex items-start justify-between gap-2${Heading === "h3" ? " flex-wrap" : ""}`}>
+        <Heading className="text-base font-bold leading-snug text-white">
+          {entry.name}
+        </Heading>
+        <span
+          className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${entry.sourceHref ? tierStyle : "border-amber-400/40 bg-amber-400/10 text-amber-300"}`}
+        >
+          {entry.sourceHref ? entry.tier : "Source review pending"}
+        </span>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-white/70">
+        {!entry.sourceHref && <strong>Unreviewed source note: </strong>}
+        {entry.observation}
+      </p>
+      <p className="mt-3 text-xs text-white/45">
+        Source:{" "}
+        {entry.sourceHref ? (
+          <a className="underline text-white/80" href={entry.sourceHref}>
+            {entry.source}
+          </a>
+        ) : (
+          <>{entry.source} · exact source link pending review</>
+        )}
+      </p>
+    </article>
+  );
+}
+
 function sectionColorFor(slug: string): string {
   const href = `/gta-6-world/${slug}`;
   const section = WORLD_SECTIONS.find((s) =>
@@ -80,6 +136,12 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
   const accent = sectionColorFor(category.slug);
   const pageUrl = `https://www.taishgaming.com/gta-6-world/${category.slug}`;
   const media = getWorldMedia(`/gta-6-world/${category.slug}`);
+  const retail = category.retail;
+  const intro = (
+    <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75">
+      {category.intro}
+    </p>
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -126,6 +188,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
         "@id": pageUrl + "#article",
         headline: category.seoTitle,
         description: category.seoDescription,
+        ...(retail ? { dateModified: retail.reviewedOn } : {}),
         ...(media ? { image: [absoluteUrl(media.src)] } : {}),
         isPartOf: { "@id": pageUrl + "#webpage" },
         author: {
@@ -193,7 +256,29 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
             <h1 className="mt-2 font-display text-3xl font-black leading-tight sm:text-4xl">
               {category.title}
             </h1>
+            {retail && (
+              <p className="mt-2 text-sm text-white/60">
+                Sources reviewed{" "}
+                <time dateTime={retail.reviewedOn}>{formatArticleDate(retail.reviewedOn)}</time>
+              </p>
+            )}
           </header>
+
+          {retail && (
+            <>
+              {intro}
+              <section aria-labelledby="retail-locations" className="mt-8">
+                <h2 id="retail-locations" className="text-xl font-bold text-white">
+                  {retail.title}
+                </h2>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {retail.entries.map((entry) => (
+                    <WorldEntryCard key={entry.name} entry={entry} heading="h3" />
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
 
           {media ? (
             <div className="mt-6">
@@ -213,9 +298,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
               />
             </figure>
           )}
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75">
-            {category.intro}
-          </p>
+          {!retail && intro}
 
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Evidence key">
             {(Object.keys(TIER_STYLES) as EvidenceTier[]).map((tier) => (
@@ -229,56 +312,23 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
           </div>
 
           {category.entries.length > 0 && (
-            <section aria-label={`${category.title} entries`} className="mt-8">
+            <section
+              aria-label={retail ? undefined : `${category.title} entries`}
+              aria-labelledby={retail ? "promotional-sightings" : undefined}
+              className="mt-8"
+            >
+              {retail && (
+                <h2 id="promotional-sightings" className="mb-4 text-xl font-bold text-white">
+                  Pre-release sightings
+                </h2>
+              )}
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {category.entries.map((entry) => (
-                  <article
+                  <WorldEntryCard
                     key={entry.name}
-                    className="rounded-xl border border-white/10 bg-white/5 p-5"
-                  >
-                    {entry.image ? (
-                      <figure className="mb-4 overflow-hidden rounded-lg border border-white/10">
-                        <SafeImage
-                          src={entry.image}
-                          alt={entry.imageAlt ?? entry.name}
-                          width={600}
-                          height={338}
-                          className="h-32 w-full object-cover"
-                        />
-                      </figure>
-                    ) : null}
-                    <div className="flex items-start justify-between gap-2">
-                      <h2 className="text-base font-bold leading-snug text-white">
-                        {entry.name}
-                      </h2>
-                      <span
-                        className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${entry.sourceHref ? TIER_STYLES[entry.tier] : "border-amber-400/40 bg-amber-400/10 text-amber-300"}`}
-                      >
-                        {entry.sourceHref
-                          ? entry.tier
-                          : "Source review pending"}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-white/70">
-                      {!entry.sourceHref && (
-                        <strong>Unreviewed source note: </strong>
-                      )}
-                      {entry.observation}
-                    </p>
-                    <p className="mt-3 text-xs text-white/45">
-                      Source:{" "}
-                      {entry.sourceHref ? (
-                        <a
-                          className="underline text-white/80"
-                          href={entry.sourceHref}
-                        >
-                          {entry.source}
-                        </a>
-                      ) : (
-                        <>{entry.source} · exact source link pending review</>
-                      )}
-                    </p>
-                  </article>
+                    entry={entry}
+                    heading={retail ? "h3" : "h2"}
+                  />
                 ))}
               </div>
             </section>

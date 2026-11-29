@@ -56,6 +56,31 @@ test("the audited weapons guide gives a sourced acquisition example and newer co
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", "A newer first-hand guide."), "A newer first-hand guide.");
 });
 
+test("settings revisions replace the audited legacy guides and leave other CMS copy in place", () => {
+  const legacyGuides = [
+    ["best-gta-6-settings-ps5", "Best GTA 6 Settings for PS5: HDR, Audio & Controls", "What to inspect inside GTA VI after release", /Settings → Display → HDR Calibration/],
+    ["best-gta-6-settings-ps5-pro", "GTA 6 PS5 Pro Settings: PSSR, Ray Tracing & FPS", "After release: how to judge the actual Pro advantage", /youtube\.com\/watch\?v=lhx-NZmGAdQ/],
+    ["best-gta-6-settings-xbox-series-x", "Best GTA 6 Xbox Settings: Series X|S & Cloud Play", "What graphics and control settings remain unconfirmed?", /Series S graphics settings/],
+  ];
+
+  for (const [slug, title, heading, evidence] of legacyGuides) {
+    const legacy = { slug, title, content: `## ${heading}\n\nLegacy guide.`, updated_at: "2026-11-23T12:00:00.000Z" };
+    const corrected = correctPublishedGuide(legacy);
+    assert.equal(corrected.slug, legacy.slug);
+    assert.match(corrected.content, evidence);
+    assert.match(corrected.content, /\]\(\/settings-guide/);
+    assert.ok(Date.parse(corrected.updated_at) > Date.parse(legacy.updated_at));
+    assert.equal(correctPublishedGuide(corrected), corrected);
+    for (const edit of [
+      { ...legacy, updated_at: "2026-11-30T12:00:00.000Z" },
+      { ...legacy, title: "Editor’s current title" },
+      { ...legacy, content: "## Verified on the retail build\n\nEditor’s current guide." },
+    ]) {
+      assert.equal(correctPublishedGuide(edit), edit);
+    }
+  }
+});
+
 test("release reporting answers the post-launch availability question and preserves the story URL", () => {
   const story = {
     slug: "gta-6-release-date-pre-order-editions",
@@ -156,6 +181,48 @@ test("guide title, description and body refresh together while later CMS saves w
   assert.deepEqual(correctPublishedGuide(revised), revised);
   const newer = { ...original, updated_at: "2026-11-28T09:00:00Z" };
   assert.equal(correctPublishedGuide(newer), newer);
+});
+
+test("the Easter eggs revision repairs the locations table and preserves subsequent finds", () => {
+  const guide = {
+    slug: "gta-6-easter-eggs-found-first-24-hours",
+    title: "GTA 6 Easter Eggs: 7 Secrets Found in the First 24 Hours",
+    updated_at: "2026-11-26T06:05:20Z",
+    content: [
+      "GTA 6 officially launched on November 19, 2026. Here are seven discoveries worth hunting.",
+      "## GTA 6 Easter egg locations at a glance",
+      "| Easter egg | Where to look | What you find |\n| Fast & Furious tribute | Vespucci Island | Green tuner |\n| Literal Easter egg | Tall communications tower, Vice City | Painted eggs in a nest |",
+      "## Update (26 November): the Silent Hill-style Marbelle Hotel",
+      "The later guide entry and its sources.",
+    ].join("\n\n"),
+  };
+  const revised = correctPublishedGuide(guide);
+  assert.equal(revised.title, "GTA 6 Easter Eggs and Where to Find Them");
+  assert.match(revised.content, /\| --- \| --- \| --- \|/);
+  assert.match(revised.content, /Radio mast north of Hamlet/);
+  assert.match(revised.content, /The later guide entry and its sources\./);
+  assert.equal(correctPublishedGuide(revised), revised);
+  const newer = { ...guide, updated_at: "2026-12-01T00:00:00Z" };
+  assert.equal(correctPublishedGuide(newer), newer);
+});
+
+test("editorial links open the equivalent destination without a redirect", () => {
+  const guide = correctPublishedGuideContent("gta-6-car-customization", [
+    "[fastest cars guide](/guides/fastest-cars-in-gta-6)",
+    "[Donnie’s H&L](https://www.taishgaming.com/weapons/donnies-h-and-l-38/)",
+    "[external](https://example.com/weapons/donnies-h-and-l-38)",
+  ].join(" "));
+  assert.match(guide, /\[vehicle comparison tool\]\(\/compare\/vehicles\)/);
+  assert.match(guide, /\/weapons\?q=Donnie's%20H%26L%20\.38/);
+  assert.match(guide, /https:\/\/example\.com\/weapons\/donnies-h-and-l-38/);
+  const article = correctPublishedArticle({
+    slug: "gta-6-missables-guide",
+    title: "Missables",
+    excerpt: "The reward.",
+    content: "[Gutterball](/weapons/moreland-850) and [Photo Mode](/tools/photo-spot-finder)",
+  });
+  assert.match(article.content, /\/weapons\?q=Gutterball%20Moreland%20850/);
+  assert.match(article.content, /\/guides\/gta-6-photo-mode-locations/);
 });
 
 test("public editorial corrections retain the album table and respect newer CMS copy", () => {
