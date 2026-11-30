@@ -10293,9 +10293,9 @@
     "kind": "weapons",
     "id": "kozlov-kvga-12",
     "field": "Price shown",
-    "value": "$3,650",
-    "source": "https://tracker.gg/gta6/weapons",
-    "locator": "tracker.gg/gta6/weapons lists kozlov-kvga-12 at $3,650 (store not stated, verified 26 Nov 2026).",
+    "value": "$2,550 at Big Shots",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=58s",
     "reviewedAt": "2026-11-26",
     "reviewer": "Taish Gaming source review"
   },
@@ -39420,16 +39420,6 @@
     "value": "Suppressor and scope fitted as found"
   },
   {
-    "field": "Availability",
-    "id": "black-eagle-import-m306-tmr",
-    "kind": "weapons",
-    "locator": "World-find location per Detonated / thegameswiki / GTA6Direct; no price listed in any source (prospective-gg variant table lists it as 'World pickup')",
-    "reviewedAt": "2026-11-27",
-    "reviewer": "Muse",
-    "source": "https://gta6direct.com/weapons",
-    "value": "Not for sale — world find only"
-  },
-  {
     "field": "Magazine size",
     "id": "clunker-556",
     "kind": "weapons",
@@ -43068,5 +43058,905 @@
     "locator": "Brian's Skyline table: Pixel Elegy Speed 7.3 / Acceleration 8.5 / Asphalt handling 7.2; TheBestMods Skyline guide agrees",
     "reviewedAt": "2026-11-30",
     "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Access",
+    "value": "UNLOCKED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=238s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Security",
+    "value": "DEACTIVATED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=238s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Tracker",
+    "value": "NONE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=238s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Vehicle type",
+    "value": "SUV",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=242s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Era",
+    "value": "2010s Current",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=242s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Storage slots",
+    "value": "6",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=242s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Body condition",
+    "value": "TOP",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=242s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-aleutian",
+    "field": "Mod specialist",
+    "value": "NONE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=242s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-caracara-4x4",
+    "field": "Access",
+    "value": "KEY CLONER",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=280s. Second instance scanned t=346s: UNLOCKED / DEACTIVATED / NONE.",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-caracara-4x4",
+    "field": "Security",
+    "value": "ALARMED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=280s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-caracara-4x4",
+    "field": "Tracker",
+    "value": "STANDARD",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=280s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "cartright-biff",
+    "field": "Access",
+    "value": "LOCKED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=358s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "cartright-biff",
+    "field": "Security",
+    "value": "ALARMED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=358s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "cartright-biff",
+    "field": "Tracker",
+    "value": "NONE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=358s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "nagasaki-tao",
+    "field": "Vehicle type",
+    "value": "POWERBOAT",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=368s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "nagasaki-tao",
+    "field": "Era",
+    "value": "2020s",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=368s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "nagasaki-tao",
+    "field": "Seating",
+    "value": "2 seats",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=368s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "nagasaki-tao",
+    "field": "Storage slots",
+    "value": "4",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=368s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "nagasaki-tao",
+    "field": "Body condition",
+    "value": "GOOD",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=368s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "cartright-hauler",
+    "field": "Access",
+    "value": "LOCKED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=198s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "cartright-hauler",
+    "field": "Security",
+    "value": "ALARMED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=198s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "cartright-hauler",
+    "field": "Tracker",
+    "value": "NONE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=198s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Access",
+    "value": "UNLOCKED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=216s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Security",
+    "value": "DEACTIVATED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=216s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Tracker",
+    "value": "NONE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=216s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "GTA VI appearance",
+    "value": "Scanned with WAiNK in the Leonida Keys",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=176s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Access",
+    "value": "LOCKED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=176s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Security",
+    "value": "ALARMED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=176s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Tracker",
+    "value": "NONE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=176s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Vehicle type",
+    "value": "SEDAN",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=180s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Era",
+    "value": "2020s Modern",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=180s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Seating",
+    "value": "4 seats",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=180s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Storage slots",
+    "value": "4",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=180s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Body condition",
+    "value": "GOOD",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=180s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-20-impaler",
+    "field": "Mod specialist",
+    "value": "DONKS",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=180s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-sandking-xl",
+    "field": "GTA VI appearance",
+    "value": "Scanned with WAiNK in the Leonida Keys",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=398s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-sandking-xl",
+    "field": "Access",
+    "value": "KEY CLONER",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=398s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-sandking-xl",
+    "field": "Security",
+    "value": "ALARMED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=398s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "vapid-sandking-xl",
+    "field": "Tracker",
+    "value": "STANDARD",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=398s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "GTA VI appearance",
+    "value": "Scanned with WAiNK in the Leonida Keys",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=466s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Access",
+    "value": "LOCKED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=466s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Security",
+    "value": "ALARMED",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=466s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Tracker",
+    "value": "NONE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=466s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Vehicle type",
+    "value": "PICKUP",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=468s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Era",
+    "value": "1980s Restored",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=468s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Seating",
+    "value": "2 seats",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=468s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Storage slots",
+    "value": "6",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=468s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Body condition",
+    "value": "TOP",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=468s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-81-walton",
+    "field": "Mod specialist",
+    "value": "OFF-ROAD",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, Car 1 video, WAiNK scan, t=468s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "bravado-bison-1800",
+    "field": "GTA VI appearance",
+    "value": "Scanned with WAiNK in the Leonida Keys",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=226s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "bravado-bison-1800",
+    "field": "Vehicle type",
+    "value": "PICKUP",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=226s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "bravado-bison-1800",
+    "field": "Era",
+    "value": "2010s Current",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=226s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "bravado-bison-1800",
+    "field": "Seating",
+    "value": "4 seats",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=226s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "bravado-bison-1800",
+    "field": "Storage slots",
+    "value": "6",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=226s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "bravado-bison-1800",
+    "field": "Body condition",
+    "value": "TOP",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=226s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "bravado-bison-1800",
+    "field": "Mod specialist",
+    "value": "OFF-ROAD",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK scan, t=226s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "ocelot-jaguar",
+    "field": "GTA VI appearance",
+    "value": "Seen driven in night gameplay in Vice City — trunk script badge reads JAGUAR, OCELOT centre-trunk",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, gta-231239 video (blue car, t=2s) and gta-231831 video (white car, t=144s) — trunk script badge reads JAGUAR on both cars, OCELOT centre-trunk",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "ocelot-jaguar",
+    "field": "Official name",
+    "value": "Ocelot Jaguar",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, gta-231239 video (blue car, t=2s) and gta-231831 video (white car, t=144s) — trunk script badge reads JAGUAR, OCELOT centre-trunk",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "ocelot-jaguar",
+    "field": "Observed location",
+    "value": "Driven in Vice City at night (blue car) and on the freeway to Rockridge (white car)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, gta-231239 video (blue car) and gta-231831 video (white car, freeway to Rockridge)",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "pfister-astron",
+    "field": "Observed location",
+    "value": "Carjacked and driven to Escobar International Airport",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, gta-230217 video, t=68s-80s; in-game vehicle card reads PFISTER / ASTRON",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "wortham-wcr1",
+    "field": "Accuracy",
+    "value": "3.8/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=38s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "wortham-wcr1",
+    "field": "Handling",
+    "value": "9.0/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=38s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "wortham-wcr1",
+    "field": "Range",
+    "value": "4.5/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=38s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "bzi-vatra",
+    "field": "Accuracy",
+    "value": "3.8/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=76s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "bzi-vatra",
+    "field": "Handling",
+    "value": "6.5/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=76s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "bzi-vatra",
+    "field": "Range",
+    "value": "4.0/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=76s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "bzi-vatra",
+    "field": "Price shown",
+    "value": "$1,200 at Hamlet Traders",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=76s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "vom-feuer-vf5",
+    "field": "Accuracy",
+    "value": "5.0/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "vom-feuer-vf5",
+    "field": "Handling",
+    "value": "6.7/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "vom-feuer-vf5",
+    "field": "Range",
+    "value": "4.5/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "vom-feuer-vf5",
+    "field": "Price shown",
+    "value": "$2,325 at Hamlet Traders",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "kozlov-kvga-12",
+    "field": "Accuracy",
+    "value": "4.5/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=58s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "kozlov-kvga-12",
+    "field": "Handling",
+    "value": "5.1/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=58s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "kozlov-kvga-12",
+    "field": "Range",
+    "value": "2.5/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=58s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "shrewsbury-sms-01",
+    "field": "Damage",
+    "value": "6.8/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "shrewsbury-sms-01",
+    "field": "Accuracy",
+    "value": "8.6/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "shrewsbury-sms-01",
+    "field": "Handling",
+    "value": "3.3/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "shrewsbury-sms-01",
+    "field": "Range",
+    "value": "8.4/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "shrewsbury-sms-01",
+    "field": "Magazine size",
+    "value": "5 rounds",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "fairview-ff-50",
+    "field": "Accuracy",
+    "value": "7.8/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=96s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "fairview-ff-50",
+    "field": "Handling",
+    "value": "2.5/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=96s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "fairview-ff-50",
+    "field": "Range",
+    "value": "8.5/10 (shop rating)",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=96s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "black-eagle-import-m306-tmr",
+    "field": "Price shown",
+    "value": "$2,550 at Big Shots",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, t=270s; unlock note: Get gold in all ranges",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "edc-knife",
+    "field": "GTA VI appearance",
+    "value": "EDC Knife",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=238s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "edc-knife",
+    "field": "Price shown",
+    "value": "$275 at Hamlet Traders",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, t=238s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Vehicle type",
+    "value": "COUPE",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK specs panel, t=220s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Era",
+    "value": "2010s Modern",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK specs panel, t=220s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Storage slots",
+    "value": "2",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK specs panel, t=220s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Body condition",
+    "value": "TOP",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK specs panel, t=220s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "declasse-akane",
+    "field": "Mod specialist",
+    "value": "TUNER",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK specs panel, t=220s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
   }
 ]
