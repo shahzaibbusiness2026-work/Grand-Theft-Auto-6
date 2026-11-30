@@ -43958,5 +43958,75 @@
     "locator": "Shahzaib's PS5 capture, car-and-weapon video, WAiNK specs panel, t=220s",
     "reviewedAt": "2026-11-29",
     "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "bzi-vatra",
+    "field": "GTA VI appearance",
+    "value": "BZI Vatra",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, BZI Vatra Heavy SMG listed, t=76s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "fairview-kalinga-50",
+    "field": "GTA VI appearance",
+    "value": "Fairview Kalinga .50",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, Fairview Kalinga .50 pistol listed, t=150s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "goodwin-comshot-12",
+    "field": "GTA VI appearance",
+    "value": "Goodwin Comshot 12",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, Goodwin Comshot 12 Combat Shotgun listed, t=60s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "kozlov-kvga-12",
+    "field": "GTA VI appearance",
+    "value": "Kozlov KVGA-12",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, Kozlov KVGA-12 Auto Shotgun listed, t=58s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "shrewsbury-sms-01",
+    "field": "GTA VI appearance",
+    "value": "Shrewsbury SMS-01",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 2 video, Big Shots shop menu, Shrewsbury SMS-01 Advanced Sniper Rifle listed, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "vom-feuer-vf5",
+    "field": "GTA VI appearance",
+    "value": "Vom Feuer VF5",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, Vom Feuer VF5 Military SMG listed, t=86s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "wortham-wcr1",
+    "field": "GTA VI appearance",
+    "value": "Wortham WCR1",
+    "source": "https://gtaplaybook.com/gta6/weapons/",
+    "locator": "Shahzaib's PS5 capture, weapon 1 video, Hamlet Traders shop menu, Wortham WCR1 Compact Revolver listed, t=38s",
+    "reviewedAt": "2026-11-29",
+    "reviewer": "Taish Gaming source review"
   }
 ]
