@@ -20,16 +20,16 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "shitzu-squalo": { src: "/img/gta6/shitzu-squalo.jpg", sourceUrl: ultimateEdition },
     "vapid-dominator-buggy-67": { src: "/img/catalog/vapid-dominator-buggy-67.jpg", sourceUrl: vehicleScans },
     "mammoth-dodo-seaplane": { src: "/img/gta6/mammoth-dodo.webp", sourceUrl: "https://www.youtube.com/watch?v=3PiR0G3rVw8" },
-    // Shahzaib's own PS5 captures (29 Nov 2026, Car 1 video) — no public
+    // In-game PS5 captures (29 Nov 2026, Car 1 video) — no public
     // source URL exists for these; provenance is in the evidence claims'
-    // locators ("Shahzaib's PS5 capture, Car 1 video, ..."). sourceUrl is
+    // locators ("PS5 gameplay capture, Car 1 video, ..."). sourceUrl is
     // intentionally empty so no outbound link renders on the page.
     "vapid-jasons-ganado-70": { src: "/img/catalog/vapid-jasons-ganado-70.jpg", sourceUrl: "" },
     "whiffler-dashound": { src: "/img/catalog/whiffler-dashound.jpg", sourceUrl: "" },
     "bravado-bison-3800": { src: "/img/catalog/bravado-bison-3800.jpg", sourceUrl: "" },
     "coil-raiden": { src: "/img/catalog/coil-raiden.jpg", sourceUrl: "" },
     "hvy-b3000-excavator": { src: "/img/catalog/hvy-b3000-excavator.jpg", sourceUrl: "" },
-    // Batch 2 (30 Nov 2026): Shahzaib's own PS5 video frames (Car 1 /
+    // Batch 2 (30 Nov 2026): in-game PS5 video frames (Car 1 /
     // car-and-weapon / night videos) + the user-supplied corrected collection,
     // each verified by eye against his PS5 captures. No public source URL
     // exists for these; provenance is in the evidence claims' locators.
@@ -57,14 +57,14 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "kolt-associates-vatra": { src: "/img/catalog/kolt-associates-vatra.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/nov20-kolt-associates-vatra.webp" },
     "the-guardian-es18": { src: "/img/catalog/the-guardian-es18.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/nov20-the-guardian-es18.webp" },
     // Batch 2 (30 Nov 2026): user-supplied corrected collection (30 Nov 2026),
-    // each image verified against Shahzaib's PS5 gun-store menu frames.
+    // each image verified against in-game PS5 gun-store menu frames.
     // No public source URL exists; provenance is in the evidence claims.
     "adb-fra": { src: "/img/catalog/adb-fra.jpg", sourceUrl: "" },
     "bzi-vatra": { src: "/img/catalog/bzi-vatra.jpg", sourceUrl: "" },
     "deever-tech-dsg-smg": { src: "/img/catalog/deever-tech-dsg-smg.jpg", sourceUrl: "" },
     "duke-1922": { src: "/img/catalog/duke-1922.jpg", sourceUrl: "" },
     "duke-556": { src: "/img/catalog/duke-556.jpg", sourceUrl: "" },
-    // Fresh weapon-only crop from Shahzaib's PS5 capture, weapon 1 video,
+    // Fresh weapon-only crop from the PS5 capture, weapon 1 video,
     // Big Shots revolver menu, t=46.5s (stainless, vent-rib barrel, $1,800).
     // The user-supplied package's Mustang file was a pixel copy of the
     // Hawk & Little .38 photo and was deleted — never wire it.

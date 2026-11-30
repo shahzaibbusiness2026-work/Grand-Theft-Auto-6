@@ -324,7 +324,7 @@ function publicMapPoi(poi: MapPOI): MapPOI {
 
 /** Evidence level of a pin, from its existing fields only.
     - "in-game": the pin's source records verified launch gameplay or
-      Shahzaib's PS5 play. The public pipeline strips the generic CMS
+      in-game PS5 play. The public pipeline strips the generic CMS
       verification flag (see publicMapPoi), so only a field-specific
       in-game source counts — no pin carries one yet, so this is 0 today.
     - "trailer": the pin's source is a Rockstar trailer frame.
@@ -2665,7 +2665,7 @@ export function SatelliteInteractiveMap({
                     <span
                       title={
                         selectedEvidenceLevel === "in-game"
-                          ? "Confirmed in launch gameplay or Shahzaib's PS5 play."
+                          ? "Confirmed in launch gameplay."
                           : selectedEvidenceLevel === "trailer"
                             ? "Seen in a Rockstar trailer frame."
                             : selectedEvidenceLevel === "official"
