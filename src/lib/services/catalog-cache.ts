@@ -14,7 +14,10 @@
  * self-heals any cross-instance staleness within a minute.
  */
 
-const TTL_MS = 60_000; // 60 seconds — backstop; admin writes clear eagerly.
+export const CATALOG_REVALIDATE_SECONDS = 60;
+export const VEHICLE_CATALOG_TAG = "published-vehicle-catalog";
+export const WEAPON_CATALOG_TAG = "published-weapon-catalog";
+const TTL_MS = CATALOG_REVALIDATE_SECONDS * 1_000;
 
 interface CacheEntry<T> {
   ts: number;

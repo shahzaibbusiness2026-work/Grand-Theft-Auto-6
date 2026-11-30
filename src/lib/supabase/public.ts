@@ -13,8 +13,8 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 // eslint-disable-next-line
 const publicClients = new Map<string, any>();
 
-export function createPublicClient(cacheTag?: string) {
-  const key = cacheTag || "default";
+export function createPublicClient(cacheTag?: string, revalidateSeconds = 300) {
+  const key = cacheTag ? `${cacheTag}:${revalidateSeconds}` : "default";
   if (publicClients.has(key)) return publicClients.get(key);
   const publicClient = createSupabaseClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -33,7 +33,7 @@ export function createPublicClient(cacheTag?: string) {
             ...(cacheTag
               ? {
                   cache: "force-cache" as const,
-                  next: { revalidate: 300, tags: [cacheTag] },
+                  next: { revalidate: revalidateSeconds, tags: [cacheTag] },
                 }
               : {}),
             signal: init?.signal || AbortSignal.timeout(6000),

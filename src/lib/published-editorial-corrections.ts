@@ -20,6 +20,7 @@ const gamesRadarStatement =
   "https://www.gamesradar.com/games/grand-theft-auto/as-gta-6-finally-releases-rockstar-boss-sam-houser-issues-rare-statement-we-are-incredibly-grateful-and-look-forward-to-many-more-years-of-sharing-these-experiences-with-you/";
 
 const editorialDestinations = [
+  ["/news/gta-6-radio-stations-music-guide", "/news/gta-6-radio-stations-podcasts-revealed"],
   ["/news/gta-6-robberies-heists-money-guide", "/news/gta-6-money-guide-robberies-fences-economy"],
   ["/news/gta-6-fps-30-fps-ps5-xbox-ps5-pro", "/news/gta-6-fps-performance"],
   ["/tools/photo-spot-finder", "/guides/gta-6-photo-mode-locations"],

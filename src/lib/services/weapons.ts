@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { clearWeaponsCache } from "./catalog-cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_REVALIDATE_SECONDS, clearWeaponsCache, WEAPON_CATALOG_TAG } from "./catalog-cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
 import { assertAdmin } from "@/lib/auth/assert-admin";
@@ -62,7 +62,7 @@ export type WeaponCatalogRow = DatabaseWeaponRow;
  */
 export async function getPublicWeaponCatalog(): Promise<WeaponCatalogRow[]> {
   try {
-    const supabase = createPublicClient();
+    const supabase = createPublicClient(WEAPON_CATALOG_TAG, CATALOG_REVALIDATE_SECONDS);
     const { data, error } = await supabase
       .from("weapons")
       .select("*")
@@ -306,6 +306,7 @@ export async function saveWeapon(weapon: Partial<AdminWeapon> & { name: string; 
     revalidatePath("/compare/weapons");
     revalidatePath("/rankings");
     clearWeaponsCache();
+    revalidateTag(WEAPON_CATALOG_TAG);
 
     return { success: true, id };
   } catch (err) {
@@ -330,6 +331,7 @@ export async function deleteWeapon(id: string) {
     revalidatePath("/weapons");
     revalidatePath("/admin/weapons");
     clearWeaponsCache();
+    revalidateTag(WEAPON_CATALOG_TAG);
 
     return { success: true };
   } catch (err) {

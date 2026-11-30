@@ -58,6 +58,7 @@ const nextConfig = {
       { source: "/weapon", destination: "/weapons", permanent: true },
       { source: "/vehicle", destination: "/vehicles", permanent: true },
       { source: "/maps", destination: "/map", permanent: true },
+      { source: "/news/gta-6-radio-stations-music-guide", destination: "/news/gta-6-radio-stations-podcasts-revealed", permanent: true },
       { source: "/cheats", destination: "/guides", permanent: true },
       // Retired placeholder tools lead to their relevant editorial references.
       { source: "/tools/wanted-level-guide", destination: "/news/gta-6-gameplay-confirmed-features-mechanics", permanent: true },
@@ -195,6 +196,10 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/login",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
       {
         // Artwork is refreshed at this path. Revalidate public requests.
         source: "/maps/gtadb-yanis17/:path*",

@@ -27,6 +27,20 @@ export interface EvidenceEntry {
   reviewedImage?: ReviewedCatalogImage;
   claims: EvidenceClaim[];
 }
+
+const evidenceRows = records as EvidenceClaim[];
+const claimsByRecord: Record<CatalogKind, Map<string, number[]>> = {
+  vehicles: new Map(),
+  weapons: new Map(),
+};
+evidenceRows.forEach((claim, index) => {
+  const claimsById = claimsByRecord[claim.kind];
+  if (!claimsById) return;
+  const positions = claimsById.get(claim.id);
+  if (positions) positions.push(index);
+  else claimsById.set(claim.id, [index]);
+});
+
 export function validClaim(c: EvidenceClaim): boolean {
   try {
     const url = new URL(c.source);
@@ -47,8 +61,13 @@ export function validClaim(c: EvidenceClaim): boolean {
   }
 }
 export function claimsFor(kind: CatalogKind, id: string, slug = id): EvidenceClaim[] {
-  const claims = (records as EvidenceClaim[]).filter(
-    (c) => c.kind === kind && (c.id === id || c.id === slug) && validClaim(c) && !/\bREPORTED\b/.test(c.locator),
+  const claimsById = claimsByRecord[kind];
+  const ids = claimsById.get(id) ?? [];
+  const slugIds = slug === id ? [] : claimsById.get(slug) ?? [];
+  // Alias and record IDs can have interleaved field evidence in the source file.
+  const candidates = ids.length && slugIds.length ? [...ids, ...slugIds].sort((a, b) => a - b) : ids.length ? ids : slugIds;
+  const claims = candidates.map((position) => evidenceRows[position]).filter(
+    (claim) => validClaim(claim) && !/\bREPORTED\b/.test(claim.locator),
   );
   const fieldsById = new Set(claims.filter((claim) => claim.id === id).map((claim) => claim.field));
   return claims.filter((claim) => claim.id === id || !fieldsById.has(claim.field));

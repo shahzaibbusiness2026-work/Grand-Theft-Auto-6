@@ -223,6 +223,29 @@ test("editorial links open the equivalent destination without a redirect", () =>
   });
   assert.match(article.content, /\/weapons\?q=Gutterball%20Moreland%20850/);
   assert.match(article.content, /\/guides\/gta-6-photo-mode-locations/);
+  const album = correctPublishedArticle({
+    slug: "gta-6-album-billboard-200-number-1",
+    title: "GTA 6 Album Hits No. 1 on the Billboard 200",
+    excerpt: "Soundtrack news.",
+    content: "[Radio guide](/news/gta-6-radio-stations-music-guide)",
+  });
+  assert.equal(album.content, "[Radio guide](/news/gta-6-radio-stations-podcasts-revealed)");
+});
+
+test("the Golden Bill fact-check answers the location claim and preserves later edits", () => {
+  const original = {
+    slug: "gta-6-golden-bill-fake",
+    title: "GTA 6 $100K Golden Bill Is Fake",
+    excerpt: "The original report.",
+    content: "## Game Rant checked the spot in the game — and found nothing",
+    updated_at: "2026-11-28T10:05:00.000Z",
+  };
+  const revised = correctPublishedArticle(original);
+  assert.equal(revised.title, "Is the $100K Golden Bill in GTA 6 Real?");
+  assert.match(revised.content, /Both publications refer to the same check/);
+  assert.match(revised.content, /\]\(\/money-guide\)/);
+  const newer = { ...original, updated_at: "2026-12-01T00:00:00Z" };
+  assert.equal(correctPublishedArticle(newer), newer);
 });
 
 test("public editorial corrections retain the album table and respect newer CMS copy", () => {
@@ -645,4 +668,51 @@ test("comparison URLs preserve unrelated parameters and remove legacy selections
   assert.equal(selected.searchParams.has("w"), false);
   assert.equal(selectionUrl(selected, []).searchParams.has("ids"), false);
   assert.equal(original.searchParams.get("v"), "old");
+});
+
+test("IndexNow queues only canonical production publications and uses the deployed key file", async (context) => {
+  const path = require('node:path');
+  const callbacks = [];
+  const siteUrl = "https://www.taishgaming.com";
+  const source = fs.readFileSync(path.join(__dirname, "../src/lib/services/indexnow.ts"), "utf8");
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } });
+  const module = { exports: {} };
+  new Function("require", "module", "exports", outputText)((name) => {
+    if (name === "next/server") return { after: (callback) => callbacks.push(callback) };
+    if (name === "@/lib/constants") return { SITE_CONFIG: { url: siteUrl } };
+    throw new Error(`Unexpected import ${name}`);
+  }, module, module.exports);
+  const { queuePublishedIndexNow } = module.exports;
+  const previousEnv = process.env.VERCEL_ENV;
+  context.after(() => {
+    if (previousEnv === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = previousEnv;
+  });
+
+  process.env.VERCEL_ENV = "preview";
+  queuePublishedIndexNow("news", "test-story");
+  process.env.VERCEL_ENV = "production";
+  queuePublishedIndexNow("news", "../test-story");
+  queuePublishedIndexNow("news", "test-story", "https://example.org/test-story");
+  assert.equal(callbacks.length, 0);
+
+  const requests = [];
+  context.mock.method(globalThis, "fetch", async (endpoint, options) => {
+    requests.push({ endpoint, method: options.method, ...JSON.parse(options.body) });
+    return { status: 200 };
+  });
+  queuePublishedIndexNow("guides", "test-guide", `${siteUrl}/guides/test-guide`);
+  assert.equal(callbacks.length, 1);
+  assert.equal(requests.length, 0);
+  await callbacks[0]();
+
+  assert.equal(requests.length, 1);
+  const { endpoint, host, key, keyLocation, method, urlList } = requests[0];
+  assert.equal(endpoint, "https://api.indexnow.org/indexnow");
+  assert.equal(host, "www.taishgaming.com");
+  assert.equal(method, "POST");
+  assert.deepEqual(urlList, [`${siteUrl}/guides/test-guide`]);
+  assert.equal(keyLocation, `${siteUrl}/${key}.txt`);
+  const fileContent = fs.readFileSync(path.join(__dirname, "../public", `${key}.txt`), "utf8").trim();
+  assert.ok(fileContent === key);
 });

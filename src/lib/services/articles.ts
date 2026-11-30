@@ -10,6 +10,7 @@ import {
 
 import { cache } from "react";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { queuePublishedIndexNow } from "./indexnow";
 import { PUBLISHED_ARTICLES_TAG } from "@/lib/article-cache";
 import { correctPublishedArticle } from "@/lib/published-editorial-corrections";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -228,6 +229,8 @@ export async function saveArticle(
   try {
     await assertAdmin();
     const status = article.status || "published";
+    const isLivePublication = status === "published"
+      && (!article.publishedAt || Date.parse(article.publishedAt) <= Date.now());
     if (status === "published" || status === "scheduled") {
       if (!hasArticleBody(article))
         return {
@@ -347,6 +350,7 @@ export async function saveArticle(
         revalidatePath("/sitemap.xml");
         revalidatePath("/");
         revalidatePath("/admin/articles");
+        if (isLivePublication) queuePublishedIndexNow("news", uniqueSlug, canonicalUrl);
         return { success: true, id, slug: uniqueSlug };
       }
       throw error;
@@ -367,6 +371,7 @@ export async function saveArticle(
     revalidatePath("/");
     revalidatePath("/admin/articles");
 
+    if (isLivePublication) queuePublishedIndexNow("news", slug, canonicalUrl);
     return { success: true, id, slug };
   } catch (err) {
     console.error("Failed to save article:", err);

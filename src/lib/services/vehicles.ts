@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { clearVehiclesCache } from "./catalog-cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_REVALIDATE_SECONDS, clearVehiclesCache, VEHICLE_CATALOG_TAG } from "./catalog-cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
 import { assertAdmin } from "@/lib/auth/assert-admin";
@@ -91,7 +91,7 @@ export type VehicleCatalogRow = DatabaseVehicleRow;
  */
 export async function getPublicVehicleCatalog(): Promise<VehicleCatalogRow[]> {
   try {
-    const supabase = createPublicClient();
+    const supabase = createPublicClient(VEHICLE_CATALOG_TAG, CATALOG_REVALIDATE_SECONDS);
     const { data, error } = await supabase
       .from("vehicles")
       .select("*")
@@ -401,6 +401,7 @@ export async function saveVehicle(v: Partial<AdminVehicle> & { name: string; id?
     revalidatePath("/compare/vehicles");
     revalidatePath("/rankings");
     clearVehiclesCache();
+    revalidateTag(VEHICLE_CATALOG_TAG);
 
     return { success: true, id };
   } catch (err) {
@@ -426,6 +427,7 @@ export async function deleteVehicle(id: string) {
     revalidatePath("/");
     revalidatePath("/admin/vehicles");
     clearVehiclesCache();
+    revalidateTag(VEHICLE_CATALOG_TAG);
 
     return { success: true };
   } catch (err) {

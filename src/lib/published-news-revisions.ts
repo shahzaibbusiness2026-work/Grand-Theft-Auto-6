@@ -18,6 +18,31 @@ interface NewsRevision {
 }
 
 export const publishedNewsRevisions: Record<string, NewsRevision> = {
+  "gta-6-golden-bill-fake": {
+    originalTitles: ["GTA 6 $100K Golden Bill Is Fake"],
+    marker: "Game Rant checked the spot in the game",
+    reviewedAt: "2026-11-30T04:34:00.000Z",
+    title: "Is the $100K Golden Bill in GTA 6 Real?",
+    seoTitle: "Is the GTA 6 $100K Golden Bill Real?",
+    description: "The viral clip promises $100,000 under a bench at Sahara Arena. See what the in-game check found and where to earn money in GTA 6 instead.",
+    content: `Skip the trip to Sahara Arena if you’re going for the money. **The reported in-game check found no $100,000 Golden Bill beside the benches shown in the viral GTA 6 clips.** The arena is a real place in Vice City. The evidence for the cash pickup stops at the clip.
+
+## What the Sahara Arena check found
+
+The clip sends players through the arena’s underground car park and up the stairwell at the far end. It points to the benches on the left at the top and shows a gold banknote supposedly worth $100,000. [Press F’s account of Game Rant’s November 27 gameplay check](https://news.pressf.com/article/20261127_gta_6_sekretnyy_golden_bill_na_100_000_okazalsya_feykom) describes the same route and says the ground beside those benches was empty. Both publications refer to the same check.
+
+That check answers the location claim. The clip itself also leaves out an important step: a continuous view of the pickup and the player’s BuckMe balance changing. Coverage has described the footage as AI-generated. The published location check establishes what the writer found at the arena, and the method used to make the clip remains unverified here.
+
+## Where to earn money in GTA 6 instead
+
+| Where you are in the story | What to do next |
+| --- | --- |
+| Still in the Keys | If you already have a stash bag, see what the early fences pay for the goods you’re carrying. The payout varies by buyer and by what’s in the bag. |
+| In Vice City in Chapter 3 | Take jewelry and marked bills to Yasmani in Little Cuba. If you’ve unlocked Randy’s Wish List, check his requested models before spending time on a car delivery. |
+| Farther into the story | Follow Yasmani’s job leads to unlock the larger bank jobs. Check the story requirements before travelling to a vault. |
+
+GamesRadar+ [lists the fences and the goods each one buys](https://www.gamesradar.com/games/grand-theft-auto/gta-6-fences/). PC Gamer [walks through the bank-job unlocks and vault sequence](https://www.pcgamer.com/games/grand-theft-auto/gta-6-vault-how-to-open/). Use our [GTA 6 money guide](/money-guide) to pick a method for your current chapter.`,
+  },
   "gta-6-launch-bugs": {
     originalTitles: [
       "GTA 6 Launch Bugs: Prologue Crashes, Lucia Softlock and What to Do",

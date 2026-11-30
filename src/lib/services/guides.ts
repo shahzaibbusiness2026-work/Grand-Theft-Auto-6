@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { queuePublishedIndexNow } from "./indexnow";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
 import { assertAdmin } from "@/lib/auth/assert-admin";
@@ -112,15 +113,17 @@ export async function saveGuide(
       slug,
       updated_at: new Date().toISOString(),
     };
+    let savedSlug = slug;
     let { error } = await supabase
       .from("guides")
       .upsert(payload, { onConflict: "id" });
     if (error?.code === "23505" && !guide.id) {
       // New item whose generated slug is already taken — retry with a suffix.
+      savedSlug = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
       const retry = await supabase.from("guides").upsert(
         {
           ...payload,
-          slug: `${slug}-${Math.random().toString(36).slice(2, 6)}`,
+          slug: savedSlug,
         },
         { onConflict: "id" },
       );
@@ -139,6 +142,7 @@ export async function saveGuide(
     revalidatePath("/guides/[slug]", "page");
     revalidatePath("/sitemap.xml");
     revalidatePath("/admin/guides");
+    if (status === "published") queuePublishedIndexNow("guides", savedSlug);
     return { success: true, id };
   } catch (err) {
     console.error("Failed to save guide:", err);
