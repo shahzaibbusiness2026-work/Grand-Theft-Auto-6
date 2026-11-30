@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { trackPublicEvent } from "@/lib/public-events";
-import Image from "next/image";
 import mapStyles from "./map-workspace.module.css";
 import {
   Search,
@@ -80,7 +79,6 @@ export interface MapPOI {
   type: string;
   district: string;
   desc: string;
-  img: string;
   hours: string;
   top: string;
   left: string;
@@ -151,7 +149,6 @@ function adminMarkerToPoi(m: AdminMapMarker): MapPOI {
     type: `${m.layer} ${m.category}`,
     district: m.category,
     desc: m.description || "Point of interest in Leonida.",
-    img: "",
     hours: "Not confirmed",
     top: `${m.coordinates.y}%`,
     left: `${m.coordinates.x}%`,
@@ -318,7 +315,7 @@ function publicMapPoi(poi: MapPOI): MapPOI {
     ...poi,
     category: aliases[poi.category] || poi.category,
     verified: false,
-    desc: `Fan concept: ${poi.title}. Identity, placement, hours, rewards and gameplay are unverified. The background is a fan illustration, not an official GTA VI map.`,
+    desc: `Fan concept: ${poi.title}. Identity, placement, hours, rewards and gameplay are unverified. This grid uses legacy planning coordinates.`,
     hours: "Unknown",
     source: "Source review pending; read our evidence policy",
     sourceUrl: "/editorial-policy",
@@ -363,7 +360,6 @@ const COMMUNITY_POIS: MapPOI[] = communityLandmarks
       type: `Community ${item.types.filter((tag) => tag !== "enterable").join(" · ") || "landmark"}`,
       district: item.area || "Community-mapped area",
       desc: `Community interpretation, not official geography or confirmed gameplay. ${item.counterpart ? `Contributors suggest a real-world counterpart: ${item.counterpart}.` : ""} Placement and identity may change as evidence improves.`,
-      img: "",
       hours: "Unknown",
       top: `${item.position!.top}%`,
       left: `${item.position!.left}%`,
@@ -419,7 +415,6 @@ const personalToPoi = (marker: PersonalMarker): MapPOI => ({
   type: "Private planning pin",
   district: "Your workspace",
   desc: "You placed this private planning pin. Its position is relative to this fan map and is not a verified game location.",
-  img: "",
   hours: "Not applicable",
   top: `${marker.top}%`,
   left: `${marker.left}%`,
@@ -918,8 +913,8 @@ export function SatelliteInteractiveMap({
   // the whole box in the visible area shows the entire island on first
   // load, land as large as the frame allows, with no icons clipped and
   // none hidden behind the filter panel — the remaining space is map
-  // ocean. The legacy illustration keeps the old cover-fit (its pins
-  // span the whole illustration). In 3D the island's on-screen height
+  // ocean. The legacy grid keeps the old cover-fit so saved positions
+  // stay aligned with the earlier canvas. In 3D the island's on-screen height
   // is compressed by cos(55°), so the contain uses the compressed
   // height — the island fits larger in 3D and still shows whole.
   // fit3D lets the 3D toggle pass the NEW mode explicitly (the ref still
@@ -2709,19 +2704,6 @@ export function SatelliteInteractiveMap({
               </button>
             </div>
 
-            {selectedPOI.img ? (
-              <div className="relative mt-3 h-36 overflow-hidden rounded-xl border border-border bg-black/60 shadow-inner">
-                <img
-                  src={selectedPOI.img}
-                  alt={selectedPOI.title}
-                  className="h-full w-full object-cover"
-                />
-                <span className="absolute left-2 top-2 rounded bg-black/75 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-[#FF2E9A] backdrop-blur border border-border">
-                  {selectedPOI.type}
-                </span>
-              </div>
-            ) : null}
-
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground font-medium">
               {selectedPOI.desc}
             </p>
@@ -3092,24 +3074,13 @@ export function SatelliteInteractiveMap({
                 base={mapStyle}
               />
             ) : (
-              <Image
-                width={1400}
-                height={1050}
-                sizes={
-                  zoom > 1.5 ? "1400px" : "(max-width: 640px) 600px, 1400px"
-                }
-                quality={65}
-                fetchPriority="high"
-                priority
-                src="/img/leonida-map-v2.jpg"
-                alt="Original planning illustration; geography and pin coordinates unverified"
-                draggable={false}
+              <div
+                aria-hidden
+                data-map-layer="legacy-grid"
                 className={cn(
-                  "h-full w-full object-cover select-none pointer-events-none transition-all duration-300",
-                  mapMode === "tactical" &&
-                    "invert hue-rotate-180 brightness-90 saturate-200 contrast-125",
-                  mapMode === "radar" &&
-                    "filter contrast-150 brightness-75 sepia hue-rotate-[130deg] saturate-[3]",
+                  "h-full w-full pointer-events-none transition-colors duration-300",
+                  mapStyles.legacyGrid,
+                  mapMode === "radar" ? "bg-[#142a22]" : "bg-[#142634]",
                 )}
               />
             )}

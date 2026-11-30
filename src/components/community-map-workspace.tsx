@@ -54,7 +54,7 @@ export function CommunityMapWorkspace({
         >
           <option value="community">Community reconstruction</option>
           <option value="legacy">
-            Original planning illustration
+            Legacy planning grid
             {oldPins ? ` (${oldPins} private pins)` : ""}
           </option>
         </select>
@@ -85,7 +85,7 @@ export function CommunityMapWorkspace({
             history.replaceState({}, "", url);
           }}
         >
-          Original planning illustration
+          Legacy planning grid
           {oldPins ? ` (${oldPins} private pins)` : ""}
         </button>
       </div>
@@ -98,7 +98,7 @@ export function CommunityMapWorkspace({
       <p className="text-xs text-muted-foreground">
         {edition === "community"
           ? COMMUNITY_MAP_CREDIT
-          : "Original illustrative planning canvas; coordinates do not transfer to the community reconstruction."}{" "}
+          : "The legacy grid keeps your saved pin positions in their original coordinate space."}{" "}
         <a
           className="underline"
           href="https://map.gtadb.org/"

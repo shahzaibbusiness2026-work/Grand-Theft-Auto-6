@@ -67,6 +67,10 @@ export default async function MapPage({ searchParams }: MapPageProps) {
         <p className="max-w-3xl text-sm text-muted-foreground">
           The interactive map and area previews use the licensed Yanis v18 community reconstruction. Roads, coastlines and pins are estimates. Where a location shows a poster grid reference, that grid is from <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Rockstar’s separate printable map</a>.
         </p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <a href="/maps/gtadb-yanis17/LICENSE-DATA.txt" className="font-semibold text-primary underline">Map data and artwork license</a>
+          <Link href="/dmca" className="font-semibold text-primary underline">Report a copyright concern</Link>
+        </p>
         <p className="max-w-3xl text-sm text-muted-foreground">
           Rockstar introduces six featured destinations in <a href={ROCKSTAR_LEONIDA_PLACES_URL} className="font-semibold text-primary underline">Only in Leonida</a>. See them in the <a href="https://www.rockstargames.com/VI/media/screenshots" className="font-semibold text-primary underline">official GTA VI screenshot gallery</a>.
         </p>

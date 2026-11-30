@@ -43,3 +43,9 @@
     transition: none !important;
   }
 }
+.legacyGrid {
+  background-image:
+    linear-gradient(to right, rgb(170 201 218 / 12%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(170 201 218 / 12%) 1px, transparent 1px);
+  background-size: 70px 70px;
+}

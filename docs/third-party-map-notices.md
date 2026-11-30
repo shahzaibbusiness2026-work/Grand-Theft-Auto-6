@@ -10,6 +10,8 @@ Featured place details can give a textual poster grid reference. Those reference
 
 The November 29 landmark refresh synchronized names, areas, categories and positions for the site’s existing landmark IDs with the pinned GTADB revision. The source manifest records the published subset.
 
+The legacy planner uses a grid drawn in CSS in its original coordinate space. The public map links to the bundled license and the site’s copyright reporting page.
+
 The source projection constants and format were consulted from upstream code released under the following MIT license. Taish's interface and React map controls are implemented in this repository.
 
 MIT License
