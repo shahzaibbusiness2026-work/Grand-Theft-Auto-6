@@ -44028,5 +44028,15 @@
     "locator": "PS5 gameplay capture, weapon 1 video, Hamlet Traders shop menu, Wortham WCR1 Compact Revolver listed, t=38s",
     "reviewedAt": "2026-11-29",
     "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "hornet-growler",
+    "field": "Observed location",
+    "value": "Ocean Beach parking garage, 2nd floor (middle section), south Ocean Beach — near Lucciano’s Bar on Thompson Avenue, Vice Beach.",
+    "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/hornet-growler/",
+    "locator": "Dexerto GTA 6 Wiki (30 Nov 2026): 'Discovered in a parking garage in Ocean Beach.' Corroborated by GTA6Info ('Ocean Beach car park, 2nd floor'), AlcastHQ ('In a parking garage in Ocean Beach'), GTABase ('On the second floor of the car park, in the middle section'), GTA6Bible ('level two of the parking lot in south of Ocean Beach... near to Lucciano’s Bar in Thompson Avenue') and 30 Nov gameplay clips showing the 2nd-floor garage pickup.",
+    "reviewedAt": "2026-11-30",
+    "reviewer": "Muse"
   }
 ]

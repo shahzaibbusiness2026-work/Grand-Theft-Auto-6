@@ -12114,7 +12114,7 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
     description: "Standout variant of the Pfister Growler.",
-    notes: "Standout variant of the Pfister Growler. Tracker.gg WAiNK scan ratings: Speed 6.6, Acceleration 7.6, Asphalt Handling 7.0, Off-Road Handling 3.8, Strength 3.0; 2 seats. Location not yet confirmed.",
+    notes: "Standout variant of the Pfister Growler. Tracker.gg WAiNK scan ratings: Speed 6.6, Acceleration 7.6, Asphalt Handling 7.0, Off-Road Handling 3.8, Strength 3.0; 2 seats. Found in the Ocean Beach parking garage, 2nd floor (middle section), south Ocean Beach near Lucciano’s Bar on Thompson Avenue.",
     featured: false,
   },
   {
