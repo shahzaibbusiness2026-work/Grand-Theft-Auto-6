@@ -29,6 +29,7 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "best-weapons-tier-list": "GTA 6 Weapons Guide & Early Pickups",
   "complete-beginner-guide": "GTA 6 Story & Map: Spoiler-Free Guide",
   "gta-6-beginners-guide": "GTA 6 Beginner’s Guide: What to Do First",
+  "gta-6-luxury-watch-locations": "GTA 6 Luxury Watch Locations",
   "gta-6-best-early-cars-steal-keep-guide": "GTA 6 Best Early Cars to Steal and Keep",
   "gta-6-easter-eggs-found-first-24-hours": "GTA 6 Easter Egg Locations & Secrets",
   "gta-6-planes-helicopters-locations": "GTA 6 Planes & Helicopters: Locations",
