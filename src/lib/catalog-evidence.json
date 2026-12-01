@@ -44088,5 +44088,55 @@
     "locator": "Sportskeeda: 'it does come with a Standard tracker'. Corroborated by the Vexodyn gameplay video (27 Nov, in-game menu shows standard tracker) and the King TV reel (30 Nov, standard tracker). Note: GTAVibes lists 'no tracker' for this car; this claim follows the video/menu evidence and Sportskeeda.",
     "reviewedAt": "2026-12-01",
     "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "tulip",
+    "field": "Observed location",
+    "value": "Free from the Chapter 2 story mission Breakfast Run: hijack the Declasse ’72 Tulip outside Hank’s Waffles diner during the robbery spree; completing the mission registers it as Jason’s personal vehicle.",
+    "source": "https://gamerant.com/gta-6-declasse-72-tulip-location-muscle-car/",
+    "locator": "Breakfast Run, Chapter 2 - hijack the Tulip outside Hank's Waffles diner; registers as Jason's personal vehicle on completion. Corroborated by Sportskeeda, ShowGamer, Gamer.org and TheGamesWiki's Breakfast Run walkthrough.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "burnished-alvino",
+    "field": "Observed location",
+    "value": "In a mansion garage on the southeastern side of Starfish Island, Vice City — approach by water and climb into the garden; locked and alarmed, no tracker, no Key Cloner needed.",
+    "source": "https://insider-gaming.com/principe-burnished-alvino-gta-6/",
+    "locator": "Starfish Island mansion garage, southeastern side - approach by water, climb into the garden, deal with the guards; locked and alarmed, no tracker. Corroborated by Sportskeeda, Exputer, GTABOOM and Revvmates.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "burnished-alvino",
+    "field": "Registration cost",
+    "value": "$9,150",
+    "source": "https://hindi3.sportskeeda.com/gta/how-get-principe-burnished-alvino-gta-6",
+    "locator": "Registration price $9,150 (sell $2,450). Corroborated by GTABOOM (WAiNK scan: '$2,450 to sell it or $9,150 to register it') and Revvmates.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "weapons",
+    "id": "gils-kalinga-50",
+    "field": "Observed location",
+    "value": "Reward for completing the optional safecracking practice at the end of the Chapter 3 story mission Safe Word: open the practice safe at Raul’s compound to find the pistol inside, plus $1,500 cash.",
+    "source": "https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough-how-to-steal-the-practice-safe/",
+    "locator": "Safe Word, Chapter 3 - complete the safecracking practice; pistol + $1,500 inside the practice safe at Raul's compound. Corroborated by PowerPyx, TheGamesWiki and ShowGamer.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "drifter-elegy",
+    "field": "Registration cost",
+    "value": "$14,250",
+    "source": "https://www.hotcars.com/gta-6-skyline-gtr-drifter-elegy-location/",
+    "locator": "Registering the Drifter Elegy costs $14,250 (in-game UI). Corroborated by Dexerto wiki, Sportskeeda and gta-xtreme (WAiNK scan), plus gameplay videos showing the $14,250 register UI.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
   }
 ]
