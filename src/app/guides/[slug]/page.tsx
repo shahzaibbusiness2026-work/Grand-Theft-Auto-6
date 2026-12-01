@@ -32,6 +32,7 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "gta-6-la-perle-trap-house": "GTA 6 La Perle Trap House Guide",
   "gta-6-luxury-watch-locations": "GTA 6 Luxury Watch Locations",
   "gta-6-secret-tattoo-locations": "GTA 6 Secret Tattoo Locations",
+  "gta-6-sound4sound-studio": "GTA 6 Sound4Sound Studio Guide",
   "gta-6-best-early-cars-steal-keep-guide": "GTA 6 Best Early Cars to Steal and Keep",
   "gta-6-easter-eggs-found-first-24-hours": "GTA 6 Easter Egg Locations & Secrets",
   "gta-6-planes-helicopters-locations": "GTA 6 Planes & Helicopters: Locations",
