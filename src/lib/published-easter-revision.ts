@@ -1,6 +1,14 @@
 const guideSlug = "gta-6-easter-eggs-found-first-24-hours";
 const originalTitle = "GTA 6 Easter Eggs: 7 Secrets Found in the First 24 Hours";
-const reviewDate = "2026-11-29T04:16:00.000Z";
+// Bumped 1 Dec 2026 by the hourly watch after adding the Bonnie & Clyde
+// section to the guide (GameRant 1 Dec). The DB trigger overwrites
+// updated_at to now() on EVERY edit, so any content change to this guide
+// moves updated_at past reviewDate and silently disables this revision
+// unless reviewDate is bumped in the same change. All revision anchors
+// were verified intact against the 1 Dec content before this bump.
+// NOTE FOR FUTURE EDITS: bump reviewDate past the new updated_at every
+// time this guide's DB row is edited, or the live page loses this revision.
+const reviewDate = "2026-12-01T04:16:00.000Z";
 const towerWalkthrough = "https://www.gfinityesports.com/article/gta-6-how-to-find-the-easter-egg-on-the-tv-tower";
 const npcFollowUp = "https://www.gamesradar.com/games/grand-theft-auto/the-latest-gta-6-money-farm-involves-winning-a-fist-fight-against-a-viral-npc-that-fans-once-thought-was-invincible/";
 
