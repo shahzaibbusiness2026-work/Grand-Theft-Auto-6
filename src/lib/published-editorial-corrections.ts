@@ -174,6 +174,21 @@ export function correctPublishedArticle<
         updated_at: editorialRefresh,
         content: `Grand Theft Auto VI released worldwide on **November 19, 2026** for **PlayStation 5** and **Xbox Series X|S**. [Rockstar’s launch announcement](${rockstarLaunch}) names both console platforms. A PC release date is still unannounced in Rockstar’s current listings.
 
+## Is GTA 6 coming to PC?
+
+Probably — but Rockstar has not announced a PC version, and there is no PC release date. The official GTA VI page still lists only PlayStation 5 and Xbox Series X|S, and there is no GTA VI listing on Steam, the Epic Games Store or the Rockstar Games Launcher.
+
+The one specific window in circulation is a report, not an announcement. On 13 October 2026, [GamesBeat reported](https://gamesbeat.com/grand-theft-auto-vis-pc-release-is-slated-for-q1-2027/) that Rockstar plans to release the PC version in the first quarter of 2027 — January to March — citing four industry sources familiar with the studio's plans, all anonymous. GamesBeat updated the story around launch (18 November) with the same window. Rockstar did not respond to GamesBeat's request for comment, and neither Rockstar nor Take-Two has said anything about a PC version since.
+
+Treat that window as reported, not confirmed. Every other outlet carrying the date — Polygon, TechSpot, Dot Esports, PCWorld — is repeating GamesBeat; there is no second independent source for Q1 2027. PC Gamer does not expect a PC release before November 2027. GamesBeat's own report adds two caveats: the PC build has to pass the same quality bar as the console version before Rockstar ships it, and Rockstar has delayed this game twice already, so a planned window can slip. Take-Two CEO Strauss Zelnick said in May that the company's games come to all platforms eventually and called PC an important, growing platform — a general statement, not a GTA VI PC confirmation.
+
+Why an early window is plausible is GamesBeat's analysis, not a Rockstar statement: the game's reported $2 billion-plus budget makes fast PC revenue attractive, and Rockstar's August 2023 acquisition of Cfx.re — the team behind the FiveM roleplay framework — matters because roleplay servers run on PC. The window also falls inside Take-Two's fiscal year, which ends 31 March 2027. For comparison, GTA V took about 19 months to reach PC (September 2013 on consoles, April 2015 on PC); Q1 2027 would cut that gap to roughly two to four months.
+
+One warning until Rockstar announces a PC version: any "GTA 6 PC download", beta or demo is fake, and some carry malware. Wait for an official announcement.
+
+*Sources — [GamesBeat, 13 October 2026, updated 18 November](https://gamesbeat.com/grand-theft-auto-vis-pc-release-is-slated-for-q1-2027/) (Q1 2027 plan, four anonymous sources; Rockstar did not respond); [Polygon, 13 October 2026](https://www.polygon.com/gta-6-pc-release-q1-2027-rumor/) (same report, Rockstar has not commented); [TweakTown, 25 November 2026](https://www.tweaktown.com/articles/11693/the-state-of-gta-6-on-pc-everything-you-need-to-know/index.html) (no PC version confirmed by Rockstar or Take-Two; no new rumours since GamesBeat); [RockstarSpy, 25 November 2026](https://rockstarspy.com/gta-6/gta-6-pc-release-date/) (PC download/beta/demo claims are fake, some carry malware).*
+
+
 ## Which version should you look for?
 
 Choose a listing for your console and check whether it says Standard Edition, Ultimate Edition or Ultimate Edition Upgrade. The Upgrade is for players who already own the base game. Rockstar’s [edition reference](${rockstarEditions}) also explains that the launch code-in-box version uses a download code. Check the specific listing before relying on a disc or a bonus listed in old preorder coverage.
