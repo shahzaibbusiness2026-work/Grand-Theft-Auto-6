@@ -44038,5 +44038,55 @@
     "locator": "Dexerto GTA 6 Wiki (30 Nov 2026): 'Discovered in a parking garage in Ocean Beach.' Corroborated by GTA6Info ('Ocean Beach car park, 2nd floor'), AlcastHQ ('In a parking garage in Ocean Beach'), GTABase ('On the second floor of the car park, in the middle section'), GTA6Bible ('level two of the parking lot in south of Ocean Beach... near to Lucciano’s Bar in Thompson Avenue') and 30 Nov gameplay clips showing the 2nd-floor garage pickup.",
     "reviewedAt": "2026-11-30",
     "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "royal-sanchez",
+    "field": "Observed location",
+    "value": "Inside an orange shipping container at the container yard in North Mariana County — the same rail yard as the Declasse Caliente Picador, north of the Grassrivers. Open it with the Cut-Off Tool from Chapter 3's Meet the Heders.",
+    "source": "https://www.gtavibes.com/guides/gta-6-container-cars-locations-cut-off-tool",
+    "locator": "GTAVibes container-cars guide (updated 30 Nov 2026): 'Orange container in the same rail yard' as the Caliente Picador. Corroborated by HotCars (24 Nov, from the Lunar Gaming video, same yard/orange container), AlcastHQ ('Container in North Mariana County'), thegameswiki Sanchez page ('orange shipping container at a container yard in northern Mariana County'), gameta.gg, drviram.in, and Instagram gameplay reels 29-30 Nov showing the bike in the orange container with on-screen UI.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "royal-sanchez",
+    "field": "Registration cost",
+    "value": "$3,950",
+    "source": "https://www.instagram.com/reel/DgYWJHmhvuG/",
+    "locator": "Instagram gameplay reel (30 Nov 2026): on-screen UI shows cost to register $3,950 (sell value $1,155 shown on the same screen). drviram.in dirt-bike guide agrees at 'about $4,000 to register'. Sell value conflicts across sources ($1,050 vicepulse vs $1,155 reel), so no sell-value claim is made.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "burning-cypher",
+    "field": "Observed location",
+    "value": "Locked in a shipping container in Port Gellhorn, Kelly County — across the road from the Copperhead, just north of the Bargain World clothing store on the south side of town. Open it with the Cut-Off Tool from Chapter 3's Meet the Heders.",
+    "source": "https://www.sportskeeda.com/gta/where-find-bmw-m2-gta-6-ubermacht-burning-cypher",
+    "locator": "Sportskeeda (29 Nov 2026): 'locked inside a yellow-colored Scoop shipping container in Port Gellhorn... just a little north of the Bargain World clothing store'. Corroborated by GTAVibes ('Port Gellhorn, the container across the road from the Copperhead'), Exputer wiki ('Port Gellhorn shipping container'), allthings.how, AlcastHQ, TheBestMods, ultragamerz ('near US-9, behind a chain-link fence'), RadarLeonida (UviGamer footage, orange container, race wrap No. 19) and the Vexodyn gameplay video (27 Nov, south end of Port Gellhorn). Container colour is reported both yellow and orange, so no colour is claimed.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "burning-cypher",
+    "field": "Registration cost",
+    "value": "$23,000",
+    "source": "https://www.facebook.com/reel/2281163852616854/",
+    "locator": "Vexodyn gameplay video (27 Nov 2026): in-game menu shows register $23,000 (sell $6,875). Corroborated by ultragamerz ('$23,000 to register') and vicecity-tracker ('$23,000 Reg / $6,875 Sell'). Sell value conflicts with ultragamerz ($6,190), so no sell-value claim is made.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "burning-cypher",
+    "field": "Tracker",
+    "value": "Standard",
+    "source": "https://www.sportskeeda.com/gta/where-find-bmw-m2-gta-6-ubermacht-burning-cypher",
+    "locator": "Sportskeeda: 'it does come with a Standard tracker'. Corroborated by the Vexodyn gameplay video (27 Nov, in-game menu shows standard tracker) and the King TV reel (30 Nov, standard tracker). Note: GTAVibes lists 'no tracker' for this car; this claim follows the video/menu evidence and Sportskeeda.",
+    "reviewedAt": "2026-12-01",
+    "reviewer": "Muse"
   }
 ]

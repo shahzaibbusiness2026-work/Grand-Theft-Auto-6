@@ -11698,7 +11698,7 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
     description: "Standout variant of the Maibatsu Sanchez.",
-    notes: "Standout variant of the Maibatsu Sanchez. Tracker.gg WAiNK scan ratings: Speed 5.0, Acceleration 7.3, Asphalt Handling 5.2, Off-Road Handling 2.4, Strength 4.0; 2 seats. Location not yet confirmed.",
+    notes: "Standout variant of the Maibatsu Sanchez. Tracker.gg WAiNK scan ratings: Speed 5.0, Acceleration 7.3, Asphalt Handling 5.2, Off-Road Handling 2.4, Strength 4.0; 2 seats. Location: orange shipping container at the container yard in North Mariana County, same rail yard as the Caliente Picador (GTAVibes 30 Nov; HotCars 24 Nov; AlcastHQ; thegameswiki; gameta.gg; drviram.in; Instagram reels 29-30 Nov). Registration $3,950 per on-screen UI (reel 30 Nov).",
     featured: false,
   },
   {
@@ -12764,7 +12764,7 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
     description: "Standout variant of the Übermacht Cypher.",
-    notes: "Standout variant of the Übermacht Cypher. Tracker.gg WAiNK scan ratings: Speed 8.0, Acceleration 8.3, Asphalt Handling 5.2, Off-Road Handling 2.4, Strength 3.0; 2 seats. Location not yet confirmed.",
+    notes: "Standout variant of the Übermacht Cypher. Tracker.gg WAiNK scan ratings: Speed 8.0, Acceleration 8.3, Asphalt Handling 5.2, Off-Road Handling 2.4, Strength 3.0; 2 seats. Location: shipping container in Port Gellhorn, across the road from the Copperhead, just north of Bargain World (Sportskeeda 29 Nov; GTAVibes 30 Nov; Exputer; allthings.how; AlcastHQ; RadarLeonida; ultragamerz; TheBestMods; Vexodyn video). Registration $23,000, standard tracker (Sportskeeda + video menu evidence; GTAVibes says no tracker — conflict noted on the claim).",
     featured: false,
   },
   {
