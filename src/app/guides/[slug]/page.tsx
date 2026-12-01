@@ -29,6 +29,7 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "best-weapons-tier-list": "GTA 6 Weapons Guide & Early Pickups",
   "complete-beginner-guide": "GTA 6 Story & Map: Spoiler-Free Guide",
   "gta-6-beginners-guide": "GTA 6 Beginner’s Guide: What to Do First",
+  "gta-6-la-perle-trap-house": "GTA 6 La Perle Trap House Guide",
   "gta-6-luxury-watch-locations": "GTA 6 Luxury Watch Locations",
   "gta-6-secret-tattoo-locations": "GTA 6 Secret Tattoo Locations",
   "gta-6-best-early-cars-steal-keep-guide": "GTA 6 Best Early Cars to Steal and Keep",
