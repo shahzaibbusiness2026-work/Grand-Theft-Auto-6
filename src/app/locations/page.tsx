@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website",
     url: "/locations",
     images: [
-      { url: "/img/satellite-map-hd.jpg", alt: "Leonida satellite map" },
+      { url: "/img/taish-location-guide.jpg", alt: "Taish Gaming location guide illustration" },
     ],
   },
   title: "GTA 6 Locations: Leonida Points of Interest",

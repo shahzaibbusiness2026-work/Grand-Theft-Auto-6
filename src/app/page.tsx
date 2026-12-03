@@ -49,13 +49,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: "/",
-      images: [{ url: "/img/hero-vice-skyline-hd.jpg", alt: title }],
+      images: [{ url: "/img/taish-coastal-skyline.jpg", alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/img/hero-vice-skyline-hd.jpg"],
+      images: ["/img/taish-coastal-skyline.jpg"],
     },
   };
 }

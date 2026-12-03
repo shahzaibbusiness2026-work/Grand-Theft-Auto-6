@@ -2,22 +2,7 @@
 
 import Image from "next/image";
 
-/**
- * Fixed hero artwork — NO daily rotation (changed Nov 2026 at the owner's
- * request). Every visitor always sees the same scene. First fixed to the
- * official Leonida key art, then switched Nov 2026 to the Vice City
- * skyline: the key art's faces sat right behind the centered countdown,
- * while the skyline's center is clean sky and water, so nothing overlaps
- * the timer. Full-bleed, never changes on its own.
- */
-const FIXED_SCENE = {
-  src: "/img/hero-vice-skyline-hd.jpg",
-  label: "Vice City Skyline",
-  alt: "GTA VI Vice City skyline and muscle car",
-} as const;
-
 export function HeroBackground() {
-  const scene = FIXED_SCENE;
 
   return (
     <div
@@ -34,8 +19,8 @@ export function HeroBackground() {
           superseding the earlier object-contain fit. */}
       <div className="absolute inset-0 w-full h-full">
         <Image
-          src={scene.src}
-          alt={scene.alt}
+          src="/img/taish-coastal-skyline.jpg"
+          alt=""
           fill
           priority
           quality={80}

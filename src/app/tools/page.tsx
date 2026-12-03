@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     title: "Free GTA 6 Tools, Calculators & Trackers | Taish Gaming",
     description:
       "Explore Taish Gaming's GTA 6 interactive tools, including the Leonida map, vehicle and weapon comparisons, completion tracker, calculators and planners.",
-    images: ["/img/hero-vice-skyline-hd.jpg"],
+    images: ["/img/taish-coastal-skyline.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Free GTA 6 Tools, Calculators & Trackers | Taish Gaming",
     description:
       "Explore Taish Gaming's GTA 6 interactive tools, including the Leonida map, vehicle and weapon comparisons, completion tracker, calculators and planners.",
-    images: ["/img/hero-vice-skyline-hd.jpg"],
+    images: ["/img/taish-coastal-skyline.jpg"],
   },
 };
 

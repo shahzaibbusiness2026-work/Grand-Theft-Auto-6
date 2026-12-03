@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/guides",
     title,
     description,
-    images: [{ url: "/img/hero-vice-skyline-hd.jpg", alt: "Taish Gaming — Leonida skyline" }],
+    images: [{ url: "/img/taish-coastal-skyline.jpg", alt: "Taish Gaming coastal skyline illustration" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/img/hero-vice-skyline-hd.jpg"],
+    images: ["/img/taish-coastal-skyline.jpg"],
     title,
     description,
   },

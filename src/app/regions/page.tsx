@@ -6,7 +6,7 @@ import { REGION_PAGES, ROCKSTAR_LEONIDA_MAP_URL, ROCKSTAR_LEONIDA_PLACES_URL } f
 
 export const metadata: Metadata = {
   alternates: { canonical: "/regions" },
-  openGraph: { type: "website", url: "/regions", images: [{ url: "/img/satellite-map-hd.jpg", alt: "Leonida satellite map" }] },
+  openGraph: { type: "website", url: "/regions", images: [{ url: "/img/taish-location-guide.jpg", alt: "Taish Gaming location guide illustration" }] },
   title: "GTA 6 Leonida: All Six Regions & Map",
   description:
     "Explore Rockstar's six named GTA VI regions, from Vice City to Mount Kalaga, with official descriptions separated from unconfirmed map details.",

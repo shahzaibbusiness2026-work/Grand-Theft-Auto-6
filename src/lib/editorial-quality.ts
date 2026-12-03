@@ -1,3 +1,5 @@
+import { publicImageSource } from "./public-image-source";
+
 /** Publication checks are product safeguards, not search-engine word quotas. */
 export function hasGuideBody(guide: {
   content?: string | null;
@@ -71,7 +73,7 @@ export function publicationImage(src?: string | null, slug?: string): string {
       src.includes("Port_Gellhorn_01.0fmisvza-5-cq.jpg"))
   )
     return "/img/port-gellhorn-official.jpg";
-  return src || "/img/gta6-hero-official.webp";
+  return src ? publicImageSource(src) : "/img/gta6-hero-official.webp";
 }
 
 /** Repair imported YouTube heading links without allowing raw HTML. */

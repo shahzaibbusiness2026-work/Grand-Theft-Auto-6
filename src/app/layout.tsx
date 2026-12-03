@@ -1,6 +1,7 @@
 import { OptionalIntegrations } from "@/components/optional-integrations";
 import { WebVitals } from "@/components/web-vitals";
 import type { Metadata } from "next";
+import { publicImageSource } from "@/lib/public-image-source";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getSeoSettings } from "@/lib/services/seo";
@@ -40,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = canonicalOrigin(seo.canonicalBaseUrl);
   const siteTitle = settings.siteTitle || "Taish Gaming";
   const description = seo.metaDescription || settings.siteDescription;
-  const ogImage = seo.socialPreviewImage || "/img/hero-vice-skyline-hd.jpg";
+  const ogImage = publicImageSource(seo.socialPreviewImage || "/img/taish-coastal-skyline.jpg");
   // Title template from the CMS; fall back to the classic "%s | Site" form.
   const template = seo.titleTemplate?.includes("%s")
     ? seo.titleTemplate

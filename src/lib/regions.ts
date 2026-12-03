@@ -33,7 +33,7 @@ export const REGION_PAGES: RegionPage[] = [
     seoTitle: "Vice City in GTA 6: Official Details",
     seoDescription:
       "Explore Rockstar's confirmed Vice City details, including Ocean Beach, Little Cuba and VC Port. Exact district boundaries remain unconfirmed.",
-    hero: "/img/hero-vice-skyline-hd.jpg",
+    hero: "/img/taish-coastal-skyline.jpg",
     heroAlt: "Vice City skyline at sunset over the water",
     heroSource: "Site's existing Vice City skyline art (official Rockstar key art)",
     tagline: "Everything in excess",

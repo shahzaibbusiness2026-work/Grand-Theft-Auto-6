@@ -472,7 +472,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "'The glamour, hustle, and greed of America captured in a single city.' Neon streets, beaches, downtown glass towers, and a port.",
             "source": "rockstargames.com/VI",
             "tier": "Rockstar confirmed",
-            "image": "/img/hero-vice-skyline-hd.jpg",
+            "image": "/img/taish-coastal-skyline.jpg",
             "imageAlt": "The Vice City skyline at dusk"
       },
       {

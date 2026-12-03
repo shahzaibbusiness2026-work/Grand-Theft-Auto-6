@@ -23,6 +23,7 @@ const {
 const {
   hasGuideBody,
   normalizeEditorialMarkdown,
+  publicationImage,
   readingTime,
   editorialProblems,
 } = require("../src/lib/editorial-quality.ts");
@@ -37,6 +38,21 @@ const {
   correctPublishedGuide,
   correctPublishedGuideContent,
 } = require("../src/lib/published-editorial-corrections.ts");
+
+test("public images resolve retired site files from older CMS rows", () => {
+  assert.equal(publicationImage("/img/hero-vice-skyline-hd.jpg"), "/img/taish-coastal-skyline.jpg");
+  assert.equal(
+    publicationImage("https://www.taishgaming.com/img/gta-6-merch-rockstar-store-december-2026.jpg?v=1"),
+    "/img/taish-merch-news.jpg",
+  );
+  assert.equal(publicationImage("/img/satellite-map-hd.jpg"), "/img/taish-location-guide.jpg");
+  assert.equal(publicationImage("/img/leonida-map-v2.jpg"), "/img/taish-location-guide.jpg");
+  assert.equal(
+    publicationImage("https://example.com/img/satellite-map-hd.jpg"),
+    "https://example.com/img/satellite-map-hd.jpg",
+  );
+  assert.equal(publicationImage("/img/catalog/coil-raiden.jpg"), "/img/catalog/coil-raiden.jpg");
+});
 
 test("the aircraft guide drops the dead reference and retains the route instructions", () => {
   const slug = "gta-6-planes-helicopters-locations";

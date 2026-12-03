@@ -783,15 +783,14 @@ export default function AdminMapPage() {
               transition: "transform 0.15s ease-out",
             }}
           >
-            <img
-              src={
-                selectedMarker?.id.startsWith("gtadb-")
-                  ? MAP_OVERVIEW
-                  : "/img/leonida-map-v2.jpg"
-              }
-              alt="Planning map background; coordinates are provisional"
-              className="absolute inset-0 h-full w-full object-fill pointer-events-none"
-            />
+            {selectedMarker?.id.startsWith("gtadb-") && (
+              // eslint-disable-next-line @next/next/no-img-element -- matches the community map coordinate space
+              <img
+                src={MAP_OVERVIEW}
+                alt="Community planning map; coordinates are provisional"
+                className="absolute inset-0 h-full w-full object-fill pointer-events-none"
+              />
+            )}
             {/* Coordinate Grid Background */}
             <div
               className="absolute inset-0 opacity-20"

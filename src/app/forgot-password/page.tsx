@@ -21,7 +21,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="relative min-h-screen">
       <Image
-        src="/img/hero-vice-skyline-hd.jpg"
+        src="/img/taish-coastal-skyline.jpg"
         alt="Vice City skyline, GTA 6 artwork"
         fill
         priority

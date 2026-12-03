@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/news",
     title,
     description,
-    images: [{ url: "/img/hero-vice-skyline-hd.jpg", width: 1200, height: 630, alt: "GTA 6 news" }],
+    images: [{ url: "/img/taish-coastal-skyline.jpg", width: 1200, height: 630, alt: "GTA 6 news" }],
   },
   alternates: { canonical: "/news" },
 };

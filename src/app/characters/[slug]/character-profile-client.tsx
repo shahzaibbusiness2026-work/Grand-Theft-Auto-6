@@ -152,7 +152,7 @@ export function CharacterProfileClient({
       <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <img
-            src="/img/hero-vice-skyline-hd.jpg"
+            src="/img/taish-coastal-skyline.jpg"
             alt=""
             className="h-full w-full object-cover object-center"
           />

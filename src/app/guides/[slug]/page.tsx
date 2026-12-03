@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { getPublicGuideBySlug, getPublicGuides } from "@/lib/services/guides";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
+import { publicImageSource } from "@/lib/public-image-source";
 import { articleBodyMarkdown, formatArticleDate, hasGuideBody, readingTime } from "@/lib/editorial-quality";
 import { extractHeadings } from "@/lib/toc";
 import { absoluteUrl } from "@/lib/page-metadata";
@@ -248,6 +249,7 @@ export default async function GuideDetailPage({
             <div className="article-body">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
+                urlTransform={(url, attribute) => defaultUrlTransform(attribute === "src" ? publicImageSource(url) : url)}
                 components={{
                   h2: ({ children, node }) => <h2 id={headingIds.get(node?.position?.start.offset ?? -1)} className="scroll-mt-24">{children}</h2>,
                   h3: ({ children, node }) => <h3 id={headingIds.get(node?.position?.start.offset ?? -1)} className="scroll-mt-24">{children}</h3>,

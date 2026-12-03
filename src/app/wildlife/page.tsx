@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Review wildlife shown in official GTA VI media, including flamingos, alligators, an iguana and marine life, with species labels and evidence limits.",
   alternates: { canonical: "/wildlife" },
-  openGraph: { type: "website", url: "/wildlife", images: [{ url: "/img/hero-vice-skyline-hd.jpg", alt: "Taish Gaming — Leonida skyline" }] },
+  openGraph: { type: "website", url: "/wildlife", images: [{ url: "/img/taish-coastal-skyline.jpg", alt: "Taish Gaming coastal skyline illustration" }] },
 };
 
 const TIER_STYLES: Record<EvidenceTier, string> = {

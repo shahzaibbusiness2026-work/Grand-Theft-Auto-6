@@ -6,6 +6,7 @@ import { SafeImage } from "@/components/safe-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
+import { publicImageSource } from "@/lib/public-image-source";
 import { Clock, ArrowLeft, ListOrdered } from "lucide-react";
 import { extractHeadings } from "@/lib/toc";
 import { SiteShell } from "@/components/shells";
@@ -118,12 +119,14 @@ export default async function ArticleDetailPage({ params }: Props) {
         </table>
       </div>
     ),
-    img: ({ node, ...props }: any) => (
-      // Below-the-fold article images lazy-load; only the hero cover
-      // above uses priority, so the page preloads a single image.
+    img: ({ node, ...props }: any) => {
+      const src = typeof props.src === "string" ? publicImageSource(props.src) : props.src;
+      if (src === "/img/taish-location-guide.jpg" && src !== props.src) {
+        return <Link href="/map">Explore Taish Gaming’s interactive community map</Link>;
+      }
       // eslint-disable-next-line @next/next/no-img-element
-      <img {...props} alt={props.alt || `Illustration for ${article.title}`} loading="lazy" decoding="async" />
-    ),
+      return <img {...props} src={src} alt={props.alt || `Illustration for ${article.title}`} loading="lazy" decoding="async" />;
+    },
     h2: ({ node, children, ...props }: any) => (
       <h2
         {...props}

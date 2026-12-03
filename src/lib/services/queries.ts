@@ -24,6 +24,7 @@ import type { ComprehensiveSiteSettings } from "./settings";
 import { catalogEntryPath } from "@/lib/catalog-detail-availability";
 import type { EvidenceEntry } from "@/lib/catalog-evidence";
 import { getEvidenceCatalog } from "./evidence-catalog";
+import { publicationImage } from "@/lib/editorial-quality";
 
 /* ------------------------------------------------------------------ */
 /* PUBLIC QUERY WRAPPERS (maintains backwards compat with all pages)   */
@@ -208,7 +209,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
             })
           : "Recent",
         read: row.read_time || "4 min read",
-        img: row.cover_image || "/img/hero-vice-skyline-hd.jpg",
+        img: publicationImage(row.cover_image || "/img/taish-coastal-skyline.jpg", row.slug),
         tag: row.tag || row.category || "News",
         slug: row.slug,
         category: row.category,

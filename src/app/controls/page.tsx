@@ -21,7 +21,7 @@ export default function ControlsPage() {
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="absolute inset-x-0 top-0 h-[640px] overflow-hidden dark:hidden">
               <img
-                src="/img/hero-vice-skyline-hd.jpg"
+                src="/img/taish-coastal-skyline.jpg"
                 alt=""
                 className="h-full w-full object-cover object-center"
               />
