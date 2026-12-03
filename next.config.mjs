@@ -61,7 +61,7 @@ const nextConfig = {
       { source: "/news/gta-6-radio-stations-music-guide", destination: "/news/gta-6-radio-stations-podcasts-revealed", permanent: true },
       { source: "/cheats", destination: "/guides", permanent: true },
       // Retired placeholder tools lead to their relevant editorial references.
-      { source: "/tools/wanted-level-guide", destination: "/news/gta-6-gameplay-confirmed-features-mechanics", permanent: true },
+      { source: "/tools/wanted-level-guide", destination: "/guides/complete-beginner-guide", permanent: true },
       { source: "/tools/photo-spot-finder", destination: "/guides/gta-6-photo-mode-locations", permanent: true },
       // Trailer 2 consolidation: also mirrored here (not only the CMS rule)
       // because the middleware CMS fetch can time out and drop the 301.
@@ -71,7 +71,10 @@ const nextConfig = {
       // Unique facts were folded into the performance article first.
       { source: "/news/gta-6-fps-30-fps-ps5-xbox-ps5-pro", destination: "/news/gta-6-fps-performance", permanent: true },
       { source: "/articles", destination: "/news", permanent: true },
-      { source: "/news/gta-6-robberies-heists-money-guide", destination: "/news/gta-6-money-guide-robberies-fences-economy", permanent: true },
+      { source: "/news/gta-6-robberies-heists-money-guide", destination: "/money-guide", permanent: true },
+      // Deleted thin pages (4 Dec 2026 removal): 301 to the closest live page.
+      { source: "/news/gta-6-gameplay-confirmed-features-mechanics", destination: "/guides/complete-beginner-guide", permanent: true },
+      { source: "/news/gta-6-money-guide-robberies-fences-economy", destination: "/money-guide", permanent: true },
       // Editorial consolidation (P0 SEO fix): /blog duplicates the /news
       // hub around the same articles. /news is canonical; /blog 301s to it.
       { source: "/blog", destination: "/news", permanent: true },
