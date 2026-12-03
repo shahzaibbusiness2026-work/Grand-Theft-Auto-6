@@ -161,16 +161,6 @@
   },
   {
     "kind": "vehicles",
-    "id": "564440dd-70ac-4ea1-9ae4-0349be2aeb4b",
-    "field": "GTA VI appearance",
-    "value": "Principe Alvino V1",
-    "source": "https://gtaplaybook.com/gta6/vehicles/principe-alvino-v1/",
-    "locator": "Rockstar press-pack still, race bike no. 76. PRINCIPE is on the tank, ALVINO V1 is on the fairing. The page reproduces and measures the original lettering.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
     "id": "grotti-furia",
     "field": "GTA VI appearance",
     "value": "Piccia Furia",
@@ -208,16 +198,6 @@
     "locator": "Rockstar An Extended Look, 25:07.13 pickup prompt ‘DUKE 556 ASSAULT RIFLE’.",
     "reviewedAt": "2026-11-23",
     "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "large-cargo-plane",
-    "field": "GTA VI appearance",
-    "value": "Large cargo plane",
-    "source": "https://www.youtube.com/watch?v=rz1B4B2yBZY",
-    "locator": "Launch Trailer, 0:38 — large cargo aircraft on an airport tarmac, pickup driving beneath it.",
-    "reviewedAt": "2026-11-18",
-    "reviewer": "Muse"
   },
   {
     "kind": "weapons",
@@ -471,26 +451,6 @@
   },
   {
     "kind": "vehicles",
-    "id": "declasse-rancher",
-    "field": "GTA VI appearance",
-    "value": "Declasse ’86 Rancher",
-    "source": "https://www.youtube.com/watch?v=Mhd9VvZxVu0&t=36s",
-    "locator": "At 0:36 the WAiNK panel shows the Declasse ’86 Rancher.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "karin-sultan",
-    "field": "GTA VI appearance",
-    "value": "Karin Sultan",
-    "source": "https://www.instagram.com/reel/Df7PchXAA68/",
-    "locator": "Launch-day (19 Nov) gameplay reel, ~0:03: silver sedan driving Vice Beach with on-screen label 'Karin Sultan / VICE BEACH'. Frame personally viewed.",
-    "reviewedAt": "2026-11-20",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
     "id": "maibatsu-penumbra",
     "field": "GTA VI appearance",
     "value": "Maibatsu Penumbra",
@@ -606,16 +566,6 @@
     "value": "Pfister Neon",
     "source": "https://clutchbase.app/images/gta6/guides/gta-6-randys-wish-list/wanted-board.webp",
     "locator": "Trophygamers launch gameplay still — Randy’s in-game WANTED whiteboard lists Pfister Neon.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "vickis-65-dominator",
-    "field": "GTA VI appearance",
-    "value": "Vicki’s ’65 Dominator",
-    "source": "https://gta6data.com/wp-content/uploads/2026/11/gta6-delights-car.jpg",
-    "locator": "GTA6DATA launch-game screenshot — vehicle HUD shows VAPID / VICKI’S ’65 DOMINATOR with the Drive to town objective.",
     "reviewedAt": "2026-11-23",
     "reviewer": "Taish Gaming source review"
   },
@@ -996,16 +946,6 @@
     "value": "Dundreary Landstalker XL",
     "source": "https://gtaplaybook.com/gta6/answers/car-brands/",
     "locator": "Original PS5 screenshots in ‘Which car brands does the game itself name?’, Dundreary link opens the Landstalker XL scan panel.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "564440dd-70ac-4ea1-9ae4-0349be2aeb4b",
-    "field": "Official name",
-    "value": "Principe Alvino V1",
-    "source": "https://gtaplaybook.com/gta6/vehicles/principe-alvino-v1/",
-    "locator": "Rockstar press-pack still, race bike no. 76. PRINCIPE is on the tank, ALVINO V1 is on the fairing. The page reproduces and measures the original lettering.",
     "reviewedAt": "2026-11-23",
     "reviewer": "Taish Gaming source review"
   },
@@ -1516,16 +1456,6 @@
     "value": "$5,000 in the recorded scan",
     "source": "https://www.youtube.com/watch?v=YzoV-bJCkKU&t=3600s",
     "locator": "GameRiot Part 16 at 1:00:00, the WAiNK panel for this pickup shows registration cost.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "declasse-rancher",
-    "field": "Official name",
-    "value": "Declasse ’86 Rancher",
-    "source": "https://www.youtube.com/watch?v=Mhd9VvZxVu0&t=36s",
-    "locator": "At 0:36 the WAiNK panel shows the Declasse ’86 Rancher.",
     "reviewedAt": "2026-11-23",
     "reviewer": "Taish Gaming source review"
   },
@@ -2851,41 +2781,11 @@
   },
   {
     "kind": "vehicles",
-    "id": "vickis-65-dominator",
-    "field": "Official name",
-    "value": "Vicki’s ’65 Dominator",
-    "source": "https://gta6data.com/wp-content/uploads/2026/11/gta6-delights-car.jpg",
-    "locator": "GTA6DATA launch-game screenshot — vehicle HUD shows VAPID / VICKI’S ’65 DOMINATOR with the Drive to town objective.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
     "id": "airboat",
     "field": "Official name",
     "value": "Airgator Airboat 09",
     "source": "https://gta6data.com/wp-content/uploads/2026/11/gta6-capture-airgator-09.jpg",
     "locator": "GTA6DATA launch-game screenshot — the named vehicle panel confirms Airgator Airboat 09 in the marsh.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "albany-buccaneer-custom",
-    "field": "GTA VI appearance",
-    "value": "Albany Buccaneer",
-    "source": "https://hypebeast.com/2026/11/grand-theft-auto-vi-gta6-real-in-game-cars",
-    "locator": "Slide 3 of the Rockstar-supplied gallery names the modified lowrider Albany Buccaneer.",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "albany-buccaneer-custom",
-    "field": "Official name",
-    "value": "Albany Buccaneer",
-    "source": "https://hypebeast.com/2026/11/grand-theft-auto-vi-gta6-real-in-game-cars",
-    "locator": "Slide 3 of the Rockstar-supplied gallery names the modified lowrider Albany Buccaneer.",
     "reviewedAt": "2026-11-23",
     "reviewer": "Taish Gaming source review"
   },
@@ -2941,26 +2841,6 @@
   },
   {
     "kind": "weapons",
-    "id": "hellspawn-comshot-12",
-    "field": "GTA VI appearance",
-    "value": "Hellspawn Comshot 12",
-    "source": "https://gamerant.com/gta-6-satan-location-hellspawn-shotgun/",
-    "locator": "Circles of Hell House, northern Port Gellhorn, 12 AM-4 AM in-game — Satan boss fight; Hellspawn Comshot 12 under the throne",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "guardia-brothers-vf5",
-    "field": "GTA VI appearance",
-    "value": "Guardia Brothers VF5",
-    "source": "https://gamerant.com/gta-6-saber-shipping-facility-robbery-key-valuables-locations/",
-    "locator": "Saber Shipping Facility, Balsero — weapon case downstairs, Guardia Brothers VF5 Unique Military SMG",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "kolt-associates-vatra",
     "field": "GTA VI appearance",
     "value": "Kolt & Associates Vatra",
@@ -2978,46 +2858,6 @@
     "locator": "Published frame from Arekkz Gaming showing the The Guardian ES18 variant's weapon menu and the observed setup.",
     "reviewedAt": "2026-11-24T00:00:00+05:00",
     "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "weapons",
-    "id": "guardia-brothers-fra",
-    "field": "GTA VI appearance",
-    "value": "Guardia Brothers FRA",
-    "source": "https://openweb-ign.cdn.zephr.com/wikis/gta-6/Assault_Rifles",
-    "locator": "Casa Guardia, Little Cuba — Casa Guardia Illegal Operation, Guardia Brothers FRA battle rifle",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "little-cuba-hind",
-    "field": "GTA VI appearance",
-    "value": "Little Cuba Hind",
-    "source": "https://openweb-ign.cdn.zephr.com/wikis/gta-6/Assault_Rifles",
-    "locator": "Martez Empeños, Little Cuba — Little Cuba Hind compact assault rifle, $3,570",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "benefactor-nightlight-schafter",
-    "field": "GTA VI appearance",
-    "value": "Benefactor Nightlight Schafter",
-    "source": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-casa-guardia-robbery",
-    "locator": "Casa Guardia, Little Cuba — Benefactor Nightlight Schafter in the compound lot",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "dundreary-cherry-bomb-chino",
-    "field": "GTA VI appearance",
-    "value": "Dundreary Cherry Bomb Chino",
-    "source": "https://game8.co/games/GTA-6/archives/639200",
-    "locator": "Saber Shipping Yard, Little Cuba — Dundreary Cherry Bomb Chino convertible lowrider near the exit gate",
-    "reviewedAt": "2026-11-23",
-    "reviewer": "Muse"
   },
   {
     "kind": "weapons",
@@ -3058,16 +2898,6 @@
     "locator": "Published frame from Caspahz showing the Cockroach Xtreme 556 variant's weapon menu and the observed setup.",
     "reviewedAt": "2026-11-24T00:00:00+05:00",
     "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "weapons",
-    "id": "grx-556",
-    "field": "GTA VI appearance",
-    "value": "GRX 556",
-    "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
-    "locator": "Leonida Carrier Warehouse Illegal Operation, Balsero — GRX 556 in an open weapon case behind the wooden crates",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
   },
   {
     "kind": "weapons",
@@ -3191,16 +3021,6 @@
   },
   {
     "kind": "weapons",
-    "id": "petes-kz-59",
-    "field": "GTA VI appearance",
-    "value": "Pete's KZ-59",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: pickup in 'The Last Mile: Passing the Torch' (Ch.4) - through the red door into the back room of the hangar at Sundown Private Airfield, rifle on the table; corroborated by ScreenRant and LibertyCity.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "gutterball-moreland-850",
     "field": "GTA VI appearance",
     "value": "Gutterball Moreland 850",
@@ -3221,16 +3041,6 @@
   },
   {
     "kind": "weapons",
-    "id": "kingfishers-akulus",
-    "field": "GTA VI appearance",
-    "value": "Kingfishers Akulus",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Sunrise RV Park Illegal Operation, north of Cottonmouth Lake - on the bed in the bedroom behind the left-hand door; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "backdoor-hobo",
     "field": "GTA VI appearance",
     "value": "Backdoor Hobo",
@@ -3241,101 +3051,11 @@
   },
   {
     "kind": "weapons",
-    "id": "bae-luxes-w-10",
-    "field": "GTA VI appearance",
-    "value": "Bae-Luxe's W-10",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: reward for finishing Photo Shoot in Chapter 4, given with Roxy's W-10 and $6,000; named by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "bae-luxes-bat",
-    "field": "GTA VI appearance",
-    "value": "Bae-Luxe's Bat",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: reward for finishing Cooties in Chapter 3; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "couch-potato-mustang-357",
-    "field": "GTA VI appearance",
-    "value": "Couch Potato Mustang .357",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: hidden in a couch hanging from a tree outside a mobile home off Tanglewood Ln. in Port Gellhorn - shoot the ropes to drop the couch, then sit on it; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "ride-free-h-and-l-38",
     "field": "GTA VI appearance",
     "value": "Ride Free H&L .38",
     "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
     "locator": "thegameswiki Unique Weapons: loot during the Biker Hideout Illegal Operation in Leonard County, small building on the south shore of Lake Leonida; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "lyles-h-and-l-38",
-    "field": "GTA VI appearance",
-    "value": "Lyle's H&L .38",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: in the trunk of a car inside an old barn at the dead end of a road in Bonanza - go in by the side door and open the trunk; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "cargo-h-and-l-38",
-    "field": "GTA VI appearance",
-    "value": "Cargo H&L .38",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: in a yellow 'Scoop' shipping container in the Port Vice City cargo area - climb the short container, jump across to the rust-colored container, cross the black one, break into the yellow container; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "honky-tonk-mustang-357",
-    "field": "GTA VI appearance",
-    "value": "Honky Tonk Mustang .357",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Phil's Ammu-Nation in Southside for $3,780; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "iron-and-oak-wcr-1",
-    "field": "GTA VI appearance",
-    "value": "Iron & Oak WCR-1",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Iron & Oak in Stockyard for $1,260; corroborated by ScreenRant and thegameswiki Weapon Variants table.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "duval-signature-es9",
-    "field": "GTA VI appearance",
-    "value": "Duval Signature ES9",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: Ultimate Edition only - Jason's engraved Girardi ES9, redeem from the Variants section of the weapon locker at an Ammu-Nation from Chapter 1; corroborated by ScreenRant.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "jack-sheepe-h-and-l-38",
-    "field": "GTA VI appearance",
-    "value": "Jack Sheepe H&L .38",
-    "source": "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/jack-sheepe-hl-38/",
-    "locator": "Dexerto: sold only at Biff's Gun Supply for $2,260; thegameswiki, ShowGamer, Sportskeeda, gta6info, Exputer and the IGN wiki agree (northwest corner of Ambrosia, Ultimate Edition only).",
     "reviewedAt": "2026-11-24",
     "reviewer": "Muse"
   },
@@ -3371,16 +3091,6 @@
   },
   {
     "kind": "weapons",
-    "id": "internal-affairs-ff-sr",
-    "field": "GTA VI appearance",
-    "value": "Internal Affairs FF-SR",
-    "source": "https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/internal-affairs-ff-sr/",
-    "locator": "Dexerto: on the north-west edge of the helipad roof of the tallest building on Northside Ave, Washington Beach; corroborated by thegameswiki, Beebom, Exputer, LibertyCity and mygamepadtester",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "fairview-ff-sr",
     "field": "GTA VI appearance",
     "value": "Fairview FF-SR",
@@ -3401,26 +3111,6 @@
   },
   {
     "kind": "weapons",
-    "id": "montys-1992",
-    "field": "GTA VI appearance",
-    "value": "Monty's 1992",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: missable pickup in The Missing Link (Chapter 3) - after knocking out Monty, kill the first enemy, then go back into the photo room; corroborated by gta6info citing PowerPyx",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "brontasaurus-bat",
-    "field": "GTA VI appearance",
-    "value": "Brontasaurus Bat",
-    "source": "https://www.wikigtavi.com/weapons/brontasaurus-bat",
-    "locator": "wikigtavi: unique Baseball Bat variant picked up in the batting cages at Dino Golf in Frogswater; corroborated by thegameswiki, Sportskeeda Hindi, Exputer, mygamepadtester and gta6bugs - spelling settled Brontasaurus over ScreenRant's Buntosaurus",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "caminos-signature-k17",
     "field": "GTA VI appearance",
     "value": "Caminos Signature K17",
@@ -3428,76 +3118,6 @@
     "locator": "Sirloin launch gameplay. Named variant selected in weapon wheel with the pictured attachments fitted.",
     "reviewedAt": "2026-11-24T00:00:00+05:00",
     "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "weapons",
-    "id": "twins-laird-350",
-    "field": "GTA VI appearance",
-    "value": "Twin's Laird 350",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: below a small hunting platform in the woods just east of Kalaga Reservoir, Lummox County; corroborated by ShowGamer, Sportskeeda Hindi, mygamepadtester and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "deadringer-1992",
-    "field": "GTA VI appearance",
-    "value": "Deadringer 1992",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: inside a mobile home on the south bank of the Moreau River in East Lummox County, on the floor by a man's feet; corroborated by ShowGamer, mygamepadtester, gta6bugs and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "money-bag-1992",
-    "field": "GTA VI appearance",
-    "value": "Money Bag 1992",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: in the same mobile home as the Deadringer 1992, on the couch to the right; corroborated by ShowGamer, mygamepadtester, gta6bugs and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "marthas-1992",
-    "field": "GTA VI appearance",
-    "value": "Martha's 1992",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: in the fireplace of the abandoned Outlaw's Cabin in Moreau, reached through the cellar; corroborated by ShowGamer, mygamepadtester and gta6bugs",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "chromium-w-10",
-    "field": "GTA VI appearance",
-    "value": "Chromium W-10",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the La Perle Trap House Illegal Operation in La Perle, north side of Vice City; corroborated by Sportskeeda Hindi, ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "little-friend-w-10",
-    "field": "GTA VI appearance",
-    "value": "Little Friend W-10",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: second floor of the Sunlite Motel on Shore Drive in Ocean Beach, crime scene just inside the blood-splattered doorway; corroborated by Sportskeeda Hindi, ShowGamer, mygamepadtester and gta6bugs",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "moneymaker-w-10",
-    "field": "GTA VI appearance",
-    "value": "Moneymaker W-10",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Tequesta Guns & Ammo in the southwest of Tequesta for $1,557; corroborated by ShowGamer, gta6info and gta6bugs",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
   },
   {
     "kind": "weapons",
@@ -7841,331 +7461,11 @@
   },
   {
     "kind": "weapons",
-    "id": "zodiac-nipper-38",
-    "field": "GTA VI appearance",
-    "value": "Zodiac Nipper .38",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Ocean Beach Lab Illegal Operation; corroborated by ShowGamer, Sportskeeda Hindi, gta6info and gta6bugs",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "ptt-youngin-k17",
-    "field": "GTA VI appearance",
-    "value": "PTT Youngin$ K17",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Kamar Devon Community Center Illegal Operation in Southside, just north of South Vice-Dale County; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "san4san-k17",
-    "field": "GTA VI appearance",
-    "value": "San4San K17",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Sound4Sound Studio Illegal Operation in Stockyard, northern Vice City; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "nite-raptor-k17",
-    "field": "GTA VI appearance",
-    "value": "Nite Raptor K17",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Black Eagle in Balsero for $2,050; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "stoner-k17-mcd",
-    "field": "GTA VI appearance",
-    "value": "Stoner K17 MCD",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: on the nightstand in Room 115 of the Big Day Motel off US-35, just north of Ambrosia; corroborated by ShowGamer, Sportskeeda Hindi and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "the-patriarch-drx",
-    "field": "GTA VI appearance",
-    "value": "The Patriarch DRX",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: underwater next to a sunken car in the southwest part of Kalaga Reservoir; corroborated by ShowGamer, Sportskeeda Hindi, gta6info and gta6bugs",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "rogue-alpha-drx",
-    "field": "GTA VI appearance",
-    "value": "Rogue Alpha DRX",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Quickscope, across from Kensinger Tower in Downtown Vice City, for $4,410; corroborated by ShowGamer, Sportskeeda Hindi, gta6info and gta6bugs",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "black-eagle-import-kalinga",
-    "field": "GTA VI appearance",
-    "value": "Black Eagle Import Kalinga",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: in the safe in the front corner office of the Black Eagle warehouse, Balsero (code on the office computer); corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "marabunta-grande-type-9",
-    "field": "GTA VI appearance",
-    "value": "Marabunta Grande Type 9",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Weed Grow Illegal Operation on the northeast shore of Lake Tallaloko, East Lummox County; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "neon-sunset-type-9",
-    "field": "GTA VI appearance",
-    "value": "Neon Sunset Type 9",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Vice City Firearms in Salton for $2,310; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "eris-fresh-dsg",
     "field": "GTA VI appearance",
     "value": "Eris Fresh DSG",
     "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
     "locator": "thegameswiki Unique Weapons: loot during the Illegal Goods Store Illegal Operation at the northern end of Southside (Ultimate Edition bonus operation); corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "chronic-vatra",
-    "field": "GTA VI appearance",
-    "value": "Chronic Vatra",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Industrial Weed Grow Illegal Operation in North Mariana County; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "double-cross-vatra",
-    "field": "GTA VI appearance",
-    "value": "Double Cross Vatra",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: on the sandy seabed of Gulf Leonida, west of Bobcat Key — three bodies floating near the surface mark the spot; corroborated by ShowGamer, gta6info and mygamepadtester",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "spangled-vatra",
-    "field": "GTA VI appearance",
-    "value": "Spangled Vatra",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Jackson Firearms in the southeast corner of Balsero for $2,520; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "dazzler-dq-9",
-    "field": "GTA VI appearance",
-    "value": "Dazzler DQ-9",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Iron & Oak in Stockyard for $3,680; corroborated by ShowGamer (gta6info lists it as 'Dazzler DW-9' — DQ-9 used, matching the Schlamm DQ-9 base)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "watcher-pro-moreland-850",
-    "field": "GTA VI appearance",
-    "value": "Watcher Pro Moreland 850",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Tactical Outlet Guns on the far west side of Belville for $1,470; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "san4san-gorse-425",
-    "field": "GTA VI appearance",
-    "value": "San4San Gorse 425",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Parlor Apartments Illegal Operation in Rockridge; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "basher-gorse-425",
-    "field": "GTA VI appearance",
-    "value": "Basher Gorse 425",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at the Pawn & Gun toward the south side of Port Gellhorn (price not listed); corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "dirty-drifter",
-    "field": "GTA VI appearance",
-    "value": "Dirty Drifter",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: in the trunk of a blue car caught in a mudslide just off the coastal road in Bonanza; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "darknite-drifter",
-    "field": "GTA VI appearance",
-    "value": "Darknite Drifter",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy for $2,420 at the Ammu-Nation on the northwest edge of Port Gellhorn (store name unconfirmed); corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "final-chapter-shortstraw",
-    "field": "GTA VI appearance",
-    "value": "Final Chapter Shortstraw",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Hog Stars Garage Illegal Operation in Ambrosia, near the Pay 'N' Spray; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "woodhatch-longshot",
-    "field": "GTA VI appearance",
-    "value": "Woodhatch Longshot",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Woodhatch in Capri, west of North Mariana County, for $2,990; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "nitepower-az1200",
-    "field": "GTA VI appearance",
-    "value": "Nitepower AZ1200",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Black Eagle, beside the Griffin Shooting Range in Balsero, for $4,830; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "throttler-vero",
-    "field": "GTA VI appearance",
-    "value": "Throttler Vero",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Farm Fix Meth Lab Illegal Operation in the northern half of Belville; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "hostile-super400",
-    "field": "GTA VI appearance",
-    "value": "Hostile Super400",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Mill Station Radar Base Illegal Operation in Grassrivers, north of Watson Bay; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "bruiser-super400",
-    "field": "GTA VI appearance",
-    "value": "Bruiser Super400",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: buy at Vice City Gun & Pawn on the south side of Rockridge for $5,930; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "final-chapter-kvga-12",
-    "field": "GTA VI appearance",
-    "value": "Final Chapter KVGA-12",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: loot during the Irons Building Supply Illegal Operation in Ambrosia; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "unpacked-comshot-12",
-    "field": "GTA VI appearance",
-    "value": "Unpacked Comshot 12",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "thegameswiki Unique Weapons: in a house on the northwest coast of Key Lento — leans against the wall behind the upstairs bathroom door; corroborated by ShowGamer and gta6info",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "kolt-and-associates-556",
-    "field": "GTA VI appearance",
-    "value": "Kolt & Associates 556",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Kolt & Associates 556 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "star-spangled-556",
-    "field": "GTA VI appearance",
-    "value": "Star Spangled 556",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Star Spangled 556 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "vice-city-heathen",
-    "field": "GTA VI appearance",
-    "value": "Vice City Heathen",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Vice City Heathen (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "drug-mule-kz-59",
-    "field": "GTA VI appearance",
-    "value": "Drug Mule KZ-59",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Drug Mule KZ-59 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "la-polilla-negra-kz-59",
-    "field": "GTA VI appearance",
-    "value": "La Polilla Negra KZ-59",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - La Polilla Negra KZ-59 (24 Nov 2026)",
     "reviewedAt": "2026-11-24",
     "reviewer": "Muse"
   },
@@ -8181,121 +7481,11 @@
   },
   {
     "kind": "weapons",
-    "id": "san4san-kz-59",
-    "field": "GTA VI appearance",
-    "value": "San4San KZ-59",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - San4San KZ-59 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "redneck-w-22",
-    "field": "GTA VI appearance",
-    "value": "Redneck W-22",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Redneck W-22 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "mossy-mediator",
-    "field": "GTA VI appearance",
-    "value": "Mossy Mediator",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Mossy Mediator (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "fincredible-laird-350",
-    "field": "GTA VI appearance",
-    "value": "Fincredible Laird 350",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Fincredible Laird 350 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "firebreak-sm-69",
-    "field": "GTA VI appearance",
-    "value": "Firebreak SM-69",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Firebreak SM-69 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "iaa-sms-01",
-    "field": "GTA VI appearance",
-    "value": "IAA SMS-01",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - IAA SMS-01 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "fib-sm-69",
-    "field": "GTA VI appearance",
-    "value": "FIB SM-69",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - FIB SM-69 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "mercenary-lmg-6",
-    "field": "GTA VI appearance",
-    "value": "Mercenary LMG 6",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Mercenary LMG 6 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "shark-knife",
-    "field": "GTA VI appearance",
-    "value": "Shark Knife",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Shark Knife (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "explorers-knife",
-    "field": "GTA VI appearance",
-    "value": "Explorer's Knife",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Explorer's Knife (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
     "id": "tallaloko-knife",
     "field": "GTA VI appearance",
     "value": "Tallaloko Knife",
     "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
     "locator": "Unique Weapons - Tallaloko Knife (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "soldiers-combat-knife",
-    "field": "GTA VI appearance",
-    "value": "Soldier's Combat Knife",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons - Soldier's Combat Knife (24 Nov 2026)",
     "reviewedAt": "2026-11-24",
     "reviewer": "Muse"
   },
@@ -8306,36 +7496,6 @@
     "value": "Declasse Caliente Picador",
     "source": "https://www.hotcars.com/gta-6-caliente-picador-hot-rod/",
     "locator": "Lunar Gaming video — Caliente Picador in an orange-yellow 'Scoop' shipping container at the old trainyard in North Mariana County (HotCars, 23 Nov 2026): push the grey and brown containers aside with the yard's HVY Bulldozer, then cut the padlock with the Cut-Off Tool from the Chapter 3 mission 'Meet the Heders'. One of 10 Hot Rods in the game's Progress menu; no tracker, register at Moses in Port Gellhorn. Corroborated by GTABase.",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "franciscos-lmg-6",
-    "field": "GTA VI appearance",
-    "value": "Francisco's LMG 6",
-    "source": "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/",
-    "locator": "VCIA Takedown walkthrough - Francisco's LMG-6 picked up from the ground during the mission (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "roxys-w-10",
-    "field": "GTA VI appearance",
-    "value": "Roxy's W-10",
-    "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
-    "locator": "Unique Weapons table - Roxy's W-10 reward for finishing Photo Shoot in Chapter 4, given with Bae-Luxe's W-10 and $6,000 (24 Nov 2026)",
-    "reviewedAt": "2026-11-24",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "mahi-nipper-38",
-    "field": "GTA VI appearance",
-    "value": "Mahi Nipper .38",
-    "source": "https://screenrant.com/gta-6-unique-weapons-locations/",
-    "locator": "Unique Weapons table - Nipper .38 \"Mahi\" at Chuck's Tackle & Shot, Key Lento, purchasable for $1,160 after the Gear Up Mission's ambush (23 Nov 2026)",
     "reviewedAt": "2026-11-24",
     "reviewer": "Muse"
   },
@@ -8401,66 +7561,6 @@
   },
   {
     "kind": "vehicles",
-    "id": "canis-black-moth-kamacho",
-    "field": "GTA VI appearance",
-    "value": "Canis Black Moth Kamacho",
-    "source": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/",
-    "locator": "Watson Bay Safehouse guide - Black Moth Kamacho in the downstairs garage, safe code 1819 (25 Nov 2026)",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "hauners-ridgway",
-    "field": "GTA VI appearance",
-    "value": "Hauners Ridgway",
-    "source": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-a-tank-secret-bunker-quest/",
-    "locator": "Secret bunker quest - Hauners Ridgway in the IAA Black Site hangar near Big Pine, codes 010317 / 2975 / 085355",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "weapons",
-    "id": "cursed-knife",
-    "field": "GTA VI appearance",
-    "value": "Cursed Knife",
-    "source": "https://www.dexerto.com/wikis/gta-6/easter-eggs/ghost-ship/",
-    "locator": "Ghost Ship Easter egg - Cursed Knife from the sunken boat off Little Hardin Island (23 Nov 2026)",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "diy-chavos",
-    "field": "GTA VI appearance",
-    "value": "DIY Chavos",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - DIY Chavos listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "ghosts-exposed-parkland",
-    "field": "GTA VI appearance",
-    "value": "Ghosts Exposed Parkland",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - Ghosts Exposed Parkland listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "springtime-sungrazer",
-    "field": "GTA VI appearance",
-    "value": "Springtime Sungrazer",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - Springtime Sungrazer listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
     "id": "willard-transient",
     "field": "GTA VI appearance",
     "value": "Willard Transient",
@@ -8480,102 +7580,12 @@
     "reviewer": "Muse"
   },
   {
-    "kind": "vehicles",
-    "id": "fathom-fr36",
-    "field": "GTA VI appearance",
-    "value": "Fathom FR36",
-    "source": "https://www.dexerto.com/wikis/gta-6/vehicles/cars/coupes/fathom-fr36/",
-    "locator": "Dexerto GTA 6 Wiki - Fathom FR36 vehicle page",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "red-hot-hustler",
-    "field": "GTA VI appearance",
-    "value": "Red Hot Hustler",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - Red Hot Hustler listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "acid-youga",
-    "field": "GTA VI appearance",
-    "value": "Acid Youga",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - Acid Youga listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "bugstars-burrito",
-    "field": "GTA VI appearance",
-    "value": "Bugstars Burrito",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - Bugstars Burrito listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "smush-ganado",
-    "field": "GTA VI appearance",
-    "value": "SMUSH! Ganado",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - SMUSH! Ganado listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "enforcer-coquette",
-    "field": "GTA VI appearance",
-    "value": "Enforcer Coquette",
-    "source": "https://tracker.gg/gta6/articles/gta-6-database-changelog",
-    "locator": "GTA 6 Database Changelog, 22 Nov 2026 - Enforcer Coquette listed",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
     "kind": "weapons",
     "id": "shrewsbury-drifter-shotgun",
     "field": "GTA VI appearance",
     "value": "Shrewsbury Drifter Shotgun",
     "source": "https://gta.guide/gta-6/weapons/shrewsbury-drifter",
     "locator": "gta.guide - Shrewsbury Drifter weapon page ($1,150, Big Shots / Chuck's Tackle & Shot)",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "silver-bullet-mallard",
-    "field": "GTA VI appearance",
-    "value": "Lapwing Silver Bullet Mallard",
-    "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/retro/silver-bullet-mallard/",
-    "locator": "Dexerto GTA 6 Wiki - Silver Bullet Mallard standout page (hangar at Wild Hog Point)",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "kyles-mallard",
-    "field": "GTA VI appearance",
-    "value": "Lapwing Kyle's Mallard",
-    "source": "https://eso.jffk.org/all-gta-6-standout-vehicles-281-rare-car-locations-by-set/",
-    "locator": "eso.jffk standout list - Lapwing Kyle's Mallard, Ambrosia, at his farm in Frogswater",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Muse"
-  },
-  {
-    "kind": "vehicles",
-    "id": "lurepredator-rainbow-ripple-l20s",
-    "field": "GTA VI appearance",
-    "value": "Lure Predator Rainbow Ripple L20S",
-    "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/clout-chaser/rainbow-ripple-l20s/",
-    "locator": "Dexerto GTA 6 Wiki - Rainbow Ripple L20S standout page (small island in Gambit Bay, next to Merman Ray)",
     "reviewedAt": "2026-11-26",
     "reviewer": "Muse"
   },
@@ -15576,16 +14586,6 @@
     "value": "2 seats",
     "source": "https://tracker.gg/gta6/vehicles",
     "locator": "tracker.gg/gta6/vehicles: Vapid Bobcat XL seats 2.",
-    "reviewedAt": "2026-11-26",
-    "reviewer": "Taish Gaming source review"
-  },
-  {
-    "kind": "vehicles",
-    "id": "vapid-stanier-g2-taxi",
-    "field": "GTA VI appearance",
-    "value": "Listed in the vehicle database",
-    "source": "https://tracker.gg/gta6/vehicles",
-    "locator": "tracker.gg/gta6/vehicles lists the Vapid Stanier G2 Taxi with WAiNK scan ratings (verified 26 Nov 2026).",
     "reviewedAt": "2026-11-26",
     "reviewer": "Taish Gaming source review"
   },
