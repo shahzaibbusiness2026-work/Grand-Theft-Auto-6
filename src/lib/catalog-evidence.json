@@ -44138,5 +44138,105 @@
     "locator": "Registering the Drifter Elegy costs $14,250 (in-game UI). Corroborated by Dexerto wiki, Sportskeeda and gta-xtreme (WAiNK scan), plus gameplay videos showing the $14,250 register UI.",
     "reviewedAt": "2026-12-01",
     "reviewer": "Muse"
+  },
+  {
+    "kind": "vehicles",
+    "id": "90-annis-venturas-blvd-elegy",
+    "field": "GTA VI appearance",
+    "value": "GTA+ vehicle available to claim from Chapter 3",
+    "source": "https://www.rockstargames.com/VI/gta-plus",
+    "locator": "GTA VI benefits names the ’90 Annis Venturas BLVD Elegy and the Crosstown District garage, available to claim from Chapter 3.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "90-annis-venturas-blvd-elegy",
+    "field": "Edition availability",
+    "value": "Claim with GTA+ from Chapter 3",
+    "source": "https://www.rockstargames.com/VI/gta-plus",
+    "locator": "GTA VI benefits lists the car as a GTA+ benefit for console members.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "chameleon-elegy",
+    "field": "GTA VI appearance",
+    "value": "Iridescent ’90 Annis Elegy standout variant",
+    "source": "https://allthings.how/gta-6-annis-elegy-location/",
+    "locator": "The named variant table shows the Chameleon Elegy. The Ocean Beach section identifies its iridescent finish and location behind the condos.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "pixel-elegy",
+    "field": "GTA VI appearance",
+    "value": "’90 Annis Elegy standout variant found in Capri",
+    "source": "https://allthings.how/gta-6-annis-elegy-location/",
+    "locator": "The named variant table shows the Pixel Elegy and the Capri walkthrough documents the vehicle in the yellow container.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "vehicles",
+    "id": "shirleys-penumbra",
+    "field": "GTA VI appearance",
+    "value": "Maibatsu Shirley’s Penumbra",
+    "source": "https://clutchbase.app/gta6/guides/gta-6-steal-the-scooter#rewards",
+    "locator": "The Rewards section includes Trophy Tom’s gameplay frame showing the car and its on-screen Maibatsu Shirley’s Penumbra label.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "scorpio-akulus",
+    "field": "GTA VI appearance",
+    "value": "Listed as Scorpio Akulus in the Big Shots revolver menu",
+    "source": "https://gta6db.io/weapons/scorpio-akulus",
+    "locator": "Released game recording linked in Sources, EenGamer at 0:33. The shop menu identifies it as a heavy revolver. Dexerto also identifies the same model at Big Shots.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "goodwin-lmg-6",
+    "field": "GTA VI appearance",
+    "value": "Goodwin LMG 6 shown in an expanded-stock Ammu-Nation shop menu",
+    "source": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/goodwin-lmg-6/",
+    "locator": "How to Get identifies the exact base weapon and states that the price and stats were read from the in-game shop screen.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "goodwin-lmg-6",
+    "field": "Price shown",
+    "value": "$15,250",
+    "source": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/goodwin-lmg-6/",
+    "locator": "How to Get lists $15,250 as the price verified from the expanded-stock Ammu-Nation shop screen.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "adb-m350",
+    "field": "GTA VI appearance",
+    "value": "Listed as ADB M350 at Big Shots",
+    "source": "https://www.dexerto.com/wikis/gta-6/weapons/machine-guns/adb-m350/",
+    "locator": "The weapon article names the ADB M350 and the Big Shots shop listing. eXputer documents the same model and ratings from the shop screen.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
+  },
+  {
+    "kind": "weapons",
+    "id": "island-poacher-ff-50",
+    "field": "GTA VI appearance",
+    "value": "Unique rifle picked up during the Hyde Island hunt",
+    "source": "https://leonidalist.com/en/guides/survive-the-hyde-island-hunt",
+    "locator": "Step 3 identifies the Island Poacher FF-50 and links to the rifle pickup at 3:34 in xGarbett’s gameplay recording.",
+    "reviewedAt": "2026-12-03",
+    "reviewer": "Taish Gaming source review"
   }
 ]

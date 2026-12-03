@@ -91,7 +91,7 @@ export function publicCatalogEntry(
     slug,
     name,
     category: editorialCategory(category),
-    img: reviewedImage?.src || row.img || "",
+    img: reviewedImage?.src || "",
     reviewedImage,
     claims: claims.filter((claim) => claim.field !== "Editorial label"),
   };

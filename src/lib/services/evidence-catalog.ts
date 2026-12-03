@@ -1,13 +1,13 @@
 import { cache } from "react";
 import { getMergedVehicles, getMergedWeapons } from "./catalog";
 import { canonicalCatalogSlug } from "@/lib/catalog-url-state";
+import { hasVerifiedCatalogAppearance } from "@/lib/catalog-detail-availability";
 import {
   publicCatalogEntry,
   type CatalogKind,
   type EvidenceEntry,
 } from "@/lib/catalog-evidence";
-// Raw CMS/canonical performance values stay server-side. Never send them to
-// a public component until the specific field has supporting evidence.
+// Only entries with reviewed GTA VI appearance evidence reach public views.
 export const getEvidenceCatalog = cache(
   async (kind: CatalogKind): Promise<EvidenceEntry[]> => {
     const rows =
@@ -25,6 +25,7 @@ export const getEvidenceCatalog = cache(
         seen.add(slug);
         return true;
       })
-      .map((row) => publicCatalogEntry(kind, row));
+      .map((row) => publicCatalogEntry(kind, row))
+      .filter(hasVerifiedCatalogAppearance);
   },
 );

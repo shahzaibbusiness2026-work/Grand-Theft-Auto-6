@@ -441,9 +441,7 @@ export function EvidenceCatalog({
                   </h2>
                   <p className={styles.cardEvidence}>
                     <span className={styles.dot} />
-                    {e.claims.some((c) => c.field === "GTA VI appearance")
-                      ? "Appearance evidence reviewed"
-                      : "Identification awaiting review"}
+                    Appearance evidence reviewed
                   </p>
                   {!compare && !hasDetail && e.claims.length > 0 && (
                     <details className="text-sm">
@@ -558,11 +556,11 @@ export function EvidenceCatalog({
         <ShieldCheck size={17} aria-hidden="true" />
         <p>
           <span className={styles.desktopNotice}>
-            Editorial identifications and illustrations are provisional. Only
-            reviewed field-specific evidence establishes GTA VI details.{" "}
+            Each entry has a reviewed source for its GTA VI appearance.
+            Individual stats and images have their own evidence labels.{" "}
           </span>
           <span className={styles.mobileNotice}>
-            Editorial catalog · Unverified stats stay marked.{" "}
+            GTA VI appearances verified. See each entry’s sources.{" "}
           </span>
           <Link href="/editorial-policy">Our source policy</Link>
         </p>

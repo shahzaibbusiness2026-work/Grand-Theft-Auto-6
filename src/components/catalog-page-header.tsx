@@ -64,8 +64,8 @@ export function CatalogPageHeader({
           {compare
             ? `Compare up to four ${kind} side by side. Open a source review to see which GTA 6 details each source supports.`
             : vehicles
-              ? "Browse GTA 6 cars, motorcycles, boats and aircraft. See source reviews for reported appearances and compare your picks."
-              : "Browse the GTA 6 weapon catalog, from handguns to melee items. See source reviews for reported appearances and compare your picks."}
+              ? "Browse cars, motorcycles, boats and aircraft verified in GTA 6. Open the sources for each vehicle or compare your picks."
+              : "Browse weapons verified in GTA 6, from handguns to melee items. Open the sources for each weapon or compare your picks."}
         </p>
         <div className={styles.heroActions}>
           <Link

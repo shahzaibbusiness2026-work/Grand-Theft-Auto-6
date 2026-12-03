@@ -51,13 +51,13 @@ export function CompanionWeaponsSection({
       {/* Grid: Live Confirmed Weapons */}
       <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {weapons.map((wep) => {
-          // Parse damage like "68/100" into a percentage; no fallback value
-          const dmgNum = wep.damage ? parseInt(wep.damage.replace(/[^0-9]/g, ""), 10) : NaN;
+          const rating = wep.damage?.match(/^(\d+(?:\.\d+)?)\s*\/\s*(10|100)$/);
+          const dmgNum = rating ? 100 * Number(rating[1]) / Number(rating[2]) : NaN;
 
           return (
             <Link
               key={wep.id}
-              href={`/weapons/${wep.slug || wep.id}`}
+              href={wep.href}
               className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.06] dark:border-white/[0.06] border-slate-200 bg-muted/40 p-4 transition-all duration-300 hover:border-rose-500/50 hover:bg-white/[0.06] hover:shadow-[0_12px_32px_rgba(244,63,94,0.22)] hover:-translate-y-1 hover:ring-1 hover:ring-rose-500/40"
             >
               <div>

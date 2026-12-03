@@ -25,10 +25,8 @@ const {
   canonicalVehicles,
   canonicalWeapons,
 } = require("../src/lib/canonical-data.ts");
-const {
-  catalogArtwork,
-  relatedCatalogScene,
-} = require("../src/lib/catalog-artwork.ts");
+const { catalogArtwork } = require("../src/lib/catalog-artwork.ts");
+const { publicCatalogEntry } = require("../src/lib/catalog-evidence.ts");
 
 test("reviewed world media has intact local files and explicit primary-source provenance", () => {
   for (const media of Object.values(WORLD_MEDIA)) {
@@ -90,7 +88,8 @@ test("catalogs resolve missing imagery without inventing an exact model photo or
     ["vehicles", canonicalVehicles],
     ["weapons", canonicalWeapons],
   ]) {
-    for (const entry of rows) {
+    for (const row of rows) {
+      const entry = publicCatalogEntry(kind, row);
       const artwork = catalogArtwork(kind, entry);
       if (!artwork) continue;
       assert.ok(
@@ -99,15 +98,17 @@ test("catalogs resolve missing imagery without inventing an exact model photo or
         entry.id,
       );
       if (artwork.contextual) {
-        assert.equal(artwork.label, "Related trailer scene");
-        assert.match(artwork.caption, /exact image.*not verified/);
+        assert.equal(entry.id, "unarmed-combat");
+        assert.equal(artwork.label, "Official boxing scene");
+      } else {
+        assert.equal(artwork.src, entry.reviewedImage?.src);
       }
     }
   }
   const original = {
     id: "unknown",
     name: "Unreviewed model",
-    img: "",
+    img: "/img/unapproved-reference.jpg",
     claims: [],
   };
   assert.equal(catalogArtwork("vehicles", original), null);
@@ -117,10 +118,6 @@ test("catalogs resolve missing imagery without inventing an exact model photo or
     true,
   );
   assert.deepEqual(original.claims, []);
-  assert.equal(
-    relatedCatalogScene("vehicles").sourceUrl,
-    "https://www.rockstargames.com/VI/trailer-2",
-  );
 });
 
 test("image schema credits Rockstar without assigning an invented redistribution license", () => {

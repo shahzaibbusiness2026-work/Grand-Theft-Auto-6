@@ -202,7 +202,7 @@ test("the Easter eggs revision repairs the locations table and preserves subsequ
   assert.match(revised.content, /Radio mast north of Hamlet/);
   assert.match(revised.content, /The later guide entry and its sources\./);
   assert.equal(correctPublishedGuide(revised), revised);
-  const newer = { ...guide, updated_at: "2026-12-01T00:00:00Z" };
+  const newer = { ...guide, updated_at: new Date(Date.parse(revised.updated_at) + 1).toISOString() };
   assert.equal(correctPublishedGuide(newer), newer);
 });
 

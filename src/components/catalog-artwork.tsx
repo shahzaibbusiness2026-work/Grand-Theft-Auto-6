@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { CatalogKind } from "@/lib/catalog-evidence";
-import { catalogArtwork, relatedCatalogScene } from "@/lib/catalog-artwork";
+import { catalogArtwork } from "@/lib/catalog-artwork";
 import { SafeImage } from "./safe-image";
 import styles from "./catalog-ui.module.css";
 
@@ -18,15 +18,12 @@ export function CatalogArtwork({
   priority?: boolean;
   showLabel?: boolean;
 }) {
-  const initial = catalogArtwork(kind, entry);
-  const [failedSrc, setFailedSrc] = useState("");
+  const art = catalogArtwork(kind, entry);
   const [unavailableSrc, setUnavailableSrc] = useState("");
   // No verified image of this entry: render nothing (text-only). The
   // caller is responsible for hiding the image container.
-  if (!initial) return null;
-  const art =
-    failedSrc === initial.src ? relatedCatalogScene(kind, entry) : initial;
-  const unavailable = unavailableSrc === initial.src;
+  if (!art) return null;
+  const unavailable = unavailableSrc === art.src;
   return (
     <>
       <SafeImage
@@ -39,10 +36,7 @@ export function CatalogArtwork({
           objectFit:
             kind === "weapons" && !art.contextual ? "contain" : "cover",
         }}
-        onError={() => {
-          if (art.contextual || entry.reviewedImage) setUnavailableSrc(initial.src);
-          else setFailedSrc(initial.src);
-        }}
+        onError={() => setUnavailableSrc(art.src)}
       />
       {showLabel && (
         <span className={styles.imageTag}>

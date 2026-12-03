@@ -42,6 +42,32 @@ const entries = Array.from({ length: 60 }, (_, i) => ({
   img: "/img/hero-dark.jpg",
 }));
 
+test("the public catalog requires reviewed in-game appearance evidence for both kinds", async () => {
+  const catalogModule = { exports: {} };
+  const filename = require("node:path").join(__dirname, "../src/lib/services/evidence-catalog.ts");
+  const { outputText } = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS },
+  });
+  const row = (slug, name, img = "") => ({ id: slug, slug, name, klass: "Test", img });
+  const vehicle = { ...row("mammoth-dodo-seaplane", "Mammoth Dodo"), id: "seaplane-dodo" };
+  const weapon = { ...row("duke-556", "Duke 556"), id: "m4-carbine" };
+  const legacyVehicle = row("old-model-with-cms-image", "Old model", "/img/legacy-car.jpg");
+  const rumor = row("unconfirmed-rumor-only", "Unofficial weapon");
+  const corrected = row("adb-pd-90", "ADB PD-90");
+  new Function("require", "module", "exports", outputText)((name) => {
+    if (name === "react") return { cache: (fn) => fn };
+    if (name === "./catalog") return {
+      getMergedVehicles: async () => [legacyVehicle, vehicle],
+      getMergedWeapons: async () => [rumor, weapon, row("adb-pd-80", "ADB PD-80"), corrected],
+    };
+    if (name.startsWith("@/lib/")) return require(`../src/lib/${name.slice(6)}.ts`);
+    throw new Error(`Unexpected import ${name}`);
+  }, catalogModule, catalogModule.exports);
+  const { getEvidenceCatalog } = catalogModule.exports;
+  assert.deepEqual((await getEvidenceCatalog("vehicles")).map((entry) => entry.slug), [vehicle.slug]);
+  assert.deepEqual((await getEvidenceCatalog("weapons")).map((entry) => entry.slug), [weapon.slug, corrected.slug]);
+});
+
 test("the catalog uses the sourced vehicle name for a CMS row and excludes legacy estimates", () => {
   const record = {
     id: "remote-record-id",

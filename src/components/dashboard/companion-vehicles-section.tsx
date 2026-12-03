@@ -53,7 +53,7 @@ export function CompanionVehiclesSection({
         {vehicles.map((veh) => (
           <Link
             key={veh.id}
-            href={`/vehicles/${veh.slug || veh.id}`}
+            href={veh.href}
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.06] dark:border-white/[0.06] border-slate-200 bg-muted/40 p-3.5 transition-all duration-300 hover:border-gold/50 hover:bg-white/[0.06] hover:shadow-[0_12px_32px_rgba(201,168,106,0.22)] hover:-translate-y-1 hover:ring-1 hover:ring-gold/40"
           >
             <div>

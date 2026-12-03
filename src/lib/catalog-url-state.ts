@@ -68,6 +68,7 @@ export function statClaimValue(entry: EvidenceEntry, field: string): number | nu
   return match ? Number(match[1]) : null;
 }
 export function canonicalCatalogSlug(kind: CatalogKind, slug: string) {
+  if (kind === "weapons" && slug === "adb-pd-80") return "adb-pd-90";
   return kind === "vehicles" && slug === "nagasaki-outlaw" ? "mer-can-outlaw" : slug;
 }
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;

@@ -21,7 +21,9 @@ import { getPublicWeapons as _getPublicWeapons } from "./weapons";
 import { getSiteSettings as _getSiteSettings } from "./settings";
 import type { DatabaseArticleRow } from "./articles";
 import type { ComprehensiveSiteSettings } from "./settings";
-import { claimsFor } from "@/lib/catalog-evidence";
+import { catalogEntryPath } from "@/lib/catalog-detail-availability";
+import type { EvidenceEntry } from "@/lib/catalog-evidence";
+import { getEvidenceCatalog } from "./evidence-catalog";
 
 /* ------------------------------------------------------------------ */
 /* PUBLIC QUERY WRAPPERS (maintains backwards compat with all pages)   */
@@ -61,7 +63,7 @@ import { getMissions, MissionRecord } from "./missions";
 /* ------------------------------------------------------------------ */
 export interface DashboardVehicleItem {
   id: string;
-  slug?: string;
+  href: string;
   name: string;
   class?: string;
   topSpeed?: string;
@@ -73,7 +75,7 @@ export interface DashboardVehicleItem {
 
 export interface DashboardWeaponItem {
   id: string;
-  slug?: string;
+  href: string;
   name: string;
   category?: string;
   damage?: string;
@@ -98,6 +100,10 @@ export interface DashboardStats {
   featuredWeapons: DashboardWeaponItem[];
   featuredLocations: LocationRecord[];
   activeMission?: MissionRecord | null;
+}
+
+function dashboardClaim(entry: EvidenceEntry, field: string) {
+  return entry.claims.find((claim) => claim.field === field)?.value || "";
 }
 
 /**
@@ -127,19 +133,17 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 
     // Run all count and data queries in parallel for performance
     const [
-      vehiclesCountRes,
-      weaponsCountRes,
+      vehiclesRes,
+      weaponsRes,
       charsRes,
       articlesRes,
       markersRes,
       latestRes,
       locsRes,
       missRes,
-      vehiclesDataRes,
-      weaponsDataRes,
     ] = await Promise.allSettled([
-      supabase.from("vehicles").select("id", { count: "exact", head: true }).eq("status", "published"),
-      supabase.from("weapons").select("id", { count: "exact", head: true }).eq("status", "published"),
+      getEvidenceCatalog("vehicles"),
+      getEvidenceCatalog("weapons"),
       supabase.from("characters").select("id", { count: "exact", head: true }),
       supabase.from("articles").select("id", { count: "exact", head: true }).eq("status", "published"),
       supabase.from("map_markers").select("id", { count: "exact", head: true }),
@@ -151,91 +155,45 @@ export async function getDashboardStats(): Promise<DashboardStats> {
         .limit(3),
       getLocations(),
       getMissions(),
-      supabase
-        .from("vehicles")
-        .select("id, slug, name, class, images")
-        .eq("status", "published")
-        .order("created_at", { ascending: true })
-        .limit(4),
-      supabase
-        .from("weapons")
-        .select("id, slug, name, category")
-        .eq("status", "published")
-        .order("created_at", { ascending: true })
-        .limit(4),
     ]);
+    const vehicles = vehiclesRes.status === "fulfilled" ? vehiclesRes.value : [];
+    const weapons = weaponsRes.status === "fulfilled" ? weaponsRes.value : [];
 
     const stats: DashboardStats = {
-      dataAvailable: [vehiclesCountRes, weaponsCountRes, charsRes, articlesRes].every((result) => result.status === "fulfilled" && !result.value.error),
-      totalVehicles: vehiclesCountRes.status === "fulfilled" ? (vehiclesCountRes.value.count ?? 0) : 0,
-      totalWeapons: weaponsCountRes.status === "fulfilled" ? (weaponsCountRes.value.count ?? 0) : 0,
+      dataAvailable: vehiclesRes.status === "fulfilled" && weaponsRes.status === "fulfilled"
+        && [charsRes, articlesRes].every((result) => result.status === "fulfilled" && !result.value.error),
+      totalVehicles: vehicles.length,
+      totalWeapons: weapons.length,
       totalCharacters: charsRes.status === "fulfilled" ? (charsRes.value.count ?? 0) : 0,
       totalArticles: articlesRes.status === "fulfilled" ? (articlesRes.value.count ?? 0) : 0,
       totalMapMarkers: markersRes.status === "fulfilled" ? (markersRes.value.count ?? 0) : 0,
       totalLocations: locsRes.status === "fulfilled" ? locsRes.value.length : 0,
       totalMissions: missRes.status === "fulfilled" ? missRes.value.length : 0,
       latestArticles: defaults.latestArticles,
-      featuredVehicles: [],
-      featuredWeapons: [],
+      featuredVehicles: vehicles.slice(0, 4).map((entry) => ({
+        id: entry.id,
+        href: catalogEntryPath("vehicles", entry),
+        name: entry.name,
+        class: entry.category,
+        topSpeed: dashboardClaim(entry, "Top speed"),
+        acceleration: dashboardClaim(entry, "Acceleration"),
+        priceDisplay: dashboardClaim(entry, "Price shown"),
+        img: entry.reviewedImage?.src,
+        manufacturer: dashboardClaim(entry, "Manufacturer"),
+      })),
+      featuredWeapons: weapons.slice(0, 4).map((entry) => ({
+        id: entry.id,
+        href: catalogEntryPath("weapons", entry),
+        name: entry.name,
+        category: entry.category,
+        damage: dashboardClaim(entry, "Damage"),
+        range: dashboardClaim(entry, "Range"),
+        acquisitionMethod: dashboardClaim(entry, "Acquisition method"),
+        priceDisplay: dashboardClaim(entry, "Price shown"),
+      })),
       featuredLocations: locsRes.status === "fulfilled" ? locsRes.value.slice(0, 4) : [],
       activeMission: missRes.status === "fulfilled" && missRes.value.length > 0 ? missRes.value[0] : null,
     };
-
-    // Map live vehicles
-    if (vehiclesDataRes.status === "fulfilled" && vehiclesDataRes.value.data) {
-      stats.featuredVehicles = vehiclesDataRes.value.data.map(
-        (row: {
-          id: string;
-          slug?: string;
-          name: string;
-          class?: string;
-          top_speed?: string;
-          acceleration?: string;
-          price_display?: string;
-          images?: string[];
-          manufacturer?: string;
-        }) => ({
-          id: row.id,
-          slug: row.slug || row.id,
-          name: row.name,
-          class: row.class || "",
-          topSpeed: claimsFor("vehicles", row.id).find((claim) => claim.field.toLowerCase() === "top speed")?.value || "",
-          acceleration: claimsFor("vehicles", row.id).find((claim) => claim.field.toLowerCase() === "acceleration")?.value || "",
-          priceDisplay: claimsFor("vehicles", row.id).find((claim) => claim.field.toLowerCase() === "price")?.value || "",
-          img: Array.isArray(row.images) && row.images[0] ? row.images[0] : "",
-          manufacturer: claimsFor("vehicles", row.id).find((claim) => claim.field.toLowerCase() === "manufacturer")?.value || "",
-        })
-      );
-    }
-
-    // Map live weapons
-    if (weaponsDataRes.status === "fulfilled" && weaponsDataRes.value.data) {
-      stats.featuredWeapons = weaponsDataRes.value.data.map(
-        (row: {
-          id: string;
-          slug?: string;
-          name: string;
-          category?: string;
-          damage?: string;
-          range?: string;
-          acquisition_method?: string;
-          price_display?: string;
-          rarity?: string;
-          attachments?: string[];
-        }) => ({
-          id: row.id,
-          slug: row.slug || row.id,
-          name: row.name,
-          category: row.category || "",
-          damage: claimsFor("weapons", row.id).find((claim) => claim.field.toLowerCase() === "damage")?.value || "",
-          range: claimsFor("weapons", row.id).find((claim) => claim.field.toLowerCase() === "range")?.value || "",
-          acquisitionMethod: claimsFor("weapons", row.id).find((claim) => claim.field.toLowerCase() === "acquisition")?.value || "",
-          priceDisplay: claimsFor("weapons", row.id).find((claim) => claim.field.toLowerCase() === "price")?.value || "",
-          rarity: "",
-          attachments: [],
-        })
-      );
-    }
 
     // Map latest articles to the Article type
     if (latestRes.status === "fulfilled" && !latestRes.value.error && latestRes.value.data?.length) {
