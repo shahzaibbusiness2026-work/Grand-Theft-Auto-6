@@ -963,15 +963,15 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     slug: "hotels-motels",
     image: "/img/world/hotels-vice-city-night.jpg",
     imageAlt: "Trailer still: Vice City skyline at night over the water",
-    title: "Hotels & Motels",
-    seoTitle: "GTA 6 Hotels: Marbelle & Starlet Motel",
+    title: "Hotels and Motels You Can Enter",
+    seoTitle: "GTA 6 Hotels and Motels You Can Enter",
     seoDescription:
-      "Find the Marbelle Hotel rear entrance in Vice City and the Starlet Motel lobby in Port Gellhorn. Check which hotels you can enter in GTA 6.",
+      "Find the Marbelle Hotel’s rear entrance and the Starlet Motel lobby. See how hotel room access works in Chapter 2 and what is known about rentals.",
     intro:
-      "Use the rear entrance to explore the abandoned Marbelle Hotel in Vice City. In Chapter 2, visit the Starlet Motel lobby in Port Gellhorn to start the missing-persons trail. The two locations serve distinct gameplay purposes, and a general room rental option remains unverified here.",
+      "Use the rear door to explore the abandoned Marbelle Hotel in Vice City. At the Starlet Motel in Port Gellhorn, Jason and Lucia use a room during Chapter 2. You can also enter the lobby to start the missing-persons trail. A general option to rent hotel rooms remains unverified.",
     retail: {
-      title: "Hotels and motels you can enter",
-      reviewedOn: "2026-11-29",
+      title: "Entrances and story access",
+      reviewedOn: "2026-12-04",
       entries: [
         {
           name: "Marbelle Hotel · Crosstown, Vice City",
@@ -984,7 +984,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
         {
           name: "Starlet Motel · Port Gellhorn",
           observation:
-            "Jason and Lucia use a motel room here during Chapter 2. Visit the lobby and inspect the missing-persons posters to add the tip-line number to your phone. Do this while you are still in Chapter 2 if you are following the investigation.",
+            "For the Chapter 2 lobby route, inspect the missing-persons posters inside. If you are still playing as Jason in Chapter 1, the same investigation can start at the abandoned warehouse near Mo’s shop. You need access to both Jason and Lucia to finish it in Chapter 2.",
           source: "PC Gamer missing-persons walkthrough and map",
           sourceHref: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-missing-persons-locations/",
           tier: "Observed in retail gameplay",
@@ -994,8 +994,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
       ],
     },
     notConfirmed: [
-      "General room rental, prices for freely bookable hotels and purchasing a hotel remain unverified here.",
-      "Easy Inn in Port Gellhorn remains a community identification.",
+      "Room rental prices and hotel purchases remain unverified.",
     ],
         entries: [
       {
@@ -1004,54 +1003,11 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "source": "rockstargames.com/VI",
             "sourceHref": "https://www.rockstargames.com/VI/only-in-leonida",
             "tier": "Rockstar confirmed"
-      },
-      {
-            "name": "Ocean View Hotel",
-            "observation": "Name rumored from fan sources (Film Daily, Driffle); an art-deco hotel with a large pink neon sign, ground-floor outdoor bar and pool area appears on the Ocean Beach strip in trailers and official screenshots, but Rockstar has not confirmed this hotel’s name. Safehouse function not stated by Rockstar.",
-            "source": "Trailers + official screenshots (name fan-rumored)",
-            "tier": "Community identification"
-      },
-      {
-            "name": "Starlet Motel in Trailer 1",
-            "observation": "The motel-room scene with Jason and Lucia appears around 1:12. For Chapter 2 access and the lobby posters, see the gameplay entry above.",
-            "source": "Rockstar Trailer 1 · 1:12",
-            "sourceHref": "https://www.youtube.com/watch?v=QdBZY2fkU-0&t=72s",
-            "tier": "Observed in official media"
-      },
-      {
-            "name": "Boardwalk Hotel",
-            "observation": "Adjacent to the Ocean View on the beach strip (Colony Hotel-inspired).",
-            "source": "Trailer 1 (fan-spotted)",
-            "tier": "Community identification"
-      },
-      {
-            "name": "Hotel Dixon",
-            "observation": "Flags for Peru and Haiti hang from it in trailer footage.",
-            "source": "Trailer 1 (fan-spotted)",
-            "tier": "Community identification"
-      },
-      {
-            "name": "Hotel Valetta",
-            "observation": "Daytime panorama showing a hotel with a waterside pool in an official screenshot.",
-            "source": "Official screenshot (fan-spotted)",
-            "tier": "Community identification"
-      },
-      {
-            "name": "Banner Hotel & Spa",
-            "observation": "Signage spotted in Extended Look footage.",
-            "source": "Extended Look (fan-spotted)",
-            "sourceHref": "https://www.youtube.com/watch?v=tJbzMqJGH4k",
-            "tier": "Community identification"
-      },
-      {
-            "name": "Unnamed abandoned motel (Port Gellhorn)",
-            "observation": "Appears in a Rockstar promotional postcard video. No name confirmed.",
-            "source": "Rockstar promotional postcard video",
-            "tier": "Observed in official media"
       }
     ],
     related: [
       { label: "Starlet Motel on the Port Gellhorn map", href: "/map?place=port-gellhorn" },
+      { label: "Missing-persons walkthrough from the Starlet Motel", href: "/news/gta-6-missing-tourists-serial-killer-guide" },
       { label: "Marbelle Hotel and other Easter eggs", href: "/guides/gta-6-easter-eggs-found-first-24-hours" },
       { label: "Properties & Safehouses", href: "/properties" },
       { label: "Restaurants & Food", href: "/gta-6-world/restaurants-food" },

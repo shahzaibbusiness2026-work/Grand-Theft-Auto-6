@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph("/tools/money-calculator"),
   title: "GTA 6 Money Calculator: How Long to Save",
   description:
-    "Work out how long it takes to save for your GTA 6 goal — enter income per mission and hours played. Example figures only, not verified GTA VI payouts.",
+    "Set a GTA 6 savings goal and estimate the jobs or hours left from your own earnings. See a worked example using the $1,500 Safe Word reward.",
 
   alternates: { canonical: "/tools/money-calculator" },
 };
@@ -89,44 +89,43 @@ export default function MoneyCalculatorPage() {
             GTA 6 <span className="text-primary">Money Calculator</span>
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Set your target savings goal for supercars, penthouses, or weapon
-            arsenals and instantly compute the required missions, grinding
-            hours, and real-world completion date. Pick a goal preset or enter your own target, set your earning rate, and the calculator shows the missions and grinding hours needed plus the real-world date you would reach it. The goal amounts are examples you choose — verified GTA VI prices, payouts and required play time are not available.
+            Enter your current cash and what you want to save for. Use your recent
+            payouts to estimate how many jobs or hours you have left. The worked
+            example below shows how to account for money you earn during the story.
           </p>
         </div>
 
         <MoneyCalculatorClient />
 
-        {/* Worked example + assumptions (illustrative figures only) */}
         <section className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
             <h2 className="font-display text-base font-bold text-foreground">
-              Worked example
+              Worked example with the $1,500 Safe Word reward
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Using the tool&apos;s starting figures — $50,000 saved, a
-              $2,850,000 goal, $35,000 per mission, $120,000 per hour and 2.5
-              hours a day — here is what the calculator does with them. Every
-              figure is an example you can change; none of them is a verified
-              GTA VI price or payout.
+              Opening the practice safe during <em>Safe Word</em> pays $1,500,
+              as documented in{" "}
+              <a href="https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough-how-to-steal-the-practice-safe/" className="underline">
+                VGC&apos;s mission walkthrough
+              </a>{" "}and{" "}
+              <a href="https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/" className="underline">
+                PowerPyx&apos;s reward list
+              </a>.
+              Count that cash in your bankroll once you collect it.
             </p>
             <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
               <li>
-                Remaining to save: $2,850,000 − $50,000 ={" "}
-                <strong className="text-foreground">$2,800,000</strong>.
+                If that reward is your entire bankroll and you set a personal
+                $5,000 goal, you have <strong className="text-foreground">$3,500 left to save</strong>.
               </li>
               <li>
-                Missions needed: $2,800,000 ÷ $35,000 ={" "}
-                <strong className="text-foreground">80 missions</strong>.
+                If your other jobs average $1,000 in net earnings, round up to{" "}
+                <strong className="text-foreground">four jobs</strong>.
               </li>
               <li>
-                Hours needed: $2,800,000 ÷ $120,000 ={" "}
-                <strong className="text-foreground">23.3 hours</strong>.
-              </li>
-              <li>
-                Playing days: 23.3 ÷ 2.5 ={" "}
-                <strong className="text-foreground">9.3 days</strong> — so the
-                goal date lands 10 calendar days after you start.
+                If you track earnings by time and average $2,000 per hour, the
+                same gap takes <strong className="text-foreground">1 hour and 45 minutes</strong>.
+                The calculator displays that as 1.8 hours.
               </li>
             </ul>
           </div>
@@ -136,21 +135,17 @@ export default function MoneyCalculatorPage() {
             </h2>
             <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
               <li>
-                Your earning rate is assumed constant — no mission variance,
-                no expenses and no in-game fees or taxes.
+                Use your average take-home payout after expenses. The $1,000
+                per job and $2,000 per hour above are example inputs.
               </li>
               <li>
                 It assumes you play every day at the hours you set. A day off
                 pushes the goal date back by a day.
               </li>
               <li>
-                It does not account for story-gated unlocks, one-time payouts
-                or money you spend along the way.
-              </li>
-              <li>
-                Verified GTA VI prices, payouts and required play time are not
-                available — the calculator plans from your assumptions, it does
-                not predict the game economy.
+                Add story rewards to your bankroll as you receive them. See the{" "}
+                <Link href="/money-guide" className="underline">GTA 6 money guide</Link>{" "}
+                for earning methods available in your chapter.
               </li>
             </ul>
           </div>

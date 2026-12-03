@@ -162,6 +162,8 @@ Xbox One access is through cloud streaming in eligible markets. Check the game p
 
 You can leave safes, collectibles and other side activities for a second session. When you decide to do one, check the chapter and the location before crossing the map. The [heists and vaults guide](/guides/heists-big-score-guide) shows why objectives at similar-looking buildings can require different steps.
 
+When you start choosing what to carry, open the [GTA 6 weapon comparison](/compare/weapons) to check the exact models, their images and which stats or pickups have sources.
+
 If you want some background without a mission walkthrough, read the [spoiler-free introduction to Jason, Lucia and Leonida](/guides/complete-beginner-guide).`,
   },
   "vice-city-map-guide": {

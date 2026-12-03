@@ -103,7 +103,7 @@ If your issue is low frame rate and the game keeps running, see the [console per
 
 *Approximate route diagram by Taish Gaming, based on [PC Gamer’s retail walkthrough](${aircraftWalkthrough}).*
 
-The Dodo’s floats let it use water as well as land. Open the [Southwind area preview on the community map](/map?place=southwind), then use the boatworks signs to find the turnoff. The map pin marks the surrounding area.
+The Dodo’s floats let it use water as well as land. Open the [Southwind area preview on the community map](/map?place=southwind), then use the boatworks signs to find the turnoff. The map pin marks the surrounding area. Use the [Mammoth Dodo photo and source record](/vehicles/mammoth-dodo-seaplane) to identify the plane or [add the Dodo to the vehicle comparison](/compare/vehicles?ids=mammoth-dodo-seaplane) to see its documented details alongside another aircraft.
 
 ## What is parked on the other dock?
 
