@@ -67,9 +67,33 @@ export function statClaimValue(entry: EvidenceEntry, field: string): number | nu
   const match = claim.value.match(/(\d+(?:\.\d+)?)\s*\/\s*10/);
   return match ? Number(match[1]) : null;
 }
+const legacyCatalogSlugs: Record<CatalogKind, Record<string, string>> = {
+  vehicles: {
+    "airboat": "airboat-09",
+    "biplane": "bottcher-duster",
+    "bravado-banshee-gts": "bravado-banshee",
+    "cargo-ship": "hulls-flatdeck",
+    "commercial-airliner": "bottcher-015a",
+    "cruise-ship": "reef-clipper-ii",
+    "nagasaki-outlaw": "mer-can-outlaw",
+    "vapid-bobcat-xl": "declasse-bobcat-xl-84",
+    "vapid-stanier": "stanier-g2",
+  },
+  weapons: {
+    "adb-pd-80": "adb-pd-90",
+    "hunting-combat-knife": "hunting-knife",
+    "kolt-and-associates-vatra": "kolt-associates-vatra",
+    "m4-carbine": "duke-556",
+    "mustang-357": "duke-mustang-357",
+    "pump-shotgun": "moreland-850-shotgun",
+    "remington-pump-shotgun": "moreland-850-shotgun",
+    "the-silver-1992": "the-silver-1922",
+  },
+};
+
 export function canonicalCatalogSlug(kind: CatalogKind, slug: string) {
-  if (kind === "weapons" && slug === "adb-pd-80") return "adb-pd-90";
-  return kind === "vehicles" && slug === "nagasaki-outlaw" ? "mer-can-outlaw" : slug;
+  const aliases = legacyCatalogSlugs[kind];
+  return Object.hasOwn(aliases, slug) ? aliases[slug] : slug;
 }
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;
 

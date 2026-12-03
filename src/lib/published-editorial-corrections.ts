@@ -2,6 +2,8 @@ import { CONTROL_SCREEN_SOURCE, publishedGuideRevisions } from "./published-guid
 import { priorityEditorialRefresh, publishedNewsRevisions } from "./published-news-revisions";
 import { articleBodyMarkdown } from "./editorial-quality";
 import { reviseEasterEggGuide } from "./published-easter-revision";
+import { reviewedCatalogImage } from "./catalog-image-evidence";
+import { canonicalCatalogSlug } from "./catalog-url-state";
 
 const editorialRefresh = "2026-11-27T17:57:21.000Z";
 const rockstarLaunch = "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available";
@@ -28,45 +30,23 @@ const editorialDestinations = [
   ["/weapons/moreland-850", "/weapons/moreland-850-shotgun"],
 ] as const;
 
-const retiredCatalogDetails: Record<string, string> = {
-  "/weapons/gutterball-moreland-850": "Gutterball Moreland 850",
-  "/weapons/unpacked-comshot-12": "Unpacked Comshot 12",
-  "/weapons/hellspawn-comshot-12": "Hellspawn Comshot 12",
-  "/weapons/brainwasher-1922": "Brainwasher 1922",
-  "/weapons/hunters-laird-350": "Hunter's Laird 350",
-  "/weapons/swamp-bait-akulus": "Swamp Bait Akulus",
-  "/weapons/marabunta-grande-hobo": "Marabunta Grande Hobo",
-  "/weapons/little-friend-w-10": "Little Friend W-10",
-  "/weapons/kingfishers-w-22": "Kingfishers W-22",
-  "/weapons/killtelligence-sm-69": "Killtelligence SM-69",
-  "/weapons/smuggler-gorse-425": "Smuggler Gorse 425",
-  "/weapons/drug-mule-kz-59": "Drug Mule KZ-59",
-  "/weapons/cruel-huntsmans-sm-69": "Cruel Huntsman's SM-69",
-  "/weapons/hauners-h-at": "Hauners H-AT",
-  "/weapons/crabshack-vf5-smg": "Crabshack VF5",
-  "/weapons/turnt-nipper-38": "Turnt Nipper .38",
-  "/weapons/donnies-h-and-l-38": "Donnie's H&L .38",
-  "/weapons/girardi-es9": "Girardi ES9",
-  "/vehicles/hauners-ridgway": "Hauners Ridgway",
-  "/vehicles/buckingham-maverick": "Buckingham Maverick",
-  "/vehicles/buzzard": "Bottcher Buzzard",
-  "/vehicles/vapid-stanier-55": "’55 Vapid Stanier",
-  "/vehicles/dinka-enduro": "Dinka ’72 Enduro",
-  "/vehicles/vapid-ganado": "Vapid ’70 Ganado",
-  "/vehicles/canis-crawler": "Canis ’82 Crawler",
-  "/vehicles/cheetah-1010": "Cheetah 1010",
-};
-
 const canonicalEditorialLinks = new Map<string, string>(editorialDestinations);
 
 function updateEditorialLinks(content: string) {
-  return content.replace(/\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+)\/?(?=[)\s])/g, (match, path: string) => {
-    const destination = canonicalEditorialLinks.get(path);
-    if (destination) return `](${destination}`;
-    if (!Object.hasOwn(retiredCatalogDetails, path)) return match;
-    const section = path.slice(0, path.lastIndexOf("/"));
-    return `](${section}?q=${encodeURIComponent(retiredCatalogDetails[path])}`;
-  });
+  const withCanonicalLinks = content.replace(
+    /\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+)\/?(?=[)\s])/g,
+    (match, path: string) => {
+      const destination = canonicalEditorialLinks.get(path);
+      return destination ? `](${destination}` : match;
+    },
+  );
+  return withCanonicalLinks.replace(
+    /(?<!!)\[([^\]\r\n]+)\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?\/(vehicles|weapons)\/([a-z0-9-]+)\/?\)/g,
+    (_match, label: string, kind: "vehicles" | "weapons", slug: string) => {
+      const canonical = canonicalCatalogSlug(kind, slug);
+      return reviewedCatalogImage(kind, canonical) ? `[${label}](/${kind}/${canonical})` : label;
+    },
+  );
 }
 
 function normalizeRevisionText(value: string) {

@@ -62,10 +62,10 @@ export function CatalogPageHeader({
         </h1>
         <p className={styles.heroDescription}>
           {compare
-            ? `Compare up to four ${kind} side by side. Open a source review to see which GTA 6 details each source supports.`
+            ? `Compare up to four GTA 6 ${kind} side by side, with a reviewed image and source links for each pick.`
             : vehicles
-              ? "Browse cars, motorcycles, boats and aircraft verified in GTA 6. Open the sources for each vehicle or compare your picks."
-              : "Browse weapons verified in GTA 6, from handguns to melee items. Open the sources for each weapon or compare your picks."}
+              ? "Browse GTA 6 cars, motorcycles, boats and aircraft with reviewed images and sources for their in-game appearances."
+              : "Browse GTA 6 weapons with reviewed images and sources for their in-game appearances."}
         </p>
         <div className={styles.heroActions}>
           <Link

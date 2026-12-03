@@ -50,7 +50,8 @@ test("the aircraft guide drops the dead reference and retains the route instruct
 test("the audited weapons guide gives a sourced acquisition example and newer copy takes precedence", () => {
   const legacy = "## Which weapons are confirmed for GTA 6?\n\nRockstar has officially named the **Hawk & Little Morgan Revolvers** as part of the GTA VI Ultimate Edition Upgrade.";
   const corrected = correctPublishedGuideContent("best-weapons-tier-list", legacy);
-  assert.match(corrected, /\/weapons\?q=Kolt%20%26%20Associates%20556/);
+  assert.match(corrected, /\/weapons\/duke-556/);
+  assert.match(corrected, /the Kolt & Associates 556 has its own named pickup/);
   assert.match(corrected, /pcgamer\.com\/games\/grand-theft-auto\/gta-6-unique-weapons/);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", corrected), corrected);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", "A newer first-hand guide."), "A newer first-hand guide.");
@@ -210,10 +211,11 @@ test("editorial links open the equivalent destination without a redirect", () =>
   const guide = correctPublishedGuideContent("gta-6-car-customization", [
     "[fastest cars guide](/guides/fastest-cars-in-gta-6)",
     "[Donnie’s H&L](https://www.taishgaming.com/weapons/donnies-h-and-l-38/)",
+    "[Girardi ES9](/weapons/girardi-es9)",
     "[external](https://example.com/weapons/donnies-h-and-l-38)",
   ].join(" "));
   assert.match(guide, /\[vehicle comparison tool\]\(\/compare\/vehicles\)/);
-  assert.match(guide, /\/weapons\?q=Donnie's%20H%26L%20\.38/);
+  assert.match(guide, /Donnie’s H&L \[Girardi ES9\]\(\/weapons\/girardi-es9\)/);
   assert.match(guide, /https:\/\/example\.com\/weapons\/donnies-h-and-l-38/);
   const article = correctPublishedArticle({
     slug: "gta-6-missables-guide",
@@ -221,7 +223,7 @@ test("editorial links open the equivalent destination without a redirect", () =>
     excerpt: "The reward.",
     content: "[Gutterball](/weapons/moreland-850) and [Photo Mode](/tools/photo-spot-finder)",
   });
-  assert.match(article.content, /\/weapons\?q=Gutterball%20Moreland%20850/);
+  assert.match(article.content, /^Gutterball and /);
   assert.match(article.content, /\/guides\/gta-6-photo-mode-locations/);
   const album = correctPublishedArticle({
     slug: "gta-6-album-billboard-200-number-1",

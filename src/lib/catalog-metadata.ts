@@ -21,8 +21,8 @@ export function catalogListingMetadata(kind: CatalogKind, params: URLSearchParam
   const baseTitle = kind === "vehicles" ? "GTA 6 Vehicle Database" : "GTA 6 Weapons Database";
   const title = page ? `${baseTitle} – Page ${page}` : baseTitle;
   const summary = kind === "vehicles"
-    ? "Browse cars, bikes, boats and aircraft verified in GTA 6. Compare vehicles and see source-backed prices, performance ratings and locations where available."
-    : "Browse weapons verified in GTA 6. Compare guns and melee items with sources for in-game locations, unlocks, prices and stats where available.";
+    ? "Browse GTA 6 cars, bikes, boats and aircraft with reviewed images. Compare documented locations, prices and in-game performance ratings."
+    : "Browse GTA 6 guns and melee items with reviewed images. Compare documented locations, unlocks, shop prices and in-game ratings.";
   const description = page ? `Page ${page} of the ${baseTitle}. ${summary}` : summary;
   return {
     title,
@@ -36,7 +36,7 @@ export function catalogListingMetadata(kind: CatalogKind, params: URLSearchParam
 export function catalogComparisonMetadata(kind: CatalogKind, params: URLSearchParams): Metadata {
   const path = `/compare/${kind}`;
   const title = kind === "vehicles" ? "GTA 6 Vehicle Comparison Tool" : "GTA 6 Weapon Comparison Tool";
-  const description = `Compare up to four GTA 6 ${kind} side by side. Check source reviews for appearances and see which gameplay details are still unverified.`;
+  const description = `Compare up to four GTA 6 ${kind} side by side with reviewed images and sources for documented gameplay details.`;
   return {
     title,
     description,

@@ -224,7 +224,7 @@ The [first-session checklist](/guides/gta-6-beginners-guide) covers installation
     marker: "Rockstar has officially named the Hawk & Little Morgan Revolvers",
     title: "GTA 6 Weapons Guide: Where to Start",
     description: "Find documented GTA 6 weapon pickups, identify the Duke 556, and check which sidearm variants come with the Ultimate Edition.",
-    content: `If you’re looking for an early weapon, check the pickup location before comparing damage scores. The [Assassin Nipper .38](/weapons/assassin-nipper-38) is a documented Chapter 1 pickup. The [Duke 556](/weapons?q=Duke%20556) is named on screen in Rockstar’s gameplay, and the [Kolt & Associates 556](/weapons?q=Kolt%20%26%20Associates%20556) has its own named pickup.
+    content: `If you’re looking for an early weapon, check the pickup location before comparing damage scores. The [Assassin Nipper .38](/weapons/assassin-nipper-38) is a documented Chapter 1 pickup. The [Duke 556](/weapons/duke-556) is named on screen in Rockstar’s gameplay, and the Kolt & Associates 556 has its own named pickup.
 
 ## Two weapon pickups to look for
 

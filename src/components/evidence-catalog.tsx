@@ -556,11 +556,10 @@ export function EvidenceCatalog({
         <ShieldCheck size={17} aria-hidden="true" />
         <p>
           <span className={styles.desktopNotice}>
-            Each entry has a reviewed source for its GTA VI appearance.
-            Individual stats and images have their own evidence labels.{" "}
+            Each entry has a reviewed image and a source for its GTA VI appearance.{" "}
           </span>
           <span className={styles.mobileNotice}>
-            GTA VI appearances verified. See each entry’s sources.{" "}
+            Reviewed images and GTA VI appearance sources.{" "}
           </span>
           <Link href="/editorial-policy">Our source policy</Link>
         </p>

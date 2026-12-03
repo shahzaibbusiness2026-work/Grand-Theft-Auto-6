@@ -165,30 +165,12 @@ const nextConfig = {
       { source: "/tracker", destination: "/guides/100-percent-completion-guide", permanent: true },
       // Weapon renames (20 Nov 2026): contradicted-identity slugs -> real in-game names.
       { source: "/weapons/glock-21", destination: "/weapons", permanent: true },
-      { source: "/weapons/the-silver-1992", destination: "/weapons/the-silver-1922", permanent: true },
       { source: "/weapons/micro-smg", destination: "/weapons", permanent: true },
-      { source: "/weapons/kolt-and-associates-vatra", destination: "/weapons/kolt-associates-vatra", permanent: true },
-      { source: "/vehicles/vapid-stanier", destination: "/vehicles/stanier-g2", permanent: true },
-      { source: "/weapons/mustang-357", destination: "/weapons/duke-mustang-357", permanent: true },
-      { source: "/weapons/hunting-combat-knife", destination: "/weapons/hunting-knife", permanent: true },
-      { source: "/vehicles/bravado-banshee-gts", destination: "/vehicles/bravado-banshee", permanent: true },
-      { source: "/vehicles/vapid-bobcat-xl", destination: "/vehicles/declasse-bobcat-xl-84", permanent: true },
       // Vehicle rename (29 Nov 2026): WAiNK scan reads the manufacturer —
       // the tracked excavator is the HVY B3000, not a bare "B3000".
       { source: "/vehicles/b3000-excavator", destination: "/vehicles/hvy-b3000-excavator", permanent: true },
-      { source: "/vehicles/commercial-airliner", destination: "/vehicles/bottcher-015a", permanent: true },
-      { source: "/vehicles/biplane", destination: "/vehicles/bottcher-duster", permanent: true },
-      { source: "/vehicles/airboat", destination: "/vehicles/airboat-09", permanent: true },
-      { source: "/vehicles/cargo-ship", destination: "/vehicles/hulls-flatdeck", permanent: true },
-      { source: "/vehicles/cruise-ship", destination: "/vehicles/reef-clipper-ii", permanent: true },
-      { source: "/weapons/m4-carbine", destination: "/weapons/duke-556", permanent: true },
       { source: "/weapons/rpg-7", destination: "/weapons", permanent: true },
       { source: "/weapons/rpg-7-launcher", destination: "/weapons", permanent: true },
-      // Remington Pump Shotgun was a fan-guess name for the Fortune & Son Moreland (Moreland 850).
-      { source: "/weapons/remington-pump-shotgun", destination: "/weapons/moreland-850-shotgun", permanent: true },
-      { source: "/weapons/pump-shotgun", destination: "/weapons/moreland-850-shotgun", permanent: true },
-      // Vehicle rename (21 Nov 2026): pre-launch community name -> real in-game manufacturer.
-      { source: "/vehicles/nagasaki-outlaw", destination: "/vehicles/mer-can-outlaw", permanent: true },
       // Duplicate consolidation (22 Nov 2026): the 02:00 hourly watch published a second
       // Florida Joker article on the same story. The longer, better-sourced one wins.
       { source: "/news/gta-6-florida-joker-credits-role", destination: "/news/gta-6-florida-joker-credits", permanent: true },
