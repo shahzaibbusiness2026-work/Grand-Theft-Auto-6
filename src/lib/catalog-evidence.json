@@ -43248,5 +43248,175 @@
   "locator": "gta6bible: unlock via Andy's house, complete five quests (deliver packages, pay $5,000 to join Cellerica, initiation ceremony, retrieve the Cellerica van, meet the CEO at her warehouse), then the Shamal spawns at the central Belleville airstrip. Corroborated by YouTube 'GTA 6 Secret Free Jet Location' (unlock through Lucia's friend Andy Lee Scott in Chapter 3, private runway in Leonard County, board untracked) and gta6gang's Cellerica walkthrough (five missions, Lucia only, Chapter 3, Road to Rehabilitation trophy).",
   "reviewedAt": "2026-12-05",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Observed location",
+  "value": "Weapon case in the back of a van during the night-time drug-plane event at an airstrip in Kelly County (Mount Kalaga area) — a plane lands to trade with the Final Chapter bikers; go at night, with both characters.",
+  "source": "https://gamerhour.net/locations/gta-6-midlife-crisis-vf5-legendary-weapon-location-plane-drug-deal-random-event/",
+  "locator": "GamerHour (1 Dec 2026): night-time plane drug deal at a remote airfield in Mt. Kalaga National Park; event triggers after dark, around 4 AM in-game in their Chapter 2 run; take the gun from the case in the back of the van. Corroborated by GTABase (airstrip in Kelly County, night-time drug plane event), GTAScoop random-encounters guide (Mount Kalaga night drug plane), MetaForge and TechWiser (Kelly County airstrip). County wording differs — GTAScoop notes the two descriptions sit next door and neither source names the strip.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Base weapon",
+  "value": "Vom Feuer VF5",
+  "source": "https://www.gtabase.com/gta-6/weapons/midlife-crisis-vf5",
+  "locator": "GTABase: 'The Midlife Crisis VF5 is a variant of the standard VF5 base weapon', manufactured by Vom Feuer. MetaForge agrees (unique version of the Vom Feuer VF5, full-auto military SMG, 9mm).",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Can be modified",
+  "value": "Cannot be customized",
+  "source": "https://www.gtabase.com/gta-6/weapons/midlife-crisis-vf5",
+  "locator": "GTABase weapon page: 'This weapon cannot be customized.' GameTrek agrees.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Magazine size",
+  "value": "40 rounds (reported)",
+  "source": "https://ombrix.org/guide/midlife-crisis-vf5-smg.html",
+  "locator": "Ombrix: 'unique submachine gun variant with a 40-round magazine'. GameTrek lists the same armory figures. Reported, not confirmed for this variant.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Damage",
+  "value": "4.2 (reported)",
+  "source": "https://ombrix.org/guide/midlife-crisis-vf5-smg.html",
+  "locator": "Ombrix armory figures: Damage 4.2, Accuracy 5.3, Handling 6.0, Range 4.5, Overall 5.0. GameTrek lists the same figures. Reported only — Damage 4.2 matches the base VF5's reported figure, so these may be copied base-weapon numbers; not confirmed for this variant.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Accuracy",
+  "value": "5.3 (reported)",
+  "source": "https://ombrix.org/guide/midlife-crisis-vf5-smg.html",
+  "locator": "Ombrix armory figures: Damage 4.2, Accuracy 5.3, Handling 6.0, Range 4.5, Overall 5.0. GameTrek lists the same figures. Reported only — see Damage claim note.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Handling",
+  "value": "6.0 (reported)",
+  "source": "https://ombrix.org/guide/midlife-crisis-vf5-smg.html",
+  "locator": "Ombrix armory figures: Damage 4.2, Accuracy 5.3, Handling 6.0, Range 4.5, Overall 5.0. GameTrek lists the same figures. Reported only — see Damage claim note.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "midlife-crisis-vf5",
+  "field": "Range",
+  "value": "4.5 (reported)",
+  "source": "https://ombrix.org/guide/midlife-crisis-vf5-smg.html",
+  "locator": "Ombrix armory figures: Damage 4.2, Accuracy 5.3, Handling 6.0, Range 4.5, Overall 5.0. GameTrek lists the same figures. Reported only — see Damage claim note.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "enforcer-coquette",
+  "field": "Observed location",
+  "value": "On a display stand on the grass outside the police headquarters in Capri",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant (2 Dec 2026): 'located on a special car stand outside the police department's building in Capri'. ShowGamer agrees (dedicated vehicle stand on the grass outside the police station); TheClick and gamer.org agree (Police Headquarters, Capri, display platform).",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "enforcer-coquette",
+  "field": "Acquisition method",
+  "value": "Key Cloner (Chapter 3) required to steal; advanced tracker fitted",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant: 'To steal it, you are going to need a Key Cloner, a device that you unlock in Chapter 3'; advanced tracker. ShowGamer and gamer.org agree (Key Cloner required, advanced tracker). None of the five Law & Order vehicles can be registered or sold.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "enforcer-coquette",
+  "field": "Standout set",
+  "value": "Law & Order",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant: Law and Order is a challenge to find and drive 5 standout police vehicles. gamer.org, TheClick, guslok and ShowGamer list the same five.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "valiant-tempesta",
+  "field": "Observed location",
+  "value": "Police vehicle showcase at the Vice Museum of Art, Washington Beach — daytime only",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant: 'in the middle of the police vehicle showcase south of the Washington Beach district. It spawns only during daytime.' ShowGamer agrees (central section of the display area; empty at night, return in daylight). gamer.org: Vice Museum of Art, Washington Beach.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "valiant-tempesta",
+  "field": "Acquisition method",
+  "value": "Key Cloner (Chapter 3) required to steal; advanced tracker fitted",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant: 'you will need a Key Cloner to steal the Tempesta, as the vehicle has an advanced tracker.' ShowGamer and gamer.org agree. Stealing it brings wanted stars immediately — an officer stands next to it in the showcase.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "valiant-tempesta",
+  "field": "Standout set",
+  "value": "Law & Order",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant Law and Order challenge: 5 standout police vehicles. Same five listed by ShowGamer, TheClick, gamer.org, guslok.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "lacewing-maverick",
+  "field": "Observed location",
+  "value": "Rooftop helipad of the police station in Crosstown, Vice City",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant: 'Lacewing is a helicopter parked on the roof of the police station in Vice City.' ShowGamer agrees (rooftop helipad of a police station in Vice City). gamer.org: police building rooftop, Crosstown.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "lacewing-maverick",
+  "field": "Acquisition method",
+  "value": "Key Cloner not required; advanced tracker fitted",
+  "source": "https://www.gamer.org/gta-6-law-and-order-standout-vehicles-locations/",
+  "locator": "gamer.org Law & Order table: Lacewing Maverick — Key Cloner 'Not required', Tracker 'Advanced'. The only helicopter in the five-vehicle collection.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "lacewing-maverick",
+  "field": "Standout set",
+  "value": "Law & Order",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "GameRant Law and Order challenge: 5 standout police vehicles. Same five listed by ShowGamer, TheClick, gamer.org, guslok.",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
  }
 ]
