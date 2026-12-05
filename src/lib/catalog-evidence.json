@@ -43418,5 +43418,15 @@
   "locator": "GameRant Law and Order challenge: 5 standout police vehicles. Same five listed by ShowGamer, TheClick, gamer.org, guslok.",
   "reviewedAt": "2026-12-05",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "alpha-bison",
+  "field": "Observed location",
+  "value": "Large weapon case in the pickup bed \u2014 climb in and open it for a free assault rifle and a stun gun.",
+  "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
+  "locator": "Bravado Alpha Bison: 'In the back of the truck you will find a big weapon case. Hop on the back and open it to loot the assault rifle as well as a shocker stun gun.' Corroborated by ShowGamer's Law and Order guide (same contents: assault rifle + stun gun).",
+  "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
  }
 ]
