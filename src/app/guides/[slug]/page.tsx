@@ -36,6 +36,7 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "gta-6-how-to-get-gloves": "How to Get Gloves in GTA 6",
   "gta-6-pet-cemetery-fortune-teller": "GTA 6 Pet Cemetery & Fortune Teller",
   "gta-6-collectible-cards-hamlet": "GTA 6 Hamlet Collectible Cards",
+  "gta-6-collectible-cards-port-gellhorn": "GTA 6 Port Gellhorn Collectible Cards",
   "gta-6-weed-grow-guide": "GTA 6 Weed Grow Guide",
   "gta-6-luxury-watch-locations": "GTA 6 Luxury Watch Locations",
   "gta-6-secret-tattoo-locations": "GTA 6 Secret Tattoo Locations",
