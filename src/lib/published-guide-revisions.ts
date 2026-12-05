@@ -201,7 +201,7 @@ For the original download and notes on playable-area measurements, see the [offi
     originalTitle: "GTA 6 Beginner's Guide: Story, Map, Characters and Basics",
     marker: "What should a new GTA 6 player know first?",
     title: "GTA 6 Story and Map: A Spoiler-Free Introduction",
-    description: "Meet Jason and Lucia and get your bearings in Vice City, the Leonida Keys and the other regions before you start GTA 6.",
+    description: "Meet Jason and Lucia and get your bearings in Vice City, the Leonida Keys and the other regions before you start playing GTA 6.",
     content: `Grand Theft Auto VI follows Jason Duval and Lucia Caminos across Leonida. A job goes wrong and the pair have to rely on each other as they get caught up in a bigger conspiracy. That is the premise in [Rockstar’s introduction](https://www.rockstargames.com/VI). It is enough background to start the story without looking up mission summaries.
 
 ## Meet Jason and Lucia
@@ -301,7 +301,7 @@ Sources for the default bindings and settings are the ${controllerSource}, ${set
     originalTitle: "GTA 6 Xbox Controls: Button Guide",
     marker: "rows marked Verified match the in-game prompts",
     title: "GTA 6 Xbox Controls for Series X and Series S",
-    description: "Look up the default Xbox Series X|S buttons for GTA 6, from running and opening the map to driving and using the phone.",
+    description: "Look up the default Xbox Series X|S buttons for GTA 6, from running and opening the map to driving and using the phone and more.",
     content: `On Xbox Series X and Series S, **click the left stick** to run on foot with GTA 6’s Default controls. **A** jumps or climbs, **B** crouches and **Y** interacts with the world. Use the game’s Control Scheme preview if you picked a different preset.
 
 ## Xbox buttons for your first session

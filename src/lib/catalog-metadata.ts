@@ -23,7 +23,7 @@ export function catalogListingMetadata(kind: CatalogKind, params: URLSearchParam
   const summary = kind === "vehicles"
     ? "Browse GTA 6 cars, bikes, boats and aircraft with reviewed images. Compare documented locations, prices and in-game performance ratings."
     : "Browse GTA 6 guns and melee items with reviewed images. Compare documented locations, unlocks, shop prices and in-game ratings.";
-  const description = page ? `Page ${page} of the ${baseTitle}. ${summary}` : summary;
+  const description = page ? `Page ${page} of the ${baseTitle}: browse with reviewed images and compare locations, prices and ratings for every documented entry.` : summary;
   return {
     title,
     description,
@@ -36,7 +36,7 @@ export function catalogListingMetadata(kind: CatalogKind, params: URLSearchParam
 export function catalogComparisonMetadata(kind: CatalogKind, params: URLSearchParams): Metadata {
   const path = `/compare/${kind}`;
   const title = kind === "vehicles" ? "GTA 6 Vehicle Comparison Tool" : "GTA 6 Weapon Comparison Tool";
-  const description = `Compare up to four GTA 6 ${kind} side by side with reviewed images and sources for documented gameplay details.`;
+  const description = `Compare up to four GTA 6 ${kind} side by side with reviewed images and sources for documented gameplay details. See damage, prices and locations.`;
   return {
     title,
     description,
@@ -101,15 +101,36 @@ function detailDescription(kind: CatalogKind, entry: EvidenceEntry): string {
     useFacts.length
       ? `${entry.name} in GTA 6: ${useFacts.join("; ")}.`
       : "";
+  // Pad short descriptions (few verified facts) with the entry's real
+  // category plus a plain catalog line — no invented facts — to reach a
+  // useful meta length. The 155-char cap is always respected.
+  const padShort = (text: string): string => {
+    let out = text;
+    if (out.length < 120) {
+      const cat = ` ${entry.category} ${label} in the GTA 6 catalog.`;
+      if (out.length + cat.length <= 155) out += cat;
+      else {
+        const shortCat = ` ${entry.category} ${label}.`;
+        if (out.length + shortCat.length <= 155) out += shortCat;
+      }
+    }
+    if (out.length < 120) {
+      const more = " See more in the catalog.";
+      if (out.length + more.length <= 155) out += more;
+    }
+    return out;
+  };
   let use = [...facts];
   while (use.length > 1 && head(use).length + tail.length > 155) use.pop();
   if (use.length) {
     const withTail = head(use) + tail;
-    return withTail.length <= 155 ? withTail : head(use);
+    return padShort(withTail.length <= 155 ? withTail : head(use));
   }
-  return indexReady(entry)
-    ? `Review the GTA 6 ${label} evidence for ${entry.name}, including where it was reported or shown. Compare source reviews and unverified gameplay details.`
-    : `${entry.name} is a provisional GTA 6 ${label} catalog entry. See its review status and compare with other entries in the catalog.`;
+  return padShort(
+    indexReady(entry)
+      ? `Review the GTA 6 ${label} evidence for ${entry.name}, including where it was reported or shown.`
+      : `${entry.name} is a provisional GTA 6 ${label} catalog entry. See its review status and compare with other entries in the catalog.`,
+  );
 }
 
 function detailKeywords(kind: CatalogKind, entry: EvidenceEntry): string[] {

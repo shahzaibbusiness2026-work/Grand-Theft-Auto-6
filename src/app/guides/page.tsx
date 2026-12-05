@@ -7,7 +7,7 @@ import { itemListJsonLd } from "@/lib/page-metadata";
 
 export const revalidate = 300;
 
-const title = "GTA 6 Guides: Controls, Walkthroughs & Locations";
+const title = "GTA 6 Guides: Walkthroughs & Controls";
 const description = "Find GTA 6 guides for PS5 and Xbox controls, your first session, weapon and vehicle pickups, the Leonida map and 100% completion.";
 
 export const metadata: Metadata = {

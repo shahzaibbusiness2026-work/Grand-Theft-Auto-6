@@ -221,7 +221,7 @@ The official figure is for PlayStation 5 and Xbox Series X|S. See the [release a
       return {
         ...article,
         title: "GTA 6 Unofficial PS5 Frame-Rate Patch Averaged About 45 FPS on Pro",
-        seo_title: "GTA 6 PS5 FPS Patch: What the 45 FPS Test Shows",
+        seo_title: "GTA 6 PS5 FPS Patch: 45 FPS Test Results",
         excerpt: summary,
         seo_description: summary,
         subtitle: null,
