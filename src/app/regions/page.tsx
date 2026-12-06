@@ -81,9 +81,8 @@ export default function RegionsHubPage() {
             ))}
           </div>
           <p className="mt-8 text-sm text-white/50">
-            Region descriptions are Rockstar’s own words from the official
-            “Only in Leonida” page. Everything else on each region page is
-            labelled by its evidence tier.
+            The region guides summarize Rockstar’s location profiles and
+            link to the evidence for individual landmarks and claims.
           </p>
         </section>
       </main>

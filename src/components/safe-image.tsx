@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import type { ImageProps } from "next/image";
+import { publicImageSource } from "@/lib/public-image-source";
 
 /**
  * Drop-in wrapper around next/image that never crashes the page.
@@ -36,7 +37,7 @@ function isOptimizable(src: ImageProps["src"]): boolean {
 }
 
 export function SafeImage({
-  src,
+  src: suppliedSrc,
   alt = "",
   className,
   style,
@@ -50,6 +51,8 @@ export function SafeImage({
   onError,
   onLoad,
 }: ImageProps) {
+  const src = typeof suppliedSrc === "string" ? publicImageSource(suppliedSrc) : suppliedSrc;
+  if (src !== suppliedSrc) alt = "Taish Gaming illustration";
   if (typeof src === "string" && !src.trim()) {
     return (
       <span

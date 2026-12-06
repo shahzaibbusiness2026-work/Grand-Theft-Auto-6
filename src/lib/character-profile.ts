@@ -6,11 +6,7 @@
  * The DB `characters` alias/specialty fields are NOT used — they are
  * invented labels, not Rockstar wording.
  *
- * Portraits are the official Rockstar portraits used on the site already
- * (same paths as the DB `characters.img` values). Gallery stills are
- * verified trailer frames already on the site — exact image or no image.
- * The 39 Launch Gallery screenshots are NOT used here: the user has not
- * approved them for site use yet.
+ * Public portraits use original site artwork and link to the official gallery.
  *
  * Ages / dates of birth (Jason, Lucia — added 25 Nov 2026) come from the
  * protagonists' in-game driver's licences, observed in-game and reported
@@ -29,7 +25,6 @@ export type CharacterProfileFacts = {
   traits: string[];
   /** Quick Facts panel rows. */
   quickFacts: { label: string; value: string }[];
-  gallery: { src: string; caption: string }[];
   trailer: {
     videoId: string;
     title: string;
@@ -64,7 +59,7 @@ export const OFFICIAL_TRAILERS = [T1, T2] as const;
 export const characterProfiles: Record<string, CharacterProfileFacts> = {
   lucia: {
     roleLabel: "Main Protagonist",
-    portrait: "/img/char-lucia.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Lucia Caminos" },
       { label: "Age", value: "26" },
@@ -89,34 +84,19 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Crime Duo" },
       { label: "Focus", value: "Crime, Survival, A Better Life" },
     ],
-    gallery: [
-      { src: "/img/char-lucia.jpg", caption: "Lucia Caminos — official Rockstar portrait" },
-      {
-        src: "/img/trailer-lucia-call.webp",
-        caption: "Lucia's prison call — Trailer 1",
-      },
-      {
-        src: "/img/world-evidence/gta-6-lucia-boxing-trailer-2.webp",
-        caption: "Training — Trailer 2",
-      },
-      {
-        src: "/img/world-evidence/gta-6-lucia-outfit-bar-trailer-2.webp",
-        caption: "At the bar — Trailer 2",
-      },
-    ],
     trailer: T1,
     relationships: [
       {
         slug: "jason",
         name: "Jason Duval",
         label: "Partner / Ally",
-        portrait: "/img/char-jason.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },
   jason: {
     roleLabel: "Main Protagonist",
-    portrait: "/img/char-jason.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Jason Duval" },
       { label: "Age", value: "30" },
@@ -141,40 +121,25 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Crime Duo" },
       { label: "Focus", value: "An easy life, Lucia" },
     ],
-    gallery: [
-      { src: "/img/char-jason.jpg", caption: "Jason Duval — official Rockstar portrait" },
-      {
-        src: "/img/trailer-jason-marina.webp",
-        caption: "At the marina — Trailer 1",
-      },
-      {
-        src: "/img/world-evidence/gta-6-jason-house-porch-trailer-2.webp",
-        caption: "At home — Trailer 2",
-      },
-      {
-        src: "/img/world-evidence/gta-6-jason-lucia-bar-drinks-trailer-2.webp",
-        caption: "With Lucia — Trailer 2",
-      },
-    ],
     trailer: T2,
     relationships: [
       {
         slug: "lucia",
         name: "Lucia Caminos",
         label: "Partner / Ally",
-        portrait: "/img/char-lucia.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
       {
         slug: "brian-heder",
         name: "Brian Heder",
         label: "Associate",
-        portrait: "/img/char-brian-heder.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },
   cal: {
     roleLabel: "Supporting Character",
-    portrait: "/img/char-cal.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Cal Hampton" },
       { label: "Role", value: "Supporting Character" },
@@ -200,26 +165,25 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Jason's circle" },
       { label: "Focus", value: "Coast Guard radio, beers" },
     ],
-    gallery: [{ src: "/img/char-cal.jpg", caption: "Cal Hampton — official Rockstar portrait" }],
     trailer: T2,
     relationships: [
       {
         slug: "jason",
         name: "Jason Duval",
         label: "Friend",
-        portrait: "/img/char-jason.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
       {
         slug: "brian-heder",
         name: "Brian Heder",
         label: "Associate",
-        portrait: "/img/char-brian-heder.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },
   "boobie-ike": {
     roleLabel: "Supporting Character",
-    portrait: "/img/char-boobie-ike.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Boobie Ike" },
       { label: "Role", value: "Supporting Character" },
@@ -245,28 +209,25 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Only Raw Records" },
       { label: "Focus", value: "Real estate, clubs, music" },
     ],
-    gallery: [
-      { src: "/img/char-boobie-ike.jpg", caption: "Boobie Ike — official Rockstar portrait" },
-    ],
     trailer: T2,
     relationships: [
       {
         slug: "drequan-priest",
         name: "Dre'Quan Priest",
         label: "Business partner",
-        portrait: "/img/char-drequan-priest.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
       {
         slug: "real-dimez",
         name: "Real Dimez",
         label: "Artists",
-        portrait: "/img/char-real-dimez.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },
   "drequan-priest": {
     roleLabel: "Supporting Character",
-    portrait: "/img/char-drequan-priest.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Dre'Quan Priest" },
       { label: "Role", value: "Supporting Character" },
@@ -292,28 +253,25 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Only Raw Records" },
       { label: "Focus", value: "Music, artists" },
     ],
-    gallery: [
-      { src: "/img/char-drequan-priest.jpg", caption: "Dre'Quan Priest — official Rockstar portrait" },
-    ],
     trailer: T2,
     relationships: [
       {
         slug: "real-dimez",
         name: "Real Dimez",
         label: "Artists",
-        portrait: "/img/char-real-dimez.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
       {
         slug: "boobie-ike",
         name: "Boobie Ike",
         label: "Business partner",
-        portrait: "/img/char-boobie-ike.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },
   "real-dimez": {
     roleLabel: "Supporting Character",
-    portrait: "/img/char-real-dimez.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Real Dimez" },
       { label: "Role", value: "Supporting Character (duo)" },
@@ -339,28 +297,25 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Only Raw Records" },
       { label: "Focus", value: "Rap, social media" },
     ],
-    gallery: [
-      { src: "/img/char-real-dimez.jpg", caption: "Real Dimez — official Rockstar portrait" },
-    ],
     trailer: T2,
     relationships: [
       {
         slug: "drequan-priest",
         name: "Dre'Quan Priest",
         label: "Label",
-        portrait: "/img/char-drequan-priest.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
       {
         slug: "boobie-ike",
         name: "Boobie Ike",
         label: "Music setting",
-        portrait: "/img/char-boobie-ike.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },
   "raul-bautista": {
     roleLabel: "Supporting Character",
-    portrait: "/img/char-raul-bautista.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Raul Bautista" },
       { label: "Role", value: "Supporting Character" },
@@ -386,28 +341,25 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Robbery crew" },
       { label: "Focus", value: "Big scores, talent" },
     ],
-    gallery: [
-      { src: "/img/char-raul-bautista.jpg", caption: "Raul Bautista — official Rockstar portrait" },
-    ],
     trailer: T2,
     relationships: [
       {
         slug: "jason",
         name: "Jason Duval",
         label: "Central character",
-        portrait: "/img/char-jason.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
       {
         slug: "lucia",
         name: "Lucia Caminos",
         label: "Central character",
-        portrait: "/img/char-lucia.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },
   "brian-heder": {
     roleLabel: "Supporting Character",
-    portrait: "/img/char-brian-heder.jpg",
+    portrait: "/img/taish-coastal-skyline.jpg",
     info: [
       { label: "Full Name", value: "Brian Heder" },
       { label: "Role", value: "Supporting Character" },
@@ -433,22 +385,19 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
       { label: "Affiliation Type", value: "Boat-yard smuggling" },
       { label: "Focus", value: "Product, sangria, shakedowns" },
     ],
-    gallery: [
-      { src: "/img/char-brian-heder.jpg", caption: "Brian Heder — official Rockstar portrait" },
-    ],
     trailer: T2,
     relationships: [
       {
         slug: "jason",
         name: "Jason Duval",
         label: "Tenant / associate",
-        portrait: "/img/char-jason.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
       {
         slug: "cal",
         name: "Cal Hampton",
         label: "Associate",
-        portrait: "/img/char-cal.jpg",
+        portrait: "/img/taish-coastal-skyline.jpg",
       },
     ],
   },

@@ -27,42 +27,42 @@ const CHARACTER_ORDER: CharId[] = ["lucia", "jason", "brian", "cal", "boobie", "
 const CHARACTERS: Record<CharId, CharacterInfo> = {
   lucia: {
     name: "Lucia Caminos",
-    image: "/img/char-lucia.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     tagline: "The Sharp Mastermind",
     description:
       "You\u2019re the sharp mastermind of the crew \u2014 fresh out and already ten moves ahead. You play the long game, and when you commit to a score, Leonida better watch out.",
   },
   jason: {
     name: "Jason Duval",
-    image: "/img/char-jason.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     tagline: "The Loyal Enforcer",
     description:
       "Loyal to the bone and built for the thrill \u2014 you\u2019d ride into a storm for your people. When things get loud, you\u2019re the one everyone wants beside them.",
   },
   brian: {
     name: "Brian Heder",
-    image: "/img/char-brian-heder.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     tagline: "The Veteran Operator",
     description:
       "The veteran operator: calm under pressure and always three exits deep. Nothing rattles you because you\u2019ve already planned for it \u2014 and a backup for the backup.",
   },
   cal: {
     name: "Cal Hampton",
-    image: "/img/char-cal.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     tagline: "The Wildcard",
     description:
       "Laid-back, conspiracy-curious, and funnier than anyone gives you credit for. Under the comic relief beats a sharper mind than the crew suspects.",
   },
   boobie: {
     name: "Boobie Ike",
-    image: "/img/char-boobie-ike.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     tagline: "The Vice City Legend",
     description:
       "A Vice City legend and born businessman \u2014 larger than life in every room you enter. You don\u2019t chase the spotlight; the spotlight follows you.",
   },
   raul: {
     name: "Raul Bautista",
-    image: "/img/char-raul-bautista.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     tagline: "The Seasoned Professional",
     description:
       "The seasoned professional every crew needs \u2014 precise, experienced, and generous with hard-won wisdom. You rob banks like an art form and mentor like a mission.",

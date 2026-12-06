@@ -35,7 +35,7 @@ export function WorldMediaFigure({
           >
             {mediaSourceLabel(media)}
           </a>{" "}
-          · © {media.credit}
+          · Illustration by {media.credit}
         </p>
         <p>{media.note}</p>
       </figcaption>

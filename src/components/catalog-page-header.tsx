@@ -27,7 +27,7 @@ export function CatalogPageHeader({
   return (
     <header className={styles.hero}>
       <SafeImage
-        src={vehicles ? "/img/car-purple.jpg" : "/img/world-evidence/gta-6-handgun-robbery-scene-trailer-1.webp"}
+        src={vehicles ? "/img/car-purple.jpg" : "/img/taish-coastal-skyline.jpg"}
         alt=""
         fill
         sizes="100vw"

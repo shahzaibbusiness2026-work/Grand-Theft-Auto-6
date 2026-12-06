@@ -148,7 +148,7 @@ export function ProtagonistsShowcase({
                 )}
               >
                 <Image
-                  src={lucia?.img || "/img/char-lucia.jpg"}
+                  src={lucia?.img || "/img/taish-coastal-skyline.jpg"}
                   alt={lucia?.name || "Lucia Caminos"}
                   fill
                   priority
@@ -342,7 +342,7 @@ export function ProtagonistsShowcase({
                 )}
               >
                 <Image
-                  src={jason?.img || "/img/char-jason.jpg"}
+                  src={jason?.img || "/img/taish-coastal-skyline.jpg"}
                   alt={jason?.name || "Jason Duval"}
                   fill
                   priority

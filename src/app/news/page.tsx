@@ -67,7 +67,7 @@ export default async function NewsPage() {
         <section className={styles.hero} aria-labelledby="news-featured-title">
           <div className={styles.heroArtwork}>
             <SafeImage
-              src="/img/gta6-hero-official.webp"
+              src="/img/taish-coastal-skyline.jpg"
               alt=""
               fill
               priority

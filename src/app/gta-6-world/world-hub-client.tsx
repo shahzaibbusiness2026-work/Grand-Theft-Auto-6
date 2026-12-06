@@ -46,7 +46,7 @@ function WorldCard({
       ) : null}
       {media && (
         <span className="absolute left-3 top-3 max-w-[calc(100%-24px)] rounded-full bg-black/75 px-2 py-1 text-[10px] font-semibold text-white">
-          {mediaSourceLabel(media)}
+          Evidence from {mediaSourceLabel(media)}
         </span>
       )}
       <div

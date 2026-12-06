@@ -78,8 +78,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: ogImage,
-          ...(rawOgImage === "/img/port-gellhorn-official.jpg"
-            ? { width: 3840, height: 2160 }
+          ...(rawOgImage === "/img/taish-coastal-skyline.jpg"
+            ? { width: 1200, height: 630, alt: "Taish Gaming coastal skyline illustration" }
             : {}),
         },
       ],
@@ -121,11 +121,12 @@ export default async function ArticleDetailPage({ params }: Props) {
     ),
     img: ({ node, ...props }: any) => {
       const src = typeof props.src === "string" ? publicImageSource(props.src) : props.src;
-      if (src === "/img/taish-location-guide.jpg" && src !== props.src) {
+      if (typeof props.src === "string" && /\/(?:satellite-map-hd|leonida-map-v2)\.jpg(?:[?#]|$)/.test(props.src)) {
         return <Link href="/map">Explore Taish Gaming’s interactive community map</Link>;
       }
+      const alt = src !== props.src ? "Taish Gaming editorial illustration" : props.alt || `Illustration for ${article.title}`;
       // eslint-disable-next-line @next/next/no-img-element
-      return <img {...props} src={src} alt={props.alt || `Illustration for ${article.title}`} loading="lazy" decoding="async" />;
+      return <img {...props} src={src} alt={alt} loading="lazy" decoding="async" />;
     },
     h2: ({ node, children, ...props }: any) => (
       <h2

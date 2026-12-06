@@ -2,7 +2,6 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const crypto = require("node:crypto");
 const ts = require("typescript");
 require.extensions[".ts"] = (module, filename) =>
   module._compile(
@@ -16,6 +15,8 @@ require.extensions[".ts"] = (module, filename) =>
     filename,
   );
 const { WORLD_MEDIA, worldImageSchema } = require("../src/lib/world-media.ts");
+const reviewedWorldSources = require("../src/lib/world-media-data.json");
+const retiredImages = require("../src/lib/retired-public-images.json");
 const {
   WORLD_SECTIONS,
   WORLD_CATEGORIES,
@@ -28,17 +29,17 @@ const {
 const { catalogArtwork } = require("../src/lib/catalog-artwork.ts");
 const { publicCatalogEntry } = require("../src/lib/catalog-evidence.ts");
 
-test("reviewed world media has intact local files and explicit primary-source provenance", () => {
-  for (const media of Object.values(WORLD_MEDIA)) {
-    assert.match(media.src, /^\/img\/world-evidence\/gta-6-[a-z0-9-]+\.webp$/);
-    const data = fs.readFileSync(path.join(__dirname, "../public", media.src));
-    assert.equal(
-      crypto.createHash("sha256").update(data).digest("hex"),
-      media.sha256,
-    );
-    assert.ok(data.length < 180_000, media.src);
-    assert.equal(media.width, 1280);
-    assert.ok(media.height > 0 && media.height <= 720);
+test("world pages keep source evidence and serve only the original illustration", () => {
+  for (const [route, media] of Object.entries(WORLD_MEDIA)) {
+    const original = reviewedWorldSources[route];
+    assert.equal(media.src, retiredImages[original.src]);
+    assert.ok(fs.existsSync(path.join(__dirname, "../public", media.src)));
+    assert.ok(!fs.existsSync(path.join(__dirname, "../public", original.src)), original.src);
+    assert.match(original.sha256, /^[0-9a-f]{64}$/);
+    assert.equal(media.width, 1200);
+    assert.equal(media.height, 630);
+    assert.equal(media.credit, "Taish Gaming");
+    assert.equal(media.sourceUrl, original.sourceUrl);
     assert.equal(new URL(media.sourceUrl).hostname, "www.rockstargames.com");
     assert.ok(media.alt.length > 30 && media.alt.length < 200);
     assert.ok(media.note.length > 20);
@@ -97,12 +98,7 @@ test("catalogs resolve missing imagery without inventing an exact model photo or
           fs.existsSync(path.join(__dirname, "../public", artwork.src)),
         entry.id,
       );
-      if (artwork.contextual) {
-        assert.equal(entry.id, "unarmed-combat");
-        assert.equal(artwork.label, "Official boxing scene");
-      } else {
-        assert.equal(artwork.src, entry.reviewedImage?.src);
-      }
+      assert.equal(artwork.src, entry.reviewedImage?.src);
     }
   }
   const original = {
@@ -114,19 +110,19 @@ test("catalogs resolve missing imagery without inventing an exact model photo or
   assert.equal(catalogArtwork("vehicles", original), null);
   assert.equal(catalogArtwork("weapons", original), null);
   assert.equal(
-    catalogArtwork("weapons", { ...original, id: "unarmed-combat" }).contextual,
-    true,
+    catalogArtwork("weapons", { ...original, id: "unarmed-combat" }),
+    null,
   );
   assert.deepEqual(original.claims, []);
 });
 
-test("image schema credits Rockstar without assigning an invented redistribution license", () => {
+test("image schema attributes the illustration separately from the evidence source", () => {
   const media = WORLD_MEDIA["/gta-6-world/mammals"];
   const graph = worldImageSchema(
     media,
     "https://www.taishgaming.com/gta-6-world/mammals",
   );
-  assert.equal(graph.creditText, "Rockstar Games");
+  assert.equal(graph.creditText, "Taish Gaming");
   assert.equal(graph.caption, media.alt);
   assert.equal(
     graph["@id"],

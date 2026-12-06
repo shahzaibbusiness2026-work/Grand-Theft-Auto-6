@@ -54,6 +54,18 @@ test("public images resolve retired site files from older CMS rows", () => {
   assert.equal(publicationImage("/img/catalog/coil-raiden.jpg"), "/img/catalog/coil-raiden.jpg");
 });
 
+test("rights corrections replace audited directions and broken covers without changing unrelated copy", () => {
+  const heading = "## All 12 Key Lento standout vehicles";
+  const oldGuide = `${heading}\n\n| # | Standout vehicle | Set | Where to find it |\n|---|---|---|---|\n| 1 | Spiderweb Coquette | Retro | Old directions |\n\n## The Spiderweb Coquette and the 092319 garage code\n\nKeep this independently written tip.`;
+  const revised = correctPublishedGuideContent("gta-6-key-lento-standout-vehicles", oldGuide);
+  assert.match(revised, /Rainbow Ripple L20S/);
+  assert.match(revised, /Keep this independently written tip/);
+  assert.doesNotMatch(revised, /Old directions/);
+  assert.equal(correctPublishedGuideContent("other-guide", oldGuide), oldGuide);
+  assert.equal(publicationImage("/img/vice-city-27.jpg"), "/img/taish-coastal-skyline.jpg");
+  assert.equal(publicationImage("/img/catalog/coil-raiden.jpg"), "/img/catalog/coil-raiden.jpg");
+});
+
 test("the aircraft guide drops the dead reference and retains the route instructions", () => {
   const slug = "gta-6-planes-helicopters-locations";
   const instruction = "- **By air:** Use the dirt-mound stunt jump.";

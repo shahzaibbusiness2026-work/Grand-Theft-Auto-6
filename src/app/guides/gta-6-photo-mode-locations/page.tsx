@@ -10,7 +10,7 @@ const title = "GTA 6 Photo Mode: Controls & Photo Spots";
 const description =
   "Open Photo Studio on PS5 and Xbox, find your saved screenshots, and frame three documented spots in Vice City, the Leonida Keys and Port Gellhorn.";
 const reviewDate = "2026-11-29";
-const image = "/img/world-evidence/gta-6-vice-city-beach-sunny-weather-trailer-1.webp";
+const image = "/img/taish-coastal-skyline.jpg";
 const imageAlt = "Beachgoers, umbrellas and a lifeguard tower along the Vice City shoreline";
 const trailer = "https://www.rockstargames.com/VI/trailer-1";
 

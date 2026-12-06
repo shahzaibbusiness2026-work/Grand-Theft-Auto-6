@@ -102,16 +102,15 @@ export default function GTAWorldHubPage() {
 
         <div className="container-site py-8">
           <p className="mb-6 text-sm leading-relaxed text-white/80 sm:hidden">
-            Explore wildlife, music and city life through official GTA VI
-            images. Sources and evidence limits accompany each section.
+            Explore wildlife, music and city life. Each guide links to its
+            source and explains what players can verify from it.
           </p>
           <p className="mb-8 hidden max-w-3xl text-sm leading-relaxed text-white/70 sm:block">
             Explore Leonida, from its wetlands and airwaves to its hotels,
             gangs, and hidden secrets. Every guide inside labels its evidence:
             what Rockstar confirmed, what is visible in official footage, and
-            what is still unconfirmed. Images come from Rockstar&apos;s official
-            GTA VI trailers and screenshots. Scene context does not establish
-            gameplay features; image sources are listed below.
+            what is still unconfirmed. Taish Gaming provides the illustrations.
+            Links to the official trailers and screenshots appear below.
           </p>
           <WorldHubSections />
           <details
@@ -119,7 +118,7 @@ export default function GTAWorldHubPage() {
             className="rounded-xl border border-white/20 bg-white/5 p-4"
           >
             <summary className="min-h-11 cursor-pointer text-sm font-bold">
-              Image sources and credits
+              Evidence sources and illustration credits
             </summary>
             <ul className="mt-3 grid gap-3 text-xs text-white/80 sm:grid-cols-2">
               {WORLD_SECTIONS.flatMap((section) => section.cards).map(
@@ -136,7 +135,7 @@ export default function GTAWorldHubPage() {
                         {card.title}: {mediaSourceLabel(media)}
                       </a>
                       <p>
-                        {media.note} © {media.credit}.
+                        {media.note}
                       </p>
                     </li>
                   ) : null;
@@ -147,7 +146,7 @@ export default function GTAWorldHubPage() {
               href="/img/world-evidence/sources.json"
               className="mt-4 inline-flex min-h-11 items-center text-xs underline"
             >
-              Download image source record
+              Download the archived evidence source record
             </a>
           </details>
           <p className="mt-8 text-sm leading-relaxed text-white/70">

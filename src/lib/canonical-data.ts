@@ -603,7 +603,7 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     name: "'55 Vapid Stanier",
     manufacturer: "Vapid",
     klass: "Classic sedan",
-    img: "/img/gta6/vapid-stanier-55.jpg",
+    img: "/img/taish-coastal-skyline.jpg",
     topSpeed: 184,
     acceleration: 3.8,
     braking: 85,
@@ -15451,7 +15451,7 @@ export const canonicalMissions: CanonicalMission[] = [
     source: "Rockstar Trailer 1 Opening & Dialogue",
     description: "Lucia's return to the neon-drenched streets of Vice City after incarceration, reuniting with Jason to plot their future in an unforgiving state.",
     guideTips: ["Keep your vehicle speed below 50 mph through the police patrol checkpoint to prevent immediate 2-star wanted level."],
-    img: "/img/char-lucia.jpg",
+    img: "/img/taish-coastal-skyline.jpg",
   },
   {
     id: "m-2",
@@ -15704,7 +15704,7 @@ export const canonicalMissions: CanonicalMission[] = [
     source: "Rockstar Trailer 1 Convenience Store Holdup",
     description: "Armed robbery of a Vice City convenience store, as shown in Rockstar's Trailer 1.",
     guideTips: [],
-    img: "/img/world-evidence/gta-6-handgun-robbery-scene-trailer-1.webp",
+    img: "/img/taish-coastal-skyline.jpg",
   },
 ];
 
@@ -15755,7 +15755,7 @@ export const canonicalLocations: CanonicalLocation[] = [
     relatedMissions: ["malibu-vip-protection"],
     confidence: "CONFIRMED",
     source: "Trailer 1 Club Interior Shots",
-    img: "/img/world-evidence/gta-6-nightclub-dj-dancefloor-trailer-1.webp",
+    img: "/img/taish-coastal-skyline.jpg",
     verified: true,
   },
   {
@@ -15969,7 +15969,7 @@ export const canonicalProperties: CanonicalProperty[] = [
     confidence: "RUMORED",
     source: "Trailer 1 Nightlife Sequences & Code Strings",
     desc: "Turn your street hustle into a legitimate entertainment empire. High cash flow with minimal police suspicion when popularity is managed.",
-    img: "/img/world-evidence/gta-6-nightclub-dj-dancefloor-trailer-1.webp",
+    img: "/img/taish-coastal-skyline.jpg",
     mapCoords: { top: "58%", left: "62%" },
   },
   {

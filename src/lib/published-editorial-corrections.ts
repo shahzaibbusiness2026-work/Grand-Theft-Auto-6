@@ -4,6 +4,7 @@ import { articleBodyMarkdown } from "./editorial-quality";
 import { reviseEasterEggGuide } from "./published-easter-revision";
 import { reviewedCatalogImage } from "./catalog-image-evidence";
 import { canonicalCatalogSlug } from "./catalog-url-state";
+import { correctRightsArticle, correctRightsGuide } from "./editorial-rights-corrections";
 
 const editorialRefresh = "2026-11-27T17:57:21.000Z";
 const rockstarLaunch = "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available";
@@ -33,7 +34,10 @@ const editorialDestinations = [
 const canonicalEditorialLinks = new Map<string, string>(editorialDestinations);
 
 function updateEditorialLinks(content: string) {
-  const withCanonicalLinks = content.replace(
+  const withCanonicalLinks = content.replaceAll(
+    "https://insider-gaming.com/wp-content/uploads/2026/11/GTA-6-Paul-Walker-Mitsubishi-Eclipse-Location.mp4",
+    "https://insider-gaming.com/paul-walker-gta-6-easter-egg/",
+  ).replace(
     /\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+)\/?(?=[)\s])/g,
     (match, path: string) => {
       const destination = canonicalEditorialLinks.get(path);
@@ -54,7 +58,7 @@ function normalizeRevisionText(value: string) {
 }
 
 export function correctPublishedGuideContent(slug: string, content: string) {
-  content = updateEditorialLinks(content);
+  content = updateEditorialLinks(correctRightsGuide(slug, content));
   const revision = Object.hasOwn(publishedGuideRevisions, slug) ? publishedGuideRevisions[slug] : undefined;
   if (revision && normalizeRevisionText(content).includes(normalizeRevisionText(revision.marker))) {
     return updateEditorialLinks(revision.content);
@@ -113,7 +117,7 @@ export function correctPublishedArticle<
   const sourceContent = slug === "gta-6-missables-guide"
     ? article.content.replace(/\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?\/weapons\/(?:moreland-850|moreland-850-shotgun)\/?(?=\))/g, "](/weapons/gutterball-moreland-850")
     : article.content;
-  const content = updateEditorialLinks(sourceContent).replace(
+  const content = updateEditorialLinks(correctRightsArticle(slug, sourceContent)).replace(
     /\[GTA 6 missions series\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/gta-6-missions-series\)/i,
     "[GTA 6 beginner’s guide](/guides/gta-6-beginners-guide)",
   );

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { getPublicGuideBySlug, getPublicGuides } from "@/lib/services/guides";
-import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
+import ReactMarkdown from "react-markdown";
 import { publicImageSource } from "@/lib/public-image-source";
 import { articleBodyMarkdown, formatArticleDate, hasGuideBody, readingTime } from "@/lib/editorial-quality";
 import { extractHeadings } from "@/lib/toc";
@@ -254,8 +254,12 @@ export default async function GuideDetailPage({
             <div className="article-body">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
-                urlTransform={(url, attribute) => defaultUrlTransform(attribute === "src" ? publicImageSource(url) : url)}
                 components={{
+                  img: ({ node, src, alt, ...props }) => {
+                    const image = typeof src === "string" ? publicImageSource(src) : src;
+                    // eslint-disable-next-line @next/next/no-img-element
+                    return <img {...props} src={image} alt={image !== src ? "Taish Gaming editorial illustration" : alt} loading="lazy" decoding="async" />;
+                  },
                   h2: ({ children, node }) => <h2 id={headingIds.get(node?.position?.start.offset ?? -1)} className="scroll-mt-24">{children}</h2>,
                   h3: ({ children, node }) => <h3 id={headingIds.get(node?.position?.start.offset ?? -1)} className="scroll-mt-24">{children}</h3>,
                   table: ({ children }) => (

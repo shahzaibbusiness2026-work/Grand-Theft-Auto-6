@@ -346,22 +346,9 @@ export function CharacterProfileClient({
                     </button>
                   }
                 >
-                  <div className="grid grid-cols-3 gap-2">
-                    {facts.gallery.slice(0, 3).map((img) => (
-                      <button
-                        key={img.src}
-                        onClick={() => setTab("gallery")}
-                        className="aspect-[4/3] w-full overflow-hidden rounded-lg bg-slate-950"
-                        aria-label={`Open gallery — ${img.caption}`}
-                      >
-                        <img
-                          src={img.src}
-                          alt={img.caption}
-                          className="h-full w-full object-contain transition hover:opacity-85"
-                        />
-                      </button>
-                    ))}
-                  </div>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    See character portraits and screenshots in Rockstar’s gallery.
+                  </p>
                 </Panel>
               </div>
 
@@ -393,27 +380,11 @@ export function CharacterProfileClient({
                 Gallery — {name}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Official Rockstar portrait and verified trailer frames only.
+                Rockstar’s gallery includes character portraits and selected scenes from GTA VI.
               </p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {facts.gallery.map((img) => (
-                  <figure
-                    key={img.src}
-                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none"
-                  >
-                    <div className="aspect-[4/3] w-full bg-slate-950">
-                      <img
-                        src={img.src}
-                        alt={img.caption}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                    <figcaption className="px-4 py-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                      {img.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+              <a href="https://www.rockstargames.com/VI/media/screenshots" className="mt-4 inline-flex text-sm font-bold text-[#FF2E9A] underline">
+                Open Rockstar’s screenshot gallery
+              </a>
             </div>
           )}
 

@@ -5,7 +5,7 @@ import { catalogCanonicalPath, isCatalogVariant } from "./catalog-url-state";
 
 const catalogCovers = {
   vehicles: { url: "/img/car-purple.jpg", alt: "Editorial cover for the Taish Gaming GTA 6 vehicle catalog" },
-  weapons: { url: "/img/world-evidence/gta-6-handgun-robbery-scene-trailer-1.webp", alt: "GTA 6 Trailer 1 robbery scene used as the Taish Gaming weapon catalog cover" },
+  weapons: { url: "/img/taish-coastal-skyline.jpg", alt: "GTA 6 Trailer 1 robbery scene used as the Taish Gaming weapon catalog cover" },
 };
 
 function socialMetadata(path: string, title: string, description: string, image: { url: string; alt: string }): Pick<Metadata, "openGraph" | "twitter"> {

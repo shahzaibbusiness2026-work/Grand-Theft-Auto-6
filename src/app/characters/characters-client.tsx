@@ -135,7 +135,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
                 title="View Lucia Caminos Profile"
               >
                 <SafeImage
-                  src={luciaChar?.img || "/img/char-lucia.jpg"}
+                  src={luciaChar?.img || "/img/taish-coastal-skyline.jpg"}
                   alt={luciaChar?.name || "Lucia Caminos"}
                   fill
                   priority
@@ -160,7 +160,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
                 title="View Jason Duval Profile"
               >
                 <SafeImage
-                  src={jasonChar?.img || "/img/char-jason.jpg"}
+                  src={jasonChar?.img || "/img/taish-coastal-skyline.jpg"}
                   alt={jasonChar?.name || "Jason Duval"}
                   fill
                   priority

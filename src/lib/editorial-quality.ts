@@ -64,7 +64,7 @@ export function formatArticleDate(value: string, includeTime = false): string {
   }).format(new Date(value));
 }
 
-/** A source-attributed local copy avoids a tiny placeholder or remote LCP fetch. */
+/** Resolve editorial covers from older CMS records. */
 export function publicationImage(src?: string | null, slug?: string): string {
   if (
     slug === "gta-6-port-gellhorn-forgotten-coast-guide" &&
@@ -72,8 +72,8 @@ export function publicationImage(src?: string | null, slug?: string): string {
       src === "/img/apartment.jpg" ||
       src.includes("Port_Gellhorn_01.0fmisvza-5-cq.jpg"))
   )
-    return "/img/port-gellhorn-official.jpg";
-  return src ? publicImageSource(src) : "/img/gta6-hero-official.webp";
+    return "/img/taish-coastal-skyline.jpg";
+  return src ? publicImageSource(src) : "/img/taish-coastal-skyline.jpg";
 }
 
 /** Repair imported YouTube heading links without allowing raw HTML. */

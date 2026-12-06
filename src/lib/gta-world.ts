@@ -69,7 +69,7 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
         title: "Nature & Environment",
         subtitle: "Beaches, swamps, forests and islands",
         href: "/gta-6-world/nature-environment",
-        image: "/img/world/nature-grassrivers-sunset.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: sunset over the Grassrivers wetlands",
       },
       {
@@ -91,14 +91,14 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
         title: "Radio Stations & Music",
         subtitle: "Radio channels, DJs, playlists and songs",
         href: "/radio",
-        image: "/img/world/radio-club-stage.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: dancers on a club stage",
       },
       {
         title: "In-Game Brands & Ads",
         subtitle: "Fictional companies, products and ads",
         href: "/gta-6-world/in-game-brands-ads",
-        image: "/img/world/brands-night-signage.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: lit signage on a Leonida street at night",
       },
       {
@@ -127,28 +127,28 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
         title: "Restaurants & Food",
         subtitle: "Food outlets, chains and restaurants",
         href: "/gta-6-world/restaurants-food",
-        image: "/img/world/restaurants-night-market.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: a night street scene in Leonida",
       },
       {
         title: "Hotels & Motels",
         subtitle: "Hotels, resorts, motels and stays",
         href: "/gta-6-world/hotels-motels",
-        image: "/img/world/hotels-vice-city-night.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: Vice City skyline at night over the water",
       },
       {
         title: "Properties & Safehouses",
         subtitle: "Houses, apartments and hideouts",
         href: "/properties",
-        image: "/img/world/properties-daytime-street.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: a daytime street scene in Leonida",
       },
       {
         title: "Nightclubs & Entertainment",
         subtitle: "Clubs, bars, concerts and nightlife",
         href: "/locations",
-        image: "/img/world/nightclubs-jack-of-hearts.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: outside the Jack of Hearts club in Vice City",
       },
     ],
@@ -163,28 +163,28 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
         title: "Gangs & Factions",
         subtitle: "Criminal groups and rival organizations",
         href: "/gta-6-world/gangs-factions",
-        image: "/img/world/gangs-bikers-highway.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: bikers riding on a Leonida highway",
       },
       {
         title: "Clothing & Customization",
         subtitle: "Outfits, tattoos, hairstyles and more",
         href: "/gta-6-world/clothing-customization",
-        image: "/img/world/clothing-street-outfits.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: people in street outfits in Vice City",
       },
       {
         title: "Activities & Minigames",
         subtitle: "Fishing, diving, sports and activities",
         href: "/activities",
-        image: "/img/world/activities-mini-golf.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: mini-golf in Leonida",
       },
       {
         title: "Easter Eggs & Secrets",
         subtitle: "Hidden details, references and mysteries",
         href: "/guides/gta-6-easter-eggs-found-first-24-hours",
-        image: "/img/world/easter-eggs-car-interior.jpg",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: inside a car in Leonida",
       },
     ],
@@ -241,7 +241,7 @@ export type WorldCategory = {
 const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   {
     slug: "animals-wildlife",
-    image: "/img/trailer-keys-marina.webp",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: a marina on the Leonida Keys",
     title: "Animals & Wildlife",
     seoTitle: "GTA 6 Animals & Wildlife in Leonida",
@@ -454,7 +454,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   },
   {
     slug: "nature-environment",
-    image: "/img/world/nature-grassrivers-sunset.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: sunset over the Grassrivers wetlands",
     title: "Nature & Environment",
     seoTitle: "GTA 6 Leonida Regions, Beaches & Swamps",
@@ -480,7 +480,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "Tropical archipelago 'right on the doorstep of some of the most beautiful and dangerous waters in all of America.' Jason's post-Army work for local drug runners happens here.",
             "source": "rockstargames.com/VI/only-in-leonida",
             "tier": "Rockstar confirmed",
-            "image": "/img/regions/leonida-keys-boats.webp",
+            "image": "/img/taish-location-guide.jpg",
             "imageAlt": "Boats on the water in the Leonida Keys"
       },
       {
@@ -488,7 +488,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "Wetlands and mangroves: 'the gators may be famous, but there are far deadlier predators and weirder discoveries among the mangroves.' Airboats appear in official screenshots.",
             "source": "rockstargames.com/VI",
             "tier": "Rockstar confirmed",
-            "image": "/img/regions/grassrivers-airboat.jpg",
+            "image": "/img/taish-location-guide.jpg",
             "imageAlt": "An airboat in the Grassrivers wetlands"
       },
       {
@@ -496,7 +496,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "'Leonida's forgotten coast,' its new economy 'fueled by malt liquor, painkillers, and truck stop energy drinks.' Faded beach resort of cheap motels, closed attractions, and a working port.",
             "source": "rockstargames.com/VI",
             "tier": "Rockstar confirmed",
-            "image": "/img/regions/port-gellhorn-starlet-motel.webp",
+            "image": "/img/taish-location-guide.jpg",
             "imageAlt": "The Starlet Motel in Port Gellhorn"
       },
       {
@@ -504,7 +504,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "'In the heart of Leonida.' 'The Allied Crystal sugar refinery provides the jobs, while the local biker gang provides almost everything else.' Flat farmland, sugarcane fields, and industrial yards.",
             "source": "rockstargames.com/VI",
             "tier": "Rockstar confirmed",
-            "image": "/img/regions/ambrosia-refinery.webp",
+            "image": "/img/taish-location-guide.jpg",
             "imageAlt": "The Ambrosia refinery"
       },
       {
@@ -512,7 +512,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "On the state's northern border, home to 'hillbilly mystics and paranoid radicals' in the backwoods. Forests, canyons, and rivers; Rockstar's tagline is 'Wild, wild country.' Outlets append 'National Park'; Rockstar's wording is 'Mount Kalaga,' a national landmark.",
             "source": "rockstargames.com/VI",
             "tier": "Rockstar confirmed",
-            "image": "/img/regions/mount-kalaga-kayak.webp",
+            "image": "/img/taish-location-guide.jpg",
             "imageAlt": "A kayak on the water near Mount Kalaga"
       },
       {
@@ -573,7 +573,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   },
   {
     slug: "in-game-brands-ads",
-    image: "/img/world/brands-night-signage.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: lit signage on a Leonida street at night",
     title: "In-Game Brands & Ads",
     seoTitle: "GTA 6 In-Game Brands & Fake Ads",
@@ -696,7 +696,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   },
   {
     slug: "social-media-apps",
-    image: "/img/trailer-lucia-call.webp",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Lucia on a phone call",
     title: "Social Media & Apps",
     seoTitle: "GTA 6 Social Media in Trailers",
@@ -718,7 +718,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
         source: "Rockstar Games, GTA VI Trailer 1, 0:45",
         sourceHref: "https://www.youtube.com/watch?v=QdBZY2fkU-0&t=45s",
         tier: "Observed in official media",
-        image: "/img/world-evidence/gta-6-social-media-car-clip-trailer-1.webp",
+        image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "An in-world social-media clip with an account name and comments in GTA 6 Trailer 1.",
       },
       {
@@ -799,7 +799,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   },
   {
     slug: "restaurants-food",
-    image: "/img/world/restaurants-night-market.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: a night street scene in Leonida",
     title: "Restaurants & Food",
     seoTitle: "Where to Eat in GTA 6: Food Locations",
@@ -903,7 +903,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "source": "Trailer 1 + Trailer 2 + official screenshots + Extended Look",
             "sourceHref": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
             "tier": "Observed in official media",
-            "image": "/img/world/nightclubs-jack-of-hearts.jpg",
+            "image": "/img/taish-coastal-skyline.jpg",
             "imageAlt": "The Jack of Hearts neon sign outside the club in GTA VI"
       },
       {
@@ -961,7 +961,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   },
   {
     slug: "hotels-motels",
-    image: "/img/world/hotels-vice-city-night.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: Vice City skyline at night over the water",
     title: "Hotels and Motels You Can Enter",
     seoTitle: "GTA 6 Hotels and Motels You Can Enter",
@@ -988,7 +988,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
           source: "PC Gamer missing-persons walkthrough and map",
           sourceHref: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-missing-persons-locations/",
           tier: "Observed in retail gameplay",
-          image: "/img/regions/port-gellhorn-starlet-motel.webp",
+          image: "/img/taish-location-guide.jpg",
           imageAlt: "The Starlet Motel in Port Gellhorn",
         },
       ],
@@ -1015,7 +1015,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   },
   {
     slug: "gangs-factions",
-    image: "/img/world/gangs-bikers-highway.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: bikers riding on a Leonida highway",
     title: "Gangs & Factions",
     seoTitle: "GTA 6 Gangs & Factions",
@@ -1041,7 +1041,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "Outlaw motorcycle club in Ambrosia. Rockstar's Ambrosia copy confirms a local biker gang's role ('the local biker gang provides almost everything else'). Game Informer reporting names it the First Chapter; 'Final Chapter' patch readings also circulate — Rockstar has not named the gang in its own text. The Thirsty Wolf appears to serve as a hangout (press characterization); a Sergeant-at-Arms rank marker is visible in a screenshot, not a confirmed rank system. No named members, no confirmed missions or business role.",
             "source": "Game Informer via press reports + rockstargames.com/VI",
             "tier": "Community identification",
-            "image": "/img/world/gangs-bikers-highway.jpg",
+            "image": "/img/taish-coastal-skyline.jpg",
             "imageAlt": "Ambrosia bikers with Final Chapter patches riding through town in GTA VI"
       },
       {
@@ -1088,7 +1088,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
   },
   {
     slug: "clothing-customization",
-    image: "/img/world/clothing-street-outfits.jpg",
+    image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: people in street outfits in Vice City",
     title: "Clothing & Customization",
     seoTitle: "GTA 6 Clothing & Customization",

@@ -293,7 +293,7 @@ export const INITIAL_SEO_SETTINGS: AdminSeoSettings = {
 export const INITIAL_SITE_SETTINGS: AdminSiteSettings = {
   platformName: "Taish Gaming",
   copyrightText: "© 2026 Taish Gaming. All rights reserved.",
-  logoUrl: "/img/gta6-official-logo.png",
+  logoUrl: "/img/taish-gaming-logo.png",
   navigationMenu: [
     { id: "nav-1", order: 1, label: "Articles", url: "/news", visible: true },
     { id: "nav-2", order: 2, label: "Vehicles", url: "/vehicles", visible: true },
