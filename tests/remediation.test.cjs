@@ -56,14 +56,27 @@ test("public images resolve retired site files from older CMS rows", () => {
 
 test("rights corrections replace audited directions and broken covers without changing unrelated copy", () => {
   const heading = "## All 12 Key Lento standout vehicles";
-  const oldGuide = `${heading}\n\n| # | Standout vehicle | Set | Where to find it |\n|---|---|---|---|\n| 1 | Spiderweb Coquette | Retro | Old directions |\n\n## The Spiderweb Coquette and the 092319 garage code\n\nKeep this independently written tip.`;
+  const oldGuide = `${heading}\n\n| # | Standout vehicle | Set | Where to find it |\n|---|---|---|---|\n| 1 | Spiderweb Coquette | Retro | Old directions |\n\n## The Spiderweb Coquette and the 092319 garage code\n\nKeep this independently written tip.\n\nMost of the twelve are walk-up-and-scan. Four need a little more.`;
   const revised = correctPublishedGuideContent("gta-6-key-lento-standout-vehicles", oldGuide);
   assert.match(revised, /Rainbow Ripple L20S/);
+  assert.match(revised, /Clout Chaser/);
   assert.match(revised, /Keep this independently written tip/);
+  assert.match(revised, /Scan both trailered boats while they are ashore/);
+  assert.doesNotMatch(revised, /walk-up-and-scan/);
   assert.doesNotMatch(revised, /Old directions/);
   assert.equal(correctPublishedGuideContent("other-guide", oldGuide), oldGuide);
   assert.equal(publicationImage("/img/vice-city-27.jpg"), "/img/taish-coastal-skyline.jpg");
   assert.equal(publicationImage("/img/catalog/coil-raiden.jpg"), "/img/catalog/coil-raiden.jpg");
+});
+
+test("the drug supply story paraphrases its account of in-game items", () => {
+  const { correctRightsArticle } = require("../src/lib/editorial-rights-corrections.ts");
+  const original = "Studio comment about a complex drug network we've fully mapped out.\n\nAlmost none of it, by design — but not quite none of it. Older wording about items.\n\nRetain this separate source link.";
+  const revised = correctRightsArticle("gta-6-drug-supply-chain", original);
+  assert.match(revised, /how its fictional gang compounds fit together/);
+  assert.match(revised, /temporary boost to attributes such as health or stamina/);
+  assert.match(revised, /Retain this separate source link/);
+  assert.doesNotMatch(revised, /Older wording about items/);
 });
 
 test("the aircraft guide drops the dead reference and retains the route instructions", () => {
