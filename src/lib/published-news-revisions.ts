@@ -24,7 +24,7 @@ export const publishedNewsRevisions: Record<string, NewsRevision> = {
     reviewedAt: "2026-11-30T04:34:00.000Z",
     title: "Is the $100K Golden Bill in GTA 6 Real?",
     seoTitle: "Is the GTA 6 $100K Golden Bill Real?",
-    description: "The viral clip promises $100,000 under a bench at Sahara Arena. See what the in-game check found and where to earn money in GTA 6 instead.",
+    description: "No — the viral $100K golden bill clips are AI-generated. What the in-game check found, where the fakes came from, and money methods that actually pay.",
     content: `Skip the trip to Sahara Arena if you’re going for the money. **The reported in-game check found no $100,000 Golden Bill beside the benches shown in the viral GTA 6 clips.** The arena is a real place in Vice City. The evidence for the cash pickup stops at the clip.
 
 ## What the Sahara Arena check found
