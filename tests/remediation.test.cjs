@@ -71,12 +71,14 @@ test("rights corrections replace audited directions and broken covers without ch
 
 test("the drug supply story paraphrases its account of in-game items", () => {
   const { correctRightsArticle } = require("../src/lib/editorial-rights-corrections.ts");
-  const original = "Studio comment about a complex drug network we've fully mapped out.\n\nAlmost none of it, by design — but not quite none of it. Older wording about items.\n\nRetain this separate source link.";
+  const original = "Studio comment about a complex drug network we've fully mapped out.\n\nAlmost none of it, by design — but not quite none of it. Older wording about items.\n\nThe quote includes singular awareness and visual identities.\n\nRetain this separate source link.";
   const revised = correctRightsArticle("gta-6-drug-supply-chain", original);
   assert.match(revised, /how its fictional gang compounds fit together/);
   assert.match(revised, /temporary boost to attributes such as health or stamina/);
+  assert.match(revised, /the team gave background characters distinct appearances/);
   assert.match(revised, /Retain this separate source link/);
   assert.doesNotMatch(revised, /Older wording about items/);
+  assert.doesNotMatch(revised, /singular awareness and visual identities/);
 });
 
 test("the aircraft guide drops the dead reference and retains the route instructions", () => {
