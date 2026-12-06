@@ -8,9 +8,11 @@ import type { Metadata } from "next";
 
 import { ToolStatusBanner } from "@/components/tool-status-banner";
 import { pageOpenGraph } from "@/lib/page-metadata";
+const title = "GTA 6 Game Time to Real Time Converter";
+
 export const metadata: Metadata = {
-  openGraph: pageOpenGraph("/tools/day-night-converter"),
-  title: "GTA 6 Day/Night Converter (Hypothetical)",
+  openGraph: { ...pageOpenGraph("/tools/day-night-converter"), title },
+  title,
   description: PUBLIC_TOOL_COPY["/tools/day-night-converter"],
 
   alternates: { canonical: "/tools/day-night-converter" },
@@ -44,7 +46,7 @@ export default function DayNightConverterPage() {
                   {
                     "@type": "ListItem",
                     position: 3,
-                    name: "GTA 6 Day/Night Time Converter \u2014 Real Time to Game Time",
+                    name: title,
                     item: "https://www.taishgaming.com/tools/day-night-converter",
                   },
                 ],
@@ -94,16 +96,23 @@ export default function DayNightConverterPage() {
             <SunMoon className="h-3 w-3 text-gold-light" /> Exploration Utility
           </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            GTA 6 <span className="text-primary">DAY/NIGHT CONVERTER</span>
+            GTA 6 <span className="text-primary">Game Time to Real Time Converter</span>
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            GTA VI’s clock rate is unverified. Explore a hypothetical day-night
-            model with an editable ratio; two real minutes per game hour is an
-            example input, not a confirmed mechanic. Set the clock rate as real minutes per game hour, enter a game time, and the converter shows the matching real-world time and whether it falls in day or night. The rate, sunrise and sunset times are hypothetical — Rockstar has not confirmed GTA VI’s clock.
+            Enter the current game time and the hour you want to reach. The calculator estimates how many real minutes you would wait. You can also enter a real-time wait and see where the game clock would end up. Set your own clock rate or try the example below. The GTA VI clock rate and day-night schedule are unverified.
           </p>
         </div>
 
         <DayNightConverterClient />
+
+        <section className="mt-10 max-w-2xl" aria-labelledby="converter-example">
+          <h2 id="converter-example" className="font-display text-2xl font-bold">
+            Example with two real minutes per game hour
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Start at 23:00 and set the target to 06:00. The clock moves forward seven game hours across midnight. With the example rate, that comes to 14 real minutes. If you have measured a different rate, enter it in the calculator to update the estimate.
+          </p>
+        </section>
 
         <section className="mt-10 max-w-2xl" aria-labelledby="embed-converter">
           <h2 id="embed-converter" className="font-display text-2xl font-bold">
