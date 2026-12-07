@@ -49,6 +49,7 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "seashark": { src: "/img/catalog/seashark.jpg", sourceUrl: "" },
     "willard-transient": { src: "/img/catalog/willard-transient.jpg", sourceUrl: "" },
     "vapid-montagne-pickup": { src: "/img/catalog/vapid-montagne-pickup.jpg", sourceUrl: "" },
+    "sals-chino": { src: "/img/catalog/sals-chino.jpg", sourceUrl: "https://www.gtabase.com/gta-6/vehicles/sals-chino" },
   },
   weapons: {
     "assassin-nipper-38": { src: "/img/catalog/assassin-nipper-38.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/nov20-assassin-nipper-38.webp" },
@@ -113,6 +114,7 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "bushcraft-knife": { src: "/img/catalog/bushcraft-knife.jpg", sourceUrl: "" },
     "diving-knife": { src: "/img/catalog/diving-knife.jpg", sourceUrl: "" },
     "frag-grenade": { src: "/img/catalog/frag-grenade.jpg", sourceUrl: "" },
+    "tallaloko-knife": { src: "/img/catalog/tallaloko-knife.jpg", sourceUrl: "https://www.gtabase.com/gta-6/weapons/tallaloko-knife" },
   },
 };
 
