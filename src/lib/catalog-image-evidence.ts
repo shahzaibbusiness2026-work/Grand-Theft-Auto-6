@@ -50,6 +50,18 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "willard-transient": { src: "/img/catalog/willard-transient.jpg", sourceUrl: "" },
     "vapid-montagne-pickup": { src: "/img/catalog/vapid-montagne-pickup.jpg", sourceUrl: "" },
     "sals-chino": { src: "/img/catalog/sals-chino.jpg", sourceUrl: "https://www.gtabase.com/gta-6/vehicles/sals-chino" },
+    // Image job batch 2 (27 Nov 2026): tracker.gg studio renders for the
+    // fastest cars + the Devil's Rope Gauntlet. Each verified by eye as an
+    // exact-subject match on 8 Dec 2026 (whole car in frame, no people,
+    // no other vehicles). Tempesta + Gauntlet Hellfire held: their files
+    // show other cars and people, so those pages stay non-indexable.
+    "truffade-thrax": { src: "/img/catalog/truffade-thrax.jpg", sourceUrl: vehicleScans },
+    "progen-emerus": { src: "/img/catalog/progen-emerus.jpg", sourceUrl: vehicleScans },
+    "pegassi-vitello": { src: "/img/catalog/pegassi-vitello.jpg", sourceUrl: vehicleScans },
+    "devils-rope-gauntlet": { src: "/img/catalog/devils-rope-gauntlet.jpg", sourceUrl: vehicleScans },
+    // Grotti Furia: garage capture, whole car in frame, no people; no public
+    // source URL on file, so no outbound link renders.
+    "grotti-furia": { src: "/img/catalog/grotti-furia.jpg", sourceUrl: "" },
   },
   weapons: {
     "assassin-nipper-38": { src: "/img/catalog/assassin-nipper-38.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/nov20-assassin-nipper-38.webp" },

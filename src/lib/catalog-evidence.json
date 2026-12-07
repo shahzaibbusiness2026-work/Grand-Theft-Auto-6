@@ -43373,10 +43373,60 @@
   "kind": "vehicles",
   "id": "alpha-bison",
   "field": "Observed location",
-  "value": "Large weapon case in the pickup bed \u2014 climb in and open it for a free assault rifle and a stun gun.",
+  "value": "Large weapon case in the pickup bed — climb in and open it for a free assault rifle and a stun gun.",
   "source": "https://gamerant.com/gta-6-all-law-and-order-standout-police-vehicles/",
   "locator": "Bravado Alpha Bison: 'In the back of the truck you will find a big weapon case. Hop on the back and open it to loot the assault rifle as well as a shocker stun gun.' Corroborated by ShowGamer's Law and Order guide (same contents: assault rifle + stun gun).",
   "reviewedAt": "2026-12-05",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "devils-rope-gauntlet",
+  "field": "Bulletproof",
+  "value": "Bulletproof body and windows — resists small- to medium-calibre gunfire. The engine can still take damage, and crashes and explosives still hurt it.",
+  "source": "https://gamerant.com/gta-6-bulletproof-car-gauntlet-location/",
+  "locator": "GameRant acquired the Devil's Rope Gauntlet and confirmed it is bulletproof (7 Dec 2026); FandomWire corroborates the bulletproof body and windows (register ~$8,500, sell ~$21,890).",
+  "reviewedAt": "2026-12-07",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "andrew-nodes-thrax",
+  "field": "Acquisition method",
+  "value": "Scan 10 No Flusher tags around Vice Beach (15 exist) with the WAiNK app, follow the conspiracy messages to the hideout, read the garage code 8554013 off the note, then take the Thrax from Andrew Node's mansion garage on Starfish Island. $70,000 to register.",
+  "source": "https://www.thegamer.com/grand-theft-auto-6-truffade-thrax-fastest-vehicle-location-noflusher-tags-where-to-find-gta-guide/",
+  "locator": "TheGamer Thrax guide, 7 Dec 2026 — 10 NoFlusher tag locations + $70,000 register; corroborated by KeenGamer, Mobalytics (4 Dec), Insider Gaming and ShowGamer (code 8554013, Starfish Island mansion).",
+  "reviewedAt": "2026-12-07",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "truffade-thrax",
+  "field": "Spawn location",
+  "value": "Vehicle transporter outside Boone Speedway in Hamlet, by the southern entrance near the SCOOP shipping container — the standard Thrax spawns on the trailer.",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-truffade-thrax-location-and-andrew-node-quest/",
+  "locator": "KeenGamer Thrax guide — Boone Speedway transporter; corroborated by ShowGamer (standard Thrax occasionally appears on a transporter near Boone Speedway).",
+  "reviewedAt": "2026-12-07",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "gauntlet-hellfire",
+  "field": "Observed location",
+  "value": "Ocean Beach public parking garage in the Sixth & Harper building (cars seen on floors 2, 3 and 4); also seen on Barlow St, Ocean Beach and at the LaCosta apartments, Capri.",
+  "source": "https://www.polygon.com/gta-6-bravado-gauntlet-hellfire-location-where-to-find-grand-theft-auto/",
+  "locator": "Polygon Hellfire guide, 7 Dec 2026 — three free-roam spots; multi-storey Ocean Beach car parks corroborated by The Games Wiki and Hitcrit; Fin and Farm Bar lot corroborated by Game8/Sportskeeda.",
+  "reviewedAt": "2026-12-07",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "gauntlet-hellfire",
+  "field": "Observed location",
+  "value": "Parking lot in front of the Fin and Farm Bar at the south end of Ocean Beach, Vice Beach — the copy to take if you want to keep a Hellfire.",
+  "source": "https://game8.co/games/gta-6/archives/639115",
+  "locator": "Game8 Hellfire locations — Fin and Farm Bar lot; corroborated by Sportskeeda, togame and GitM.",
+  "reviewedAt": "2026-12-07",
   "reviewer": "Muse"
  }
 ]
