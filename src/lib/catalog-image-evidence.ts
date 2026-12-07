@@ -112,7 +112,6 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "zhang-wu-type-9": { src: "/img/catalog/zhang-wu-type-9.jpg", sourceUrl: "" },
     "bushcraft-knife": { src: "/img/catalog/bushcraft-knife.jpg", sourceUrl: "" },
     "diving-knife": { src: "/img/catalog/diving-knife.jpg", sourceUrl: "" },
-    "edc-knife": { src: "/img/catalog/edc-knife.jpg", sourceUrl: "" },
     "frag-grenade": { src: "/img/catalog/frag-grenade.jpg", sourceUrl: "" },
   },
 };

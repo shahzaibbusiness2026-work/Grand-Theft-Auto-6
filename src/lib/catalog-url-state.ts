@@ -74,7 +74,6 @@ const legacyCatalogSlugs: Record<CatalogKind, Record<string, string>> = {
     "bravado-banshee-gts": "bravado-banshee",
     "cargo-ship": "hulls-flatdeck",
     "commercial-airliner": "bottcher-015a",
-    "cruise-ship": "reef-clipper-ii",
     "nagasaki-outlaw": "mer-can-outlaw",
     "vapid-bobcat-xl": "declasse-bobcat-xl-84",
     "vapid-stanier": "stanier-g2",

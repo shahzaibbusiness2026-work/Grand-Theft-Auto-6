@@ -251,16 +251,6 @@
  },
  {
   "kind": "vehicles",
-  "id": "lurepredator-l35p",
-  "field": "GTA VI appearance",
-  "value": "Lure Predator L35P",
-  "source": "https://www.youtube.com/watch?v=RVpApoEkOao&t=1450s",
-  "locator": "TmarTn2’s opening walkthrough at about 24:10 shows the name on the center-console boat.",
-  "reviewedAt": "2026-11-23",
-  "reviewer": "Taish Gaming source review"
- },
- {
-  "kind": "vehicles",
   "id": "seashark",
   "field": "GTA VI appearance",
   "value": "Seashark Hydroblast",
@@ -527,16 +517,6 @@
   "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/",
   "locator": "The post-story vehicle-spawn table identifies the Sanchez by make and model.",
   "reviewedAt": "2026-11-23",
-  "reviewer": "Taish Gaming source review"
- },
- {
-  "kind": "vehicles",
-  "id": "cruise-ship",
-  "field": "GTA VI appearance",
-  "value": "Reef Clipper II",
-  "source": "https://www.youtube.com/watch?v=OnWC__OxyTk",
-  "locator": "Verified as the Reef Clipper II in the 20 Nov 2026 launch sweep; the source video shows the cruise ship.",
-  "reviewedAt": "2026-11-26",
   "reviewer": "Taish Gaming source review"
  },
  {
@@ -1486,16 +1466,6 @@
   "value": "Western Sovereign 107",
   "source": "https://www.instagram.com/reel/Df5R8M3TonV/",
   "locator": "At about 0:30 the vehicle card reads Western Sovereign 107.",
-  "reviewedAt": "2026-11-23",
-  "reviewer": "Taish Gaming source review"
- },
- {
-  "kind": "vehicles",
-  "id": "lurepredator-l35p",
-  "field": "Official name",
-  "value": "Lure Predator L35P",
-  "source": "https://www.youtube.com/watch?v=RVpApoEkOao&t=1450s",
-  "locator": "TmarTn2’s opening walkthrough at about 24:10 shows the name on the center-console boat.",
   "reviewedAt": "2026-11-23",
   "reviewer": "Taish Gaming source review"
  },
@@ -42886,26 +42856,6 @@
   "value": "$2,550 at Big Shots",
   "source": "https://gtaplaybook.com/gta6/weapons/",
   "locator": "PS5 gameplay capture, weapon 2 video, Big Shots shop menu, t=270s; unlock note: Get gold in all ranges",
-  "reviewedAt": "2026-11-29",
-  "reviewer": "Taish Gaming source review"
- },
- {
-  "kind": "weapons",
-  "id": "edc-knife",
-  "field": "GTA VI appearance",
-  "value": "EDC Knife",
-  "source": "https://gtaplaybook.com/gta6/weapons/",
-  "locator": "PS5 gameplay capture, weapon 1 video, Hamlet Traders shop menu, t=238s",
-  "reviewedAt": "2026-11-29",
-  "reviewer": "Taish Gaming source review"
- },
- {
-  "kind": "weapons",
-  "id": "edc-knife",
-  "field": "Price shown",
-  "value": "$275 at Hamlet Traders",
-  "source": "https://gtaplaybook.com/gta6/weapons/",
-  "locator": "PS5 gameplay capture, weapon 1 video, Hamlet Traders shop menu, t=238s",
   "reviewedAt": "2026-11-29",
   "reviewer": "Taish Gaming source review"
  },
