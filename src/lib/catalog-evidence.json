@@ -43628,5 +43628,45 @@
   "locator": "thegameswiki Unique Weapons table: Dirty Drifter Mag Size 2. Corroborated by Exputer variant table (Shells 2) and the base Shrewsbury Drifter's own 2-round magazine.",
   "reviewedAt": "2026-12-08",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "cherry-bomb-chino",
+  "field": "Official name",
+  "value": "Dundreary Cherry Bomb Chino",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-guardia-brothers-robbery-locations-safe-codes-and-loot/",
+  "locator": "KeenGamer Guardia Brothers guide: Saber Shipping Yard 'Holds The Guardian ES18, a coded safe, and the Dundreary Cherry Bomb Chino'. Corroborated by Insider Gaming ('the Dundreary Cherry Bomb Chino'), Mobalytics ('Dundreary Cherry Bomb Chino'), games.gg ('the Dundreary Cherry Bomb Chino') and gamingpromax - all name the same car.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "cherry-bomb-chino",
+  "field": "Acquisition method",
+  "value": "One of the three key valuables in the Saber Shipping Yard Illegal Operation (Guardia Brothers, Chapter 3), Little Cuba. The red convertible is parked in the yard near the main gate - getting in completes the operation. Open the front gate with the nearby laptop before driving out, or the closed gate blocks the escape.",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-guardia-brothers-robbery-locations-safe-codes-and-loot/",
+  "locator": "KeenGamer: 'The Dundreary Cherry Bomb Chino: The red convertible parked in the yard near the main gate. Getting in completes the operation.' Corroborated by Insider Gaming (same three key valuables; Chino 'waiting for you' in the front compound) and games.gg ('Open the front gate with the nearby laptop before getting into the car, or the closed gate will block your escape').",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "cherry-bomb-chino",
+  "field": "Observed location",
+  "value": "Saber Shipping Yard, west Little Cuba, Vice City, on the riverfront between Salton and Little Cuba.",
+  "source": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/",
+  "locator": "Insider Gaming: 'GTA 6's Saber Shipping Yard is located in the east of the Salton district, in Vice Dale County' near 'the body of water between Salton and Little Cuba'. Corroborated by KeenGamer ('Saber Shipping Yard sits in west Little Cuba on the Vice City River'), games.gg ('waterfront between Salton and Little Cuba') and Mobalytics.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "cherry-bomb-chino",
+  "field": "Sell value",
+  "value": "$11,700 (sell value at Moses / Pay 'n' Spray)",
+  "source": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-saber-shipping-yard-robbery",
+  "locator": "Mobalytics Saber Shipping Yard guide: 'you can take it to Moses/Pay N Spray and either claim it for yourself, or sell it for $11,700'. Corroborated by games.gg ('take the Cherry Bomb Chino to Moses or a Pay 'N' Spray to claim it for yourself or sell it for $11,700'). gamingpromax alone lists a $13,695 resale value - most likely the WAiNK listed value, not the sale proceeds; recorded in the canonical notes, not claimed.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
  }
 ]
