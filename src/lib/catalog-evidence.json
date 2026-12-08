@@ -43548,5 +43548,85 @@
   "locator": "ScreenRant: 'a Standout Vehicle that's part of the Leonida Man collection' and 'a customized version of the 1971 Declasse Parkland'. Corroborated by ShowGamer ('belongs to the Leonida Man Standout Vehicle collection') and Exputer (Ghosts Exposed Parkland row: Leonida Man).",
   "reviewedAt": "2026-12-08",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "black-eagle-import-kalinga-50",
+  "field": "Official name",
+  "value": "Black Eagle Import Kalinga .50",
+  "source": "https://www.polygon.com/gta-6-black-eagle-warehouse-safe-code-location/",
+  "locator": "Polygon dedicated guide (8 Dec 2026): 'the unique Black Eagle Import Kalinga .50 pistol'. Corroborated by KeenGamer ('Black Eagle Import Kalinga .50 Pistol'), Dexerto wiki ('Black Eagle Import Kalinga'), thegameswiki Black Eagle Warehouse page and GTA6Info Unique Weapons - all name the same pistol.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "black-eagle-import-kalinga-50",
+  "field": "Acquisition method",
+  "value": "In the safe in the locked office of the Black Eagle warehouse, next to the Black Eagle Ammu-Nation store in Balsero. Enter 789987 on the keypad beside the office door (clue: clipboard in the shop's back office + the circled centre of the shooting target), then enter 031462 at the safe inside (clue: the office computer login screen, 'Mom's Bday' 03/14/62, leading zero included). The safe also holds pistol ammo and cash.",
+  "source": "https://www.polygon.com/gta-6-black-eagle-warehouse-safe-code-location/",
+  "locator": "Polygon (8 Dec 2026): warehouse code 789987, safe code 031462, pistol + ammo + $4,652 in the safe. Corroborated by KeenGamer (same two codes, same order), thegameswiki (office door 789987, office safe 031462, 'Mom's Bday' clue on the office PC) and RetroBroker (same codes; debunks the '6331 PC code' myth). Cash amount is VARIABLE, not fixed: Polygon $4,652 vs thegameswiki $2,335, and thegameswiki notes the amount can change between games - so no fixed cash figure is claimed.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "black-eagle-import-kalinga-50",
+  "field": "Base weapon",
+  "value": "Unique variant of the Fairview Kalinga .50 (.50-calibre pistol).",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/black-eagle-import-kalinga/",
+  "locator": "Dexerto wiki: 'a Unique Variant of the Fairview Kalinga .50'. Corroborated by KeenGamer ('This unique version of the Kalinga .50 holds seven rounds') and thegameswiki.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "black-eagle-import-kalinga-50",
+  "field": "Magazine size",
+  "value": "7 rounds",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/pistols/black-eagle-import-kalinga/",
+  "locator": "Dexerto wiki specs: Mag Size 7, .50 Magnum, semi-auto. Corroborated by KeenGamer: 'This unique version of the Kalinga .50 holds seven rounds'.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dirty-drifter",
+  "field": "Official name",
+  "value": "Dirty Drifter",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/dirty-drifter/",
+  "locator": "Dexerto wiki: 'The Dirty Drifter is a Double Barrel Shotgun in GTA 6 and a Unique Variant of the Shrewsbury Drifter'. Corroborated by Exputer, thegameswiki, GTA6Info, Fextralife and Detonated - all name the Dirty Drifter.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dirty-drifter",
+  "field": "Acquisition method",
+  "value": "In the trunk of a blue car caught in a mudslide just off the coastal road in Bonanza. Climb the slipped bank to reach the car, then open the trunk.",
+  "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
+  "locator": "thegameswiki Unique Weapons: 'In the trunk of a blue car caught in a mudslide just off the coastal road in Bonanza. Climb the bank to reach it.' Corroborated by Dexerto wiki ('In the trunk of a blue car caught in a mudslide beside the coastal road in Bonanza'), Exputer (same location + binoculars tip from the bird's-eye-view camp near Bonanza), GTA6Info, Fextralife, Detonated, GTAVL, TechWiser and gtatown (Open GTA 6 Map dataset).",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dirty-drifter",
+  "field": "Base weapon",
+  "value": "Unique variant of the Shrewsbury Drifter (double-barrel shotgun, break action, 12-Gauge).",
+  "source": "https://gta.exputer.com/gta-6/weapons/shrewsbury-drifter/",
+  "locator": "Exputer Shrewsbury Drifter page variant table: Dirty Drifter is a variant of the Shrewsbury Drifter. Corroborated by Dexerto wiki ('a Unique Variant of the Shrewsbury Drifter') and thegameswiki ('Shrewsbury Drifter (double barrel, break action, 12-Gauge)').",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dirty-drifter",
+  "field": "Magazine size",
+  "value": "2 rounds",
+  "source": "https://thegameswiki.com/gta6/wiki/unique-weapons",
+  "locator": "thegameswiki Unique Weapons table: Dirty Drifter Mag Size 2. Corroborated by Exputer variant table (Shells 2) and the base Shrewsbury Drifter's own 2-round magazine.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
  }
 ]
