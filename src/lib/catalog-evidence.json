@@ -43448,5 +43448,25 @@
   "locator": "'At a glance' + 'Where the Gauntlet barn is': GTABase and Dexerto place the barn in Ambrosia; fan guides point to the red barn in Frogswater, Kelly County; the 1 Dec @neoldu clip (~4M views) shows the shop menu listing BRAVADO REVENANT GAUNTLET.",
   "reviewedAt": "2026-12-08",
   "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "double-cross-vatra",
+  "field": "Acquisition method",
+  "value": "On the seabed directly beneath the Undaunted yacht, west of Bobcat Key in the Gulf of Leonida - dive under the hull and use Focus (L3 + R3) to highlight the weapon outline on the ocean floor. Three bodies float at the surface above it.",
+  "source": "https://gta6info.com/wiki/Double_Cross_Vatra",
+  "locator": "GTA6Info wiki entry (GTABase + Dexerto + Gameta): unique rusted Vatra variant on the seabed west of Bobcat Key, 36-round magazine, cannot be modified; Shacknews walkthrough (23 Nov 2026) and GamesNight guide give the same dive route.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "undaunted",
+  "field": "Observed location",
+  "value": "Stationary yacht west of Bobcat Key in the Gulf of Leonida - sail west from the Bobcat Key inlet (the free yellow canopy boat is moored there) or fly by helicopter. The clue is a notepad in a crashed plane in Pelican Valley, Grassrivers, naming Bobcat Key and the Undaunted.",
+  "source": "https://gta6ops.com/money/bobcat-key-yacht-stash/#reach-the-undaunted-yacht",
+  "locator": "GTA6Ops Bobcat Key yacht location and stash map (crediting Shacknews's 23 Nov walkthrough): sail straight west from the inlet to the stationary yacht Undaunted; cash on the lower deck, cocaine on the upper deck, Double Cross Vatra on the seabed beneath the hull.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Taish Gaming source review"
  }
 ]
