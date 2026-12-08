@@ -43498,5 +43498,55 @@
   "locator": "ScreenRant (8 Dec 2026, Chapter 1 secrets roundup): 'Duster | Southpoint Airfield, Boundary Road | Visit the airstrip after completing Gone Fishing.' Corroborated by MagicGameWorld (dedicated Bottcher Duster guide: north end of strip, dirt clearing beside small shed; in-game name shown is Bottcher Duster), ShowGamer (replacement spawns), Engadget, GameTrek, RetroBroker, JokingJoystick, CutsceneWire, GTA6FG, AltWire.",
   "reviewedAt": "2026-12-08",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "gentrifier-comet",
+  "field": "Acquisition method",
+  "value": "Throw an easter egg from the bird's nest atop the Bluegrass radio tower (cutscene: the egg lands on the real estate agent's Gentrifier Comet), then destroy the kitty litter lab in the upstairs apartment of the motel in south Salton (bottom of SW 7th Ave, next to Slator Towing Inc); return the next day to find the apartment burnt out and the Gentrifier Comet parked out front. Requires Chapter 3 (kitty litter lab access).",
+  "source": "https://www.polygon.com/gta-6-pfister-gentrifier-comet-location-how-to-get-easter-egg-grand-theft-auto/",
+  "locator": "Polygon dedicated guide (8 Dec 2026): tower egg -> cutscene -> destroy the kitty litter lab in the south Salton motel -> car parked out front the next day. Corroborated by Polygon's south Vice City standouts list, VicePulse Ultra-Luxe list (tower egg + motel spawn; says TWO labs, so the lab count is DISPUTED), DiscoverLeonida (found outside a motel in Salton), GTA6Gang Salton page (lists it among Salton standout cars). Tower/nest/cutscene independently corroborated by Dexerto + GameSpot (via Leonida Notes, 27 Nov).",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "ghosts-exposed-parkland",
+  "field": "Observed location",
+  "value": "Driveway of the Halloween-decorated house on Fortuna Street, Capri (south of Tortoise Lake, at Viola Street) - look for the giant skeleton draped across the roof, pumpkins and yellow tape in the yard.",
+  "source": "https://screenrant.com/gta-6-secret-ghostbusters-car-chapter-2-guide/",
+  "locator": "ScreenRant Ghostbusters car guide (7 Dec 2026): Capri, southeastern residential area south of Tortoise Lake, Fortuna St x Viola St, Halloween house with giant skeleton on the roof. Corroborated by ShowGamer, GTAScoop, GTABOOM, Ghostbusters News, FandomWire and Exputer's '71 Parkland page - all name Fortuna Street, Capri, and the Halloween house.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "ghosts-exposed-parkland",
+  "field": "Acquisition method",
+  "value": "Unlocked - no lock, alarm or tracker; get in and drive away. Scan it with WAiNK in Focus mode first to unlock the Spooked Out livery (buyable at Vice Vinyl). Available from early free roam; register from Chapter 2 at Moses.",
+  "source": "https://www.gtaboom.com/where-to-find-the-ghostbusters-car-in-gta-6-0d19",
+  "locator": "GTABOOM (8 days ago): unlocked, untracked, free to drive away; Focus-mode WAiNK scan unlocks the Spooked Out livery. Corroborated by ScreenRant (no security system or tracker; scan unlocks Spooked Out at Vice Vinyl), ShowGamer, GTAScoop and FandomWire.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "ghosts-exposed-parkland",
+  "field": "Registration cost",
+  "value": "$10,500 to register at Moses, Watkins Auto Parts, Port Gellhorn (Chapter 2).",
+  "source": "https://screenrant.com/gta-6-secret-ghostbusters-car-chapter-2-guide/",
+  "locator": "ScreenRant: 'The vehicle costs $10,500 to register' at Moses. Agreed by GTABOOM: 'The car's info card puts the cost to register at $10,500'.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "ghosts-exposed-parkland",
+  "field": "Standout set",
+  "value": "Leonida Man - Standout variant of the '71 Declasse Parkland, black-and-turquoise with ghost and pumpkin art.",
+  "source": "https://screenrant.com/gta-6-secret-ghostbusters-car-chapter-2-guide/",
+  "locator": "ScreenRant: 'a Standout Vehicle that's part of the Leonida Man collection' and 'a customized version of the 1971 Declasse Parkland'. Corroborated by ShowGamer ('belongs to the Leonida Man Standout Vehicle collection') and Exputer (Ghosts Exposed Parkland row: Leonida Man).",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Muse"
  }
 ]
