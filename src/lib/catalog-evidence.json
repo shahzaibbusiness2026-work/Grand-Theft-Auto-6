@@ -43428,5 +43428,25 @@
   "locator": "Game8 Hellfire locations — Fin and Farm Bar lot; corroborated by Sportskeeda, togame and GitM.",
   "reviewedAt": "2026-12-07",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "patriarch-drx",
+  "field": "Acquisition method",
+  "value": "Drain the Mount Kalaga National Park reservoir: dam water control building roof hatch, water panel HIGH to LOW, pull the lever; about 5-7 in-game days later the lake is drained - search the rusty station wagon on the lake bed for the pistol.",
+  "source": "https://www.youtube.com/shorts/Vq0w8zVL4VM",
+  "locator": "Beef Seeker Short (PS5 capture): draining the reservoir reveals the station wagon on the lake bed; searching it gives the Patriarch DRX pistol. MrBossFTW video https://youtu.be/NlreIQJ4_3s shows the same drain secret.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "revenant-gauntlet",
+  "field": "Observed location",
+  "value": "Barn find in the Ambrosia area - a rusted Bravado Revenant Gauntlet in a red barn in Frogswater, just west of Ambrosia (Kelly County); take it to Capri Classic in Capri, Mariana County, where it restores as the '69 Gauntlet Custom.",
+  "source": "https://digitalnexus.pl/en/gta-6/barn-find-gauntlet-location/",
+  "locator": "'At a glance' + 'Where the Gauntlet barn is': GTABase and Dexerto place the barn in Ambrosia; fan guides point to the red barn in Frogswater, Kelly County; the 1 Dec @neoldu clip (~4M views) shows the shop menu listing BRAVADO REVENANT GAUNTLET.",
+  "reviewedAt": "2026-12-08",
+  "reviewer": "Taish Gaming source review"
  }
 ]
