@@ -44128,5 +44128,125 @@
   "locator": "In-game Standout description quoted on the Dexerto wiki page (published 8 Dec 2026): \"Severely rusted '69 Bravado Gauntlet Custom. A family heirloom discovered at the home of Sid Thompson in Grayson.\" Corroborated by GTABase, which repeats the same description and adds a community report that it only spawns after exploring the abandoned house (pet cemetery Easter egg).",
   "reviewedAt": "2026-12-09",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Observed location",
+  "value": "La Costa Hotel car park, a beachfront hotel in Capri.",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "In-game Standout description quoted on the Dexerto wiki page: \"Iconic American hot rod that began life as a '32 Vapid Hustler. Discovered at a beachfront hotel in Capri.\" Corroborated by HotCars ('parked at a beachfront hotel in Capri, right beside the sand'), GTA6Info wiki citing GTABase + OpenLeonida ('the car park of the La Costa Hotel, a beachfront hotel on the Capri coast'), ESO wiki ('La Costa Hotel in Capri') and MeowDB ('A beachfront hotel in Capri').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Speed rating",
+  "value": "4.0/10",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "Dexerto Red Hot Hustler specs: Speed 4 (WAiNK scan ratings). Agrees with GTA6Info (GTABase) and ESO wiki.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Acceleration rating",
+  "value": "5.3/10",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "Dexerto Red Hot Hustler specs: Acceleration 5.3 (WAiNK scan ratings). Agrees with GTA6Info (GTABase) and ESO wiki.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Asphalt handling rating",
+  "value": "3.3/10",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "Dexerto Red Hot Hustler specs: Asphalt Handling 3.3 (WAiNK scan ratings). Agrees with GTA6Info (GTABase) and ESO wiki.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Off-road handling rating",
+  "value": "3.6/10",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "Dexerto Red Hot Hustler specs: Off-Road Handling 3.6 (WAiNK scan ratings). Agrees with GTA6Info (GTABase) and ESO wiki.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Strength rating",
+  "value": "3.0/10",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "Dexerto Red Hot Hustler specs: Strength 3 (WAiNK scan ratings). Agrees with GTA6Info (GTABase) and ESO wiki.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Base handling rating (asphalt)",
+  "value": "428",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "Dexerto Red Hot Hustler specs: 'Asphalt Rating 428'. Agrees with GTA6Info (GTABase) 'Ratings: 428 on asphalt'.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Base handling rating (off-road)",
+  "value": "215",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/hot-rods/red-hot-hustler/",
+  "locator": "Dexerto Red Hot Hustler specs: 'Off-Road Rating 215'. Agrees with GTA6Info (GTABase) '215 off-road'.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Standout set",
+  "value": "Hot Rods",
+  "source": "https://gta6info.com/wiki/Red_Hot_Hustler",
+  "locator": "GTA6Info wiki: 'It belongs to the Hot Rods family.' Dexerto files it under standout/hot-rods; ESO wiki and GTA.media agree.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Model year",
+  "value": "1932",
+  "source": "https://gta6info.com/wiki/Red_Hot_Hustler",
+  "locator": "GTA6Info wiki: 'It is a 1932 model'. Dexerto names the base model the '32 Vapid Hustler; ESO wiki lists Base Vehicle '32 Hustler.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Era",
+  "value": "1930s Vintage",
+  "source": "https://gta6info.com/wiki/Red_Hot_Hustler",
+  "locator": "GTA6Info wiki: 'GTABase files it under the 1930s Vintage era.'",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "red-hot-hustler",
+  "field": "Mod specialist",
+  "value": "Hot Rod",
+  "source": "https://gta6info.com/wiki/Red_Hot_Hustler",
+  "locator": "GTA6Info wiki: 'Mod shop specialist: Hot Rods (Stockyard Speedshop), per GTABase.'",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
  }
 ]
