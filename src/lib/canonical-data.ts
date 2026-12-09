@@ -9362,8 +9362,8 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     customizationOptions: [],
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
-    description: "Standout variant of the '84 Declasse Bobcat XL.",
-    notes: "Standout variant of the '84 Declasse Bobcat XL. Tracker.gg WAiNK scan ratings: Speed 3.9, Acceleration 5.1, Asphalt Handling 3.1, Off-Road Handling 4.6, Strength 3.0; 2 seats. Location not yet confirmed.",
+    description: "Standout variant of the '84 Declasse Bobcat XL. Found: At Farmer Scrumpy's Red Apple Orchard.",
+    notes: "Standout variant of the '84 Declasse Bobcat XL. Tracker.gg WAiNK scan ratings: Speed 3.9, Acceleration 5.1, Asphalt Handling 3.1, Off-Road Handling 4.6, Strength 3.0; 2 seats. Location: at Farmer Scrumpy's Red Apple Orchard, Manifest Canyon, in the locked garage (code 360782; in-game Standout description, quoted by Dexerto wiki 8 Dec 2026; corroborated by Shacknews, GTA6Info, OpenLeonida, RareThief, GTAScoop, KSGamingMedia, GTA After Dark).",
     featured: false,
   },
   {
@@ -12170,8 +12170,8 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     customizationOptions: [],
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
-    description: "Standout variant of the Übermacht Cypher.",
-    notes: "Standout variant of the Übermacht Cypher. Tracker.gg WAiNK scan ratings: Speed 7.2, Acceleration 7.8, Asphalt Handling 4.9, Off-Road Handling 5.7, Strength 3.0; 2 seats. Location not yet confirmed.",
+    description: "Standout variant of the Übermacht Cypher. Found: In a garage in Crosstown.",
+    notes: "Standout variant of the Übermacht Cypher. Tracker.gg WAiNK scan ratings: Speed 7.2, Acceleration 7.8, Asphalt Handling 4.9, Off-Road Handling 5.7, Strength 3.0; 2 seats. Location: in a garage in Crosstown (in-game Standout description, quoted by Dexerto wiki 24 Nov 2026; corroborated by Polygon, Sportskeeda, GTA6Info/GTABase, GTAPLaybook, OpenLeonida, TheGamesWiki). Polygon places it outside a small building at the end of Thicket Ln, just north of XYZ Market.",
     featured: false,
   },
   {

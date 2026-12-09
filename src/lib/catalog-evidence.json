@@ -44068,5 +44068,25 @@
   "locator": "In-game Standout description quoted on the Dexerto wiki page (published 8 Dec 2026): 'Maibatsu Sanchez with a Capri City Jackals livery. Discovered at a motocross track in Waning Sands.' Corroborated by gameta.gg, GTA Town, GTABase (via viceleonida), heistcodex and gta6zoom. gtaafterdark places it on the concrete pad by the graffitied bunker at the track, about 25m southeast of the Stunt Run starting point.",
   "reviewedAt": "2026-12-09",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "applesauce-bobcat",
+  "field": "Observed location",
+  "value": "At Farmer Scrumpy's Red Apple Orchard.",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/retro/applesauce-bobcat/",
+  "locator": "In-game Standout description quoted on the Dexerto wiki page (published 8 Dec 2026): \"'SS Declasse Bobcat 500, meticulously customized and maintained. Found at Farmer Scrumpy's Red Apple Orchard.\" Corroborated by Shacknews (Red Apple Orchard garage, Manifest Canyon, code 360782 from a ManlyGaze magazine in the barn loft), GTA6Info, OpenLeonida, RareThief, GTAScoop, KSGamingMedia and GTA After Dark.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "bareback-cypher",
+  "field": "Observed location",
+  "value": "In a garage in Crosstown.",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/bareback-cypher/",
+  "locator": "In-game Standout description quoted on the Dexerto wiki page (published 24 Nov 2026): \"Unique Ubermacht Cypher modded for street racing with an exposed engine. Discovered in a garage in Crosstown.\" Corroborated by Polygon, Sportskeeda, GTA6Info (GTABase, Gameta, GTA Town), GTAPLaybook, OpenLeonida and TheGamesWiki. Polygon places it parked outside a small building at the end of Thicket Ln in Crosstown, just north of XYZ Market.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
  }
 ]
