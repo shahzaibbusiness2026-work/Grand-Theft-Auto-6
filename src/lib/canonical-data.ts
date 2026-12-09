@@ -10792,8 +10792,8 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     customizationOptions: [],
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
-    description: "Standout variant of the Maibatsu Caddy.",
-    notes: "Standout variant of the Maibatsu Caddy. Tracker.gg WAiNK scan ratings: Speed 1.0, Acceleration 0.9, Asphalt Handling 1.2, Off-Road Handling 3.6, Strength 3.0; 3 seats. Location not yet confirmed.",
+    description: "Standout variant of the Maibatsu Caddy. Found: Outside a motel in Moreau.",
+    notes: "Standout variant of the Maibatsu Caddy. Tracker.gg WAiNK scan ratings: Speed 1.0, Acceleration 0.9, Asphalt Handling 1.2, Off-Road Handling 3.6, Strength 3.0; 3 seats. Location: outside a motel in Moreau (in-game Standout description, quoted by Dexerto wiki 8 Dec 2026; corroborated by Exputer, GTA6Info/GTABase, TheGamesWiki, Gamer Guides). Trackers name the motel as Grayson Motel, Lummox County.",
     featured: false,
   },
   {
@@ -11052,8 +11052,8 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     customizationOptions: [],
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
-    description: "Standout variant of the Maibatsu Sanchez.",
-    notes: "Standout variant of the Maibatsu Sanchez. Tracker.gg WAiNK scan ratings: Speed 4.2, Acceleration 6.5, Asphalt Handling 5.2, Off-Road Handling 7.7, Strength 4.0; 2 seats. Location not yet confirmed.",
+    description: "Standout variant of the Maibatsu Sanchez. Found: At a motocross track in Waning Sands.",
+    notes: "Standout variant of the Maibatsu Sanchez. Tracker.gg WAiNK scan ratings: Speed 4.2, Acceleration 6.5, Asphalt Handling 5.2, Off-Road Handling 7.7, Strength 4.0; 2 seats. Location: at a motocross track in Waning Sands (in-game Standout description, quoted by Dexerto wiki 8 Dec 2026; corroborated by gameta.gg, GTA Town, GTABase, heistcodex, gta6zoom).",
     featured: false,
   },
   {

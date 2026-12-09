@@ -44048,5 +44048,25 @@
   "locator": "GTA6Info: 'It cannot be modified (GTABase).' Corroborated by TheGamesWiki ('Modifications: Cannot be modified') and Dexerto's unique-variant framing.",
   "reviewedAt": "2026-12-09",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "tactical-caddy",
+  "field": "Observed location",
+  "value": "Outside a motel in Moreau.",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/all-terrain/tactical-caddy/",
+  "locator": "In-game Standout description quoted on the Dexerto wiki page (published 8 Dec 2026): 'Maibatsu Caddy, uniquely modified to handle rough terrain with a custom finish. Discovered outside a motel in Moreau.' Corroborated by Exputer (Maibatsu Caddy page), GTA6Info (GTABase + OpenLeonida), TheGamesWiki and Gamer Guides. Trackers name the motel as Grayson Motel, Lummox County (gta6bible, jeffed.studio).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "jackals-sanchez",
+  "field": "Observed location",
+  "value": "At a motocross track in Waning Sands.",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/clout-chaser/jackals-sanchez/",
+  "locator": "In-game Standout description quoted on the Dexerto wiki page (published 8 Dec 2026): 'Maibatsu Sanchez with a Capri City Jackals livery. Discovered at a motocross track in Waning Sands.' Corroborated by gameta.gg, GTA Town, GTABase (via viceleonida), heistcodex and gta6zoom. gtaafterdark places it on the concrete pad by the graffitied bunker at the track, about 25m southeast of the Stunt Run starting point.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
  }
 ]
