@@ -44088,5 +44088,35 @@
   "locator": "In-game Standout description quoted on the Dexerto wiki page (published 24 Nov 2026): \"Unique Ubermacht Cypher modded for street racing with an exposed engine. Discovered in a garage in Crosstown.\" Corroborated by Polygon, Sportskeeda, GTA6Info (GTABase, Gameta, GTA Town), GTAPLaybook, OpenLeonida and TheGamesWiki. Polygon places it parked outside a small building at the end of Thicket Ln in Crosstown, just north of XYZ Market.",
   "reviewedAt": "2026-12-09",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "canis-gunrunner-kamacho",
+  "field": "Bulletproof",
+  "value": "Bullet-resistant armored body - takes heavy gunfire before damage starts. Not fully bulletproof.",
+  "source": "https://www.polygon.com/gta-6-bulletproof-cars-how-to-get/",
+  "locator": "Polygon (8 Dec 2026): 'The Kamacho's body is armored, and it'll take quite a beating before things get dicey for you while you're driving this one.' Carrier warehouse in Vice City's Balsaro district. Corroborated by Eurogamer (named it one of the best armored vehicles) and GTAVL's 9 Dec roundup.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "karin-contender",
+  "field": "Bulletproof",
+  "value": "Bullet-resistant - not armored, but sturdy enough to withstand a fair bit of gunfire before damage starts. Not fully bulletproof; not a standout vehicle, so it appears in several locations.",
+  "source": "https://www.polygon.com/gta-6-bulletproof-cars-how-to-get/",
+  "locator": "Polygon (8 Dec 2026): 'The Karin Contender isn't armored like the Kamacho either, but in our experience, it's a tough, sturdy car that can withstand a fair bit of gunfire before things start getting dire for you.' Corroborated by Eurogamer (best armored list) and GTAVL's 9 Dec roundup.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "buckingham-bourbon-windsor",
+  "field": "Bulletproof",
+  "value": "Bullet-resistant windows and sturdy body; tires remain a weak point. Not fully bulletproof.",
+  "source": "https://www.polygon.com/gta-6-bulletproof-cars-how-to-get/",
+  "locator": "Polygon (8 Dec 2026): 'This one has bulletproof windows and a sturdy body, so even though the tires remain a weak point, you'll be able to make a safe getaway in this sleek convertible.' San4San recording studio garage, Stockyard district. Corroborated by GTAVL's 9 Dec roundup and Keengamer.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
  }
 ]
