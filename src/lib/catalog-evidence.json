@@ -44498,5 +44498,85 @@
   "locator": "GTA6Info: 'It cannot be modified (GTABase).' Corroborated by the unique-variant framing across Dexerto, Game8 and KeenGamer.",
   "reviewedAt": "2026-12-09",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dwnplys-k17",
+  "field": "Official name",
+  "value": "DWNPLY's K17",
+  "source": "https://GameRant.com/gta-6-how-get-dwnply-car-schutzen-pistol-k17-after-mission-headliners/",
+  "locator": "GameRant (2 Dec 2026): 'DWNPLY's K17 Pistol' - DWNPLY's custom K17 pistol, missable during Headliners. Corroborated by GTABase ('Klose DWNPLY's K17'), Sportskeeda, gamer.org and MissionDex (all name DWNPLY's K17).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dwnplys-k17",
+  "field": "Base weapon",
+  "value": "Unique variant of the Klose K17",
+  "source": "https://www.gtabase.com/gta-6/weapons/dwnplys-k17",
+  "locator": "GTABase: 'The DWNPLY's K17 is a variant of the standard K17 base weapon.' Corroborated by gta6-life ('a variant of the Klose K17') and MissionDex.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dwnplys-k17",
+  "field": "Manufacturer",
+  "value": "Klose",
+  "source": "https://www.gtabase.com/gta-6/weapons/dwnplys-k17",
+  "locator": "GTABase lists it as 'Klose DWNPLY's K17'. Corroborated by gta6-life ('Klose DWNPLY's K17') and OMBRIX ('Manufacturer Klose').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dwnplys-k17",
+  "field": "Acquisition method",
+  "value": "During the Chapter 4 mission Headliners: after dealing with DWNPLY in the studio room he drops the pistol, but it cannot be picked up yet. After the Real Dimez performance, when Dre'Quan reaches out, choose to stay in the club. From the DJ booth head left, pass the first staircase on your right, take the Storage Room door on your right, then the next door into the studio - pick the pistol up from the floor.",
+  "source": "https://GameRant.com/gta-6-how-get-dwnply-car-schutzen-pistol-k17-after-mission-headliners/",
+  "locator": "GameRant: play Headliners until after dealing with DWNPLY in the studio room; after the Real Dimez performance, when Dre'Quan reaches out, choose to stay in the club; from the DJ booth head left, past the first staircase, through the Storage Room door on the right and the next door into the studio; pick the pistol up from the floor. Corroborated step-for-step by gamer.org, GTABase, MissionDex and gtavillage.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dwnplys-k17",
+  "field": "Observed location",
+  "value": "Club VYB studio room, Washington Beach - on the floor of the recording studio, reached through the storage room by the DJ booth, during the Chapter 4 mission Headliners.",
+  "source": "https://GameRant.com/gta-6-how-get-dwnply-car-schutzen-pistol-k17-after-mission-headliners/",
+  "locator": "GameRant: the studio room at the club; thebestmods places Headliners at Club VYB, Washington Beach. Corroborated by GTABase ('picked up during the Chapter 4 main mission Headliners... go past the DJ booth into the storage room') and gtavillage.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dwnplys-k17",
+  "field": "Availability",
+  "value": "Missable - only during Headliners; leaving the club without it locks it out (reload a save from before Headliners).",
+  "source": "https://GameRant.com/gta-6-how-get-dwnply-car-schutzen-pistol-k17-after-mission-headliners/",
+  "locator": "GameRant: 'You can only get this pistol during the Headliners quest. If you don't get it, you will miss it.' Corroborated by GTABase ('It is missable: members couldn't find it there after the main story'), MissionDex and gtavillage.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "dwnplys-k17",
+  "field": "Modifications",
+  "value": "Cannot be modified",
+  "source": "https://missiondex.com/weapons/dwnplys-k17/",
+  "locator": "MissionDex: 'It cannot be modified.' Corroborated by gta6-life ('Customizable: No') and OMBRIX ('Modifications Cannot be modified').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "vehicles",
+  "id": "dwnplys-schutzen",
+  "field": "Acquisition method",
+  "value": "After finishing the Chapter 4 mission Headliners, the purple Schutzen is parked directly outside the Stockyard Pay 'n' Spray north of Vice City; two guards stand beside it and the doors are unlocked - drive it into the Pay 'n' Spray to register. No time limit; it stays there even after the story.",
+  "source": "https://GameRant.com/gta-6-how-get-dwnply-car-schutzen-pistol-k17-after-mission-headliners/",
+  "locator": "GameRant (2 Dec 2026): 'after finishing the Headliners mission, you can go to the location... to steal the car and register it... The vehicle will always be there after Headliners... parked in front of a Pay n Spray branch north of Vice City in the Stockyard district... two watchdogs next to the car... doors are unlocked.' Corroborated by gamer.org and gta6.house (same spot, after Headliners). Registration cost $9,500 reported only by gta6.house - not claimed.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
  }
 ]
