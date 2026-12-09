@@ -127,6 +127,16 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "diving-knife": { src: "/img/catalog/diving-knife.jpg", sourceUrl: "" },
     "frag-grenade": { src: "/img/catalog/frag-grenade.jpg", sourceUrl: "" },
     "tallaloko-knife": { src: "/img/catalog/tallaloko-knife.jpg", sourceUrl: "https://www.gtabase.com/gta-6/weapons/tallaloko-knife" },
+    // Batch 6 (image job, verified Nov 2026) — images + data were verified
+    // then, but the registry lines were never added, so the four pages
+    // 404'd and stayed out of the sitemap. Each file re-checked by eye
+    // 9 Dec 2026 (hourly watch 04:59): exact-subject clean render, no
+    // people, no other weapons. Wired live with the appearance claim's
+    // own source URL.
+    "donnies-h-and-l-38": { src: "/img/catalog/donnies-h-and-l-38.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/weapon-donnies-hl-38.webp" },
+    "russos-1922-pistol": { src: "/img/catalog/russos-1922-pistol.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/c21-russos-1922.webp" },
+    "hillinger-boomer": { src: "/img/catalog/hillinger-boomer.jpg", sourceUrl: "https://gta.exputer.com/gta-6/weapons/hillinger-boomer/" },
+    "gutterball-moreland-850": { src: "/img/catalog/gutterball-moreland-850.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/gutterball-moreland-850.webp" },
   },
 };
 
