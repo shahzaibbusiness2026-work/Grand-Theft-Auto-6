@@ -9466,8 +9466,8 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     customizationOptions: [],
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
-    description: "Standout variant of the Bravado Gauntlet Hellfire.",
-    notes: "Standout variant of the Bravado Gauntlet Hellfire. Tracker.gg WAiNK scan ratings: Speed 6.3, Acceleration 6.3, Asphalt Handling 3.7, Off-Road Handling 3.9, Strength 3.0; 2 seats. Location not yet confirmed.",
+    description: "Standout variant of the Bravado Gauntlet Hellfire. Found: At the home of Sid Thompson in Grayson.",
+    notes: "Standout variant of the Bravado Gauntlet Hellfire. Tracker.gg WAiNK scan ratings: Speed 6.3, Acceleration 6.3, Asphalt Handling 3.7, Off-Road Handling 3.9, Strength 3.0; 2 seats. Location: at the home of Sid Thompson in Grayson (in-game Standout description, quoted by Dexerto wiki 8 Dec 2026; corroborated by GTABase, which adds a community report that it only spawns after exploring the abandoned house - the pet cemetery Easter egg).",
     featured: false,
   },
   {
