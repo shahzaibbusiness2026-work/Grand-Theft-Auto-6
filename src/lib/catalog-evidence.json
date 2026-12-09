@@ -43668,5 +43668,385 @@
   "locator": "Mobalytics Saber Shipping Yard guide: 'you can take it to Moses/Pay N Spray and either claim it for yourself, or sell it for $11,700'. Corroborated by games.gg ('take the Cherry Bomb Chino to Moses or a Pay 'N' Spray to claim it for yourself or sell it for $11,700'). gamingpromax alone lists a $13,695 resale value - most likely the WAiNK listed value, not the sale proceeds; recorded in the canonical notes, not claimed.",
   "reviewedAt": "2026-12-08",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "marthas-1922-pistol",
+  "field": "Official name",
+  "value": "Martha's 1922 Pistol",
+  "source": "https://www.gamespot.com/articles/gta-6-bonnie-clyde-martha-lyle/",
+  "locator": "GameSpot: 'If you inspect the fireplace, a weapon would fall down. It's none other than Martha's 1922 Pistol, which is a standout/legendary variant.' Corroborated by RetroBroker ('Martha's 1922 Pistol'), GTAScoop, pro-gamer.gg and guiasgta6 (all name Martha's 1922).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "marthas-1922-pistol",
+  "field": "Acquisition method",
+  "value": "Search the fireplace inside the Outlaw's Cabin, north of Moreau in Lummox County. Enter through the cellar hatch on the southeast side of the collapsed cabin, climb the interior ladder up to the main room, then interact with the fireplace.",
+  "source": "https://retrobroker.com/en-US/us/blog/gta-6-bonnie-clyde-easter-egg-guide",
+  "locator": "RetroBroker: 'Walk around to the southeast (back-right) exterior of the collapsed shack. Open the outside cellar hatch and head down the stairs into the pitch-black basement... Climb the interior wooden ladder up into the cabin's main room. Interact with the stone fireplace so Jason or Lucia reaches up the chimney and retrieves Martha's 1922 Pistol.' Corroborated by GameSpot, GTAScoop, pro-gamer.gg and guiasgta6.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "marthas-1922-pistol",
+  "field": "Observed location",
+  "value": "Outlaw's Cabin, a collapsed wooden shack just north of Moreau, Lummox County (a WAiNK landmark, off Rockledge Road).",
+  "source": "https://www.gamespot.com/articles/gta-6-bonnie-clyde-martha-lyle/",
+  "locator": "GameSpot: 'First, you must visit the Outlaw Cabin in the hinterlands of Moreau. Just past Rockledge Road, you'll see an abandoned cabin in a severe state of disrepair. You can scan it with your phone to discover that it's actually a WAiNK Landmark.' Corroborated by RetroBroker, GTAScoop, pro-gamer.gg, holdtoreset and gta6date.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "marthas-1922-pistol",
+  "field": "Base weapon",
+  "value": "Variant of the Duke 1922 heavy pistol",
+  "source": "https://thegameswiki.com/gta6/wiki/pistols",
+  "locator": "TheGamesWiki pistols table: 'All of the 1922 variants, including the Deadringer, Money Bag, Martha's, Brian's and Raul's, are versions of the Duke 1922.' Corroborated by guiasgta6 ('Martha's 1922 - Duke 1922'), GTAScoop ('a unique version of the Duke Arms 1922 heavy pistol') and pro-gamer.gg.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "marthas-1922-pistol",
+  "field": "Manufacturer",
+  "value": "Duke Arms",
+  "source": "https://gtascoop.com/guides/gta-6-bonnie-and-clyde-easter-egg/",
+  "locator": "GTAScoop: 'Martha's 1922 is a unique version of the Duke Arms 1922 heavy pistol.' Corroborated by pro-gamer.gg ('Built as a Duke Arms .45 heavy pistol').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "marthas-1922-pistol",
+  "field": "Magazine size",
+  "value": "8 rounds",
+  "source": "https://gtascoop.com/guides/gta-6-bonnie-and-clyde-easter-egg/",
+  "locator": "GTAScoop: 'It holds 8 rounds, can't be modified.' Corroborated by pro-gamer.gg ('an 8-round magazine').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "marthas-1922-pistol",
+  "field": "Modifications",
+  "value": "Cannot be customized/modified",
+  "source": "https://gtascoop.com/guides/gta-6-bonnie-and-clyde-easter-egg/",
+  "locator": "GTAScoop: 'It holds 8 rounds, can't be modified.' Corroborated by pro-gamer.gg ('it cannot be customized at Ammu-Nation').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "lyles-hl-38-revolver",
+  "field": "Official name",
+  "value": "Lyle's H&L .38 Revolver",
+  "source": "https://www.gamespot.com/articles/gta-6-bonnie-clyde-martha-lyle/",
+  "locator": "GameSpot: 'Open the back of the trunk to obtain another standout/legendary weapon: Lyle's H&L .38 Revolver.' Corroborated by RetroBroker, GTAScoop, wukeer and pro-gamer.gg (all name Lyle's H&L .38).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "lyles-hl-38-revolver",
+  "field": "Acquisition method",
+  "value": "Open the trunk of Martha's Vamos inside the old garage/barn in Bonanza. The revolver is in the car trunk - collect it before driving the car away.",
+  "source": "https://www.gamespot.com/articles/gta-6-bonnie-clyde-martha-lyle/",
+  "locator": "GameSpot: 'Open the side door for a surprise. It's a standout vehicle, the Declasse Martha's Vamos. Open the back of the trunk to obtain another standout/legendary weapon: Lyle's H&L .38 Revolver.' Corroborated by wukeer ('open the car trunk to find Lyle's H&L .38 Revolver') and GTAScoop.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "lyles-hl-38-revolver",
+  "field": "Observed location",
+  "value": "In the trunk of the car inside the old garage/barn at the dead end of a road in Bonanza, south of the town, Lummox County. Enter through the side door.",
+  "source": "https://guiasgta6.com/en/weapons/gta-6-unique-weapons-locations/",
+  "locator": "guiasgta6 unique weapons list: 'Lyle's H&L .38 - Hawk & Little .38 - In the boot of a car inside an old barn at the dead end of a road in Bonanza. Go in through the side door.' Corroborated by GTAScoop ('in the trunk of a car parked inside an old barn at the end of a road in Bonanza'), GameSpot and wukeer.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "lyles-hl-38-revolver",
+  "field": "Base weapon",
+  "value": "Variant of the Hawk & Little .38",
+  "source": "https://guiasgta6.com/en/weapons/gta-6-unique-weapons-locations/",
+  "locator": "guiasgta6 unique weapons list: 'Lyle's H&L .38 - Hawk & Little .38.' The H&L name is Hawk & Little, the same base as Donnie's H&L .38 (thegameswiki).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "lyles-hl-38-revolver",
+  "field": "Manufacturer",
+  "value": "Hawk & Little",
+  "source": "https://guiasgta6.com/en/weapons/gta-6-unique-weapons-locations/",
+  "locator": "guiasgta6 lists Lyle's H&L .38 with base weapon Hawk & Little .38; the H&L maker's mark is Hawk & Little (same maker as Donnie's H&L .38, whose manufacturer claim is sourced from thegameswiki).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "lyles-hl-38-revolver",
+  "field": "Modifications",
+  "value": "Cannot be customized/modified",
+  "source": "https://guiasgta6.com/en/weapons/gta-6-unique-weapons-locations/",
+  "locator": "guiasgta6 unique weapons guide, 'How they work': 'They cannot be modified. They keep their stock attachments.' Lyle's H&L .38 is listed on the same page as a unique firearm; the same rule covers every unique variant on the page.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Official name",
+  "value": "San4San K17",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax (3 Dec 2026): 'The San4San K17 Pistol and Buckingham Bourbon Windsor are located inside Sound4Sound Studio in Stockyard.' Corroborated by games.gg ('the San4San K17 pistol'), zero1.gg, completegta6 and guiasgta6 (all name the San4San K17).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Acquisition method",
+  "value": "One of the three Key Valuables in the Sound4Sound Studio Illegal Operation (San4San gang), Stockyard. Take it from the weapon case in the equipment storage room adjoining the recording area - make sure the pickup notification reads 'San4San K17', not an ordinary K17 dropped by a gang member.",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax: 'Look for a weapon case in the corner near the music equipment. Interact with the case to collect the San4San K17.' Corroborated by games.gg ('Take the pistol from the gun case. The San4San K17 lies in an open case in the last room, a storeroom stacked with gear cases') and completegta6 (GTA BOOM: open case in the equipment room).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Observed location",
+  "value": "Sound4Sound Studio, Stockyard district, northern Vice City, southeast of the large highway interchange near La Perle.",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax: 'Sound4Sound Studio is located in the Stockyard district of northern Vice City, southeast of the large highway interchange near La Perle.' Corroborated by games.gg ('the big highway interchange just east of La Perle'), completegta6 (GTABase + GTA BOOM) and zero1.gg.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Base weapon",
+  "value": "Variant of the Klose K17",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax: 'The San4San K17 is a customized version of the standard Klose K17 service pistol.' Corroborated by games.gg ('a unique variant of the Klose K17'), zero1.gg, completegta6 (GTABase) and guiasgta6 ('San4San K17 - Klose K17').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Manufacturer",
+  "value": "Klose",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax stats table: Manufacturer Klose. Corroborated by games.gg ('unique variant of the Klose K17') and completegta6 (GTABase: 'a unique variant of Klose's K17 pistol').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Damage",
+  "value": "4.0/10 (weapon menu rating)",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax stats table: Damage 4.0/10. Corroborated by zero1.gg (Damage 4.0/10 in its identical ratings table).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Accuracy",
+  "value": "4.6/10 (weapon menu rating)",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax stats table: Accuracy 4.6/10. Corroborated by zero1.gg (Accuracy 4.6/10).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Handling",
+  "value": "7.8/10 (weapon menu rating)",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax stats table: Handling 7.8/10. Corroborated by zero1.gg (Handling 7.8/10).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Range",
+  "value": "3.8/10 (weapon menu rating)",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax stats table: Range 3.8/10. Corroborated by zero1.gg (Range 3.8/10).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Caliber",
+  "value": "9mm",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax stats table: Caliber 9mm. Corroborated by zero1.gg ('a semi-automatic handgun that uses 9mm ammunition').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Fire mode",
+  "value": "Semi-Automatic",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax stats table: Fire Mode Semi-Automatic. Corroborated by zero1.gg ('a semi-automatic handgun').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "san4san-k17",
+  "field": "Modifications",
+  "value": "Cannot be customized/modified",
+  "source": "https://gamingpromax.com/gta-6-san4san-k17-pistol-buckingham-bourbon-windsor/",
+  "locator": "gamingpromax: 'Like other unique weapon variants, the San4San K17 has a fixed configuration and cannot be customized at Ammu-Nation.' Corroborated by games.gg ('a fixed setup you cannot modify') and zero1.gg ('cannot be customized').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Official name",
+  "value": "GRX 556",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto GTA 6 Wiki: 'The GRX 556 is a Carbine Rifle in GTA 6 and a Unique Variant of the Duke 556.' Corroborated by GTA6Info, TheGamesWiki, Insider Gaming, Mobalytics and guiasgta6 (all name the GRX 556).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Acquisition method",
+  "value": "Looted during the Leonida Carrier Warehouse Illegal Operation in Balsero. Enter via the roof hatch, then take the rifle from the weapon case on the crates/table in the southern storage room - one of the operation's four Key Valuables.",
+  "source": "https://insider-gaming.com/gta-6-leonida-carrier-warehouse-all-key-valuables/",
+  "locator": "Insider Gaming: 'Take down the enemies quickly, then find the GRX 556 Assault Rifle in a weapon case on the crates in the same room.' Corroborated by Dexerto ('Looted during the Leonida Carrier Warehouse Illegal Operation, Balsero'), TheGamesWiki ('take the weapon case from its table') and Mobalytics ('in an opened weapons case on a metal table').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Observed location",
+  "value": "Leonida Carrier Warehouse, Balsero district, Vice Dale County (southeast of Randy's Showroom).",
+  "source": "https://insider-gaming.com/gta-6-leonida-carrier-warehouse-all-key-valuables/",
+  "locator": "Insider Gaming: 'GTA 6's Leonida Carrier Warehouse is located in the Balsero district in Vice Dale County... southeast of [Randy's Showroom].' Corroborated by Dexerto, GTA6Info, TheGamesWiki and RetroBroker (all place the warehouse in Balsero).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Base weapon",
+  "value": "Variant of the Duke 556 assault rifle",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto: 'The GRX 556 is a Carbine Rifle in GTA 6 and a Unique Variant of the Duke 556.' Corroborated by GTA6Info ('a unique, one-off version of the Duke 556 Assault Rifle'), TheGamesWiki ('a named variant of the Duke 556 assault rifle') and guiasgta6 ('GRX 556 - Duke 556').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Manufacturer",
+  "value": "Duke",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto specs: Brand Duke. Corroborated by TheGamesWiki weapon details (Manufacturer Duke) and GTA6Info.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Damage",
+  "value": "5.0/10 (weapon menu rating)",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto stats: Damage 5. Corroborated by GTA6Info (Damage 5.0) and TheGamesWiki (Damage 5).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Accuracy",
+  "value": "6.3/10 (weapon menu rating)",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto stats: Accuracy 6.3. Corroborated by GTA6Info (Accuracy 6.3) and TheGamesWiki (Accuracy 6.3). Note: Mobalytics lists Accuracy 5.9 / Handling 6.3 - the swapped minority reading, recorded in the canonical notes.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Handling",
+  "value": "5.9/10 (weapon menu rating)",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto stats: Handling 5.9. Corroborated by GTA6Info (Handling 5.9) and TheGamesWiki (Handling 5.9). Note: Mobalytics lists Handling 6.3 / Accuracy 5.9 - the swapped minority reading, recorded in the canonical notes.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Range",
+  "value": "5.8/10 (weapon menu rating)",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto stats: Range 5.8. Corroborated by GTA6Info (Range 5.8) and TheGamesWiki (Range 5.8).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Magazine size",
+  "value": "40 rounds",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto specs: Mag Size 40. Corroborated by GTA6Info (Magazine 40) and TheGamesWiki (Magazine Capacity 40).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Caliber",
+  "value": "5.56x45mm",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto specs: Caliber 5.56x45mm. Corroborated by GTA6Info (5.56x45mm) and TheGamesWiki (Caliber 5.56x45MM).",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Fire mode",
+  "value": "Full Auto",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/grx-556/",
+  "locator": "Dexerto: 'It holds 40 rounds of 5.56x45mm and is fully automatic.' Corroborated by TheGamesWiki (Firing Mode Full Auto) and GTA6Info ('a fully automatic 5.56x45mm').",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "grx-556",
+  "field": "Modifications",
+  "value": "Cannot be modified",
+  "source": "https://gta6info.com/wiki/GRX_556",
+  "locator": "GTA6Info: 'It cannot be modified (GTABase).' Corroborated by TheGamesWiki ('Modifications: Cannot be modified') and Dexerto's unique-variant framing.",
+  "reviewedAt": "2026-12-09",
+  "reviewer": "Muse"
  }
 ]
