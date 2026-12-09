@@ -9960,8 +9960,8 @@ export const canonicalVehicles: CanonicalVehicle[] = [
     customizationOptions: [],
     confidence: "REPORTED",
     source: "tracker.gg GTA 6 vehicles table (WAiNK scan ratings)",
-    description: "Standout variant of the Emperor Sultan.",
-    notes: "Standout variant of the Emperor Sultan. Tracker.gg WAiNK scan ratings: Speed 4.9, Acceleration 6.1, Asphalt Handling 4.6, Off-Road Handling 4.5, Strength 3.0; 4 seats. Location not yet confirmed.",
+    description: "Standout variant of the Emperor Sultan. Reward for delivering all 7 of Moses' requested vehicles — collect it from the small garage beside Watkins Auto Parts in Port Gellhorn.",
+    notes: "Standout variant of the Emperor Sultan. Tracker.gg WAiNK scan ratings: Speed 4.9, Acceleration 6.1, Asphalt Handling 4.6, Off-Road Handling 4.5, Strength 3.0; 4 seats. Location: reward for delivering all 7 of Moses' requested vehicles (Crawler, Yosemite 1500, Futo, Hellion, Bandito, Vamos, Nightblade); collect it from the small garage beside Watkins Auto Parts in Port Gellhorn and register it for $1,600 to keep it (GTA Dojo guide updated 9 Dec 2026; corroborated by gta6.house, Neonpalme, GTABoss and discoverleonida).",
     featured: false,
   },
   {
