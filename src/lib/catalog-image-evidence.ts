@@ -62,6 +62,16 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     // Grotti Furia: garage capture, whole car in frame, no people; no public
     // source URL on file, so no outbound link renders.
     "grotti-furia": { src: "/img/catalog/grotti-furia.jpg", sourceUrl: "" },
+    // Image job batch 4b (27 Nov 2026): files + canonical img + claims were
+    // added but the registry lines were never added, so all five pages 404'd
+    // (found by the hourly watch 12:59 9 Dec while verifying the new
+    // Bulletproof claims). Each re-checked by eye 9 Dec 2026: exact-subject
+    // studio render, whole vehicle in frame, no people, no other vehicles.
+    "vapid-ganado": { src: "/img/catalog/vapid-ganado.jpg", sourceUrl: vehicleScans },
+    "vapid-riata": { src: "/img/catalog/vapid-riata.jpg", sourceUrl: vehicleScans },
+    "buckingham-bourbon-windsor": { src: "/img/catalog/buckingham-bourbon-windsor.jpg", sourceUrl: vehicleScans },
+    "vapid-cultivator-sandking": { src: "/img/catalog/vapid-cultivator-sandking.jpg", sourceUrl: vehicleScans },
+    "pfister-comet-88": { src: "/img/catalog/pfister-comet-88.jpg", sourceUrl: vehicleScans },
   },
   weapons: {
     "assassin-nipper-38": { src: "/img/catalog/assassin-nipper-38.jpg", sourceUrl: "https://meowdb.com/gta6/media/footage/nov20-assassin-nipper-38.webp" },
