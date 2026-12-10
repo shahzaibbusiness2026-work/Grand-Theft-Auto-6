@@ -63,7 +63,7 @@ const nextConfig = {
       { source: "/news/gta-6-radio-stations-music-guide", destination: "/news/gta-6-radio-stations-podcasts-revealed", permanent: true },
       { source: "/cheats", destination: "/guides", permanent: true },
       // Retired placeholder tools lead to their relevant editorial references.
-      { source: "/tools/wanted-level-guide", destination: "/guides/complete-beginner-guide", permanent: true },
+      { source: "/tools/wanted-level-guide", destination: "/guides/gta-6-beginners-guide", permanent: true },
       { source: "/tools/photo-spot-finder", destination: "/guides/gta-6-photo-mode-locations", permanent: true },
       // Trailer 2 consolidation: also mirrored here (not only the CMS rule)
       // because the middleware CMS fetch can time out and drop the 301.
@@ -75,8 +75,11 @@ const nextConfig = {
       { source: "/articles", destination: "/news", permanent: true },
       { source: "/news/gta-6-robberies-heists-money-guide", destination: "/money-guide", permanent: true },
       // Deleted thin pages (4 Dec 2026 removal): 301 to the closest live page.
-      { source: "/news/gta-6-gameplay-confirmed-features-mechanics", destination: "/guides/complete-beginner-guide", permanent: true },
+      { source: "/news/gta-6-gameplay-confirmed-features-mechanics", destination: "/guides/gta-6-beginners-guide", permanent: true },
       { source: "/news/gta-6-money-guide-robberies-fences-economy", destination: "/money-guide", permanent: true },
+      // Beginner-guide merge (10 Dec 2026 audit fix #1): complete-beginner-guide
+      // folded into gta-6-beginners-guide; the retired slug 301s to the survivor.
+      { source: "/guides/complete-beginner-guide", destination: "/guides/gta-6-beginners-guide", permanent: true },
       // Editorial consolidation (P0 SEO fix): /blog duplicates the /news
       // hub around the same articles. /news is canonical; /blog 301s to it.
       { source: "/blog", destination: "/news", permanent: true },

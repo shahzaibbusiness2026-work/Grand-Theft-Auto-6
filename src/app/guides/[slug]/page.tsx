@@ -28,7 +28,6 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "best-gta-6-settings-ps5-pro": "GTA 6 PS5 Pro Settings Guide",
   "best-gta-6-settings-xbox-series-x": "Best GTA 6 Settings for Xbox",
   "best-weapons-tier-list": "GTA 6 Weapons Guide & Early Pickups",
-  "complete-beginner-guide": "GTA 6 Story & Map: Spoiler-Free Guide",
   "gta-6-beginners-guide": "GTA 6 Beginner’s Guide: What to Do First",
   "gta-6-la-perle-trap-house": "GTA 6 La Perle Trap House Guide",
   "gta-6-how-to-get-a-boat": "How to Get a Boat in GTA 6",
