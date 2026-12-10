@@ -44628,5 +44628,125 @@
   "locator": "GTAScoop: 'It holds 21 rounds of 9mm.' Corroborated by GTAVL's DRX table (IGN's numbers): Patriarch DRX Rounds 21.",
   "reviewedAt": "2026-12-10",
   "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Official name",
+  "value": "Francisco's LMG-6",
+  "source": "https://www.videogameschronicle.com/guide/gta-6-vcia-takedown-walkthrough-all-rewards-and-missable-weapons/",
+  "locator": "VGC: 'Francisco's LMG-6 is a missable weapon pickup' + 'Francisco's LMG-6 weapon variant, provided you collect it during the final shootout.' Corroborated by GTABase ('Goodwin Francisco's LMG 6'), PlayerManual, GTA6Notebook, GTA After Dark, guiasgta6 and vicetally (all name Francisco's LMG-6).",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Base weapon",
+  "value": "Unique variant of the Goodwin LMG 6",
+  "source": "https://www.gtabase.com/gta-6/weapons/franciscos-lmg-6",
+  "locator": "GTABase: 'The Francisco's LMG 6 is a variant of the standard LMG 6 base weapon.' Corroborated by thegameswiki ('a machine gun variant of the Goodwin LMG 6') and ESO wiki ('a unique version of the Goodwin LMG 6').",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Manufacturer",
+  "value": "Goodwin",
+  "source": "https://www.gtabase.com/gta-6/weapons/franciscos-lmg-6",
+  "locator": "GTABase lists it as 'Goodwin Francisco's LMG 6' ('manufactured by Goodwin'). Corroborated by ESO wiki ('Manufacturer Goodwin') and thegameswiki ('Goodwin makes it').",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Acquisition method",
+  "value": "During the Chapter 4 mission VCIA Takedown: as Jason, during the Defend Andrea objective, pick the LMG-6 up from the ground beside the crashed truck / loading van while Andrea loads the bags. Collect it before getting into Andrea's getaway van.",
+  "source": "https://www.videogameschronicle.com/guide/gta-6-vcia-takedown-walkthrough-all-rewards-and-missable-weapons/",
+  "locator": "VGC: 'Missable Weapon: Francisco's LMG-6 is a missable weapon pickup. Make sure you collect it during this shootout, as you won't get another opportunity to return for it after completing the mission.' Corroborated step-for-step by GTABase ('picked up from the ground next to the crashed truck during the Chapter 4 main mission VCIA Takedown'), PlayerManual ('pick up Francisco's optional LMG-6 during Defend Andrea before entering the van'), GTA6Notebook, GTA After Dark and vicetally.",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Observed location",
+  "value": "On the ground beside the crashed truck / loading van during the Defend Andrea objective of VCIA Takedown (Chapter 4), under the La Perle overpass.",
+  "source": "https://www.gtabase.com/gta-6/weapons/franciscos-lmg-6",
+  "locator": "GTABase: 'picked up from the ground next to the crashed truck during the Chapter 4 main mission VCIA Takedown, after the truck crashes and Francisco is taken care of.' Corroborated by ESO wiki ('lies on the ground beside the crashed truck under the overpass'), GTA After Dark ('beside the truck during Defend Andrea') and PlayerManual.",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Availability",
+  "value": "Missable - only during VCIA Takedown; boarding Andrea's getaway van without it locks it out for good.",
+  "source": "https://www.videogameschronicle.com/guide/gta-6-vcia-takedown-walkthrough-all-rewards-and-missable-weapons/",
+  "locator": "VGC: 'you won't get another opportunity to return for it after completing the mission.' Corroborated by GTABase ('It is missable: grab it before you finish Jason's part of the mission'), PlayerManual ('Boarding advances the scene and takes Jason away from the pickup') and ESO wiki ('Once Jason is in the van, the gun is lost for good').",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Modifications",
+  "value": "Cannot be modified",
+  "source": "https://www.gtabase.com/gta-6/weapons/franciscos-lmg-6",
+  "locator": "GTABase: 'This weapon cannot be customized.' Corroborated by thegameswiki ('Modifications: Cannot be customized').",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Damage",
+  "value": "6.8/10",
+  "source": "https://wiki.eso-ui.com/index.php/GTA_6:Francisco%27s_LMG_6",
+  "locator": "ESO wiki stats table: Damage 6.8. Agrees with thegameswiki (Damage 6.8) and GTABase (Damage 6.8). Same figure as the base Goodwin LMG 6 (canonical notes, playday.one via vAnotherLevel).",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Accuracy",
+  "value": "3.9/10",
+  "source": "https://wiki.eso-ui.com/index.php/GTA_6:Francisco%27s_LMG_6",
+  "locator": "ESO wiki stats table: Accuracy 3.9. Agrees with thegameswiki (Accuracy 3.9) and GTABase (Accuracy 3.9). Base LMG 6 rates 2.8 accuracy, so the variant is more accurate.",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Handling",
+  "value": "2.0/10",
+  "source": "https://wiki.eso-ui.com/index.php/GTA_6:Francisco%27s_LMG_6",
+  "locator": "ESO wiki stats table: Handling 2. Agrees with thegameswiki (Handling 2.0) and GTABase (Handling 2.0).",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Range",
+  "value": "6.5/10",
+  "source": "https://wiki.eso-ui.com/index.php/GTA_6:Francisco%27s_LMG_6",
+  "locator": "ESO wiki stats table: Range 6.5. Agrees with thegameswiki (Range 6.5) and GTABase (Range 6.5).",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
+ },
+ {
+  "kind": "weapons",
+  "id": "franciscos-lmg-6",
+  "field": "Magazine size",
+  "value": "100 rounds",
+  "source": "https://wiki.eso-ui.com/index.php/GTA_6:Francisco%27s_LMG_6",
+  "locator": "ESO wiki stats table: Magazine 100. Agrees with thegameswiki (Ammo Capacity 100) and GTABase (Ammo Capacity 100). Same as the base Goodwin LMG 6.",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "Muse"
  }
 ]
