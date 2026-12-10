@@ -351,8 +351,8 @@ export function EvidenceComparison({
         review” for the evidence behind a published value.
       </p>
       <p className={styles.status}>
-        Reviews marked “Muse” are done by Taish Gaming&apos;s research
-        assistant, which checks each claim against official footage and
+        Reviews marked “Taish Gaming” are done by the publication&apos;s
+        research team, which checks each claim against official footage and
         reporting under the editor&apos;s review — see the{" "}
         <a href="/editorial-policy">editorial policy</a>.
       </p>
