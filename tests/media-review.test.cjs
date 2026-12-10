@@ -16,7 +16,6 @@ require.extensions[".ts"] = (module, filename) =>
   );
 const { WORLD_MEDIA, worldImageSchema } = require("../src/lib/world-media.ts");
 const reviewedWorldSources = require("../src/lib/world-media-data.json");
-const retiredImages = require("../src/lib/retired-public-images.json");
 const {
   WORLD_SECTIONS,
   WORLD_CATEGORIES,
@@ -29,16 +28,17 @@ const {
 const { catalogArtwork } = require("../src/lib/catalog-artwork.ts");
 const { publicCatalogEntry } = require("../src/lib/catalog-evidence.ts");
 
-test("world pages keep source evidence and serve only the original illustration", () => {
+test("world pages keep source evidence and serve the reviewed source image", () => {
   for (const [route, media] of Object.entries(WORLD_MEDIA)) {
     const original = reviewedWorldSources[route];
-    assert.equal(media.src, retiredImages[original.src]);
+    // Source images were restored to public/ on 10 Dec 2026 by owner order:
+    // world pages serve the reviewed source file itself, with its own credit.
+    assert.equal(media.src, original.src);
     assert.ok(fs.existsSync(path.join(__dirname, "../public", media.src)));
-    assert.ok(!fs.existsSync(path.join(__dirname, "../public", original.src)), original.src);
     assert.match(original.sha256, /^[0-9a-f]{64}$/);
-    assert.equal(media.width, 1200);
-    assert.equal(media.height, 630);
-    assert.equal(media.credit, "Taish Gaming");
+    assert.equal(media.width, original.width);
+    assert.equal(media.height, original.height);
+    assert.equal(media.credit, original.credit);
     assert.equal(media.sourceUrl, original.sourceUrl);
     assert.equal(new URL(media.sourceUrl).hostname, "www.rockstargames.com");
     assert.ok(media.alt.length > 30 && media.alt.length < 200);
@@ -116,13 +116,13 @@ test("catalogs resolve missing imagery without inventing an exact model photo or
   assert.deepEqual(original.claims, []);
 });
 
-test("image schema attributes the illustration separately from the evidence source", () => {
+test("image schema attributes the source image to its credit", () => {
   const media = WORLD_MEDIA["/gta-6-world/mammals"];
   const graph = worldImageSchema(
     media,
     "https://www.taishgaming.com/gta-6-world/mammals",
   );
-  assert.equal(graph.creditText, "Taish Gaming");
+  assert.equal(graph.creditText, media.credit);
   assert.equal(graph.caption, media.alt);
   assert.equal(
     graph["@id"],

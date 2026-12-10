@@ -65,7 +65,7 @@ test("rights corrections replace audited directions and broken covers without ch
   assert.doesNotMatch(revised, /walk-up-and-scan/);
   assert.doesNotMatch(revised, /Old directions/);
   assert.equal(correctPublishedGuideContent("other-guide", oldGuide), oldGuide);
-  assert.equal(publicationImage("/img/vice-city-27.jpg"), "/img/taish-coastal-skyline.jpg");
+  assert.equal(publicationImage("/img/vice-city-27.jpg"), "/img/vice-city-27.jpg");
   assert.equal(publicationImage("/img/catalog/coil-raiden.jpg"), "/img/catalog/coil-raiden.jpg");
 });
 
