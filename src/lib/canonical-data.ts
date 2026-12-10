@@ -15489,9 +15489,9 @@ export const canonicalWeapons: CanonicalWeapon[] = [
     attachments: [],
     confidence: "REPORTED",
     source: "Beef Seeker Short (PS5 gameplay capture, Dec 2026) + MrBossFTW video 'Why You SHOULD Drain The Mount Kalaga Lake In GTA 6! (SECRET Items)'",
-    description: "Unique pistol in GTA VI, found by draining the Mount Kalaga National Park reservoir.",
+    description: "Unique pistol in GTA VI, found beside a sunken station wagon in Kalaga Reservoir — draining the reservoir is optional; the pistol can be picked up by swimming out over the wagon with the lake still full.",
     img: "",
-    notes: "Beef Seeker Short (PS5 capture, Dec 2026): drain the Mount Kalaga National Park reservoir - climb onto the roof of the dam water control building, go through the hatch, set the water panel from HIGH to LOW and pull the lever; about 5-7 in-game days later the lake is drained. Search the rusty station wagon on the lake bed for the Patriarch DRX pistol. MrBossFTW's video shows the same drain secret. The wagon cannot be towed or stored. No verified image of the pistol yet - provisional entry, no GTA VI appearance claim until an exact image is wired.",
+    notes: "Beef Seeker Short (PS5 capture, Dec 2026): drain the Mount Kalaga National Park reservoir - climb onto the roof of the dam water control building, go through the hatch, set the water panel from HIGH to LOW and pull the lever; about 5-7 in-game days later the lake is drained. Search the rusty station wagon on the lake bed for the Patriarch DRX pistol. MrBossFTW's video shows the same drain secret. The wagon cannot be towed or stored. Corroborated Dec 2026 (Rare Thief, GTAScoop, HoldToReset, GameSpot/IGN): the pistol can be picked up by swimming out over the sunken wagon with the lake still full — draining only turns the swim into a walk. Weapon menu ratings: accuracy 4.9, handling 7.2, range 4.2; 21 rounds. Damage 4.0 and 9mm caliber are single-source (GTAScoop) and not claimed. No verified image of the pistol yet - provisional entry, no GTA VI appearance claim until an exact image is wired.",
     manufacturer: "Patriarch",
   },
   {
