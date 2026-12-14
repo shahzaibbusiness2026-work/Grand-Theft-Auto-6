@@ -205,7 +205,9 @@ test("the beginner guide accepts the audited apostrophe variants and removes lau
   const revised = correctPublishedGuide(guide);
   assert.equal(revised.slug, guide.slug);
   assert.match(revised.title, /What to Do First/);
-  assert.match(revised.content, /\/guides\/gta-6-xbox-controls/);
+  // The per-console guides were consolidated into /controls (15 Dec 2026).
+  assert.match(revised.content, /\]\(\/controls\)/);
+  assert.doesNotMatch(revised.content, /\/guides\/gta-6-(ps5|xbox)-controls/);
   assert.doesNotMatch(revised.content, /release clock/);
   assert.doesNotThrow(() => correctPublishedGuideContent("constructor", guide.content));
 });
@@ -783,4 +785,42 @@ test("robots.txt never blocks the whole site, even from a bad admin edit", () =>
   assert.match(custom, /Disallow: \/admin\//);
   assert.match(custom, /Sitemap: https:\/\/www\.taishgaming\.com\/sitemap\.xml$/);
   assert.equal(blocksWholeSite(custom), false);
+});
+
+test("catalog summaries use only reviewed claims and rank within the category", () => {
+  const { catalogSummary } = require("../src/lib/catalog-summary.ts");
+  const claim = (id, field, value) => ({ kind: "weapons", id, field, value, source: "s", locator: "l", reviewedAt: "2026-11-29", reviewer: "r" });
+  const entry = (id, category, claims) => ({ id, slug: id, name: id.toUpperCase(), category, img: "", claims });
+  const verro = entry("verro", "Shotgun", [
+    claim("verro", "Damage", "7.4/10 (shop rating)"),
+    claim("verro", "Range", "2.0/10 (shop rating)"),
+    claim("verro", "Price shown", "$2,700 at Hamlet Traders"),
+    claim("verro", "Magazine size", "5 rounds"),
+  ]);
+  const peers = [
+    verro,
+    entry("a", "Shotgun", [claim("a", "Damage", "8.0/10"), claim("a", "Range", "1.0/10")]),
+    entry("b", "Shotgun", [claim("b", "Damage", "6.0/10"), claim("b", "Range", "3.0/10")]),
+    entry("pistol", "Pistol", [claim("pistol", "Damage", "9.9/10")]),
+  ];
+  const s = catalogSummary("weapons", verro, peers);
+  assert.match(s.lead, /VERRO is listed under Shotgun/);
+  assert.match(s.lead, /7\.4\/10 for damage and 2\.0\/10 for range/);
+  assert.deepEqual(s.glance, [
+    { label: "Price", value: "$2,700 at Hamlet Traders" },
+    { label: "Magazine", value: "5 rounds" },
+  ]);
+  // The pistol is another category and must not affect shotgun ranks.
+  assert.deepEqual(s.ranks, [
+    "2nd for damage out of 3 shotguns with a reviewed rating.",
+    "2nd for range out of 3 shotguns with a reviewed rating.",
+  ]);
+  // No ratings and no peers: no invented comparisons.
+  const { pluralCategory } = require("../src/lib/catalog-summary.ts");
+  assert.equal(pluralCategory("Off-Road", "vehicle"), "off-road vehicles");
+  assert.equal(pluralCategory("SMG", "weapon"), "SMGs");
+  assert.equal(pluralCategory("Sports Car", "vehicle"), "sports cars");
+  const bare = catalogSummary("weapons", entry("knife", "Melee", []), []);
+  assert.equal(bare.ranks.length, 0);
+  assert.doesNotMatch(bare.lead, /rating/);
 });

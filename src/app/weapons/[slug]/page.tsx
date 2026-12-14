@@ -52,6 +52,7 @@ export default async function Detail({
       <EvidenceDetail
         kind="weapons"
         entry={entry}
+        peers={sorted}
         prev={prev ? { name: prev.name, slug: prev.slug } : null}
         next={next ? { name: next.name, slug: next.slug } : null}
       />

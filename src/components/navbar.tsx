@@ -47,9 +47,9 @@ const LINKS: NavLink[] = [
     label: "Vehicles",
     menu: [
       { href: "/compare/vehicles", label: "Compare Vehicles" },
-      { href: "/rankings/fastest-vehicles", label: "Fastest Vehicles" },
-      { href: "/rankings/best-vehicles-overall", label: "Best Vehicles Overall" },
-      { href: "/rankings", label: "All Vehicle Rankings" },
+      { href: "/guides/gta-6-best-early-cars-steal-keep-guide", label: "Best Early Cars" },
+      { href: "/guides/gta-6-garage-locations", label: "Garage Locations" },
+      { href: "/guides/gta-6-car-customization", label: "Car Customization" },
     ],
   },
   {
@@ -57,9 +57,9 @@ const LINKS: NavLink[] = [
     label: "Weapons",
     menu: [
       { href: "/compare/weapons", label: "Compare Weapons" },
-      { href: "/rankings/highest-dps", label: "Highest DPS Weapons" },
-      { href: "/rankings/best-weapons-overall", label: "Best Weapons Overall" },
-      { href: "/rankings", label: "All Weapon Rankings" },
+      { href: "/guides/gta-6-free-unique-weapons-early", label: "Free Unique Weapons" },
+      { href: "/guides/gta-6-shotguns-guide", label: "Shotguns Guide" },
+      { href: "/tools/weapon-dps-calculator", label: "Weapon DPS Calculator" },
     ],
   },
   { href: "/guides", label: "Guides" },
@@ -81,9 +81,9 @@ const MORE_SECTIONS: MoreSection[] = [
   {
     title: "Tools",
     links: [
-      { href: "/tools", label: "All 20 Tools", icon: Wrench },
+      { href: "/tools", label: "All Tools", icon: Wrench },
       { href: "/tools/money-calculator", label: "Money Calculator", icon: Calculator },
-      { href: "/tools/business-profit-calculator", label: "Business Profit Calculator", icon: TrendingUp },
+      { href: "/money-guide", label: "Money Guide", icon: TrendingUp },
       { href: "/tools/money-maker", label: "Money-Making Method Finder", icon: DollarSign },
       { href: "/tools/loadout-builder", label: "Tactical Loadout Builder", icon: Crosshair },
     ],
@@ -469,7 +469,7 @@ export function Navbar() {
               className="mb-3 flex min-h-[48px] w-full items-center gap-2.5 rounded-xl border border-[#FF2E9A]/30 bg-[#FF2E9A]/10 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[#FF2E9A] transition-colors"
             >
               <Search className="h-4 w-4 shrink-0" />
-              <span>Search All 20 Tools, Rides, Guns...</span>
+              <span>Search Tools, Rides, Guns...</span>
             </button>
 
             {/* Theme toggle — inside the menu on mobile/tablet */}

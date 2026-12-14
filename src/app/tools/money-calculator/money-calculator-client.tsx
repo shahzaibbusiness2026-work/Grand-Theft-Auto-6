@@ -332,10 +332,10 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
               </Button>
 
               <Link
-                href="/tools/business-profit-calculator"
+                href="/money-guide"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:text-foreground transition-colors"
               >
-                <span>Calculate Business Passive ROI</span>
+                <span>See verified ways to make money</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

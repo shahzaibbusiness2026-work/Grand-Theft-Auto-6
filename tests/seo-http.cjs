@@ -51,7 +51,7 @@ async function check(name, run) {
     assert.ok(hrefs.length > 0);
     for (const id of hrefs) assert.ok(html.includes(`id="${id}"`), id);
   });
-  for (const slug of ["vehicle-upgrade-calculator", "garage-planner", "business-income-calculator", "heist-payout-splitter"]) {
+  for (const slug of ["vehicle-upgrade-calculator", "garage-planner", "heist-payout-splitter"]) {
     await check(slug + " aligns search metadata, visible scope and application schema", async () => {
       const html = await page("/tools/" + slug);
       const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
@@ -163,8 +163,11 @@ async function check(name, run) {
     const xml = await page("/sitemap.xml");
     for (const path of ["/tools/vehicle-upgrade-calculator", "/tools/heist-payout-splitter", "/tools/garage-planner", "/tools/countdown-widget"])
       assert.ok(xml.includes(path), path);
-    for (const path of ["/tools/business-income-calculator", "/controls", "/money-guide"])
+    for (const path of ["/controls", "/money-guide"])
       assert.ok(xml.includes(path), path);
+    // Consolidated 15 Dec 2026: these 301 to /money-guide and /controls.
+    for (const path of ["/tools/business-income-calculator", "/tools/business-profit-calculator", "/guides/gta-6-ps5-controls", "/guides/gta-6-xbox-controls"])
+      assert.ok(!xml.includes(path), path);
     for (const path of ["/dmca", "/pricing", "/tools/character-quiz"])
       assert.ok(xml.includes(path), path);
     assert.ok(!xml.includes("/tools/photo-spot-finder"));

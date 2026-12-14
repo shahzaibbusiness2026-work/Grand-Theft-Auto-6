@@ -66,13 +66,6 @@ export const TOOL_SEARCH_ITEMS: SearchItem[] = (
       href: "/tools/money-calculator",
     },
     {
-      id: "tool-business-profit",
-      title: "Business Profit Calculator",
-      subtitle: "Model hourly/daily yields and break-even payback timelines",
-      category: "Tool",
-      href: "/tools/business-profit-calculator",
-    },
-    {
       id: "tool-money-maker",
       title: "Money-Making Method Finder",
       subtitle: "Find the best cash grinds based on playstyle and bankroll",

@@ -30,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/locations",
     "/tools",
     "/tools/money-calculator",
-    "/tools/business-profit-calculator",
     "/tools/day-night-converter",
     "/tools/weapon-dps-calculator",
     "/tools/map-distance-calculator",
@@ -38,7 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/tools/heist-payout-splitter",
     "/tools/garage-planner",
     "/tools/countdown-widget",
-    "/tools/business-income-calculator",
     "/tools/download-time-calculator",
     "/characters",
     "/radio",
@@ -90,7 +88,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/cookies",
     "/tools/character-quiz",
     "/tools/loadout-builder",
-    "/tools/money-maker",
   ];
   // Detail URLs use their own recorded update dates. Unrelated article edits
   // do not establish when static pages were substantively changed.

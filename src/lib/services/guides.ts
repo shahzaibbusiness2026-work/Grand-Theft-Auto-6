@@ -37,6 +37,13 @@ function publicGuide(record: GuideRecord): GuideRecord {
   return guide.image ? { ...guide, image: publicImageSource(guide.image) } : guide;
 }
 
+// Guides consolidated into other pages. next.config.mjs 301s each slug, so
+// listings and the sitemap must not keep linking to them.
+export const RETIRED_GUIDE_SLUGS = new Set([
+  "gta-6-ps5-controls",
+  "gta-6-xbox-controls",
+]);
+
 export async function getPublicGuides(): Promise<GuideRecord[]> {
   try {
     const supabase = createPublicClient();
@@ -47,6 +54,7 @@ export async function getPublicGuides(): Promise<GuideRecord[]> {
       .order("views", { ascending: false });
     if (!error && data)
       return (data as GuideRecord[])
+        .filter((g) => !RETIRED_GUIDE_SLUGS.has(g.slug))
         .map(publicGuide)
         .filter(hasGuideBody)
         .map((g) => ({ ...g, read_time: readingTime(g.content || "") }));
