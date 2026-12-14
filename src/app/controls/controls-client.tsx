@@ -48,7 +48,11 @@ const SECTIONS: Section[] = [
     rows: [
       { action: "Aim", ps5: "Hold L2", xbox: "Hold LT" },
       { action: "Fire on foot", ps5: "R2", xbox: "RT" },
-      { action: "Melee", ps5: "□", xbox: "X" },
+      { action: "Melee: punch or kick", ps5: "□", xbox: "X" },
+      { action: "Melee: lock on", ps5: "Hold L2", xbox: "Hold LT" },
+      { action: "Melee: grapple", ps5: "R2", xbox: "RT" },
+      { action: "Melee: block", ps5: "Hold ✕", xbox: "Hold A" },
+      { action: "Melee: dodge or counter", ps5: "Tap ✕ as a hit lands", xbox: "Tap A as a hit lands" },
       { action: "Open loadout", ps5: "Hold L1", xbox: "Hold LB" },
     ],
   },
@@ -59,16 +63,22 @@ const SECTIONS: Section[] = [
       { action: "Accelerate", ps5: "R2", xbox: "RT" },
       { action: "Brake or reverse", ps5: "L2", xbox: "LT" },
       { action: "Handbrake", ps5: "✕", xbox: "A" },
-      { action: "Open vehicle menu", ps5: "Hold D-pad Left", xbox: "Hold D-pad Left" },
+      { action: "Shoot from a car or boat", ps5: "R1", xbox: "RB" },
+      { action: "Turn signal left or right", ps5: "Tap D-pad Left / Right", xbox: "Tap D-pad Left / Right" },
+      { action: "Radio and vehicle menu (headlights, hazards, engine)", ps5: "Hold D-pad Left", xbox: "Hold D-pad Left" },
+      { action: "Cycle headlights (shortcut)", ps5: "Double-tap ○", xbox: "Double-tap B" },
       { action: "Exit vehicle", ps5: "△", xbox: "Y" },
     ],
   },
   {
-    id: "flying", title: "Aircraft", icon: Plane,
+    id: "flying", title: "Planes and Helicopters", icon: Plane,
     rows: [
-      { action: "Increase throttle or gain altitude", ps5: "R2", xbox: "RT" },
-      { action: "Reduce throttle or descend", ps5: "L2", xbox: "LT" },
-      { action: "Turn left or right", ps5: "□ / ○", xbox: "X / B" },
+      { action: "Plane: throttle up", ps5: "Hold R2", xbox: "Hold RT" },
+      { action: "Plane: throttle down", ps5: "Hold L2", xbox: "Hold LT" },
+      { action: "Helicopter: gain altitude", ps5: "Hold R2", xbox: "Hold RT" },
+      { action: "Helicopter: descend", ps5: "Hold L2", xbox: "Hold LT" },
+      { action: "Turn left or right (rudder)", ps5: "Hold □ / ○", xbox: "Hold X / B" },
+      { action: "Pitch and roll", ps5: "Left stick", xbox: "Left stick" },
       { action: "Toggle plane landing gear", ps5: "Click L3", xbox: "Click left stick" },
     ],
   },
@@ -118,6 +128,22 @@ const FAQS = [
   {
     q: "Where can I check my controller preset?",
     a: "Pause the game and open Settings → Control Scheme. The preview shows the bindings for the selected preset and activity.",
+  },
+  {
+    q: "What are the helicopter controls in GTA 6?",
+    a: "Hold R2 (RT on Xbox) to gain altitude and L2 (LT) to descend. Hold Square or Circle (X or B) to turn left or right, and tilt with the left stick.",
+  },
+  {
+    q: "How do I turn on the headlights or the radio?",
+    a: "In a vehicle, hold Left on the D-pad to open the radio and vehicle menu. The vehicle row covers headlights, hazards and the engine. Double-tapping Circle (B on Xbox) is a reported shortcut that cycles the headlights. A quick tap of Left or Right on the D-pad is the turn signal.",
+  },
+  {
+    q: "How do I shoot while driving?",
+    a: "With Default controls, press R1 on PS5 or RB on Xbox. The triggers drive the vehicle, so R2 or RT accelerates instead of firing.",
+  },
+  {
+    q: "Can you roll or dodge in GTA 6?",
+    a: "In a fistfight, hold Cross (A on Xbox) to block, and tap it just before a hit lands to dodge. Press Square (X) straight after a dodge to counter.",
   },
   {
     q: "How do I switch between Jason and Lucia?",
