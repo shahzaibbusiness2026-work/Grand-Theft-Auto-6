@@ -824,3 +824,21 @@ test("catalog summaries use only reviewed claims and rank within the category", 
   assert.equal(bare.ranks.length, 0);
   assert.doesNotMatch(bare.lead, /rating/);
 });
+
+test("the water-vehicle guide answers the searches it ranks for, with sources", () => {
+  const article = correctPublishedArticle({
+    slug: "gta-6-watercraft-aircraft-guide",
+    title: "From Airboats to Executive Jets: Every GTA 6 Boat, Plane & Helicopter Spotted So Far",
+    excerpt: "Old excerpt.",
+    content: "## Where to find seaplanes in GTA 6\n\nOld body.",
+    updated_at: "2026-11-29T12:16:36.000Z",
+  });
+  assert.match(article.content, /Nagasaki Sea Sparrow/);
+  assert.match(article.content, /## How to get a boat in GTA 6/);
+  assert.match(article.content, /Auto-Drive/);
+  assert.match(article.content, /28 watercraft/);
+  assert.match(article.content, /vice\.com\/en\/article\/gta-6-helicopter-locations/);
+  // Every new section links its source; no template placeholders leak.
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+  assert.equal(article.updated_at, "2026-12-14T21:00:00.000Z");
+});
