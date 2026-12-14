@@ -148,7 +148,8 @@ test("priority editorial corrections target the current public version and prese
   };
   const revised = correctPublishedArticle(wildlife);
   assert.equal(revised.slug, wildlife.slug);
-  assert.match(revised.seo_title, /GTA 6 Wildlife: Alligators/);
+  // SEO title from the 14 Dec 2026 CTR batch (published-news-revisions.ts).
+  assert.match(revised.seo_title, /Are There Alligators in GTA 6\? Wildlife/);
   assert.match(revised.content, /Yes, GTA 6 has alligators/);
   assert.deepEqual(correctPublishedArticle(revised), revised);
   const newer = {
@@ -253,12 +254,16 @@ test("the Easter eggs revision repairs the locations table and preserves subsequ
 test("editorial links open the equivalent destination without a redirect", () => {
   const guide = correctPublishedGuideContent("gta-6-car-customization", [
     "[fastest cars guide](/guides/fastest-cars-in-gta-6)",
+    // Unreviewed catalog entries lose their link (their pages 404). Use a slug
+    // that can never be published so wiring new images live can't break this.
+    "[Unreviewed Weapon](/weapons/never-published-test-weapon)",
+    // Reviewed entries keep a trailing-slash-free, same-origin link.
     "[Donnie’s H&L](https://www.taishgaming.com/weapons/donnies-h-and-l-38/)",
     "[Girardi ES9](/weapons/girardi-es9)",
     "[external](https://example.com/weapons/donnies-h-and-l-38)",
   ].join(" "));
   assert.match(guide, /\[vehicle comparison tool\]\(\/compare\/vehicles\)/);
-  assert.match(guide, /Donnie’s H&L \[Girardi ES9\]\(\/weapons\/girardi-es9\)/);
+  assert.match(guide, /Unreviewed Weapon \[Donnie’s H&L\]\(\/weapons\/donnies-h-and-l-38\) \[Girardi ES9\]\(\/weapons\/girardi-es9\)/);
   assert.match(guide, /https:\/\/example\.com\/weapons\/donnies-h-and-l-38/);
   const article = correctPublishedArticle({
     slug: "gta-6-missables-guide",
@@ -266,7 +271,8 @@ test("editorial links open the equivalent destination without a redirect", () =>
     excerpt: "The reward.",
     content: "[Gutterball](/weapons/moreland-850) and [Photo Mode](/tools/photo-spot-finder)",
   });
-  assert.match(article.content, /^Gutterball and /);
+  // Retired Moreland slugs resolve to the reviewed Gutterball Moreland 850 page (live since 9 Dec 2026).
+  assert.match(article.content, /^\[Gutterball\]\(\/weapons\/gutterball-moreland-850\) and /);
   assert.match(article.content, /\/guides\/gta-6-photo-mode-locations/);
   const album = correctPublishedArticle({
     slug: "gta-6-album-billboard-200-number-1",
@@ -760,4 +766,21 @@ test("IndexNow queues only canonical production publications and uses the deploy
   assert.equal(keyLocation, `${siteUrl}/${key}.txt`);
   const fileContent = fs.readFileSync(path.join(__dirname, "../public", `${key}.txt`), "utf8").trim();
   assert.ok(fileContent === key);
+});
+
+test("robots.txt never blocks the whole site, even from a bad admin edit", () => {
+  const { buildRobotsTxt, blocksWholeSite } = require("../src/lib/robots.ts");
+  const base = "https://www.taishgaming.com";
+  const fallback = buildRobotsTxt("", base);
+  assert.match(fallback, /^User-agent: \*/);
+  assert.match(fallback, /Sitemap: https:\/\/www\.taishgaming\.com\/sitemap\.xml/);
+  assert.equal(blocksWholeSite(fallback), false);
+  // A stray site-wide Disallow falls back to the safe default.
+  assert.equal(buildRobotsTxt("User-agent: *\nDisallow: /", base), fallback);
+  assert.equal(buildRobotsTxt("User-agent: *\ndisallow : /  # oops", base), fallback);
+  // Path-level rules are kept; a missing Sitemap line is appended.
+  const custom = buildRobotsTxt("User-agent: *\nDisallow: /admin/", base);
+  assert.match(custom, /Disallow: \/admin\//);
+  assert.match(custom, /Sitemap: https:\/\/www\.taishgaming\.com\/sitemap\.xml$/);
+  assert.equal(blocksWholeSite(custom), false);
 });
