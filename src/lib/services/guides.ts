@@ -54,7 +54,7 @@ export async function getPublicGuides(): Promise<GuideRecord[]> {
       .order("views", { ascending: false });
     if (!error && data)
       return (data as GuideRecord[])
-        .filter((g) => !RETIRED_GUIDE_SLUGS.has(g.slug))
+        .filter((g) => !g.slug || !RETIRED_GUIDE_SLUGS.has(g.slug))
         .map(publicGuide)
         .filter(hasGuideBody)
         .map((g) => ({ ...g, read_time: readingTime(g.content || "") }));
