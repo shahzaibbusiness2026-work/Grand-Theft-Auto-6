@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { queuePublishedIndexNow } from "./indexnow";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { RETIRED_GUIDE_SLUGS } from "@/lib/retired-guides";
 import { createPublicClient } from "@/lib/supabase/public";
 import { assertAdmin } from "@/lib/auth/assert-admin";
 import { logActivity } from "./activity";
@@ -36,13 +37,6 @@ function publicGuide(record: GuideRecord): GuideRecord {
   const guide = correctPublishedGuide(record);
   return guide.image ? { ...guide, image: publicImageSource(guide.image) } : guide;
 }
-
-// Guides consolidated into other pages. next.config.mjs 301s each slug, so
-// listings and the sitemap must not keep linking to them.
-export const RETIRED_GUIDE_SLUGS = new Set([
-  "gta-6-ps5-controls",
-  "gta-6-xbox-controls",
-]);
 
 export async function getPublicGuides(): Promise<GuideRecord[]> {
   try {
