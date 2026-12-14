@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 import { ToolStatusBanner } from "@/components/tool-status-banner";
 import { pageOpenGraph } from "@/lib/page-metadata";
-const title = "GTA 6 Game Time to Real Time Converter";
+const title = "GTA 6 Time to Real Time Converter";
 
 export const metadata: Metadata = {
   openGraph: { ...pageOpenGraph("/tools/day-night-converter"), title },

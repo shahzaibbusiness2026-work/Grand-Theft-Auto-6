@@ -8,8 +8,8 @@ import { CONTROL_SCREEN_SOURCE, ROCKSTAR_ACCESSIBILITY } from "@/lib/published-g
 
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/controls"),
-  title: "GTA 6 Controls: PS5 & Xbox Buttons",
-  description: "Find the default GTA 6 controls on PS5 and Xbox, including how to run, change characters, drive, fly and open the phone.",
+  title: "GTA 6 Controls: PS5 & Xbox Button Layout",
+  description: "GTA 6 controls for PS5 and Xbox: the default button layout for running, driving, aircraft, switching characters and opening the phone.",
   alternates: { canonical: "/controls" },
 };
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph("/tools/money-calculator"),
   title: "GTA 6 Money Calculator: How Long to Save",
   description:
-    "Set a GTA 6 savings goal and estimate the jobs or hours left from your own earnings. See a worked example using the $1,500 Safe Word reward.",
+    "Use the GTA 6 money calculator to plan a savings goal: enter what you earn and see how many jobs or hours you still need to reach it.",
 
   alternates: { canonical: "/tools/money-calculator" },
 };

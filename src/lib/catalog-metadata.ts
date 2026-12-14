@@ -150,10 +150,23 @@ function detailKeywords(kind: CatalogKind, entry: EvidenceEntry): string[] {
   return keywords.slice(0, 6);
 }
 
+// Per-entry snippet overrides for pages with proven search demand whose
+// generated title/description under-sell the verified facts on the page.
+// Facts must come from the entry's own claims (14 Dec 2026 GSC review:
+// Sal's Chino, 236 impressions, 0 clicks, position 8.65).
+const detailSnippetOverrides: Record<string, { title: string; description: string }> = {
+  "sals-chino": {
+    title: "Sal's Chino in GTA 6: Ratings & Stats",
+    description:
+      "Sal's Chino is a standout variant of the Dundreary Chino '65 in GTA 6: speed 6.0/10, acceleration 6.6/10, 2 seats. Verified evidence and sources.",
+  },
+};
+
 export function catalogDetailMetadata(kind: CatalogKind, entry: EvidenceEntry): Metadata {
   const path = `/${kind}/${entry.slug}`;
-  const title = `${entry.name} – GTA 6`;
-  const description = detailDescription(kind, entry);
+  const override = detailSnippetOverrides[entry.slug];
+  const title = override?.title ?? `${entry.name} – GTA 6`;
+  const description = override?.description ?? detailDescription(kind, entry);
   const artwork = catalogArtwork(kind, entry);
   const image = artwork && !artwork.contextual
     ? { url: artwork.src, alt: artwork.alt }

@@ -804,7 +804,7 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     title: "Restaurants & Food",
     seoTitle: "Where to Eat in GTA 6: Food Locations",
     seoDescription:
-      "Find Burger Shot, Robusta Coffee House and Hank’s Waffles in GTA 6. See how to find food on the map, place an order and eat.",
+      "Where to eat in GTA 6: Burger Shot, Robusta Coffee House and Hank’s Waffles locations, how to order food, eat it and get stat buffs.",
     intro:
       "Open the in-game map and select Food & Drink (the cutlery icon), then Fast Food to find discovered restaurants. At a staffed fast-food counter on PS5, hold L2 to focus on the server, press Triangle for Order, then Cross to buy a meal. Use R1 to take bites. Some meals temporarily buff stats, with icons on the order menu indicating the affected stats.",
     retail: {
@@ -964,9 +964,9 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: Vice City skyline at night over the water",
     title: "Hotels and Motels You Can Enter",
-    seoTitle: "GTA 6 Hotels and Motels You Can Enter",
+    seoTitle: "GTA 6 Hotel Rooms: Hotels & Motels",
     seoDescription:
-      "Find the Marbelle Hotel’s rear entrance and the Starlet Motel lobby. See how hotel room access works in Chapter 2 and what is known about rentals.",
+      "Can you rent a hotel room in GTA 6? Enter the Marbelle Hotel and Starlet Motel, see Chapter 2 room access, and what is known about rentals.",
     intro:
       "Use the rear door to explore the abandoned Marbelle Hotel in Vice City. At the Starlet Motel in Port Gellhorn, Jason and Lucia use a room during Chapter 2. You can also enter the lobby to start the missing-persons trail. A general option to rent hotel rooms remains unverified.",
     retail: {

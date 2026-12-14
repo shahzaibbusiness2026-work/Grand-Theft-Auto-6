@@ -89,8 +89,8 @@ If your issue is low frame rate and the game keeps running, see the [console per
     marker: "Where to find seaplanes in GTA 6",
     reviewedAt: "2026-11-29T12:16:36.000Z",
     title: "GTA 6 Seaplane Location: Where to Find the Mammoth Dodo",
-    seoTitle: "GTA 6 Seaplanes: Find the Dodo Water Plane",
-    description: "Find the Mammoth Dodo water plane at Sherwin Boatworks in Southwind. Use the Route 1A turnoff, hangar and docks to find it in free roam.",
+    seoTitle: "GTA 6 Water Plane Location: Mammoth Dodo",
+    description: "Find the GTA 6 water plane at Sherwin Boatworks in Southwind. Route 1A turnoff, hangar and docks for the Mammoth Dodo in free roam.",
     content: `The **Mammoth Dodo seaplane** is at Sherwin Boatworks in Southwind, in the Leonida Keys. Look for the small hangar south of the lot and check the nearby docks if the hangar is empty. [PC Gamer’s launch playthrough and map images](${aircraftWalkthrough}) show both spots.
 
 ## How to find the Dodo water plane
@@ -124,8 +124,8 @@ Rockstar’s [Ultimate Edition contents](https://www.rockstargames.com/VI/add-on
     ],
     marker: "How many animals are actually in GTA 6?",
     title: "GTA 6 Wildlife Guide: Animals in Grassrivers, the Keys and Mount Kalaga",
-    seoTitle: "GTA 6 Wildlife: Alligators, Deer & More",
-    description: "See where GTA 6 shows alligators, flamingos, deer and sea turtles. Find the Grassrivers wetlands, the Leonida Keys and Mount Kalaga.",
+    seoTitle: "Are There Alligators in GTA 6? Wildlife",
+    description: "Yes — GTA 6 has alligators in Grassrivers. See where flamingos, deer and sea turtles appear, plus hunting and fishing in Mount Kalaga.",
     content: `**Yes, GTA 6 has alligators.** Rockstar shows one entering a convenience store in Trailer 1 and others in the Grassrivers wetlands. Look to the **Leonida Keys for marine life** and **Mount Kalaga for woodland animals**. [Game Informer’s wildlife feature](${wildlifeFeature}) reports more than 170 species across the game.
 
 ## Where to look for GTA 6 animals
