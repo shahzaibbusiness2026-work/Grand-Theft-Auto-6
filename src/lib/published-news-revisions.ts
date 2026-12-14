@@ -3,6 +3,17 @@ export const priorityEditorialRefresh = "2026-11-28T13:08:45.000Z";
 const aircraftWalkthrough = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-first-plane-and-helicopter/";
 const wildlifeFeature = "https://gameinformer.com/exclusive/2026/09/28/exclusive-grand-theft-auto-vi-includes-over-170-animal-species";
 const rockstarMedia = "https://www.rockstargames.com/VI/media/artwork-wallpapers";
+// Sources for the 14 Dec 2026 water-vehicle expansion (Search Console demand:
+// water helicopter, boat locations, all boats, last watercraft, anchor/autopilot).
+const viceHelicopters = "https://www.vice.com/en/article/gta-6-helicopter-locations/";
+const gamesGgBoat = "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-get-a-boat-and-drive/";
+const gamesGgSinking = "https://games.gg/grand-theft-auto-vi/guides/gta-6-boat-sinking-why-it-happens-and-how-to-get-your-boat-back/";
+const playnewsBoat = "https://www.playnews.gg/en/guides/gta-6-boat-how-to-get-one-and-steal-it-from-leonida";
+const dotesportsBoat = "https://dotesports.com/gta/guides/how-to-get-a-boat-in-gta-6";
+const allThingsAnchor = "https://allthings.how/?p=365131";
+const gamerblurbAutoDrive = "https://gamerblurb.com/articles/gta-6-how-to-auto-drive-boat";
+const gamerblurbPush = "https://gamerblurb.com/articles/gta-6-how-to-push-boat-back-into-water";
+const powerpyxWatercraft = "https://www.powerpyx.com/gta-6-all-watercraft/";
 const rockstarLocations = "https://www.rockstargames.com/VI/only-in-leonida";
 const bowlingWalkthrough = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/";
 const rockstarLaunchUpdates = "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s";
@@ -87,7 +98,7 @@ If your issue is low frame rate and the game keeps running, see the [console per
       "GTA 6 Seaplanes, Boats and Aircraft: Where They’ve Been Seen",
     ],
     marker: "Where to find seaplanes in GTA 6",
-    reviewedAt: "2026-11-29T12:16:36.000Z",
+    reviewedAt: "2026-12-14T21:00:00.000Z",
     title: "GTA 6 Seaplane Location: Where to Find the Mammoth Dodo",
     seoTitle: "GTA 6 Water Plane Location: Mammoth Dodo",
     description: "Find the GTA 6 water plane at Sherwin Boatworks in Southwind. Route 1A turnoff, hangar and docks for the Mammoth Dodo in free roam.",
@@ -112,6 +123,41 @@ The same [retail walkthrough](${aircraftWalkthrough}) shows a **Buckingham Maver
 ## Where does the seaplane appear in the story?
 
 A Dodo also appears in [IGN’s launch gameplay](https://www.youtube.com/watch?v=3PiR0G3rVw8) during an early flight over the Keys. Use the Southwind landmarks above for the free-roam pickup. The mission footage is useful for seeing the water takeoff in action.
+
+## Where to find the GTA 6 water helicopter
+
+The helicopter that can land on water is the **Nagasaki Sea Sparrow**. [VICE’s helicopter location list](${viceHelicopters}) reports four places to look:
+
+| Area | Where to look |
+| --- | --- |
+| Watson Bay waterways | Behind the oil tower, or on the water beside the warehouse |
+| Ambrosia waterfront | On the water beside the short pier |
+| Hyde Island, near Millport | The dock in front of the gate |
+| Hamlet swamps | Near the Bigfoot hunters and the swamp boat, or upstream after Donnie’s cocaine recovery mission |
+
+Aircraft don’t spawn on every visit, so try the next spot if one is empty. The Maverick on the Southwind dock is still the easiest early helicopter, but it has no floats. Our [planes and helicopters guide](/guides/gta-6-planes-helicopters-locations) covers the helipads and airstrips.
+
+## How to get a boat in GTA 6
+
+- **Your first boat is free.** It’s Jason’s fishing boat, tied to the dock behind his house in Key Lento ([games.gg](${gamesGgBoat})).
+- **Every other boat is stolen.** There’s no boat dealer, and you can’t register a boat as a personal vehicle ([Playnews](${playnewsBoat})). Moored boats can also disappear as the story moves on, so don’t count on one staying where you left it.
+- **Ultimate Edition owners** get a customised **Shitzu Squalo** speedboat in Chapter 4 ([Dot Esports](${dotesportsBoat})).
+- **If Jason’s boat sinks,** let it go and leave the area. It comes back to his dock for free. Any other boat that sinks is gone ([games.gg](${gamesGgSinking})).
+- **Stranded in open water?** Stay put, away from islands and other boats. After about five minutes, a dog in a life vest rides up on a jet ski and gives you a lift ([games.gg](${gamesGgSinking})).
+
+Our [how to get a boat guide](/guides/gta-6-how-to-get-a-boat) has more pickup spots.
+
+## Boat controls: anchor, autopilot and stuck boats
+
+- **Drop anchor:** hold Left on the D-pad, open the **VEHICLE** tab, move to **ANCHOR** with L1 or R1, then press Cross to lower it (PS5 buttons, from [All Things How](${allThingsAnchor})). Do the same again to raise it.
+- **Autopilot:** set a waypoint on the water, switch to Cinematic Mode, then hold Circle on PS5 or B on Xbox to start Auto-Drive. Hold Down on the D-pad to take the wheel back ([Gamerblurb](${gamerblurbAutoDrive})).
+- **Beached boat:** get out, walk against the hull and press Square on PS5 or X on Xbox to push it into the water. A **RESET** prompt can also appear in the bottom-right corner when the game spots a stuck boat ([Gamerblurb](${gamerblurbPush})).
+
+The [controls page](/controls) lists the rest of the driving, flying and swimming buttons.
+
+## How many boats are in GTA 6?
+
+The Progress menu counts **28 watercraft**, under **Progress → Vehicles → Watercraft** ([PowerPyx](${powerpyxWatercraft})). A boat is logged the first time you drive it or scan it with the WAiNK app (hold Up on the D-pad). If you’re missing your last watercraft for 100% completion, compare that menu with [PowerPyx’s list](${powerpyxWatercraft}), which follows the same order.
 
 ## More boats and aircraft in GTA 6
 
