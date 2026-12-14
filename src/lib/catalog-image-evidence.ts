@@ -50,6 +50,10 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "willard-transient": { src: "/img/catalog/willard-transient.jpg", sourceUrl: "" },
     "vapid-montagne-pickup": { src: "/img/catalog/vapid-montagne-pickup.jpg", sourceUrl: "" },
     "sals-chino": { src: "/img/catalog/sals-chino.jpg", sourceUrl: "https://www.gtabase.com/gta-6/vehicles/sals-chino" },
+    // GILF Windsor (14 Dec 2026): original artwork made for this page and
+    // approved by the owner in chat before wiring; no third-party image
+    // source exists, so sourceUrl is intentionally empty.
+    "gilf-windsor": { src: "/img/catalog/gilf-windsor.jpg", sourceUrl: "" },
     // Image job batch 2 (27 Nov 2026): tracker.gg studio renders for the
     // fastest cars + the Devil's Rope Gauntlet. Each verified by eye as an
     // exact-subject match on 8 Dec 2026 (whole car in frame, no people,

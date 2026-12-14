@@ -44748,5 +44748,15 @@
   "locator": "ESO wiki stats table: Magazine 100. Agrees with thegameswiki (Ammo Capacity 100) and GTABase (Ammo Capacity 100). Same as the base Goodwin LMG 6.",
   "reviewedAt": "2026-12-10",
   "reviewer": "Taish Gaming"
+ },
+ {
+  "kind": "vehicles",
+  "id": "gilf-windsor",
+  "field": "Observed location",
+  "value": "Mansion driveway in northwest Capri (Girlypop Standout set)",
+  "source": "https://www.gtabase.com/gta-6/vehicles/gilf-windsor",
+  "locator": "GTABase item page lists the GILF Windsor as the pink Buckingham Windsor Drop from the Girlypop Standout set; in-game description: 'Buckingham Windsor Drop with a custom paint job. Discovered outside a luxury residence in Capri.' Corroborated by GameSpot and Dexerto Girlypop location guides (checked 7 Dec 2026).",
+  "reviewedAt": "2026-12-14",
+  "reviewer": "Taish Gaming source review"
  }
 ]
