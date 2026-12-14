@@ -8,8 +8,8 @@ import { CONTROL_SCREEN_SOURCE, ROCKSTAR_ACCESSIBILITY } from "@/lib/published-g
 
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/controls"),
-  title: "GTA 6 Controls: PS5 & Xbox Button Layout",
-  description: "GTA 6 controls for PS5 and Xbox: the default button layout for running, driving, aircraft, switching characters and opening the phone.",
+  title: "GTA 6 Controls PS5 & Xbox: Helicopter, Driving",
+  description: "GTA 6 PS5 and Xbox controls: helicopter and plane flying, shooting while driving, headlights, radio, turn signals, melee block and dodge, and more.",
   alternates: { canonical: "/controls" },
 };
 
@@ -52,6 +52,13 @@ export default function ControlsPage() {
             <p className="mt-3 max-w-3xl text-sm text-slate-600 dark:text-slate-300/90">
               Compare the game’s Default layout below, based on the{" "}
               <a href={CONTROL_SCREEN_SOURCE} className="font-bold underline">GTA Base guide drawn from the retail control menus</a>.
+              Vehicle and melee shortcuts are checked against in-game screenshots in{" "}
+              <a href="https://allthings.how/?p=362486" className="font-bold underline">All Things How&apos;s drive-by guide</a>,{" "}
+              <a href="https://allthings.how/?p=362274" className="font-bold underline">its vehicle-menu guide</a>{" "}
+              and{" "}
+              <a href="https://allthings.how/how-to-punch-block-and-grapple-in-gta-6-ps5-melee-controls/" className="font-bold underline">its melee guide</a>.
+              The headlight double-tap is from{" "}
+              <a href="https://kotaku.com/here-are-some-super-useful-control-shortcuts-gta-6-doesnt-tell-you-about-2000759100" className="font-bold underline">Kotaku</a>.
             </p>
 
             <ControlsClient />
