@@ -69,12 +69,6 @@ export default function ControlsPage() {
                 Pause and open <strong>Settings → Control Scheme</strong> to preview Default, Classic or Left-Handed. Rockstar also lists settings for stick deadzones, look and aim sensitivity and PS5 adaptive trigger effects.
                 See <a href={ROCKSTAR_ACCESSIBILITY} className="font-bold underline">Rockstar&apos;s accessibility reference</a>.
               </p>
-              <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
-                If you&apos;re looking for one console, open the{" "}
-                <Link href="/guides/gta-6-ps5-controls" className="font-bold underline">PS5 controls guide</Link>{" "}
-                or the{" "}
-                <Link href="/guides/gta-6-xbox-controls" className="font-bold underline">Xbox controls guide</Link>.
-              </p>
             </section>
 
             <p className="mt-8 text-sm text-slate-500">

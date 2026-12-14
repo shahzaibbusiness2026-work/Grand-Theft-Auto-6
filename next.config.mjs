@@ -73,6 +73,15 @@ const nextConfig = {
       // Unique facts were folded into the performance article first.
       { source: "/news/gta-6-fps-30-fps-ps5-xbox-ps5-pro", destination: "/news/gta-6-fps-performance", permanent: true },
       { source: "/articles", destination: "/news", permanent: true },
+      // Content audit (15 Dec 2026): the business calculators modelled invented
+      // businesses and payouts, but GTA VI has no businesses for sale (see the
+      // money guide). Consolidate into the verified money guide.
+      { source: "/tools/business-profit-calculator", destination: "/money-guide", permanent: true },
+      { source: "/tools/business-income-calculator", destination: "/money-guide", permanent: true },
+      // Thin per-console controls guides (~280 words each) duplicate /controls,
+      // which lists both PS5 and Xbox bindings side by side.
+      { source: "/guides/gta-6-ps5-controls", destination: "/controls", permanent: true },
+      { source: "/guides/gta-6-xbox-controls", destination: "/controls", permanent: true },
       { source: "/news/gta-6-robberies-heists-money-guide", destination: "/money-guide", permanent: true },
       // Deleted thin pages (4 Dec 2026 removal): 301 to the closest live page.
       { source: "/news/gta-6-gameplay-confirmed-features-mechanics", destination: "/guides/gta-6-beginners-guide", permanent: true },

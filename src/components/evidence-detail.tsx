@@ -9,6 +9,7 @@ import type { CatalogKind, EvidenceClaim, EvidenceEntry } from "@/lib/catalog-ev
 import { isCatalogStat } from "@/lib/comparison-fields";
 import { CatalogArtwork } from "./catalog-artwork";
 import { catalogArtwork } from "@/lib/catalog-artwork";
+import { catalogSummary } from "@/lib/catalog-summary";
 
 function EvidenceFields({ claims }: { claims: EvidenceClaim[] }) {
   return (
@@ -41,9 +42,12 @@ export function EvidenceDetail({
   kind,
   prev,
   next,
+  peers = [],
 }: {
   entry: EvidenceEntry;
   kind: CatalogKind;
+  /** Published entries of the same kind, used for category rankings. */
+  peers?: EvidenceEntry[];
   prev?: { name: string; slug: string } | null;
   next?: { name: string; slug: string } | null;
 }) {
@@ -58,6 +62,7 @@ export function EvidenceDetail({
   );
   const stats = fields.filter((claim) => isCatalogStat(kind, claim.field));
   const details = fields.filter((claim) => !isCatalogStat(kind, claim.field));
+  const summary = catalogSummary(kind, entry, peers);
   return (
     <article className="container-site max-w-4xl py-10 space-y-6">
       <script
@@ -119,6 +124,32 @@ export function EvidenceDetail({
           ? "Sources below show which details have been documented in GTA VI. Shop prices, mission locations and menu ratings describe the context shown by each source."
           : "The exact GTA VI identification is still provisional. Any footage or reported sightings are listed with their limits below."}
       </p>
+      <section aria-labelledby="summary-heading" className="rounded-xl border border-border bg-card p-6 space-y-4">
+        <h2 id="summary-heading" className="text-2xl font-bold">
+          {entry.name} at a glance
+        </h2>
+        <p className="text-lg leading-relaxed">{summary.lead}</p>
+        {summary.glance.length > 0 && (
+          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            {summary.glance.map((row) => (
+              <div key={row.label}>
+                <dt className="text-sm font-bold text-muted-foreground">{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {summary.ranks.length > 0 && (
+          <div>
+            <h3 className="font-bold">How it compares</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {summary.ranks.map((rank) => (
+                <li key={rank}>{rank}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
       {stats.length > 0 && (
         <section className="rounded-xl border border-border bg-card p-6 space-y-4">
           <h2 className="text-2xl font-bold">Documented in-game stats</h2>

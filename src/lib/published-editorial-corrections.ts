@@ -24,11 +24,19 @@ const gamesRadarStatement =
 
 const editorialDestinations = [
   ["/news/gta-6-radio-stations-music-guide", "/news/gta-6-radio-stations-podcasts-revealed"],
-  ["/news/gta-6-robberies-heists-money-guide", "/news/gta-6-money-guide-robberies-fences-economy"],
+  // Each destination must be final (no further redirect in next.config.mjs).
+  ["/news/gta-6-robberies-heists-money-guide", "/money-guide"],
+  ["/news/gta-6-money-guide-robberies-fences-economy", "/money-guide"],
   ["/news/gta-6-fps-30-fps-ps5-xbox-ps5-pro", "/news/gta-6-fps-performance"],
   ["/tools/photo-spot-finder", "/guides/gta-6-photo-mode-locations"],
-  ["/tools/wanted-level-guide", "/news/gta-6-gameplay-confirmed-features-mechanics"],
+  ["/tools/wanted-level-guide", "/guides/gta-6-beginners-guide"],
+  ["/news/gta-6-gameplay-confirmed-features-mechanics", "/guides/gta-6-beginners-guide"],
   ["/weapons/moreland-850", "/weapons/moreland-850-shotgun"],
+  // 15 Dec 2026 content audit consolidations.
+  ["/guides/gta-6-ps5-controls", "/controls"],
+  ["/guides/gta-6-xbox-controls", "/controls"],
+  ["/tools/business-profit-calculator", "/money-guide"],
+  ["/tools/business-income-calculator", "/money-guide"],
 ] as const;
 
 const canonicalEditorialLinks = new Map<string, string>(editorialDestinations);

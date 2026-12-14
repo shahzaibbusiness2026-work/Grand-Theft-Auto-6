@@ -339,10 +339,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               </div>
 
               <Link
-                href="/tools/business-profit-calculator"
+                href="/money-guide"
                 className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold uppercase tracking-wider"
               >
-                <TrendingUp className="h-4 w-4" /> Open Profit Calculator
+                <TrendingUp className="h-4 w-4" /> Read the Money Guide
               </Link>
             </div>
 

@@ -124,7 +124,13 @@ function detailDescription(kind: CatalogKind, entry: EvidenceEntry): string {
   while (use.length > 1 && head(use).length + tail.length > 155) use.pop();
   if (use.length) {
     const withTail = head(use) + tail;
-    return padShort(withTail.length <= 155 ? withTail : head(use));
+    if (withTail.length <= 155) return padShort(withTail);
+    // A single long fact (e.g. a multi-step acquisition note) must still fit:
+    // cut at a word boundary and close the sentence.
+    const text = head(use);
+    if (text.length <= 155) return padShort(text);
+    const cut = text.slice(0, 152);
+    return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), 100)).replace(/[;,:.\s]+$/, "")}…`;
   }
   return padShort(
     indexReady(entry)
@@ -162,10 +168,28 @@ const detailSnippetOverrides: Record<string, { title: string; description: strin
   },
 };
 
+// Titles name what searchers look for on the page (price, location, stats),
+// but only when the entry has a reviewed claim for it.
+function detailTitle(kind: CatalogKind, entry: EvidenceEntry): string {
+  const has = (field: string) => Boolean(claimValue(entry, field));
+  const where = has("Observed location") || has("Acquisition method") || has("Spawn location");
+  const price = has("Price shown") || has("Registration cost") || has("Scanned sell value");
+  const stats = entry.claims.some((claim) => /rating$|^(Damage|Accuracy|Handling|Range)$/.test(claim.field));
+  const parts = [
+    kind === "weapons" && price ? "Price" : null,
+    where ? "Location" : null,
+    stats ? "Stats" : null,
+  ].filter(Boolean) as string[];
+  if (!parts.length) return `${entry.name} – GTA 6`;
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} & ${parts[parts.length - 1]}` : parts[0];
+  const full = `${entry.name} in GTA 6: ${list}`;
+  return full.length <= 60 ? full : `${entry.name} GTA 6: ${parts.slice(0, 2).join(" & ")}`;
+}
+
 export function catalogDetailMetadata(kind: CatalogKind, entry: EvidenceEntry): Metadata {
   const path = `/${kind}/${entry.slug}`;
   const override = detailSnippetOverrides[entry.slug];
-  const title = override?.title ?? `${entry.name} – GTA 6`;
+  const title = override?.title ?? detailTitle(kind, entry);
   const description = override?.description ?? detailDescription(kind, entry);
   const artwork = catalogArtwork(kind, entry);
   const image = artwork && !artwork.contextual
