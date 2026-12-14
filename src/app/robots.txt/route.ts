@@ -1,30 +1,20 @@
 import { getSeoSettings } from "@/lib/services/seo";
 import { canonicalOrigin } from "@/lib/site-identity";
+import { buildRobotsTxt } from "@/lib/robots";
 
 export const dynamic = "force-dynamic";
 
 /**
- * robots.txt — fully CMS-driven (admin → SEO settings):
- *  - a custom body saved in seo_settings.robotsTxt is served verbatim;
+ * robots.txt — CMS-driven (admin → SEO settings):
+ *  - a custom body saved in seo_settings.robotsTxt is served, unless it would
+ *    block the whole site (then the safe default is served instead);
  *  - otherwise a safe default is generated, with the sitemap URL derived
  *    from the admin's canonicalBaseUrl.
  */
 export async function GET() {
   const seo = await getSeoSettings();
   const baseUrl = canonicalOrigin(seo.canonicalBaseUrl);
-
-  const body =
-    seo.robotsTxt && seo.robotsTxt.trim().length > 0
-      ? seo.robotsTxt
-      : [
-          "User-agent: *",
-          "Allow: /",
-          "Disallow: /api/",
-          "Disallow: /dashboard/",
-          "Disallow: /admin/",
-          "",
-          `Sitemap: ${baseUrl}/sitemap.xml`,
-        ].join("\n");
+  const body = buildRobotsTxt(seo.robotsTxt, baseUrl);
 
   return new Response(body, {
     headers: {
