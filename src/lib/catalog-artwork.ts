@@ -13,6 +13,7 @@ export function catalogArtwork(
       caption: "The image shows this item in GTA VI.",
       sourceUrl: entry.reviewedImage.sourceUrl,
       contextual: false,
+      fit: entry.reviewedImage.fit ?? "cover",
     };
   }
 
