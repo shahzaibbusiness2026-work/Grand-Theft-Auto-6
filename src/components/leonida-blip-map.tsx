@@ -1,0 +1,314 @@
+"use client";
+
+import { Layers, Maximize, Minimize, Minus, Plus, RotateCcw, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { PointerEvent } from "react";
+import { applyCommunityOverrides } from "@/lib/community-map";
+import type { AdminMapMarker } from "@/lib/admin-store";
+import { BLIP_GROUPS, mapBlips, visibleBlips, type Blip } from "@/lib/map-blips";
+import { keepMapVisible, mapFit, MAP_NATIVE_ZOOM, zoomAt } from "@/lib/map-explorer";
+import type { MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
+import { locationSubcategoryForTypes, LOCATION_SUBCATEGORIES } from "@/lib/map-icons";
+import { CommunityMapTiles } from "./community-map-tiles";
+
+const BLIP = 26;
+const iconFor = (subcategory: string) =>
+  LOCATION_SUBCATEGORIES.find((sub) => sub.id === subcategory)?.icon ??
+  locationSubcategoryForTypes([]).icon;
+const darkText = (color: string) => ["#f5c542", "#f1f5f9", "#4fd1e8", "#30c56a", "#c4b5fd", "#94a3b8", "#9aa7b3"].includes(color);
+const center = ({ width, height }: MapSize) => ({ x: width / 2, y: height / 2 });
+
+/** Full-screen GTA-style map: coloured blips for every in-game service, legend and search on the map. */
+export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: AdminMapMarker[]; initialPlace?: string }) {
+  const blips = useMemo(() => mapBlips(applyCommunityOverrides(markers)), [markers]);
+  const counts = useMemo(() => {
+    const result: Record<string, number> = {};
+    for (const blip of blips) result[blip.group.id] = (result[blip.group.id] ?? 0) + 1;
+    return result;
+  }, [blips]);
+  const [enabled, setEnabled] = useState(() => new Set(BLIP_GROUPS.filter((g) => g.defaultOn).map((g) => g.id)));
+  const [legendOpen, setLegendOpen] = useState(true);
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Blip | undefined>(() => blips.find((b) => b.id === initialPlace));
+  const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
+  const [camera, setCamera] = useState<MapCamera>();
+  const [fullscreen, setFullscreen] = useState(false);
+  const shell = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
+  const pointers = useRef(new Map<number, MapPoint>());
+  const moved = useRef(false);
+
+  const fit = mapFit(size);
+  const view = camera ?? (selected ? focus(selected) : fit);
+  const active = useMemo(() => blips.filter((b) => enabled.has(b.group.id)), [blips, enabled]);
+  const shown = useMemo(() => {
+    const list = visibleBlips(active, view, size, BLIP + 2);
+    return selected && !list.some((b) => b.id === selected.id) ? [...list, selected] : list;
+  }, [active, view, size, selected]);
+  const results = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    if (!term) return [];
+    return blips.filter((b) => `${b.name} ${b.area} ${b.subcategoryLabel}`.toLowerCase().includes(term)).slice(0, 8);
+  }, [blips, query]);
+
+  function focus(blip: Blip): MapCamera {
+    const zoom = Math.max(fit.zoom, 6);
+    const { x, y } = center(size);
+    return keepMapVisible({ x: x - blip.x * zoom, y: y - blip.y * zoom, zoom }, size);
+  }
+
+  function select(blip?: Blip, move = false) {
+    setSelected(blip);
+    if (blip && move) setCamera(focus(blip));
+    const url = new URL(window.location.href);
+    if (blip) url.searchParams.set("place", blip.id);
+    else url.searchParams.delete("place");
+    window.history.replaceState(null, "", url);
+  }
+
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => setSize({ width: element.clientWidth, height: element.clientHeight }));
+    observer.observe(element);
+    if (window.matchMedia("(max-width: 767px)").matches) setLegendOpen(false);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const rect = element.getBoundingClientRect();
+      const point = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      const delta = Math.max(-160, Math.min(160, event.deltaY * (event.deltaMode === 1 ? 20 : 1)));
+      setCamera((previous) => keepMapVisible(zoomAt(previous ?? view, (previous ?? view).zoom * Math.exp(-delta * 0.004), point, fit.zoom), size));
+    };
+    element.addEventListener("wheel", wheel, { passive: false });
+    return () => element.removeEventListener("wheel", wheel);
+  }, [fit.zoom, size, view]);
+
+  useEffect(() => {
+    const changed = () => setFullscreen(document.fullscreenElement === shell.current);
+    document.addEventListener("fullscreenchange", changed);
+    return () => document.removeEventListener("fullscreenchange", changed);
+  }, []);
+
+  function zoomBy(factor: number) {
+    setCamera((previous) => keepMapVisible(zoomAt(previous ?? view, (previous ?? view).zoom * factor, center(size), fit.zoom), size));
+  }
+
+  function down(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0 || pointers.current.size >= 2) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointers.current.set(event.pointerId, { x: event.clientX - rect.left, y: event.clientY - rect.top });
+    moved.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function move(event: PointerEvent<HTMLDivElement>) {
+    const previous = pointers.current.get(event.pointerId);
+    if (!previous) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const point = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    if (Math.hypot(point.x - previous.x, point.y - previous.y) > 2) moved.current = true;
+    const other = [...pointers.current.entries()].find(([id]) => id !== event.pointerId)?.[1];
+    pointers.current.set(event.pointerId, point);
+    const mid = (a: MapPoint, b: MapPoint) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    const from = other ? mid(previous, other) : previous;
+    const to = other ? mid(point, other) : point;
+    const ratio = other ? Math.hypot(point.x - other.x, point.y - other.y) / Math.max(1, Math.hypot(previous.x - other.x, previous.y - other.y)) : 1;
+    setCamera((last) => {
+      const next = zoomAt(last ?? view, (last ?? view).zoom * ratio, from, fit.zoom);
+      return keepMapVisible({ ...next, x: next.x + to.x - from.x, y: next.y + to.y - from.y }, size);
+    });
+  }
+
+  function up(event: PointerEvent<HTMLDivElement>) {
+    pointers.current.delete(event.pointerId);
+  }
+
+  async function toggleFullscreen() {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await shell.current?.requestFullscreen?.().catch(() => undefined);
+  }
+
+  const toggle = (id: string) => setEnabled((current) => {
+    const next = new Set(current);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    return next;
+  });
+
+  const selectedScreen = selected && { x: view.x + selected.x * view.zoom, y: view.y + selected.y * view.zoom };
+
+  return (
+    <div ref={shell} className={`relative overflow-hidden bg-[#2f90b0] ${fullscreen ? "h-full w-full" : "h-[78dvh] min-h-[520px] rounded-2xl border border-border"}`}>
+      <div
+        ref={canvas}
+        role="region"
+        tabIndex={0}
+        aria-label="GTA 6 map of Leonida. Drag to pan, scroll or pinch to zoom."
+        className="absolute inset-0 touch-none cursor-grab active:cursor-grabbing"
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onClick={() => { if (!moved.current) select(undefined); }}
+        onDoubleClick={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          setCamera(keepMapVisible(zoomAt(view, view.zoom * 1.8, { x: event.clientX - rect.left, y: event.clientY - rect.top }, fit.zoom), size));
+        }}
+      >
+        {size.width > 0 && (
+          <div
+            className="pointer-events-none absolute left-0 top-0 origin-top-left"
+            style={{ width: 1400, height: 1400, transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.zoom})` }}
+          >
+            <CommunityMapTiles zoom={view.zoom} pan={view} viewport={size} mode="standard" />
+          </div>
+        )}
+        {shown.map((blip) => {
+          const Icon = iconFor(blip.subcategory);
+          const isSelected = selected?.id === blip.id;
+          return (
+            <button
+              key={blip.id}
+              type="button"
+              title={`${blip.name} · ${blip.subcategoryLabel}`}
+              aria-label={`${blip.name}, ${blip.subcategoryLabel}`}
+              aria-pressed={isSelected}
+              className={`absolute grid place-items-center rounded-full border-2 border-white shadow-[0_1px_6px_rgba(0,0,0,0.55)] transition-transform hover:z-20 hover:scale-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${isSelected ? "z-30 scale-125" : "z-10"}`}
+              style={{
+                left: view.x + blip.x * view.zoom - BLIP / 2,
+                top: view.y + blip.y * view.zoom - BLIP / 2,
+                width: BLIP,
+                height: BLIP,
+                background: blip.group.color,
+                color: darkText(blip.group.color) ? "#111827" : "#ffffff",
+              }}
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={(event) => { event.stopPropagation(); select(blip); }}
+            >
+              <Icon size={14} strokeWidth={2.6} aria-hidden />
+            </button>
+          );
+        })}
+      </div>
+
+      {selected && selectedScreen && (
+        <div
+          role="dialog"
+          aria-label={selected.name}
+          className="absolute z-40 w-64 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white shadow-2xl backdrop-blur"
+          style={{ left: Math.min(Math.max(selectedScreen.x, 140), size.width - 140), top: Math.min(selectedScreen.y + 20, size.height - 120) }}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="font-bold leading-tight">{selected.name}</p>
+              <p className="mt-0.5 text-xs text-white/70">{selected.subcategoryLabel}{selected.area ? ` · ${selected.area}` : ""}</p>
+            </div>
+            <button type="button" aria-label="Close" className="grid h-7 w-7 place-items-center rounded-md hover:bg-white/10" onClick={() => select(undefined)}>
+              <X size={15} />
+            </button>
+          </div>
+          <button
+            type="button"
+            className="mt-2 text-xs font-semibold text-[#ff6bbd] underline"
+            onClick={() => navigator.clipboard?.writeText(window.location.href)}
+          >
+            Copy link to this place
+          </button>
+        </div>
+      )}
+
+      {/* Search */}
+      <div className="absolute left-1/2 top-3 z-40 w-[min(26rem,calc(100%-7rem))] -translate-x-1/2">
+        <div className="relative">
+          <Search size={16} aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => { if (event.key === "Enter" && results[0]) { select(results[0], true); setQuery(""); } }}
+            placeholder="Search gun stores, banks, places…"
+            aria-label="Search the map"
+            className="w-full rounded-xl border border-white/15 bg-[#0b1620]/90 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-white/50 shadow-xl backdrop-blur"
+          />
+        </div>
+        {results.length > 0 && (
+          <ul className="mt-1 max-h-72 overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 py-1 text-sm text-white shadow-2xl">
+            {results.map((blip) => (
+              <li key={blip.id}>
+                <button type="button" className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-white/10" onClick={() => { select(blip, true); setQuery(""); }}>
+                  <span aria-hidden className="h-3 w-3 shrink-0 rounded-full border border-white" style={{ background: blip.group.color }} />
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold">{blip.name}</span>
+                    <span className="block truncate text-xs text-white/60">{blip.subcategoryLabel}{blip.area ? ` · ${blip.area}` : ""}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Legend */}
+      <div className="absolute left-3 top-3 z-40">
+        {legendOpen ? (
+          <div className="w-60 max-h-[calc(78dvh-1.5rem)] overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/92 p-3 text-white shadow-2xl backdrop-blur">
+            <div className="mb-2 flex items-center justify-between">
+              <p className="text-xs font-black uppercase tracking-wider">Legend</p>
+              <button type="button" aria-label="Hide legend" className="grid h-7 w-7 place-items-center rounded-md hover:bg-white/10" onClick={() => setLegendOpen(false)}>
+                <X size={15} />
+              </button>
+            </div>
+            <div className="mb-2 flex gap-3 text-xs font-semibold text-[#ff6bbd]">
+              <button type="button" onClick={() => setEnabled(new Set(BLIP_GROUPS.map((g) => g.id)))}>Show all</button>
+              <button type="button" onClick={() => setEnabled(new Set())}>Hide all</button>
+            </div>
+            <ul className="space-y-0.5">
+              {BLIP_GROUPS.filter((group) => counts[group.id]).map((group) => {
+                const on = enabled.has(group.id);
+                const Icon = iconFor(group.subcategories[0]);
+                return (
+                  <li key={group.id}>
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => toggle(group.id)}
+                      className={`flex w-full items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-[13px] hover:bg-white/10 ${on ? "" : "opacity-45"}`}
+                    >
+                      <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-white" style={{ background: group.color, color: darkText(group.color) ? "#111827" : "#fff" }}>
+                        <Icon size={12} strokeWidth={2.6} />
+                      </span>
+                      <span className="grow">{group.label}</span>
+                      <span className="text-xs text-white/60">{counts[group.id]}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : (
+          <button type="button" onClick={() => setLegendOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b1620]/90 px-3 py-2.5 text-sm font-semibold text-white shadow-xl">
+            <Layers size={16} aria-hidden /> Legend
+          </button>
+        )}
+      </div>
+
+      {/* Zoom */}
+      <div className="absolute bottom-8 right-3 z-40 grid gap-1 rounded-xl border border-white/15 bg-[#0b1620]/90 p-1.5 text-white shadow-xl">
+        <button type="button" aria-label="Zoom in" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" disabled={view.zoom >= MAP_NATIVE_ZOOM} onClick={() => zoomBy(1.4)}><Plus size={19} /></button>
+        <button type="button" aria-label="Zoom out" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" disabled={view.zoom <= fit.zoom} onClick={() => zoomBy(0.7)}><Minus size={19} /></button>
+        <button type="button" aria-label="Reset view" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15" onClick={() => { setCamera(undefined); select(undefined); }}><RotateCcw size={17} /></button>
+        <button type="button" aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15" onClick={toggleFullscreen}>{fullscreen ? <Minimize size={17} /> : <Maximize size={17} />}</button>
+      </div>
+
+      <p className="pointer-events-auto absolute bottom-1.5 right-3 z-30 text-[10px] text-white/80 [text-shadow:0_1px_2px_#000]">
+        Map © Rockstar Games · Locations: <a href="https://map.gtadb.org/" className="underline">GTADB</a> (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>)
+      </p>
+    </div>
+  );
+}

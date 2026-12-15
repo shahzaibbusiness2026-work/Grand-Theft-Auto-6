@@ -17,9 +17,12 @@ export function mapView(params: MapParams) {
   if (params.edition === "legacy" || params.view === "community") return "planner";
   if (params.view === "vice-city") return "vice-city";
   if (params.place || params.style === "official") return "explore";
-  // The full map with every location icon is the default view; the
-  // place-search explorer stays available at ?view=search.
-  return params.view === "search" ? "explore" : "planner";
+  // The GTA-style full map is the default view. The place-search explorer
+  // stays at ?view=search and the pin planner at ?view=community.
+  if (params.view === "search") return "explore";
+  const plannerKeys = ["poi", "q", "category", "categories", "unnamed", "top", "left"];
+  return params.style === "community" || params.style === "streets" ||
+    plannerKeys.some((key) => params[key]) ? "planner" : "full";
 }
 
 export function mapFit(size: MapSize, mode: ExplorerMode = "explore"): MapCamera {
