@@ -341,7 +341,17 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
                     </span>
                   </div>
                 </div>
-              ) : null}
+              ) : (
+                <div className="relative grid aspect-[3/4] w-full place-content-center justify-items-center gap-2 bg-[radial-gradient(circle_at_50%_35%,#ff2e9a,#5b21b6_55%,#10102a)] text-white">
+                  <span className="font-display text-4xl font-black">
+                    {c.name.replace(/[“”"()]/g, "").split(/[\s,&]+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
+                  </span>
+                  <span className="px-2 text-center text-[10px] font-semibold uppercase tracking-wide text-white/75">No official art yet</span>
+                  <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-xs font-mono font-black uppercase tracking-wider bg-black/70 border border-border text-white">
+                    {c.role}
+                  </span>
+                </div>
+              )}
 
               <div className="p-3 bg-card/95">
                 <h3 className="truncate font-display text-[13px] font-bold text-foreground group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors">
