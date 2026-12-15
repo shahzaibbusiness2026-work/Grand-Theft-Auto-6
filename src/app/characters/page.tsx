@@ -4,6 +4,7 @@ export { metadata } from "./metadata";
 export const revalidate = 3600;
 
 import { CharactersClient } from "./characters-client";
+import { CastGuide } from "./cast-guide";
 import { getPublicCharacters } from "@/lib/services/queries";
 import { RelatedArticles } from "@/components/related-articles";
 import { SiteShell } from "@/components/shells";
@@ -31,6 +32,7 @@ export default async function CharactersPage() {
         }}
       />
       <CharactersClient initialCharacters={characters} />
+      <CastGuide />
       {/* RELATED ARTICLES — internal linking for SEO/discovery */}
       <RelatedArticles category="Characters" title="Character Stories & News" />
     </SiteShell>
