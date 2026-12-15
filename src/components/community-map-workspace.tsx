@@ -52,7 +52,7 @@ export function CommunityMapWorkspace({
             history.replaceState({}, "", url);
           }}
         >
-          <option value="community">Community reconstruction</option>
+          <option value="community">Official map</option>
           <option value="legacy">
             Legacy planning grid
             {oldPins ? ` (${oldPins} private pins)` : ""}
@@ -72,7 +72,7 @@ export function CommunityMapWorkspace({
             history.replaceState({}, "", url);
           }}
         >
-          Community reconstruction
+          Official map
         </button>
         <button
           className={`player-button ${edition === "legacy" ? "border-[#FF2E9A] bg-[#FF2E9A] text-white hover:bg-[#FF2E9A]" : ""}`}
@@ -117,7 +117,7 @@ export function CommunityMapWorkspace({
           License
         </a>
         {" · "}
-        <a className="underline" href="/maps/gtadb-yanis17/source.json">
+        <a className="underline" href="/maps/gtadb-official-day/source.json">
           Snapshot & changes
         </a>
       </p>

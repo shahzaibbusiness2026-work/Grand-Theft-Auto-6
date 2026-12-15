@@ -12,12 +12,13 @@ require.extensions[".ts"] = (module, filename) => module._compile(
 
 const root = path.resolve(__dirname, "..");
 
-test("the public map asset directory contains no Rockstar poster or full trailer-panel tiles", () => {
-  assert.ok(!fs.existsSync(path.join(root, "public/maps/rockstar-official")));
-  const atlas = path.join(root, "public/maps/gtadb-yanis17");
+test("the official-map tiles stay inside the configured artwork bounds and credit Rockstar", () => {
+  assert.ok(!fs.existsSync(path.join(root, "public/maps/gtadb-yanis17")));
+  const atlas = path.join(root, "public/maps/gtadb-official-day");
   const source = require(path.join(atlas, "source.json"));
   const config = require(path.join(root, "src/lib/community-map-assets.json"));
   assert.equal(source.cleanArtworkVersion, config.artworkVersion);
+  assert.match(source.mapCopyright, /Rockstar Games/);
   for (const level of Object.keys(config.upstreamRanges)) {
     const side = 4 * 2 ** Number(level);
     const maxX = Math.ceil(config.artworkRight * side) - 1;
@@ -38,7 +39,8 @@ test("the explorer only pins positions supplied by the selected community snapsh
     assert.equal(place.y, row.position.top * 14);
   }
   assert.equal(findExplorerPlace(places, "vice-city")?.record, "gtadb-L441");
-  assert.equal(findExplorerPlace(places, "permit-keys"), undefined);
+  // Post-launch GTADB data names Permit Keys, so the old slug now resolves to its record.
+  assert.equal(findExplorerPlace(places, "permit keys")?.record, "gtadb-L3439");
   assert.ok(searchExplorerPlaces(places, "Leonida Keys").some(({ id }) => id === "leonida-keys"));
   const removed = explorerPlaces(rows.filter((row) => row.id !== "gtadb-L441"));
   assert.equal(findExplorerPlace(removed, "vice-city"), undefined);
@@ -98,12 +100,19 @@ test("Vice City opens a focused street view with distinct icons and source-align
     assert.deepEqual([place.x, place.y], [positions.get(place.record).x, positions.get(place.record).y]);
   }
   assert.equal(searchExplorerPlaces(viceCityPlaces, "Burger Shot")[0].id, "ocean-beach");
-  assert.equal(searchExplorerPlaces(viceCityPlaces, "Marbelle")[0].id, "crosstown");
+  assert.equal(searchExplorerPlaces(viceCityPlaces, "Marbelle")[0].name, "Marbelle Hotel");
+  assert.ok(searchExplorerPlaces(viceCityPlaces, "Marbelle").some(({ id }) => id === "crosstown"));
   for (const [id, symbol] of [["vcia", "airport"], ["ocean-beach", "beach"], ["vc-port", "marina"], ["starfish-island", "island"]]) {
     const place = featured.find((place) => place.id === id);
     assert.equal(explorerLocationSymbol(place.name, place.types).id, symbol);
   }
   assert.equal(explorerLocationSymbol("Downtown Metro Station", ["enterable"]).id, "metro");
+  for (const [types, id] of [[["#paynspray"], "paynspray"], [["#bank"], "bank"], [["#fence"], "fence"], [["fence"], "poi"], [["#convenience"], "convenience"], [["#garage"], "garage"], [["#guns", "retail"], "guns"]]) {
+    assert.equal(explorerLocationSymbol("Test", types).id, id);
+  }
+  const rendered0 = explorerPins(allPlaces, mapFit({ width: 1024, height: 650 }), { width: 1024, height: 650 });
+  const firstLandmark = rendered0.find((place) => place.id.startsWith("gtadb-"));
+  assert.ok(firstLandmark.types.some((type) => type.startsWith("#")));
   const size = { width: 1024, height: 650 };
   const cityView = mapFit(size, "vice-city");
   assert.ok(cityView.zoom > mapFit(size).zoom * 2);

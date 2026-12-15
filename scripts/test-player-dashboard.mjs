@@ -774,7 +774,7 @@ test("deep community zoom renders only tiles bundled with the current snapshot",
     mode: "satellite",
   });
   const html = require("react-dom/server").renderToStaticMarkup(tileLayer);
-  const tiles = [...new Set(html.match(/\/maps\/gtadb-yanis17\/tiles\/5\/[^" ]+\.jpg/g))];
+  const tiles = [...new Set(html.match(/\/maps\/gtadb-official-day\/tiles\/5\/[^" ]+\.jpg/g))];
   assert.ok(tiles.length > 0, "the edge viewport must contain z5 tiles");
   for (const tile of tiles) {
     assert.ok(fs.existsSync(path.join(root, "public", tile)), `Missing tile ${tile}`);

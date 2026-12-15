@@ -908,7 +908,7 @@ test("the map-size article answers the size question with labelled sources", () 
   assert.match(article.content, /^\*\*Rockstar has not published a GTA 6 map size/);
   assert.match(article.content, /## GTA 6 map size vs GTA 5/);
   assert.match(article.content, /## GTA 6 map size vs RDR2/);
-  assert.match(article.content, /89 km² \(34\.5 sq mi\)/);
+  assert.match(article.content, /82\.7 km² \(31\.9 sq mi\), 1\.66 times GTA 5/);
   assert.match(article.content, /\| Community measurement \|/);
   assert.match(article.content, /videogameschronicle\.com/);
   assert.doesNotMatch(article.content, /\$\{|undefined/);

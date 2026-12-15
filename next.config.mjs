@@ -55,6 +55,8 @@ const nextConfig = {
       // Retired URLs from the admin SEO redirect defaults — real routes,
       // not just rows in a settings table.
       { source: "/old-map", destination: "/map", permanent: true },
+      // The pre-launch Yanis artwork was replaced by the official-map render (15 Dec 2026).
+      { source: "/maps/gtadb-yanis17/:path*", destination: "/maps/gtadb-official-day/:path*", permanent: true },
       { source: "/vehicle-list", destination: "/vehicles", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       { source: "/weapon", destination: "/weapons", permanent: true },
@@ -201,7 +203,7 @@ const nextConfig = {
       },
       {
         // Artwork is refreshed at this path. Revalidate public requests.
-        source: "/maps/gtadb-yanis17/:path*",
+        source: "/maps/gtadb-official-day/:path*",
         headers: [
           {
             key: "Cache-Control",

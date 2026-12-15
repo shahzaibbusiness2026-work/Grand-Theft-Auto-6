@@ -40,6 +40,7 @@ const spawningPointMap = "https://spawningpoint.com/article/gta-6-map-guide-leon
 const insiderGamingMap = "https://insider-gaming.com/gta-6-map-size-revealed/";
 const gamesGgMapSize = "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-map-size-vs-gta-5-and-rdr2/";
 const stevivorMap = "https://stevivor.com/guides/gta-6-map/";
+const gtadbFaq = "https://faq.gtadb.org/";
 const notebookcheckMap = "https://www.notebookcheck.net/GTA-6-Vice-City-map-size-and-completion-time-revealed.1381025.0.html";
 const rockstarLaunchUpdates = "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s";
 
@@ -289,7 +290,7 @@ Rockstar’s [destination profile](${rockstarLocations}) presents Port Gellhorn 
     title: "GTA 6 Map Size: How Big Is Leonida Compared to GTA 5 and RDR2?",
     seoTitle: "GTA 6 Map Size vs GTA 5 & RDR2: How Big Is It?",
     description: "Rockstar says Leonida is about twice GTA 5’s map. See the official comparisons, the land area measured from the official map, and the drive time.",
-    content: `**Rockstar has not published a GTA 6 map size in square miles or kilometres.** It has described the map in comparisons with its earlier games instead. Rockstar North’s Rob Nelson told TGG that Leonida is **about twice the size of GTA 5’s map** and **three times the size of Red Dead Redemption 2’s** ([VGC](${vgcMapSize})). Measured from Rockstar’s free printable map, Leonida has roughly **89 km² (34.5 sq mi) of dry land** ([Spawning Point](${spawningPointMap})).
+    content: `**Rockstar has not published a GTA 6 map size in square miles or kilometres.** It has described the map in comparisons with its earlier games instead. Rockstar North’s Rob Nelson told TGG that Leonida is **about twice the size of GTA 5’s map** and **three times the size of Red Dead Redemption 2’s** ([VGC](${vgcMapSize})). The GTADB mapping project measures Leonida’s land area at **about 82.7 km² (31.9 sq mi), 1.66 times GTA 5’s 49.7 km²** ([GTADB](${gtadbFaq})).
 
 ## How big is the GTA 6 map?
 
@@ -299,17 +300,19 @@ Rockstar’s [destination profile](${rockstarLocations}) presents Port Gellhorn 
 | Compared with RDR2 | Three times the playable area | The New York Times ([GamingBolt](${gamingBoltNyt})) | Rockstar comparison |
 | Compared with three games | Landmass nearly as large as GTA 4, GTA 5 and RDR2 combined | Edge, October 2026 ([tbreak](${tbreakEdge})) | Rockstar comparison |
 | Vice City | Twice the size of Los Santos | Rob Nelson to Trois Couleurs ([Beebom](${beebomViceCity})) | Rockstar comparison |
-| Dry land | About 89 km² (34.5 sq mi) | Measured from the printable map ([Spawning Point](${spawningPointMap})) | Community measurement |
+| Land area | About 82.7 km² (31.9 sq mi), 1.66× GTA 5 | GTADB measurement, excluding lakes and rivers ([GTADB](${gtadbFaq})) | Community measurement |
+| Land plus coastal water within 100 m | About 113.4 km², 2.01× GTA 5 | Same measurement ([GTADB](${gtadbFaq})) | Community measurement |
+| Dry land on the printable map | About 89 km² (34.5 sq mi) | Measured from the poster’s scale ([Spawning Point](${spawningPointMap})) | Community measurement |
 | North to south, west to east | About 18.0 km by 12.2 km | Same poster measurement | Community measurement |
 | Road-connected mainland | About 73 km² (28 sq mi) | Same poster measurement | Community measurement |
 
-The measurement uses the scale printed on Rockstar’s poster, so it describes the poster’s geometry. It is not a figure published by Rockstar. You can [download the same map from Rockstar](/news/gta-6-map-guide-leonida-regions-size) and check it yourself.
+The poster figure uses the scale printed on Rockstar’s poster, so it describes the poster’s geometry. None of these figures is published by Rockstar. You can [download the same map from Rockstar](/news/gta-6-map-guide-leonida-regions-size) and check it yourself.
 
 ## GTA 6 map size vs GTA 5
 
 Rockstar’s answer is “about twice the size”. Rockstar has never given an area for GTA 5 either, so every GTA 5 baseline is a community figure. A commonly cited one is about 75–80 km² including the ocean around the island, or about 50 km² of land ([Insider Gaming](${insiderGamingMap})).
 
-That is where the widely repeated “160 km²” for GTA 6 comes from. It is 80 km² doubled, not a measurement of Leonida ([Notebookcheck](${notebookcheckMap})). If you compare land with land, 89 km² against about 50 km² puts Leonida at roughly 1.8 times GTA 5. That is our arithmetic from two community figures, so treat it as a rough guide.
+That is where the widely repeated “160 km²” for GTA 6 comes from. It is 80 km² doubled, not a measurement of Leonida ([Notebookcheck](${notebookcheckMap})). GTADB measured both games the same way: 82.7 km² of land in GTA 6 against 49.7 km² in GTA 5, or **1.66 times**. Count land plus the coastal water within 100 m and the ratio reaches about **2.01 times**, which matches Rockstar’s “twice the size” ([GTADB](${gtadbFaq})).
 
 Size is only part of the difference. Rockstar also says Vice City alone is twice the size of Los Santos, and that Leonida’s towns and built-up areas add up to about **eleven times** GTA 5’s ([Beebom](${beebomViceCity})).
 
@@ -347,11 +350,11 @@ Before you trust a figure, check three things:
 
 ### How many square kilometres is the GTA 6 map?
 
-Rockstar hasn’t said. Measured from the official printable map, Leonida has about 89 km² (34.5 sq mi) of dry land. Totals that include the ocean are larger.
+Rockstar hasn’t said. GTADB measures about 82.7 km² (31.9 sq mi) of land, and about 113.4 km² if you include coastal water within 100 m of the shore.
 
 ### Is the GTA 6 map bigger than GTA 5?
 
-Yes. Rockstar says it’s about twice the size of GTA 5’s map. Comparing community land measurements gives roughly 1.8 times.
+Yes. Rockstar says it’s about twice the size of GTA 5’s map. Measured land against land, it’s about 1.66 times bigger.
 
 ### Is the GTA 6 map bigger than Red Dead Redemption 2?
 
@@ -383,7 +386,7 @@ Rockstar introduces those six destinations in [Only in Leonida](${rockstarLocati
 
 ## How large is the GTA 6 map?
 
-Rockstar hasn’t given an area. It says Leonida is about twice the size of GTA 5’s map ([VGC](${vgcMapSize})). Measured with the scale printed on this poster, the state has roughly 89 km² of dry land and spans about 18 km from north to south ([Spawning Point](${spawningPointMap})). Our [GTA 6 map size comparison](/news/map-size-comparison-gtav-rdr2) covers GTA 5, RDR2 and the drive time across the state.
+Rockstar hasn’t given an area. It says Leonida is about twice the size of GTA 5’s map ([VGC](${vgcMapSize})). The GTADB mapping project measures about 82.7 km² of land, 1.66 times GTA 5 ([GTADB](${gtadbFaq})). On this poster the state spans about 18 km from north to south ([Spawning Point](${spawningPointMap})). Our [GTA 6 map size comparison](/news/map-size-comparison-gtav-rdr2) covers GTA 5, RDR2 and the drive time across the state.
 
 Rockstar’s [launch announcement](https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available) links to the printable map and points to IGN’s guide. For a mission marker or an entrance, check the in-game pause map and a walkthrough that documents that objective.
 
