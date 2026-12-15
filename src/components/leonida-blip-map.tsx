@@ -198,8 +198,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       </div>
 
       {selected && selectedScreen && (
-        <div
-          role="dialog"
+        <section
           aria-label={selected.name}
           className="absolute z-40 w-64 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white shadow-2xl backdrop-blur"
           style={{ left: Math.min(Math.max(selectedScreen.x, 140), size.width - 140), top: Math.min(selectedScreen.y + 20, size.height - 120) }}
@@ -208,6 +207,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             <div>
               <p className="font-bold leading-tight">{selected.name}</p>
               <p className="mt-0.5 text-xs text-white/70">{selected.subcategoryLabel}{selected.area ? ` · ${selected.area}` : ""}</p>
+              {selected.nameUnconfirmed && <p className="mt-0.5 text-[11px] text-white/50">Name not yet confirmed in-game</p>}
             </div>
             <button type="button" aria-label="Close" className="grid h-7 w-7 place-items-center rounded-md hover:bg-white/10" onClick={() => select(undefined)}>
               <X size={15} />
@@ -220,7 +220,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
           >
             Copy link to this place
           </button>
-        </div>
+        </section>
       )}
 
       {/* Search */}
