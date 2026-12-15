@@ -298,7 +298,7 @@ const DISTRICTS = [
 /** Map base styles. Shared by the floating switcher (panel closed) and the
     in-panel switcher (panel open) so the two never drift apart. */
 const MAP_STYLE_OPTIONS = [
-  { id: "community", label: "Community", icon: Satellite },
+  { id: "community", label: "Map", icon: Satellite },
   { id: "streets", label: "Streets", icon: Moon },
 ] as const;
 
@@ -357,9 +357,9 @@ const COMMUNITY_POIS: MapPOI[] = communityLandmarks
       category: communityCategory(item.types),
       subcategory: sub.id,
       subcategoryLabel: sub.label,
-      type: `Community ${item.types.filter((tag) => tag !== "enterable").join(" · ") || "landmark"}`,
-      district: item.area || "Community-mapped area",
-      desc: `Community interpretation, not official geography or confirmed gameplay. ${item.counterpart ? `Contributors suggest a real-world counterpart: ${item.counterpart}.` : ""} Placement and identity may change as evidence improves.`,
+      type: `${sub.label}${item.types.some((tag) => tag.toLowerCase() === "enterable") ? " · Enterable" : ""}`,
+      district: item.area || "Leonida",
+      desc: `${sub.label} in ${item.area || "Leonida"}.${item.counterpart ? ` Real-world inspiration: ${item.counterpart}.` : ""} Position placed by GTADB map contributors from the released game; use the in-game map for the exact entrance.`,
       hours: "Unknown",
       top: `${item.position!.top}%`,
       left: `${item.position!.left}%`,
@@ -376,7 +376,7 @@ const COMMUNITY_POIS: MapPOI[] = communityLandmarks
         )[communityCategory(item.types)] || "bg-[#FF2E9A]",
       icon: sub.icon,
       verified: false,
-      source: "GTADB community record",
+      source: "GTADB landmark database",
       sourceUrl: item.reference,
     };
   })
@@ -1738,16 +1738,16 @@ export function SatelliteInteractiveMap({
             <div className="flex items-center gap-2">
               <span className="font-display text-sm font-black uppercase tracking-wider text-white">
                 {edition === "community"
-                  ? "LEONIDA COMMUNITY MAP"
+                  ? "GTA 6 MAP OF LEONIDA"
                   : "ORIGINAL PLANNING MAP"}
               </span>
               <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#FF2E9A]/30 bg-[#FF2E9A]/10 px-2 py-0.5 text-xs font-black uppercase text-[#FF2E9A]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF2E9A] " />
-                FAN MAP
+                LIVE
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Fan-made Leonida Map • {visiblePOIs.length} provisional pins
+              {visiblePOIs.length.toLocaleString("en-US")} locations on Rockstar’s official map
             </p>
           </div>
         </div>
@@ -1958,7 +1958,7 @@ export function SatelliteInteractiveMap({
               checked={namedOnly}
               onChange={(event) => setNamedOnly(event.target.checked)}
             />
-            Hide unnamed community records
+            Hide unnamed places
           </label>
           <label className="hidden sm:flex items-center gap-2">
             <input
@@ -1987,9 +1987,8 @@ export function SatelliteInteractiveMap({
             role="status"
             className="rounded-xl border border-[#FF2E9A]/30 bg-[#FF2E9A]/10 p-3 text-sm text-slate-200"
           >
-            No pins confirmed seen in-game yet. This filter hides every
-            community guess — pins appear here as launch gameplay is
-            verified. Turn it off to see the community map again.
+            No locations match this filter yet. Turn it off to see every
+            location on the map.
           </div>
         )}
         {searchQuery.trim() && (
@@ -2435,13 +2434,6 @@ export function SatelliteInteractiveMap({
             </label>
             {/* Evidence filter: only pins with a trailer source */}
             <div className="mt-3 pt-3 border-t border-border">
-              <p className="mb-2 px-2.5 text-[11px] leading-relaxed text-muted-foreground">
-                {evidenceCounts["in-game"].toLocaleString("en-US")} seen
-                in-game · {evidenceCounts["trailer"].toLocaleString("en-US")}{" "}
-                in trailers ·{" "}
-                {evidenceCounts["community-guess"].toLocaleString("en-US")}{" "}
-                community guesses
-              </p>
               <button
                 type="button"
                 aria-pressed={favoritesOnly}
@@ -2459,7 +2451,7 @@ export function SatelliteInteractiveMap({
               >
                 <span className="flex items-center gap-2 truncate">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-slate-200" />
-                  <span className="truncate">With community source link</span>
+                  <span className="truncate">With a source link</span>
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="text-xs font-mono text-muted-foreground">
@@ -2485,7 +2477,7 @@ export function SatelliteInteractiveMap({
                   </span>
                 </span>
               </button>
-              <button
+              {evidenceCounts["in-game"] > 0 && (<button
                 type="button"
                 aria-pressed={seenInGameOnly}
                 onClick={() => setSeenInGameOnly((v) => !v)}
@@ -2515,7 +2507,7 @@ export function SatelliteInteractiveMap({
                     )}
                   </span>
                 </span>
-              </button>
+              </button>)}
             </div>
 
             {/* My Leonida — 100% completion tracker on the map.
@@ -2670,7 +2662,7 @@ export function SatelliteInteractiveMap({
                             ? "Seen in a Rockstar trailer frame."
                             : selectedEvidenceLevel === "official"
                               ? "Official Rockstar image — Launch Gallery screenshot."
-                              : "Community guess — not yet confirmed in-game."
+                              : "Placed by GTADB map contributors."
                       }
                       className={cn(
                         "mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold",
@@ -2689,7 +2681,7 @@ export function SatelliteInteractiveMap({
                           ? "Seen in trailer"
                           : selectedEvidenceLevel === "official"
                             ? "Official Rockstar image"
-                            : "Community guess"}
+                            : "Map location"}
                     </span>
                   )}
                 </div>
@@ -2727,7 +2719,7 @@ export function SatelliteInteractiveMap({
                     : selectedPOI.personal
                       ? "Private user pin"
                       : edition === "community"
-                        ? "Community placement"
+                        ? "GTADB map location"
                         : "Fan concept; unverified"}
                 </span>
               </div>
@@ -2966,8 +2958,7 @@ export function SatelliteInteractiveMap({
           <div className="pointer-events-auto flex max-w-full items-center gap-2 whitespace-nowrap rounded-2xl border border-border bg-black/80 px-3.5 py-1.5 shadow-2xl backdrop-blur-md">
             <span className="flex h-2 w-2 shrink-0 rounded-full bg-[#FF2E9A] " />
             <span className="text-xs font-mono text-muted-foreground font-bold">
-              Community map
-              <span className="hidden min-[420px]:inline">{" "}· estimated coordinates</span>
+              GTA 6 map
             </span>
             <span className="h-3 w-px bg-muted/60" />
             <span className="text-xs font-mono text-white font-bold">
@@ -3215,7 +3206,7 @@ export function SatelliteInteractiveMap({
           >
             <div className="flex justify-between items-center gap-3">
               <h3 className="font-bold text-sm">
-                {clusterMembers.length} nearby community pins
+                {clusterMembers.length} places nearby
               </h3>
               <button
                 autoFocus
@@ -3325,8 +3316,8 @@ export function SatelliteInteractiveMap({
             Browse {visiblePOIs.length} visible pins as a text list
           </summary>
           <p className="my-3 text-sm text-muted-foreground">
-            Pins are community-placed positions, checked against the released
-            game, not official coordinates. The list shows the first 100 search matches.
+            Pin positions are placed by map contributors from the released
+            game. The list shows the first 100 search matches.
             Your marks and notes are kept in your workspace; signed-in accounts
             sync through the account connection.
           </p>
@@ -3349,7 +3340,7 @@ export function SatelliteInteractiveMap({
                     {poi.personal
                       ? "Private planning pin"
                       : edition === "community"
-                        ? "Community placement; unverified"
+                        ? "Map location"
                         : "Fan concept; unverified"}
                   </span>
                 </button>

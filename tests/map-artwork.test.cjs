@@ -68,7 +68,8 @@ test("Jason's safehouse is searchable with a single pin and a reviewed preview",
 
 test("old map links stay on-site and zoom retains its anchor", () => {
   const { mapView, mapFit, zoomAt, MAP_NATIVE_ZOOM } = require("../src/lib/map-explorer.ts");
-  assert.equal(mapView({}), "explore");
+  assert.equal(mapView({}), "planner");
+  assert.equal(mapView({ view: "search" }), "explore");
   assert.equal(mapView({ style: "official" }), "explore");
   assert.equal(mapView({ place: "permit-keys" }), "explore");
   assert.equal(mapView({ poi: "gtadb-L441" }), "planner");

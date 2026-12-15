@@ -76,7 +76,7 @@ export default function EasterEggsPage() {
           </Link>
           , or explore the{" "}
           <Link href="/map" className="text-primary font-bold underline">
-            fan map
+            interactive map
           </Link>
           . Exact locations and activity requirements need their own evidence.
         </p>

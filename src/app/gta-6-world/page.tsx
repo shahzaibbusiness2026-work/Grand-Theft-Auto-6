@@ -156,9 +156,9 @@ export default function GTAWorldHubPage() {
             </Link>{" "}
             or the{" "}
             <Link href="/map" className="underline text-white">
-              interactive GTA 6 fan map
+              interactive GTA 6 map
             </Link>
-            . Map pins and placement remain provisional.
+            . Use the in-game map for an exact entrance.
           </p>
         </div>
       </div>

@@ -118,7 +118,7 @@ export function CommunityMapWorkspace({
         </a>
         {" · "}
         <a className="underline" href="/maps/gtadb-official-day/source.json">
-          Snapshot & changes
+          Changes
         </a>
       </p>
     </div>

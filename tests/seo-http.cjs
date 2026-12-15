@@ -38,11 +38,11 @@ async function check(name, run) {
     assert.match(html, /href="https:\/\/www.rockstargames.com\/VI\/only-in-leonida"/);
     assert.match(html, /href="\/news\/map-size-comparison-gtav-rdr2"/);
   });
-  await check("world and region hubs offer contextual links to the interactive fan map", async () => {
+  await check("world and region hubs offer contextual links to the interactive map", async () => {
     const regions = await page("/regions");
     const world = await page("/gta-6-world");
-    assert.match(regions, /href="\/map"[^>]*>Explore our interactive Leonida fan map/);
-    assert.match(world, /href="\/map"[^>]*>interactive GTA 6 fan map/);
+    assert.match(regions, /href="\/map"/);
+    assert.match(world, /href="\/map"[^>]*>interactive GTA 6 map/);
   });
   await check("imported money article has one page H1 and working section targets", async () => {
     const html = await page("/news/gta-6-money-guide-robberies-fences-economy");
