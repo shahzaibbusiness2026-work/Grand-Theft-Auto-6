@@ -94,7 +94,11 @@ test("the audited weapons guide gives a sourced acquisition example and newer co
   const legacy = "## Which weapons are confirmed for GTA 6?\n\nRockstar has officially named the **Hawk & Little Morgan Revolvers** as part of the GTA VI Ultimate Edition Upgrade.";
   const corrected = correctPublishedGuideContent("best-weapons-tier-list", legacy);
   assert.match(corrected, /\/weapons\/duke-556/);
-  assert.match(corrected, /the Kolt & Associates 556 has its own named pickup/);
+  assert.match(corrected, /The Kolt & Associates 556 has its own named pickup/);
+  assert.match(corrected, /## GTA 6 weapon tier list/);
+  assert.match(corrected, /\| S \| \[Fairview FF-SR\]\(\/weapons\/fairview-ff-sr\)/);
+  assert.match(corrected, /## Best weapon in each class/);
+  assert.doesNotMatch(corrected, /\$\{|undefined/);
   assert.match(corrected, /pcgamer\.com\/games\/grand-theft-auto\/gta-6-unique-weapons/);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", corrected), corrected);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", "A newer first-hand guide."), "A newer first-hand guide.");
@@ -889,4 +893,24 @@ test("the file-size guide leads with post-launch store sizes and update sizes", 
   for (const row of article.content.split("\n").filter((l) => l.startsWith("|")))
     assert.doesNotMatch(row, /X\|S/, row);
   assert.match(article.seo_description, /^GTA 6 is a 223\.1 GB download/);
+});
+
+test("the map-size article answers the size question with labelled sources", () => {
+  const article = correctPublishedArticle({
+    slug: "map-size-comparison-gtav-rdr2",
+    title: "GTA 6 Map Size in km²: Why There Is No Official Number Yet",
+    excerpt: "Old.",
+    content: "## Why map-size estimates differ\n\nOld body.",
+    updated_at: "2026-11-20T10:00:00.000Z",
+  });
+  assert.equal(article.seo_title, "GTA 6 Map Size vs GTA 5 & RDR2: How Big Is It?");
+  assert.ok(article.seo_title.length <= 60);
+  assert.match(article.content, /^\*\*Rockstar has not published a GTA 6 map size/);
+  assert.match(article.content, /## GTA 6 map size vs GTA 5/);
+  assert.match(article.content, /## GTA 6 map size vs RDR2/);
+  assert.match(article.content, /89 km² \(34\.5 sq mi\)/);
+  assert.match(article.content, /\| Community measurement \|/);
+  assert.match(article.content, /videogameschronicle\.com/);
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+  assert.equal(article.updated_at, "2026-12-15T10:00:00.000Z");
 });

@@ -73,7 +73,7 @@ export default async function CatalogPage({ searchParams }: PageProps) {
       <p className="container-site pb-10 text-sm text-muted-foreground">
         Related guides:{" "}
         <Link href="/guides/best-weapons-tier-list" className="font-semibold text-primary underline">
-          Weapons guide: names and gameplay footage
+          Best weapons tier list
         </Link>
         {" · "}
         <Link href="/guides/heists-big-score-guide" className="font-semibold text-primary underline">
