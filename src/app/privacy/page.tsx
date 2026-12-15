@@ -112,6 +112,26 @@ export default function Page() {
           technologies. You can change your choice at any time in the cookie
           controls on this page, and in your browser settings.
         </p>
+        <p>
+          When advertising is allowed, third-party vendors, including Google,
+          use cookies to serve ads based on your prior visits to this website
+          or other websites. Google&apos;s use of advertising cookies enables
+          it and its partners to serve ads to you based on those visits. You
+          can opt out of personalised advertising in{" "}
+          <a className="underline" href="https://myadcenter.google.com/" rel="noopener noreferrer" target="_blank">
+            Google&apos;s My Ad Center
+          </a>
+          , and read{" "}
+          <a className="underline" href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">
+            how Google uses information from sites that use its services
+          </a>
+          . You can also opt out of some third-party vendors&apos; personalised
+          advertising at{" "}
+          <a className="underline" href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">
+            aboutads.info
+          </a>
+          .
+        </p>
         <PrivacyControls />
         <h2 className="text-2xl font-bold">Retention and deletion</h2>
         <p>
