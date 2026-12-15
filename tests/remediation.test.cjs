@@ -94,7 +94,11 @@ test("the audited weapons guide gives a sourced acquisition example and newer co
   const legacy = "## Which weapons are confirmed for GTA 6?\n\nRockstar has officially named the **Hawk & Little Morgan Revolvers** as part of the GTA VI Ultimate Edition Upgrade.";
   const corrected = correctPublishedGuideContent("best-weapons-tier-list", legacy);
   assert.match(corrected, /\/weapons\/duke-556/);
-  assert.match(corrected, /the Kolt & Associates 556 has its own named pickup/);
+  assert.match(corrected, /The Kolt & Associates 556 has its own named pickup/);
+  assert.match(corrected, /## GTA 6 weapon tier list/);
+  assert.match(corrected, /\| S \| \[Fairview FF-SR\]\(\/weapons\/fairview-ff-sr\)/);
+  assert.match(corrected, /## Best weapon in each class/);
+  assert.doesNotMatch(corrected, /\$\{|undefined/);
   assert.match(corrected, /pcgamer\.com\/games\/grand-theft-auto\/gta-6-unique-weapons/);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", corrected), corrected);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", "A newer first-hand guide."), "A newer first-hand guide.");
