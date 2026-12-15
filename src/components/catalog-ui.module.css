@@ -424,6 +424,7 @@
 }
 .imageTag {
   position: absolute;
+  z-index: 2;
   bottom: 10px;
   left: 12px;
   max-width: calc(100% - 24px);

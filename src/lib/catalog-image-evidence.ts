@@ -3,7 +3,15 @@ import type { CatalogKind } from "./catalog-evidence";
 export interface ReviewedCatalogImage {
   src: string;
   sourceUrl: string;
+  /** "contain" when the source frame is tightly cropped and must not be cut further. */
+  fit?: "cover" | "contain";
 }
+
+// Video-frame captures whose subject already touches the frame edge: show the
+// whole frame instead of cropping it into the card. (Walton, Allander and
+// Seashark captures were removed on 15 Dec 2026: they showed only part of the
+// vehicle in the dark.)
+const tightFrames = new Set(["declasse-20-impaler", "vapid-caracara-4x4", "vapid-sandking-xl", "bravado-bison-1800"]);
 
 const vehicleScans = "https://tracker.gg/gta6/vehicles";
 const ultimateEdition = "https://www.rockstargames.com/VI/add-ons/ultimate-edition";
@@ -39,14 +47,11 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
     "cartright-biff": { src: "/img/catalog/cartright-biff.jpg", sourceUrl: "" },
     "nagasaki-tao": { src: "/img/catalog/nagasaki-tao.jpg", sourceUrl: "" },
     "vapid-sandking-xl": { src: "/img/catalog/vapid-sandking-xl.jpg", sourceUrl: "" },
-    "declasse-81-walton": { src: "/img/catalog/declasse-81-walton.jpg", sourceUrl: "" },
     "bravado-bison-1800": { src: "/img/catalog/bravado-bison-1800.jpg", sourceUrl: "" },
     "ocelot-jaguar": { src: "/img/catalog/ocelot-jaguar.jpg", sourceUrl: "" },
     "pfister-astron": { src: "/img/catalog/pfister-astron.jpg", sourceUrl: "" },
     "vapid-montagne-xl": { src: "/img/catalog/vapid-montagne-xl.jpg", sourceUrl: "" },
     "karin-contender": { src: "/img/catalog/karin-contender.jpg", sourceUrl: "" },
-    "karin-allander": { src: "/img/catalog/karin-allander.jpg", sourceUrl: "" },
-    "seashark": { src: "/img/catalog/seashark.jpg", sourceUrl: "" },
     "willard-transient": { src: "/img/catalog/willard-transient.jpg", sourceUrl: "" },
     "vapid-montagne-pickup": { src: "/img/catalog/vapid-montagne-pickup.jpg", sourceUrl: "" },
     "sals-chino": { src: "/img/catalog/sals-chino.jpg", sourceUrl: "https://www.gtabase.com/gta-6/vehicles/sals-chino" },
@@ -155,5 +160,7 @@ const reviewed: Record<CatalogKind, Readonly<Record<string, ReviewedCatalogImage
 };
 
 export function reviewedCatalogImage(kind: CatalogKind, slug: string) {
-  return Object.hasOwn(reviewed[kind], slug) ? reviewed[kind][slug] : undefined;
+  if (!Object.hasOwn(reviewed[kind], slug)) return undefined;
+  const image = reviewed[kind][slug];
+  return kind === "weapons" || tightFrames.has(slug) ? { ...image, fit: "contain" as const } : image;
 }

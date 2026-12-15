@@ -24,18 +24,27 @@ export function CatalogArtwork({
   // No image matched to this exact entry: show the class icon instead.
   if (!art) return <CatalogPlaceholder kind={kind} name={entry.name} category={entry.category} compact={!priority} />;
   const unavailable = unavailableSrc === art.src;
+  const contain = art.fit === "contain";
   return (
     <>
+      {contain && !unavailable && (
+        // Blurred copy of the same image fills the frame behind a contained
+        // image, so tightly cropped captures don't get letterbox bars.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={art.src}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-xl brightness-75"
+        />
+      )}
       <SafeImage
         src={unavailable ? "" : art.src}
         alt={unavailable ? "Image unavailable" : art.alt}
         fill
         sizes={sizes}
         priority={priority}
-        style={{
-          objectFit:
-            kind === "weapons" && !art.contextual ? "contain" : "cover",
-        }}
+        style={{ objectFit: contain ? "contain" : "cover", zIndex: 1 }}
         onError={() => setUnavailableSrc(art.src)}
       />
       {showLabel && (
