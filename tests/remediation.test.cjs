@@ -890,3 +890,23 @@ test("the file-size guide leads with post-launch store sizes and update sizes", 
     assert.doesNotMatch(row, /X\|S/, row);
   assert.match(article.seo_description, /^GTA 6 is a 223\.1 GB download/);
 });
+
+test("the map-size article answers the size question with labelled sources", () => {
+  const article = correctPublishedArticle({
+    slug: "map-size-comparison-gtav-rdr2",
+    title: "GTA 6 Map Size in km²: Why There Is No Official Number Yet",
+    excerpt: "Old.",
+    content: "## Why map-size estimates differ\n\nOld body.",
+    updated_at: "2026-11-20T10:00:00.000Z",
+  });
+  assert.equal(article.seo_title, "GTA 6 Map Size vs GTA 5 & RDR2: How Big Is It?");
+  assert.ok(article.seo_title.length <= 60);
+  assert.match(article.content, /^\*\*Rockstar has not published a GTA 6 map size/);
+  assert.match(article.content, /## GTA 6 map size vs GTA 5/);
+  assert.match(article.content, /## GTA 6 map size vs RDR2/);
+  assert.match(article.content, /89 km² \(34\.5 sq mi\)/);
+  assert.match(article.content, /\| Community measurement \|/);
+  assert.match(article.content, /videogameschronicle\.com/);
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+  assert.equal(article.updated_at, "2026-12-15T10:00:00.000Z");
+});
