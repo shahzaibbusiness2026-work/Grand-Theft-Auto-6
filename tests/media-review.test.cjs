@@ -131,3 +131,25 @@ test("image schema attributes the source image to its credit", () => {
   assert.equal(graph.license, undefined);
   assert.equal(graph.aggregateRating, undefined);
 });
+
+test("AI-made and fan-made character images are retired to official art", () => {
+  const retired = require("../src/lib/retired-public-images.json");
+  const root = path.join(__dirname, "..", "public");
+  const aiMade = ["char-jason.jpg", "char-lucia.jpg", "char-cal.jpg", "char-heder.jpg", "char-boobie.jpg", "trailer-lucia-call.webp", "trailer-jason-marina.webp"];
+  for (const name of aiMade) {
+    const source = `/img/${name}`;
+    assert.ok(retired[source], `${source} has a replacement`);
+    assert.equal(fs.existsSync(path.join(root, source)), false, `${source} is no longer served`);
+  }
+  for (const [source, destination] of Object.entries(retired)) {
+    assert.ok(fs.existsSync(path.join(root, destination)), `${source} -> ${destination} exists`);
+  }
+});
+
+test("ads.txt is built only from a valid AdSense client id", () => {
+  const { adsTxt } = require("../src/lib/ads-txt.ts");
+  assert.equal(adsTxt("ca-pub-1234567890123456"), "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n");
+  assert.equal(adsTxt(undefined), null);
+  assert.equal(adsTxt("pub-123"), null);
+  assert.equal(adsTxt("ca-pub-12\nevil"), null);
+});
