@@ -68,7 +68,8 @@ test("Jason's safehouse is searchable with a single pin and a reviewed preview",
 
 test("old map links stay on-site and zoom retains its anchor", () => {
   const { mapView, mapFit, zoomAt, MAP_NATIVE_ZOOM } = require("../src/lib/map-explorer.ts");
-  assert.equal(mapView({}), "planner");
+  assert.equal(mapView({}), "full");
+  assert.equal(mapView({ view: "community" }), "planner");
   assert.equal(mapView({ view: "search" }), "explore");
   assert.equal(mapView({ style: "official" }), "explore");
   assert.equal(mapView({ place: "permit-keys" }), "explore");
@@ -120,4 +121,23 @@ test("Vice City opens a focused street view with distinct icons and source-align
   const rendered = explorerPins([...featured, { ...featured[0], id: "duplicate" }], cityView, size);
   assert.ok(rendered.some(({ id }) => id === "vcia"));
   assert.ok(!rendered.some(({ id }) => id === "duplicate"));
+});
+
+test("the full map shows coloured blips for in-game services without overlaps", () => {
+  const { mapBlips, visibleBlips, BLIP_GROUPS } = require("../src/lib/map-blips.ts");
+  const { communityLandmarks } = require("../src/lib/community-map.ts");
+  const blips = mapBlips(communityLandmarks);
+  assert.ok(blips.length > 400);
+  const groups = new Set(blips.map((blip) => blip.group.id));
+  for (const id of ["weapons", "vehicles", "money", "safehouses", "food", "shops", "travel"]) assert.ok(groups.has(id), id);
+  assert.ok(blips.find((blip) => blip.name === "Jason's House")?.group.id === "safehouses");
+  assert.equal(new Set(BLIP_GROUPS.map((group) => group.color)).size, BLIP_GROUPS.length);
+  const view = { x: -1000, y: -1200, zoom: 2 };
+  const size = { width: 1200, height: 800 };
+  const shown = visibleBlips(blips, view, size, 28);
+  for (let i = 0; i < shown.length; i++)
+    for (let j = i + 1; j < shown.length; j++) {
+      const a = shown[i], b = shown[j];
+      assert.ok(Math.hypot((a.x - b.x) * view.zoom, (a.y - b.y) * view.zoom) > 12);
+    }
 });
