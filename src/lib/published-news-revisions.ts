@@ -23,6 +23,11 @@ const dexertoAlbinoAlligator = "https://www.dexerto.com/wikis/gta-6/animals/hunt
 const raiderKingGolfAlligator = "https://raiderking.com/?p=28849";
 const keenGamerHunting = "https://www.keengamer.com/articles/guides/gta-6-hunting-guide-all-61-hunting-animals-and-locations/";
 const spawningPointWildlife = "https://spawningpoint.com/article/gta-6-fishing-hunting-wildlife-animal-index-guide-2026";
+// Sources for the 15 Dec 2026 Port Gellhorn refresh (queries: coastal motel,
+// missing tourists, Chapter 2, safe code, money spots).
+const gtabaseStarlet = "https://www.gtabase.com/properties/gta-6/starlet-motel-safehouse";
+const gamesWikiGellhorn = "https://thegameswiki.com/gta6/wiki/port-gellhorn";
+const ofzenGellhorn = "https://www.ofzenandcomputing.com/gta-6-port-gellhorn-location-guide/";
 const rockstarLocations = "https://www.rockstargames.com/VI/only-in-leonida";
 const bowlingWalkthrough = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/";
 const rockstarLaunchUpdates = "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s";
@@ -231,27 +236,40 @@ Exploring on foot? The [Grassrivers region guide](/regions/grassrivers) covers m
   "gta-6-port-gellhorn-forgotten-coast-guide": {
     originalTitles: ["Port Gellhorn in GTA 6: Locations, Story Clues and What Rockstar Confirmed"],
     marker: "Where is Port Gellhorn on the GTA 6 map?",
-    title: "Port Gellhorn in GTA 6: Map Location and Chapter 2 Landmarks",
+    reviewedAt: "2026-12-15T04:30:00.000Z",
+    title: "Port Gellhorn in GTA 6: Map, Starlet Motel and Chapter 2 Guide",
     seoTitle: "GTA 6 Port Gellhorn: Map & Chapter 2 Jobs",
     description: "Find Port Gellhorn on Leonida’s west coast and use Starlet Motel, Brooks Boatworks and Kingpin Bowling to get oriented in Chapter 2.",
-    content: `**Port Gellhorn is on Leonida’s west coast**, south of Draper Island on [Rockstar’s printable map](${rockstarMedia}). Search [Port Gellhorn on our community map](/map?place=port-gellhorn) to zoom to the town. Use the locations below to decide what to look for when you get there.
+    content: `**Port Gellhorn is in Kelly County, on Leonida’s north-west coast**, south of Draper Island on [Rockstar’s printable map](${rockstarMedia}). It’s where **Chapter 2** happens: Jason and Lucia lie low at the Starlet Motel while they take jobs around town ([The Games Wiki](${gamesWikiGellhorn})). Search [Port Gellhorn on our community map](/map?place=port-gellhorn) to zoom to the town.
 
-## Port Gellhorn landmarks to know
+## Where is the motel in Port Gellhorn?
 
-| Landmark | What it helps you find |
+The coastal motel you keep returning to is the **Starlet Motel**, a run-down roadside motel on US-183 at the east side of town ([The Games Wiki](${gamesWikiGellhorn})). It’s a free safehouse. You can save your game there, and its garage holds one vehicle ([GTABase](${gtabaseStarlet})).
+
+Don’t confuse it with the **La Cascara Motel**, a separate motel that turns up in Chapter 2’s robberies.
+
+## Port Gellhorn safes and robberies
+
+| Location | What to know |
 | --- | --- |
-| Starlet Motel | The motel’s neon signage is an easy visual reference. Compare it with the [Port Gellhorn region guide](/regions/port-gellhorn). |
-| Brooks Boatworks | In the northwest part of town. During the robbery, the wall map by the whiteboard includes clues for several nearby safes. |
-| Kingpin Bowling | A separate optional robbery in Chapter 2. The source of its safe combination is at Brooks Boatworks. |
-| La Cascara Motel | A separate motel from the Starlet. It appears in the same group of robberies documented by the walkthrough. |
+| Brooks Boatworks | In the north-west of town. During the robbery, the wall map by the whiteboard has clues for several nearby safes. |
+| Kingpin Bowling | An optional Chapter 2 robbery. The clue to its safe combination is at Brooks Boatworks. |
+| La Cascara Motel | Part of the same group of robberies. |
 
-[PC Gamer’s Chapter 2 playthrough](${bowlingWalkthrough}) explains how the boatworks clue ties the last three together. If you came for that job, see our [heists, safes and vaults guide](/guides/heists-big-score-guide) before you start exploring other buildings.
+[PC Gamer’s Chapter 2 walkthrough](${bowlingWalkthrough}) explains how the boatworks clue ties these jobs together. For the codes and vault layouts, see our [heists, safes and vaults guide](/guides/heists-big-score-guide).
+
+## Things to do in Port Gellhorn
+
+- **Rodgers Shooting Range** has six courses ([The Games Wiki](${gamesWikiGellhorn})).
+- **Gellhorn International Raceway** hosts dirt racing, and the trails around town suit off-road bikes ([Of Zen and Computing](${ofzenGellhorn})).
+- **Gellhorn Fun Fair** is an abandoned fairground and one of the town’s landmarks ([The Games Wiki](${gamesWikiGellhorn})).
+- **The missing tourists side story** starts here. Our [missing tourists guide](/news/gta-6-missing-tourists-serial-killer-guide) walks you through it.
+
+Before you leave for Chapter 3, check the [missables guide](/news/gta-6-missables-guide) for anything you can only do in this part of the story.
 
 ## Why Port Gellhorn looks different from Vice City
 
-Rockstar’s [destination profile](${rockstarLocations}) presents Port Gellhorn as a former holiday town shaped by cheap motels and closed attractions. The roadside signs and older commercial blocks help you recognize the area as you arrive. Vice City lies on the other side of the state, so establish which coast you’re on before using a neighborhood name as a waypoint.
-
-The printable map helps you locate the region. Use your in-game map for the mission currently available to you. A business in the official gallery establishes a visual landmark. Access, loot and repeat visits require their own gameplay evidence.`,
+Rockstar’s [destination profile](${rockstarLocations}) presents Port Gellhorn as a former holiday town of cheap motels and closed attractions. Vice City is on the other side of the state, so check which coast you’re on before you set a waypoint by a neighbourhood name. The [Port Gellhorn region page](/regions/port-gellhorn) sums up what Rockstar has confirmed about the town.`,
   },
   "gta-6-map-guide-leonida-regions-size": {
     originalTitles: ["GTA 6 Map Guide: Leonida Regions, Size & Locations"],

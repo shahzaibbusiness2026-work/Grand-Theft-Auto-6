@@ -9,6 +9,10 @@ import { correctRightsArticle, correctRightsGuide } from "./editorial-rights-cor
 const editorialRefresh = "2026-11-27T17:57:21.000Z";
 const rockstarLaunch = "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available";
 const rockstarInstall = "https://support.rockstargames.com/articles/M6h7B5fJZMwG1dnzQkt4Z/grand-theft-auto-vi-installation-requirements";
+// 15 Dec 2026 file-size refresh: post-launch store sizes and console capacity.
+const rankedBoostFileSize = "https://rankedboost.com/gta/file-size/";
+const outOfGamesStorage = "https://outof.games/realms/gta/guides/639-gta-6-could-take-over-half-your-xbox-series-s-storage-full-file-sizes-by-console/";
+const fileSizeRefresh = "2026-12-15T04:30:00.000Z";
 const rockstarEditions = "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions";
 const rockstarMusic = "https://www.rockstargames.com/VI/music";
 const rockstarAlbumRelease =
@@ -199,32 +203,59 @@ Rockstar opened digital preloads on November 10, 2026. The game unlocked at loca
     if (slug === "gta-6-file-size-210-gb-ps5-storage-guide" &&
         article.title === "GTA 6 Download Size: Up to 212 GB, Official Preload Dates & PS5/Xbox Guide" &&
         content.includes("Is GTA 6 Really 212 GB?")) {
-      const summary = "Rockstar says to allow up to 212 GB for GTA 6. Check free space on PS5 or Xbox and estimate your download time.";
+      const summary = "GTA 6 is a 223.1 GB download on PS5 and 225.3 GB on Xbox Series X|S. See update sizes, how much of your console it fills, and download times.";
       return {
         ...article,
-        title: "GTA 6 Download Size and Storage on PS5 and Xbox",
+        title: "GTA 6 File Size: How Many GB on PS5 and Xbox Series X|S",
         seo_title: "GTA 6 Download Size & Storage Requirements",
         excerpt: summary,
         seo_description: summary,
         subtitle: null,
-        updated_at: editorialRefresh,
-        content: `Rockstar’s [installation requirements](${rockstarInstall}) say Grand Theft Auto VI can require **up to 212 GB of available space**. Check the size in your own download queue when you install it. Rockstar’s figure is an upper allowance across supported devices and the amount can differ by console.
+        updated_at: fileSizeRefresh,
+        content: `**GTA 6 is a 223.1 GB download on PS5 and 225.3 GB on Xbox Series X|S**, as the PlayStation Store and Xbox Store list it ([RankedBoost’s store tracker](${rankedBoostFileSize})). Rockstar’s [installation requirements](${rockstarInstall}) ask for up to 212 GB of free space. Plan for the larger store figure plus room for updates: **clear at least 230 GB**.
+
+| Platform | Store download size |
+| --- | --- |
+| PS5 and PS5 Pro | 223.1 GB |
+| Xbox Series X and Series S | 225.3 GB |
+
+## How big are GTA 6 updates?
+
+Each post-launch patch adds to the install. These are the sizes reported for each update so far:
+
+| Update | Released | PS5 | Xbox Series X and S |
+| --- | --- | --- | --- |
+| [1.003.001](/news/gta-6-update-1-003-001-patch-notes-size) | 8 December 2026 | About 612 MB | 1.77 GB |
+| [1.003.000](/news/gta-6-update-1-003-000-patch-notes-size) | 30 November 2026 | 1.178 GB | 2.34 GB |
+| [1.002.002](/news/gta-6-update-1-002-002-patch-notes-size) | 23 November 2026 | 603.8 MB | 1.6 GB |
+
+Patches are larger on Xbox each time, so Series S owners should keep the most headroom.
+
+## How much of your console will GTA 6 fill?
+
+| Console | Usable storage | Share taken by GTA 6 |
+| --- | --- | --- |
+| Xbox Series S (512 GB) | About 364 GB | About 62% |
+| PS5 (825 GB) | About 667 GB | About 33% |
+| Xbox Series X (1 TB) | About 800 GB | About 28% |
+
+Usable storage comes from [Out of Games’ console breakdown](${outOfGamesStorage}); the share uses the store download sizes above. On a 512 GB Series S, GTA 6 takes more than half the console on its own.
 
 ## What to check before freeing space
 
 1. **Available storage.** Open the console’s storage screen and check the free space on the drive you’ll use to play the game.
 2. **Queued download.** Check what the store or console asks you to download. The game and updates can appear as separate entries.
-3. **Installation space.** Use Rockstar’s 212 GB allowance when planning. Recheck free space if the console reports an installation or update error even after the download finishes.
+3. **Installation space.** Recheck free space if the console reports an installation or update error even after the download finishes.
 
 On PlayStation, see [Sony’s storage instructions](https://www.playstation.com/en-us/support/hardware/ps5-manage-storage-space/). On Xbox, open My games & apps and look at the installation queue and available storage.
 
 ## How long will the download take?
 
-Use the [GTA 6 download time calculator](/tools/download-time-calculator) with the size shown in your queue and the speed the console is actually getting. For example, 212 GB at a sustained 100 Mb/s works out to about **4 hours 43 minutes** before network overhead or installation. While the speed stays the same, a smaller download takes proportionally less time. Include extra time for unpacking and later patches.
+Use the [GTA 6 download time calculator](/tools/download-time-calculator) with the size in your queue and the speed your console is actually getting. At a sustained 100 Mb/s, the 223.1 GB PS5 download takes about **4 hours 57 minutes**, and the 225.3 GB Xbox download about **5 hours**, before installation. Allow extra time for unpacking and the latest patch.
 
-## Which platforms does this apply to?
+## Launch history
 
-The official figure is for PlayStation 5 and Xbox Series X|S. See the [release and editions guide](/news/gta-6-release-date-pre-order-editions) for console availability. Rockstar’s November 10 preload schedule is useful as launch history. For a new install, start with the current size shown by your console.`,
+Rockstar opened digital preloads on November 10, 2026, and the game unlocked at local midnight on November 19. See the [release and editions guide](/news/gta-6-release-date-pre-order-editions) for platforms and editions.`,
       };
     }
     if (slug === "gta-6-60-fps-patch-jailbroken-ps5" &&

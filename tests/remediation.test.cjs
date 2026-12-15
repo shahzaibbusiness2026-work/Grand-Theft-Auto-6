@@ -859,3 +859,34 @@ test("the wildlife guide answers crocodile and alligator-location searches with 
   assert.doesNotMatch(article.content, /\$\{|undefined/);
   assert.equal(article.updated_at, "2026-12-14T21:30:00.000Z");
 });
+
+test("the Port Gellhorn guide names the Chapter 2 motel and links its sources", () => {
+  const article = correctPublishedArticle({
+    slug: "gta-6-port-gellhorn-forgotten-coast-guide",
+    title: "Port Gellhorn in GTA 6: Locations, Story Clues and What Rockstar Confirmed",
+    excerpt: "Old excerpt.",
+    content: "## Where is Port Gellhorn on the GTA 6 map?\n\nOld body.",
+    updated_at: "2026-11-28T13:08:45.000Z",
+  });
+  assert.match(article.content, /## Where is the motel in Port Gellhorn\?/);
+  assert.match(article.content, /\*\*Starlet Motel\*\*/);
+  assert.match(article.content, /\/news\/gta-6-missing-tourists-serial-killer-guide/);
+  assert.match(article.content, /gtabase\.com\/properties\/gta-6\/starlet-motel-safehouse/);
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+});
+
+test("the file-size guide leads with post-launch store sizes and update sizes", () => {
+  const article = correctPublishedArticle({
+    slug: "gta-6-file-size-210-gb-ps5-storage-guide",
+    title: "GTA 6 Download Size: Up to 212 GB, Official Preload Dates & PS5/Xbox Guide",
+    excerpt: "Old.",
+    content: "## Is GTA 6 Really 212 GB?\n\nOld body.",
+  });
+  assert.match(article.content, /^\*\*GTA 6 is a 223\.1 GB download on PS5 and 225\.3 GB on Xbox Series X\|S\*\*/);
+  assert.match(article.content, /\| \[1\.003\.000\]\(\/news\/gta-6-update-1-003-000-patch-notes-size\) \| 30 November 2026 \| 1\.178 GB \| 2\.34 GB \|/);
+  assert.match(article.content, /4 hours 57 minutes/);
+  // Table rows must not contain a bare "X|S", which would split a cell.
+  for (const row of article.content.split("\n").filter((l) => l.startsWith("|")))
+    assert.doesNotMatch(row, /X\|S/, row);
+  assert.match(article.seo_description, /^GTA 6 is a 223\.1 GB download/);
+});
