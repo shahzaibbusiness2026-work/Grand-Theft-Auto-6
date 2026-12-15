@@ -917,3 +917,26 @@ test("the map-size article answers the size question with labelled sources", () 
   assert.doesNotMatch(article.content, /\$\{|undefined/);
   assert.equal(article.updated_at, "2026-12-15T10:00:00.000Z");
 });
+
+test("the launch sales story leads with a dated sales tracker", () => {
+  const article = correctPublishedArticle({
+    slug: "gta-6-day-one-sales-3-79-billion",
+    title: "GTA 6 Sales Hit $3.79 Billion on Day One",
+    excerpt: "Old.",
+    content: "## What Take-Two announced\n\nOld body.",
+    updated_at: "2026-12-04T03:07:19.560536+00:00",
+  });
+  assert.equal(article.seo_title, "GTA 6 Sales So Far: Copies Sold and Revenue");
+  assert.match(article.content, /^\*\*GTA 6 has sold an estimated 60 million copies/);
+  assert.match(article.content, /## GTA 6 sales so far[\s\S]*## What Take-Two announced/);
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+  assert.equal(correctPublishedArticle(article).content, article.content);
+});
+
+test("merged news slugs redirect to final destinations", () => {
+  const retired = require("../src/lib/retired-news.json");
+  for (const [slug, destination] of Object.entries(retired)) {
+    assert.match(destination, /^\/news\/[a-z0-9-]+$/);
+    assert.ok(!Object.hasOwn(retired, destination.slice(6)), `${slug} chains`);
+  }
+});

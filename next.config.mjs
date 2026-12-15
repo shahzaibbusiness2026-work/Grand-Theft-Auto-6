@@ -1,5 +1,6 @@
 import htmlBots from "next/dist/shared/lib/router/utils/html-bots.js";
 import retiredPublicImages from "./src/lib/retired-public-images.json" with { type: "json" };
+import retiredNews from "./src/lib/retired-news.json" with { type: "json" };
 
 const defaultHtmlLimitedBots = htmlBots.HTML_LIMITED_BOT_UA_RE;
 
@@ -52,6 +53,8 @@ const nextConfig = {
   async redirects() {
     return [
       ...Object.entries(retiredPublicImages).map(([source, destination]) => ({ source, destination, permanent: true })),
+      // News articles merged into a stronger page (src/lib/retired-news.json).
+      ...Object.entries(retiredNews).map(([slug, destination]) => ({ source: `/news/${slug}`, destination, permanent: true })),
       // Retired URLs from the admin SEO redirect defaults — real routes,
       // not just rows in a settings table.
       { source: "/old-map", destination: "/map", permanent: true },
