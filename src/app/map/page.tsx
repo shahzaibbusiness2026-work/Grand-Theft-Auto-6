@@ -10,7 +10,7 @@ import { MAP_OVERVIEW, mapView } from "@/lib/map-explorer";
 
 const title = "GTA 6 Interactive Map: Explore Leonida Regions & Locations";
 const description =
-  "Explore the GTA 6 community map of Leonida. Zoom into Vice City and the Keys, search landmarks with area previews, and share locations.";
+  "Interactive GTA 6 map of Leonida with 2,000+ named locations: gun stores, mod shops, safehouses, banks and more. Zoom into Vice City and share any spot.";
 
 export const metadata: Metadata = {
   // Absolute title: the title (58 chars) must render without the
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: MAP_OVERVIEW,
-        alt: "Yanis and GTADB community map of Leonida from GTA 6",
+        alt: "GTA 6 map of Leonida rendered from Rockstar’s official map",
       },
     ],
   },
@@ -65,10 +65,10 @@ export default async function MapPage({ searchParams }: MapPageProps) {
           Map accuracy and sources
         </h2>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          The interactive map and area previews use the licensed Yanis v18 community reconstruction. Roads, coastlines and pins are estimates. Where a location shows a poster grid reference, that grid is from <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Rockstar’s separate printable map</a>.
+          The map background is rendered from Rockstar’s official GTA VI map at its true scale (map artwork © Rockstar Games, tiles by <a href="https://map.gtadb.org/" className="font-semibold text-primary underline">GTADB</a>). Location names, categories and pin positions come from the GTADB landmark database (CC BY 4.0), which players keep checking against the released game. A pin can still be a few metres off, so use the in-game map for an exact entrance. Where a location shows a poster grid reference, that grid is from <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Rockstar’s printable map</a>.
         </p>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <a href="/maps/gtadb-yanis17/LICENSE-DATA.txt" className="font-semibold text-primary underline">Map data and artwork license</a>
+          <a href="/maps/gtadb-official-day/LICENSE-DATA.txt" className="font-semibold text-primary underline">Landmark data license</a>
           <Link href="/dmca" className="font-semibold text-primary underline">Report a copyright concern</Link>
         </p>
         <p className="max-w-3xl text-sm text-muted-foreground">
