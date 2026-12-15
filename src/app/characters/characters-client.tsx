@@ -82,11 +82,11 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-pink-950/40 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-pink-400 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5" />
-                KNOWN GTA 6 CHARACTERS
+                GTA 6 FULL CAST
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-                Meet the People of <span className="text-primary">Leonida</span>
+                GTA 6 Characters: Meet the People of <span className="text-primary">Leonida</span>
               </h1>
 
               <p className="max-w-xl text-sm sm:text-base text-muted-foreground leading-relaxed">
