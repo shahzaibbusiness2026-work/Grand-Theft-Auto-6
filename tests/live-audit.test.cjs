@@ -42,7 +42,7 @@ const entries = Array.from({ length: 60 }, (_, i) => ({
   img: "/img/hero-dark.jpg",
 }));
 
-test("the public catalog and comparisons require reviewed appearance evidence and a matching image", async () => {
+test("the public catalog requires reviewed appearance evidence; image-pending entries are listed text-only", async () => {
   const catalogModule = { exports: {} };
   const filename = require("node:path").join(__dirname, "../src/lib/services/evidence-catalog.ts");
   const { outputText } = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
@@ -69,10 +69,14 @@ test("the public catalog and comparisons require reviewed appearance evidence an
     throw new Error(`Unexpected import ${name}`);
   }, catalogModule, catalogModule.exports);
   const { getEvidenceCatalog } = catalogModule.exports;
-  assert.deepEqual((await getEvidenceCatalog("vehicles")).map((entry) => entry.slug), [vehicle.slug]);
+  const vehicles = await getEvidenceCatalog("vehicles");
+  assert.deepEqual(vehicles.map((entry) => entry.slug), [vehicle.slug, imagePendingVehicle.slug]);
+  assert.equal(vehicles[1].reviewedImage, undefined);
   const weapons = await getEvidenceCatalog("weapons");
-  assert.deepEqual(weapons.map((entry) => entry.slug), ["duke-556"]);
-  assert.equal(weapons[0].id, weapon.id);
+  assert.ok(weapons.some((entry) => entry.slug === "duke-556" && entry.id === weapon.id));
+  assert.ok(weapons.some((entry) => entry.slug === imagePendingWeapon.slug));
+  assert.ok(!weapons.some((entry) => entry.slug === rumor.slug));
+  assert.equal(weapons.filter((entry) => entry.slug === "duke-556").length, 1);
 });
 
 test("the catalog uses the sourced vehicle name for a CMS row and excludes legacy estimates", () => {

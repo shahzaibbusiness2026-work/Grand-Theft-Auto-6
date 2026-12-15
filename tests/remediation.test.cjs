@@ -182,7 +182,7 @@ test("the launch bugs update distinguishes official fixes from save-specific rep
   assert.equal(correctPublishedArticle(newer), newer);
 });
 
-test("a catalog detail needs a matched item image, appearance and useful evidence", () => {
+test("a catalog detail needs appearance and enough evidence, more when it has no matched image", () => {
   const entry = {
     slug: "assassin-nipper-38",
     name: "Assassin Nipper .38",
@@ -197,6 +197,9 @@ test("a catalog detail needs a matched item image, appearance and useful evidenc
   assert.equal(indexReady({ ...entry, reviewedImage, claims: [{ field: "GTA VI appearance" }] }), false);
   assert.equal(catalogEntryPath("weapons", { ...entry, reviewedImage }), "/weapons/assassin-nipper-38");
   assert.equal(reviewedCatalogImage("weapons", "constructor"), undefined);
+  const textOnly = { ...entry, claims: [{ field: "GTA VI appearance" }, { field: "Damage" }, { field: "Price shown" }] };
+  assert.equal(indexReady(textOnly), true);
+  assert.equal(indexReady({ ...textOnly, claims: [{ field: "Damage" }, { field: "Price shown" }] }), false);
 });
 
 test("the beginner guide accepts the audited apostrophe variants and removes launch-era instructions", () => {

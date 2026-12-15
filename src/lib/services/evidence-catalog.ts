@@ -6,7 +6,8 @@ import {
   type CatalogKind,
   type EvidenceEntry,
 } from "@/lib/catalog-evidence";
-// Every public catalog and comparison entry has reviewed evidence and matching art.
+// Every public catalog and comparison entry is documented in GTA VI by a source.
+// Entries without a matched image render a class icon.
 export const getEvidenceCatalog = cache(
   async (kind: CatalogKind): Promise<EvidenceEntry[]> => {
     const rows =

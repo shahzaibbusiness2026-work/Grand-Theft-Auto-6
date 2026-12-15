@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { CatalogKind } from "@/lib/catalog-evidence";
 import { catalogArtwork } from "@/lib/catalog-artwork";
 import { SafeImage } from "./safe-image";
+import { CatalogPlaceholder } from "./catalog-placeholder";
 import styles from "./catalog-ui.module.css";
 
 export function CatalogArtwork({
@@ -13,16 +14,15 @@ export function CatalogArtwork({
   showLabel = true,
 }: {
   kind: CatalogKind;
-  entry: Parameters<typeof catalogArtwork>[1];
+  entry: Parameters<typeof catalogArtwork>[1] & { category?: string };
   sizes: string;
   priority?: boolean;
   showLabel?: boolean;
 }) {
   const art = catalogArtwork(kind, entry);
   const [unavailableSrc, setUnavailableSrc] = useState("");
-  // No verified image of this entry: render nothing (text-only). The
-  // caller is responsible for hiding the image container.
-  if (!art) return null;
+  // No image matched to this exact entry: show the class icon instead.
+  if (!art) return <CatalogPlaceholder kind={kind} name={entry.name} category={entry.category} compact={!priority} />;
   const unavailable = unavailableSrc === art.src;
   return (
     <>
