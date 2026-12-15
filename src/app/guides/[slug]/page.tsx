@@ -23,11 +23,11 @@ export const revalidate = 3600;
    guide's title exceeds 45 characters. */
 const GUIDE_SEO_TITLES: Record<string, string> = {
   "100-percent-completion-guide": "GTA 6 100% Completion Guide",
-  "all-main-characters-explained": "GTA 6 Characters: Jason, Lucia & Cast",
+  "all-main-characters-explained": "GTA 6 Story and Characters Explained",
   "best-gta-6-settings-ps5": "Best GTA 6 Settings for PS5",
   "best-gta-6-settings-ps5-pro": "GTA 6 PS5 Pro Settings Guide",
   "best-gta-6-settings-xbox-series-x": "Best GTA 6 Settings for Xbox",
-  "best-weapons-tier-list": "GTA 6 Weapons Guide & Early Pickups",
+  "best-weapons-tier-list": "GTA 6 Best Weapons Tier List (Ranked by Stats)",
   "gta-6-beginners-guide": "GTA 6 Beginner’s Guide: What to Do First",
   "gta-6-la-perle-trap-house": "GTA 6 La Perle Trap House Guide",
   "gta-6-how-to-get-a-boat": "How to Get a Boat in GTA 6",

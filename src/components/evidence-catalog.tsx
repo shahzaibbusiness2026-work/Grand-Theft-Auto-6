@@ -373,17 +373,13 @@ export function EvidenceCatalog({
             const picked = selected.includes(e.id);
             const favorite = favorites.includes(e.id);
             const hasDetail = indexReady(e);
-            // Text-only entries have no verified image: hide the image
-            // area entirely instead of showing an empty box.
-            const hasArtwork = !!catalogArtwork(kind, e);
             return (
               <article
                 key={e.id}
                 className={styles.card}
                 data-selected={picked}
               >
-                {hasArtwork &&
-                  (compare ? (
+                {(compare ? (
                     <button
                       type="button"
                       onClick={() => toggle(e.id)}

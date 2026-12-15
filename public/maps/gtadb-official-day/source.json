@@ -1,0 +1,12 @@
+{
+  "sourceRepository": "https://github.com/rolux/gtadb.org",
+  "commit": "d9a123218243bbad5d963015d9d6d5a231fe5761",
+  "map": "GTADB \"day\" tileset, rendered from Rockstar Games' official GTA VI map",
+  "mapCopyright": "Map artwork © Rockstar Games. Tiles rendered by GTADB.ORG.",
+  "landmarksLicense": "CC BY 4.0 (GTADB.ORG and contributors)",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "landmarks": 6545,
+  "importedAt": "2026-12-15",
+  "cleanArtworkVersion": "official-day-v1",
+  "changes": "Zoom levels 0–5 of the GTADB day tileset, served unchanged. Overview image regenerated from level 2. Landmark names, types and positions synchronized to the pinned GTADB revision."
+}

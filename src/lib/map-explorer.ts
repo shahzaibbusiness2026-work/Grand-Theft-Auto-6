@@ -171,7 +171,14 @@ export function searchExplorerPlaces(places: ExplorerPlace[], query: string) {
 export function explorerPins(places: ExplorerPlace[], view: MapCamera, size: MapSize, selected?: ExplorerPlace) {
   const pins: ExplorerPlace[] = selected ? [selected] : [];
   const separation = size.width < 600 ? 44 : 48;
-  for (const place of places) {
+  // Featured places first, then in-game services (GTADB '#' tags such as
+  // #guns, #modshop, #safehouse), then other named landmarks.
+  const rank = (place: ExplorerPlace) => !place.id.startsWith("gtadb-") || place.preview ? 0
+    : place.types.some((type) => type.startsWith("#")) ? 1 : 2;
+  const ordered = places.map((place, index) => ({ place, index }))
+    .sort((a, b) => rank(a.place) - rank(b.place) || a.index - b.index)
+    .map(({ place }) => place);
+  for (const place of ordered) {
     if (pins.length >= 36) break;
     const x = view.x + place.x * view.zoom;
     const y = view.y + place.y * view.zoom;

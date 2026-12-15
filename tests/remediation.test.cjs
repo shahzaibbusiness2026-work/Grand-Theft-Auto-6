@@ -94,7 +94,11 @@ test("the audited weapons guide gives a sourced acquisition example and newer co
   const legacy = "## Which weapons are confirmed for GTA 6?\n\nRockstar has officially named the **Hawk & Little Morgan Revolvers** as part of the GTA VI Ultimate Edition Upgrade.";
   const corrected = correctPublishedGuideContent("best-weapons-tier-list", legacy);
   assert.match(corrected, /\/weapons\/duke-556/);
-  assert.match(corrected, /the Kolt & Associates 556 has its own named pickup/);
+  assert.match(corrected, /The Kolt & Associates 556 has its own named pickup/);
+  assert.match(corrected, /## GTA 6 weapon tier list/);
+  assert.match(corrected, /\| S \| \[Fairview FF-SR\]\(\/weapons\/fairview-ff-sr\)/);
+  assert.match(corrected, /## Best weapon in each class/);
+  assert.doesNotMatch(corrected, /\$\{|undefined/);
   assert.match(corrected, /pcgamer\.com\/games\/grand-theft-auto\/gta-6-unique-weapons/);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", corrected), corrected);
   assert.equal(correctPublishedGuideContent("best-weapons-tier-list", "A newer first-hand guide."), "A newer first-hand guide.");
@@ -178,7 +182,7 @@ test("the launch bugs update distinguishes official fixes from save-specific rep
   assert.equal(correctPublishedArticle(newer), newer);
 });
 
-test("a catalog detail needs a matched item image, appearance and useful evidence", () => {
+test("a catalog detail needs appearance and enough evidence, more when it has no matched image", () => {
   const entry = {
     slug: "assassin-nipper-38",
     name: "Assassin Nipper .38",
@@ -193,6 +197,9 @@ test("a catalog detail needs a matched item image, appearance and useful evidenc
   assert.equal(indexReady({ ...entry, reviewedImage, claims: [{ field: "GTA VI appearance" }] }), false);
   assert.equal(catalogEntryPath("weapons", { ...entry, reviewedImage }), "/weapons/assassin-nipper-38");
   assert.equal(reviewedCatalogImage("weapons", "constructor"), undefined);
+  const textOnly = { ...entry, claims: [{ field: "GTA VI appearance" }, { field: "Damage" }, { field: "Price shown" }] };
+  assert.equal(indexReady(textOnly), true);
+  assert.equal(indexReady({ ...textOnly, claims: [{ field: "Damage" }, { field: "Price shown" }] }), false);
 });
 
 test("the beginner guide accepts the audited apostrophe variants and removes launch-era instructions", () => {
@@ -889,4 +896,71 @@ test("the file-size guide leads with post-launch store sizes and update sizes", 
   for (const row of article.content.split("\n").filter((l) => l.startsWith("|")))
     assert.doesNotMatch(row, /X\|S/, row);
   assert.match(article.seo_description, /^GTA 6 is a 223\.1 GB download/);
+});
+
+test("the map-size article answers the size question with labelled sources", () => {
+  const article = correctPublishedArticle({
+    slug: "map-size-comparison-gtav-rdr2",
+    title: "GTA 6 Map Size in km²: Why There Is No Official Number Yet",
+    excerpt: "Old.",
+    content: "## Why map-size estimates differ\n\nOld body.",
+    updated_at: "2026-11-20T10:00:00.000Z",
+  });
+  assert.equal(article.seo_title, "GTA 6 Map Size vs GTA 5 & RDR2: How Big Is It?");
+  assert.ok(article.seo_title.length <= 60);
+  assert.match(article.content, /^\*\*Rockstar has not published a GTA 6 map size/);
+  assert.match(article.content, /## GTA 6 map size vs GTA 5/);
+  assert.match(article.content, /## GTA 6 map size vs RDR2/);
+  assert.match(article.content, /82\.7 km² \(31\.9 sq mi\), 1\.66 times GTA 5/);
+  assert.match(article.content, /\| Community measurement \|/);
+  assert.match(article.content, /videogameschronicle\.com/);
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+  assert.equal(article.updated_at, "2026-12-15T10:00:00.000Z");
+});
+
+test("the launch sales story leads with a dated sales tracker", () => {
+  const article = correctPublishedArticle({
+    slug: "gta-6-day-one-sales-3-79-billion",
+    title: "GTA 6 Sales Hit $3.79 Billion on Day One",
+    excerpt: "Old.",
+    content: "## What Take-Two announced\n\nOld body.",
+    updated_at: "2026-12-04T03:07:19.560536+00:00",
+  });
+  assert.equal(article.seo_title, "GTA 6 Sales So Far: Copies Sold and Revenue");
+  assert.match(article.content, /^\*\*GTA 6 has sold an estimated 60 million copies/);
+  assert.match(article.content, /## GTA 6 sales so far[\s\S]*## What Take-Two announced/);
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+  assert.equal(correctPublishedArticle(article).content, article.content);
+});
+
+test("merged news slugs redirect to final destinations", () => {
+  const retired = require("../src/lib/retired-news.json");
+  for (const [slug, destination] of Object.entries(retired)) {
+    assert.match(destination, /^\/news\/[a-z0-9-]+$/);
+    assert.ok(!Object.hasOwn(retired, destination.slice(6)), `${slug} chains`);
+  }
+});
+
+test("every character guide has SEO-length metadata, a profile, real links and existing portraits", () => {
+  const { CHARACTER_GUIDES } = require("../src/lib/character-guides.ts");
+  const { characterEvidence } = require("../src/lib/character-evidence.ts");
+  const { characterProfiles } = require("../src/lib/character-profile.ts");
+  const slugs = Object.keys(CHARACTER_GUIDES);
+  assert.equal(slugs.length, 20);
+  for (const slug of slugs) {
+    const guide = CHARACTER_GUIDES[slug];
+    assert.ok(guide.seoTitle.length <= 60, `${slug} title ${guide.seoTitle.length}`);
+    assert.ok(guide.description.length <= 160, `${slug} description ${guide.description.length}`);
+    assert.ok(characterEvidence[slug] && characterProfiles[slug], slug);
+    assert.equal(characterEvidence[slug].summary, guide.description);
+    assert.ok(guide.sources.length >= 2 && guide.faq.length >= 2 && guide.missions.length >= 1, slug);
+    for (const rel of guide.related) assert.ok(CHARACTER_GUIDES[rel.slug], `${slug} -> ${rel.slug}`);
+    if (guide.portrait) {
+      assert.ok(fs.existsSync(require("node:path").join(__dirname, "../public", guide.portrait.src)), guide.portrait.src);
+      assert.match(guide.portrait.credit, /^Official Rockstar Games/);
+    }
+    const words = [guide.description, ...guide.sections.flatMap((s) => s.body), ...guide.faq.flat()].join(" ").split(/\s+/).length;
+    assert.ok(words >= 120, `${slug} has ${words} words`);
+  }
+  assert.deepEqual(characterProfiles.jason.info.find((row) => row.label === "Age"), { label: "Age", value: "30" });
 });

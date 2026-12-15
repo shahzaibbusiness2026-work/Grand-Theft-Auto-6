@@ -13,6 +13,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { queuePublishedIndexNow } from "./indexnow";
 import { PUBLISHED_ARTICLES_TAG } from "@/lib/article-cache";
 import { correctPublishedArticle } from "@/lib/published-editorial-corrections";
+import { isRetiredNews } from "@/lib/retired-news";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
 import { assertAdmin } from "@/lib/auth/assert-admin";
@@ -139,6 +140,7 @@ export const getPublicArticles = cache(async (): Promise<Article[]> => {
 
     if (!error && data) {
       return (data as DatabaseArticleRow[])
+        .filter((row) => !isRetiredNews(row.slug))
         .map(correctPublishedArticle)
         .filter(hasArticleBody)
         .map(rowToArticle);

@@ -30,6 +30,18 @@ const gamesWikiGellhorn = "https://thegameswiki.com/gta6/wiki/port-gellhorn";
 const ofzenGellhorn = "https://www.ofzenandcomputing.com/gta-6-port-gellhorn-location-guide/";
 const rockstarLocations = "https://www.rockstargames.com/VI/only-in-leonida";
 const bowlingWalkthrough = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/";
+// Sources for the 15 Dec 2026 map-size rewrite (Ubersuggest: "gta 6 map size"
+// 4,400/mo; "map size compared to gta 5" 140; "map size vs rdr2" 90).
+const vgcMapSize = "https://www.videogameschronicle.com/news/grand-theft-auto-6s-map-is-three-times-bigger-than-red-dead-redemption-2/";
+const gamingBoltNyt = "https://gamingbolt.com/grand-theft-auto-6s-map-is-triple-the-size-of-red-dead-redemption-2";
+const tbreakEdge = "https://tbreak.com/gta-6-map-size-gta-4-gta-5-rdr2-combined/";
+const beebomViceCity = "https://beebom.com/gta-6-vice-city-is-two-times-bigger-than-gta-5-los-santos/amp/";
+const spawningPointMap = "https://spawningpoint.com/article/gta-6-map-guide-leonida-regions-size-vs-gta-5-2026";
+const insiderGamingMap = "https://insider-gaming.com/gta-6-map-size-revealed/";
+const gamesGgMapSize = "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-map-size-vs-gta-5-and-rdr2/";
+const stevivorMap = "https://stevivor.com/guides/gta-6-map/";
+const gtadbFaq = "https://faq.gtadb.org/";
+const notebookcheckMap = "https://www.notebookcheck.net/GTA-6-Vice-City-map-size-and-completion-time-revealed.1381025.0.html";
 const rockstarLaunchUpdates = "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s";
 
 interface NewsRevision {
@@ -271,12 +283,92 @@ Before you leave for Chapter 3, check the [missables guide](/news/gta-6-missable
 
 Rockstar’s [destination profile](${rockstarLocations}) presents Port Gellhorn as a former holiday town of cheap motels and closed attractions. Vice City is on the other side of the state, so check which coast you’re on before you set a waypoint by a neighbourhood name. The [Port Gellhorn region page](/regions/port-gellhorn) sums up what Rockstar has confirmed about the town.`,
   },
+  "map-size-comparison-gtav-rdr2": {
+    originalTitles: ["GTA 6 Map Size in km²: Why There Is No Official Number Yet"],
+    marker: "Why map-size estimates differ",
+    reviewedAt: "2026-12-15T10:00:00.000Z",
+    title: "GTA 6 Map Size: How Big Is Leonida Compared to GTA 5 and RDR2?",
+    seoTitle: "GTA 6 Map Size vs GTA 5 & RDR2: How Big Is It?",
+    description: "Rockstar says Leonida is about twice GTA 5’s map. See the official comparisons, the land area measured from the official map, and the drive time.",
+    content: `**Rockstar has not published a GTA 6 map size in square miles or kilometres.** It has described the map in comparisons with its earlier games instead. Rockstar North’s Rob Nelson told TGG that Leonida is **about twice the size of GTA 5’s map** and **three times the size of Red Dead Redemption 2’s** ([VGC](${vgcMapSize})). The GTADB mapping project measures Leonida’s land area at **about 82.7 km² (31.9 sq mi), 1.66 times GTA 5’s 49.7 km²** ([GTADB](${gtadbFaq})).
+
+## How big is the GTA 6 map?
+
+| Measure | Figure | Source | Status |
+| --- | --- | --- | --- |
+| Compared with GTA 5 | About twice the size | Rob Nelson to TGG ([VGC](${vgcMapSize})) | Rockstar comparison |
+| Compared with RDR2 | Three times the playable area | The New York Times ([GamingBolt](${gamingBoltNyt})) | Rockstar comparison |
+| Compared with three games | Landmass nearly as large as GTA 4, GTA 5 and RDR2 combined | Edge, October 2026 ([tbreak](${tbreakEdge})) | Rockstar comparison |
+| Vice City | Twice the size of Los Santos | Rob Nelson to Trois Couleurs ([Beebom](${beebomViceCity})) | Rockstar comparison |
+| Land area | About 82.7 km² (31.9 sq mi), 1.66× GTA 5 | GTADB measurement, excluding lakes and rivers ([GTADB](${gtadbFaq})) | Community measurement |
+| Land plus coastal water within 100 m | About 113.4 km², 2.01× GTA 5 | Same measurement ([GTADB](${gtadbFaq})) | Community measurement |
+| Dry land on the printable map | About 89 km² (34.5 sq mi) | Measured from the poster’s scale ([Spawning Point](${spawningPointMap})) | Community measurement |
+| North to south, west to east | About 18.0 km by 12.2 km | Same poster measurement | Community measurement |
+| Road-connected mainland | About 73 km² (28 sq mi) | Same poster measurement | Community measurement |
+
+The poster figure uses the scale printed on Rockstar’s poster, so it describes the poster’s geometry. None of these figures is published by Rockstar. You can [download the same map from Rockstar](/news/gta-6-map-guide-leonida-regions-size) and check it yourself.
+
+## GTA 6 map size vs GTA 5
+
+Rockstar’s answer is “about twice the size”. Rockstar has never given an area for GTA 5 either, so every GTA 5 baseline is a community figure. A commonly cited one is about 75–80 km² including the ocean around the island, or about 50 km² of land ([Insider Gaming](${insiderGamingMap})).
+
+That is where the widely repeated “160 km²” for GTA 6 comes from. It is 80 km² doubled, not a measurement of Leonida ([Notebookcheck](${notebookcheckMap})). GTADB measured both games the same way: 82.7 km² of land in GTA 6 against 49.7 km² in GTA 5, or **1.66 times**. Count land plus the coastal water within 100 m and the ratio reaches about **2.01 times**, which matches Rockstar’s “twice the size” ([GTADB](${gtadbFaq})).
+
+Size is only part of the difference. Rockstar also says Vice City alone is twice the size of Los Santos, and that Leonida’s towns and built-up areas add up to about **eleven times** GTA 5’s ([Beebom](${beebomViceCity})).
+
+## GTA 6 map size vs RDR2
+
+Rockstar says Leonida is three times the playable area of Red Dead Redemption 2 ([GamingBolt](${gamingBoltNyt})). Community estimates for RDR2 are around 75 km² ([Notebookcheck](${notebookcheckMap})). That ratio doesn’t line up with an 89 km² land measurement, which suggests Rockstar’s comparison counts more than dry land, such as water and the areas you can reach offshore. Rockstar hasn’t said exactly what it measured, so don’t expect the official ratios and the community areas to reconcile.
+
+## How long does it take to drive across Leonida?
+
+About ten minutes by highway. Spawning Point timed the longest continuous GPS highway route, about 24.7 km from near the Mile Zero Air Station to Bonanza. An Invetero Coquette made it in 10 minutes 13 seconds without collisions. A mid-range sedan took 10 minutes 53 seconds. For comparison, the same outlet timed GTA 5’s Paleto Bay to Terminal docks run at 5 minutes 8 seconds ([Spawning Point](${spawningPointMap})).
+
+Use our [map distance calculator](/tools/map-distance-calculator) to estimate a trip between two places.
+
+## Is there fast travel in GTA 6?
+
+There’s no free teleport from the pause map. You can take a Paradise Taxi straight away, or use RydeMe after Chapter 1’s “Buck Me” mission. Both let you pay $100 to skip the ride. Buses and trains run on schedules, and switching between Jason and Lucia moves you to the other character ([Spawning Point](${spawningPointMap})). The map starts fogged and clears as you enter each area ([GAMES.GG](${gamesGgMapSize})).
+
+## Regions and counties on the GTA 6 map
+
+Rockstar’s destination profiles introduce six regions: Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park ([Only in Leonida](${rockstarLocations})). The printable map also names five counties, Vice-Dale, Mariana, Kelly, Leonard and Lummox, but doesn’t draw borders between them ([Spawning Point](${spawningPointMap})).
+
+To find a place, open the [interactive Leonida map](/map), read the [region profiles](/regions), or use the [GTA 6 map guide](/guides/vice-city-map-guide) to plan a route.
+
+## Why do GTA 6 map size estimates differ?
+
+Most numbers you’ll see were made before launch, from leaked coordinates, trailer frames or fan maps. A leak-based estimate put the landmass at 83 km², and a community map project revised its own land figure from nearly 110 km² down to about 85.6 km² ([Stevivor](${stevivorMap})). Other figures add the surrounding water, which doubles some totals.
+
+Before you trust a figure, check three things:
+
+- **What it counts.** Land only, or land plus ocean and bays.
+- **Where the scale comes from.** The official poster’s legend, leaked coordinates or an overlay of another game.
+- **Whether it’s area or length.** Some widely shared numbers are distances in kilometres, not square kilometres.
+
+## Frequently asked questions
+
+### How many square kilometres is the GTA 6 map?
+
+Rockstar hasn’t said. GTADB measures about 82.7 km² (31.9 sq mi) of land, and about 113.4 km² if you include coastal water within 100 m of the shore.
+
+### Is the GTA 6 map bigger than GTA 5?
+
+Yes. Rockstar says it’s about twice the size of GTA 5’s map. Measured land against land, it’s about 1.66 times bigger.
+
+### Is the GTA 6 map bigger than Red Dead Redemption 2?
+
+Yes. Rockstar says it’s three times RDR2’s playable area and, with GTA 4 and GTA 5, nearly as large as all three maps combined.
+
+*Correction history.* On October 27, 2026 we withdrew unsupported ratios and developer quotations that earlier versions attributed without a traceable source. This December 15 update cites each Rockstar comparison to the report that carried it and labels community measurements separately.`,
+  },
   "gta-6-map-guide-leonida-regions-size": {
     originalTitles: ["GTA 6 Map Guide: Leonida Regions, Size & Locations"],
     marker: "Get Rockstar's official Leonida map free",
-    title: "GTA 6 Leonida Map: Official Download, Regions and Map Size",
-    seoTitle: "GTA 6 Leonida Map: Download & Regions",
-    description: "Find Rockstar’s official printable map of Leonida, locate Vice City and the Keys, and see what the map can tell you about GTA 6’s size.",
+    reviewedAt: "2026-12-15T10:00:00.000Z",
+    title: "GTA 6 Leonida Map: Official Download and Regions",
+    seoTitle: "GTA 6 Leonida Map: Official Download & Regions",
+    description: "Download Rockstar’s official printable map of Leonida and find Vice City, the Leonida Keys, Grassrivers and the other GTA 6 regions on it.",
     content: `Rockstar offers a **free official map of Leonida** on its GTA 6 media page. Open [Rockstar’s artwork and wallpapers](${rockstarMedia}) and find **Leonida Map & Cover Art Poster**. Use the map option if you want the state layout or the print-ready option if you plan to print it.
 
 ## Find the main regions on the Leonida map
@@ -294,7 +386,7 @@ Rockstar introduces those six destinations in [Only in Leonida](${rockstarLocati
 
 ## How large is the GTA 6 map?
 
-The official poster shows how the regions fit together, but a reliable playable-area estimate also needs a definition of the boundary and a decision about water, interiors and inaccessible terrain. A screenshot or a ratio quoted without a measurement method is a weak basis for a square-kilometer total. See our [GTA 6 map-size comparison](/news/map-size-comparison-gtav-rdr2) for the evidence and the measurement questions.
+Rockstar hasn’t given an area. It says Leonida is about twice the size of GTA 5’s map ([VGC](${vgcMapSize})). The GTADB mapping project measures about 82.7 km² of land, 1.66 times GTA 5 ([GTADB](${gtadbFaq})). On this poster the state spans about 18 km from north to south ([Spawning Point](${spawningPointMap})). Our [GTA 6 map size comparison](/news/map-size-comparison-gtav-rdr2) covers GTA 5, RDR2 and the drive time across the state.
 
 Rockstar’s [launch announcement](https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available) links to the printable map and points to IGN’s guide. For a mission marker or an entrance, check the in-game pause map and a walkthrough that documents that objective.
 

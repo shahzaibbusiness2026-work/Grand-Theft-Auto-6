@@ -1,5 +1,7 @@
 import {
   Anchor,
+  Banknote,
+  Beer,
   BedDouble,
   Bike,
   Briefcase,
@@ -20,8 +22,12 @@ import {
   FerrisWheel,
   Flag,
   Footprints,
+  Gem,
+  Gift,
+  HandCoins,
   Fuel,
   HardHat,
+  IceCreamCone,
   Home,
   Landmark,
   Lock,
@@ -29,11 +35,13 @@ import {
   Martini,
   Mountain,
   Palmtree,
+  Package,
   PartyPopper,
   Pill,
   Pizza,
   Plane,
   PlugZap,
+  Sandwich,
   Scissors,
   Shield,
   Shirt,
@@ -52,6 +60,7 @@ import {
   Tv,
   UtensilsCrossed,
   Volleyball,
+  Warehouse,
   Waves,
   Wine,
   Wrench,
@@ -77,6 +86,11 @@ export interface LocationSubcategory {
 export const LOCATION_SUBCATEGORIES: LocationSubcategory[] = [
   { id: "guns", label: "Gun store", icon: Crosshair, tokens: ["guns", "gun"] },
   { id: "gas", label: "Gas station", icon: Fuel, tokens: ["gas"] },
+  { id: "bank", label: "Bank", icon: Banknote, tokens: ["bank"] },
+  { id: "fence", label: "Fence (stolen goods)", icon: Package, tokens: ["fence-shop"] },
+  { id: "pawn", label: "Pawn shop", icon: HandCoins, tokens: ["pawn", "loans"] },
+  { id: "jewels", label: "Jewelry store", icon: Gem, tokens: ["jewels"] },
+  { id: "convenience", label: "Convenience store", icon: ShoppingBasket, tokens: ["convenience", "deli"] },
   {
     id: "supermarket",
     label: "Supermarket",
@@ -90,9 +104,13 @@ export const LOCATION_SUBCATEGORIES: LocationSubcategory[] = [
     tokens: ["restaurant"],
   },
   { id: "fastfood", label: "Fast food", icon: Pizza, tokens: ["fastfood", "food"] },
+  { id: "streetfood", label: "Street food", icon: Sandwich, tokens: ["streetfood"] },
+  { id: "icecream", label: "Ice cream", icon: IceCreamCone, tokens: ["ice"] },
   { id: "bar", label: "Bar", icon: Martini, tokens: ["bar"] },
   { id: "liquor", label: "Liquor store", icon: Wine, tokens: ["liquor", "drinks"] },
-  { id: "clothes", label: "Clothing", icon: Shirt, tokens: ["clothes"] },
+  { id: "beer", label: "Beer store", icon: Beer, tokens: ["beer"] },
+  { id: "clothes", label: "Clothing", icon: Shirt, tokens: ["clothes", "casual", "formal", "thrift"] },
+  { id: "souvenirs", label: "Souvenir shop", icon: Gift, tokens: ["souvenirs"] },
   { id: "shoes", label: "Shoe store", icon: Footprints, tokens: ["shoes"] },
   { id: "hair", label: "Barber", icon: Scissors, tokens: ["hair"] },
   { id: "tattoos", label: "Tattoo parlor", icon: Brush, tokens: ["tattoos"] },
@@ -120,8 +138,9 @@ export const LOCATION_SUBCATEGORIES: LocationSubcategory[] = [
     id: "paynspray",
     label: "Pay 'n' Spray",
     icon: SprayCan,
-    tokens: ["pay'n'spray"],
+    tokens: ["paynspray", "pay'n'spray"],
   },
+  { id: "garage", label: "Garage", icon: Warehouse, tokens: ["garage"] },
   { id: "carwash", label: "Car wash", icon: Droplets, tokens: ["carwash"] },
   { id: "bikeshop", label: "Bike shop", icon: Bike, tokens: ["bikeshop"] },
   { id: "gym", label: "Gym", icon: Dumbbell, tokens: ["gym"] },
@@ -141,7 +160,7 @@ export const LOCATION_SUBCATEGORIES: LocationSubcategory[] = [
     icon: FerrisWheel,
     tokens: ["ferriswheel"],
   },
-  { id: "landmark", label: "Landmark", icon: Star, tokens: ["landmark", "point-of-interest"] },
+  { id: "landmark", label: "Landmark", icon: Star, tokens: ["landmark", "point-of-interest", "sculpture", "curiosity"] },
   { id: "natural", label: "Nature", icon: TreePine, tokens: ["natural"] },
   { id: "residential", label: "Residential", icon: Home, tokens: ["residential"] },
   { id: "retail", label: "Shop", icon: ShoppingBag, tokens: ["retail"] },
@@ -221,8 +240,10 @@ const IGNORED_TOKENS = new Set([
 export function locationSubcategoryForTypes(
   types: string[],
 ): LocationSubcategory {
+  // GTADB marks in-game services with '#'. "#fence" is the stolen-goods
+  // buyer; a bare "fence" tag is an old physical-fence note and stays ignored.
   const tokens = types
-    .map(normalizeMapType)
+    .map((raw) => (raw.trim().toLowerCase() === "#fence" ? "fence-shop" : normalizeMapType(raw)))
     .filter((t) => t && !IGNORED_TOKENS.has(t) && !t.startsWith("//") && !t.startsWith("@") && !t.startsWith("duplicate-of") && !t.startsWith("doesnt"));
   if (!tokens.length) return FALLBACK_SUBCATEGORY;
   for (const sub of LOCATION_SUBCATEGORIES) {

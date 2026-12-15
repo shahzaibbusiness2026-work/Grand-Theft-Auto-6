@@ -132,7 +132,7 @@ const noindex = (html) =>
         text,
         /Scale projections based on GPS telemetry leaks/,
       );
-      assert.match(text, /comparison limits|comparison.*measurement/i);
+      assert.match(text, /Community measurement/);
     },
   );
   await check(

@@ -70,7 +70,7 @@ export function CommunityMapTiles({
     <div className="absolute inset-0 pointer-events-none" style={{ filter, background: artwork.oceanColor }}>
         <img
           src={MAP_OVERVIEW}
-          alt="Community reconstruction of Leonida by GTADB and Yanis"
+          alt="Map of Leonida rendered from Rockstar’s official GTA VI map"
           width={1536}
           height={1536}
           fetchPriority="high"

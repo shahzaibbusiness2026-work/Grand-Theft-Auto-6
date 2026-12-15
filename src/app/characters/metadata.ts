@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "GTA 6 Characters: Jason, Lucia & Full Cast",
-  description: "Meet all confirmed and rumored characters in GTA 6 — protagonists, antagonists, law enforcement and civilians of Leonida.",
+  title: { absolute: "GTA 6 Characters: Full Cast List & Voice Actors" },
+  description: "Every GTA 6 character, who plays them and where you meet them, from Jason and Lucia to Boobie Ike and Raul’s crew. Spoilers are tagged.",
   openGraph: { type: "website", url: "/characters",
-    title: "GTA 6 Characters — Meet the People of Leonida",
-    description: "Explore detailed profiles of all characters in GTA 6.",
+    title: "GTA 6 Characters: Full Cast List & Voice Actors",
+    description: "Every GTA 6 character, who plays them and where you meet them.",
     images: [{ url: "/img/taish-coastal-skyline.jpg", width: 1200, height: 630, alt: "Lucia Caminos" }],
   },
   alternates: { canonical: "/characters" },

@@ -35,15 +35,15 @@ export function MapClient({ view, initialPlace, markers = [], embedded = false }
         </h1>
         {viceCity ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Zoom into Vice City’s streets, beaches and landmarks in a flat 2D view. The street layout and pin positions use the community reconstruction. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
+            Zoom into Vice City’s streets, beaches and landmarks in a flat 2D view. The streets come from Rockstar’s official map and the pins from the GTADB landmark database. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
           </p>
         ) : view === "explore" ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Explore Leonida’s community-mapped roads, towns and islands. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
+            Explore Leonida’s roads, towns and islands on a map rendered from Rockstar’s official GTA VI map. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
           </p>
         ) : (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Browse {named.length.toLocaleString("en-US")} named community locations and manage your planning pins. Community positions are estimates.
+            Browse {named.length.toLocaleString("en-US")} named community locations and manage your planning pins. Pin positions are community-placed.
           </p>
         )}
         {!embedded && <nav aria-label="Leonida map sources" className="flex flex-wrap gap-2">

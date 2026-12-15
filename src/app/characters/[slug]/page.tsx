@@ -5,6 +5,8 @@ import { characterProfiles, OFFICIAL_TRAILERS } from "@/lib/character-profile";
 import { pageOpenGraph, articleJsonLd } from "@/lib/page-metadata";
 import { serializeJsonLd } from "@/lib/utils";
 import { CharacterProfileClient } from "./character-profile-client";
+import { CharacterGuideArticle } from "./character-guide-article";
+import { CHARACTER_GUIDES } from "@/lib/character-guides";
 
 export function generateStaticParams() {
   return Object.keys(characterEvidence).map((slug) => ({ slug }));
@@ -19,13 +21,14 @@ export async function generateMetadata({
   const c = characterEvidence[slug];
   if (!c) notFound();
   const facts = characterProfiles[slug];
+  const guide = CHARACTER_GUIDES[slug];
   return {
-    title: c.name + " — GTA VI Character",
+    title: guide ? { absolute: guide.seoTitle } : c.name + " — GTA VI Character",
     description: c.summary,
     alternates: { canonical: "/characters/" + slug },
     openGraph: pageOpenGraph(
       "/characters/" + slug,
-      facts?.portrait,
+      facts?.portrait || undefined,
     ),
   };
 }
@@ -60,7 +63,7 @@ export default async function CharacterPage({
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(
             articleJsonLd({
-              headline: `${c.name} — GTA VI Character`,
+              headline: CHARACTER_GUIDES[slug]?.seoTitle ?? `${c.name} — GTA VI Character`,
               description: c.summary,
               url: `https://www.taishgaming.com/characters/${slug}`,
               // Evidence review date (src/lib/character-evidence.ts) — the
@@ -68,6 +71,7 @@ export default async function CharacterPage({
               // hard-coded 2026-11-04 had no source and was not stated on
               // the page; the reviewed date is 2026-10-30.
               dateModified: CHARACTER_REVIEWED_AT,
+              image: facts.portrait || undefined,
               articleSection: "Characters",
             }),
           ),
@@ -91,6 +95,7 @@ export default async function CharacterPage({
         related={c.related}
         facts={facts}
       />
+      <CharacterGuideArticle slug={slug} />
     </SiteShell>
   );
 }
