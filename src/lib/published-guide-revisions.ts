@@ -16,6 +16,19 @@ const playStationDisplay = "https://www.playstation.com/en-us/support/hardware/p
 const hdrMeasurements = "https://www.hdtvtest.co.uk/news/gta-6-in-hdr-appears-too-dark-but-is-it-broken-or-not";
 const digitalFoundryComparison = "https://www.youtube.com/watch?v=lhx-NZmGAdQ";
 
+// Sources for the 15 Dec 2026 weapons tier list ("gta 6 best weapons" 720/mo).
+const weaponMenuCaptures = "https://gtaplaybook.com/gta6/weapons/";
+const gamesWikiFfSr = "https://thegameswiki.com/gta6/wiki/fairview-ff-sr";
+const exputerMediator = "https://gta.exputer.com/gta-6/weapons/hawk-and-little-mediator/";
+const exputerMoreland = "https://gta.exputer.com/gta-6/weapons/moreland-850-shotgun/";
+const exputerSm69 = "https://gta.exputer.com/gta-6/weapons/shrewsbury-sm-69/";
+const exputerDuke556 = "https://gta.exputer.com/gta-6/weapons/duke-556/";
+const gmTreksBoomer = "https://gmtreks.com/gta6/page/01M870VTN9ZBHDAPX9XTFSACCW";
+const retrobrokerColdWar = "https://retrobroker.com/en-US/us/blog/gta-6-cold-war-556-location-guide";
+const holdToResetBrainwashed = "https://holdtoreset.com/gta-6-brainwashed-guide/";
+const dexertoMustang = "https://www.dexerto.com/wikis/gta-6/weapons/revolvers/duke-mustang-357/";
+const dexertoAz1200 = "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/girardi-az1200/";
+
 interface GuideRevision {
   originalTitle: string;
   marker: string;
@@ -224,28 +237,88 @@ The [first-session checklist](/guides/gta-6-beginners-guide) covers installation
   "best-weapons-tier-list": {
     originalTitle: "GTA 6 Weapons Guide: Names and Gameplay Footage",
     marker: "Rockstar has officially named the Hawk & Little Morgan Revolvers",
-    title: "GTA 6 Weapons Guide: Where to Start",
-    description: "Find documented GTA 6 weapon pickups, identify the Duke 556, and check which sidearm variants come with the Ultimate Edition.",
-    content: `If you’re looking for an early weapon, check the pickup location before comparing damage scores. The [Assassin Nipper .38](/weapons/assassin-nipper-38) is a documented Chapter 1 pickup. The [Duke 556](/weapons/duke-556) is named on screen in Rockstar’s gameplay, and the Kolt & Associates 556 has its own named pickup.
+    reviewedAt: "2026-12-15T10:00:00.000Z",
+    title: "Best Weapons in GTA 6: Tier List Ranked by In-Game Stats",
+    description: "The best GTA 6 weapons ranked from the in-game menu ratings, with the best gun in each class, early cheap picks and free pickup locations.",
+    content: `**The best weapons in GTA 6 are the Fairview FF-SR sniper rifle, the Hawk & Little Mediator and the Hillinger Boomer.** We ranked every weapon in our catalog with an in-game rating, using the four menu scores out of 10: damage, accuracy, handling and range. Each weapon page links the shop or weapon-menu capture behind its numbers ([GTA Playbook’s PS5 menu captures](${weaponMenuCaptures}) cover most of them).
 
-## Two weapon pickups to look for
+A higher rating isn’t automatically better for every job. A shotgun with low range can still be the right pick indoors, so the tiers weigh each weapon against what its class is for.
 
-| Weapon | Where the source found it |
+## GTA 6 weapon tier list
+
+| Tier | Weapon | Class | Damage | Accuracy | Handling | Range | Price |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S | [Fairview FF-SR](/weapons/fairview-ff-sr) | Sniper rifle | 8.0 | 8.3 | 2.9 | 8.4 | $2,950 |
+| S | [Hawk & Little Mediator](/weapons/hawk-and-little-mediator) | Tactical rifle | 4.8 | 7.8 | 5.6 | 7.0 | $900 |
+| S | [Hillinger Boomer](/weapons/hillinger-boomer) | Launcher | 9.2 | 5.0 | 6.0 | 4.0 | $12,000 |
+| A | [Black Eagle Import M306 TMR](/weapons/black-eagle-import-m306-tmr) | Marksman rifle | 6.2 | 7.8 | 5.5 | 7.5 | $2,550 |
+| A | [Shrewsbury SM-69](/weapons/shrewsbury-sm-69) | Hunting sniper rifle | 6.8 | 8.4 | 3.1 | 8.4 | $1,850 |
+| A | [Wortham W-14](/weapons/wortham-w-14) | Assault rifle | 5.8 | 7.5 | 5.2 | 7.2 | $1,400 |
+| A | [Girardi AZ1200](/weapons/girardi-az1200) | Shotgun | 7.4 | 4.5 | 5.8 | 2.5 | $2,300 |
+| A | [Duke Mustang .357](/weapons/duke-mustang-357) | Magnum revolver | 5.7 | 4.5 | 8.0 | 5.5 | $1,800 |
+| B | [Cold War 556](/weapons/cold-war-556) | Assault rifle | 5.0 | 7.5 | 4.0 | 7.3 | Free find |
+| B | [Fortune & Son Laird 350](/weapons/fortune-and-son-laird-350) | Sporting sniper rifle | 6.5 | 8.8 | 3.6 | 8.4 | $950 |
+| B | [Fortune & Son Moreland 850](/weapons/moreland-850-shotgun) | Pump shotgun | 7.5 | 4.2 | 5.6 | 2.5 | $700 |
+| B | [Duke 1922](/weapons/duke-1922) | Heavy pistol | 5.5 | 4.8 | 8.0 | 4.6 | $1,050 |
+| C | [Deever Tech DSG](/weapons/deever-tech-dsg-smg) | Tactical SMG | 4.2 | 4.2 | 6.9 | 4.0 | $1,350 |
+| C | [Girardi ES9](/weapons/girardi-es9) | Military pistol | 4.2 | 5.2 | 8.4 | 4.4 | Starting weapon |
+| C | [Scorpio Nipper .38](/weapons/scorpio-nipper-38) | Compact pistol | 2.8 | 3.0 | 9.0 | 3.0 | $550 |
+
+Prices are the Big Shots price unless the weapon page names another store. Open the [weapon comparison tool](/compare/weapons) to put any two of these side by side.
+
+## Why these are the best GTA 6 weapons
+
+**Fairview FF-SR.** It’s the only rifle in the catalog with 8 or more for damage, accuracy and range together. It holds 10 rounds of .338 Magnum, and you don’t have to buy it: a free copy sits in the fenced coastal gang compound near Watson Bay ([The Games Wiki](${gamesWikiFfSr})). Its weakness is handling (2.9), so keep a sidearm for close fights.
+
+**Hawk & Little Mediator.** It’s the best all-rounder you can get early. At $900 it’s one of the cheapest rifles, yet its accuracy (7.8) and range (7.0) beat several assault rifles that cost more. During the Chapter 1 mission Gear Up, Chuck’s Tackle & Shot sells it for $450, and a $110 extended magazine takes it from 17 to 24 rounds ([eXputer](${exputerMediator})).
+
+**Hillinger Boomer.** Its 9.2 damage is the highest of any weapon with a full set of ratings. It fires one 40mm grenade at a time, so it’s for vehicles and groups, not general use. It costs $12,000 in the store, but a free copy is in a red boxcar on a freight train near the oil refinery along SR-45 ([GM Treks](${gmTreksBoomer})).
+
+## Best weapon in each class
+
+| Class | Best pick | Why |
+| --- | --- | --- |
+| Sniper rifle | Fairview FF-SR | Highest combined damage, accuracy and range |
+| Rifle for everyday use | Hawk & Little Mediator | Accurate, cheap and available early |
+| Assault rifle | Wortham W-14 | Best mix of damage, accuracy and range among the assault rifles |
+| Shotgun | Girardi AZ1200 | Semi-automatic with 7.4 damage. See the [shotguns guide](/guides/gta-6-shotguns-guide) for the full list |
+| Pistol | Duke Mustang .357 | Hits hardest of the ranked pistols and keeps 8.0 handling |
+| SMG | Deever Tech DSG | Ratings almost identical to the [Schlamm DW-9](/weapons/schlamm-dw-9). Pick the DSG for 3-round bursts |
+| Heavy | Hillinger Boomer | Highest damage in the game |
+
+## Best weapons early in the game
+
+You don’t need much money to get a strong loadout in Chapter 1:
+
+- **Hawk & Little Mediator** for $450 during Gear Up ([eXputer](${exputerMediator})).
+- **Fortune & Son Moreland 850** pump shotgun for $350 during the same mission, half its $700 price ([eXputer](${exputerMoreland})). It has 7.5 damage, more than many shotguns that cost twice as much.
+- **Shrewsbury SM-69** free on the balcony of the Key Lento radio tower ([eXputer](${exputerSm69})).
+
+The [Assassin Nipper .38](/weapons/assassin-nipper-38) is another documented Chapter 1 pickup, and the [Duke 556](/weapons/duke-556) is named on screen in Rockstar’s gameplay. The Kolt & Associates 556 has its own named pickup. The [early weapon walkthrough and map captures](https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-weapons/) show where they are.
+
+## Free weapons worth finding
+
+| Weapon | Where to find it |
 | --- | --- |
-| Assassin Nipper .38 | In the wreck at the south end of the eastern Permit Keys island. The walkthrough shows the cache inside the wreck. |
-| Kolt & Associates 556 | In the weapon case on the kitchen table at the Kolt stash house. |
+| Fairview FF-SR | Fenced coastal gang compound near Watson Bay ([The Games Wiki](${gamesWikiFfSr})) |
+| Hillinger Boomer | Red boxcar on a freight train near the refinery along SR-45 ([GM Treks](${gmTreksBoomer})) |
+| Cold War 556 | Against the crates at the back left of the main hangar in the IAA Black Site bunker, Big Pine ([Retrobroker](${retrobrokerColdWar})) |
+| Shrewsbury SM-69 | Key Lento radio tower balcony ([eXputer](${exputerSm69})) |
+| Duke 1922 | The lab weapon case in the Brainwashed program ([Hold to Reset](${holdToResetBrainwashed})) |
 
-The [early weapon walkthrough and map captures](https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-weapons/) show both locations. Open the catalog entry for the name and evidence. If you’re tracking variants, use the exact name on the pickup prompt so you can distinguish it from the standard model.
+The Cold War 556 is full-auto with a 30-round magazine, but you can’t customize it ([eXputer](${exputerDuke556})). That’s why it sits in B tier despite good accuracy and range.
 
-## What Rockstar has named
+## Which weapons unlock later?
 
-Around 25:07 in [Rockstar’s An Extended Look](https://www.youtube.com/watch?v=tJbzMqJGH4k&t=1507s), the pickup prompt identifies the Duke 556. Search for that name if you’re comparing it with a different 556 variant.
+Some weapons don’t appear in the store straight away. The Duke Mustang .357 is locked until you’ve bought other guns from the shop ([Dexerto](${dexertoMustang})). The Girardi AZ1200 unlocks after you’ve bought four guns ([Dexerto](${dexertoAz1200})).
 
-The [Ultimate Edition Upgrade listing](https://store.playstation.com/en-us/product/EP1004-PPSA01547_00-ULTEDTIONUPGRADE/) names Jason’s engraved Girardi ES9, Lucia’s engraved Klose K17 and two editions of the Hawk & Little Morgan revolver. Look for the edition name before assuming a standard shop version gives you the same variant.
+The [Ultimate Edition Upgrade listing](https://store.playstation.com/en-us/product/EP1004-PPSA01547_00-ULTEDTIONUPGRADE/) adds Jason’s engraved Girardi ES9, Lucia’s engraved Klose K17 and two editions of the Hawk & Little Morgan revolver. These are cosmetic variants, so check the edition name before assuming a store copy is the same weapon.
 
-## Read a weapon comparison
+## How we ranked the weapons
 
-Use the [weapon comparison tool](/compare/weapons) to compare the exact models you have in mind. A damage number out of ten is a menu rating. Compare that against another rating from the same kind of source and check the captured setup before treating magazine sizes or shop prices as interchangeable.`,
+We only ranked weapons that have all four menu ratings and a reviewed image in our catalog. Within each tier, a weapon had to stand out in the ratings that matter for its role: damage, accuracy and range for rifles, damage and handling for pistols and shotguns. Price and how early you can get the weapon decided close calls.
+
+Ratings can change with game updates. If a number on a weapon page doesn’t match your shop menu, use the correction link on that page and tell us which store and chapter you were in.`,
   },
   "heists-big-score-guide": {
     originalTitle: "GTA 6 Heists and Robberies: Details and Questions",
