@@ -47,6 +47,8 @@ export type Blip = {
   y: number;
   /** In-game service tags (GTADB "#") outrank inferred categories. */
   inGame: boolean;
+  /** GTADB marks names it hasn't confirmed with a trailing "?". */
+  nameUnconfirmed: boolean;
 };
 
 export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] {
@@ -58,7 +60,8 @@ export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] 
     if (!group) continue;
     blips.push({
       id: row.id,
-      name: row.name.replace(/^["“](.*)["”]$/, "$1"),
+      name: row.name.replace(/^["“](.*)["”]$/, "$1").replace(/\?+$/, "").trim(),
+      nameUnconfirmed: /\?\s*$/.test(row.name),
       area: row.area,
       group,
       subcategory: sub.id,
