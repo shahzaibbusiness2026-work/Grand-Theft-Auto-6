@@ -16,9 +16,13 @@
  * 6'1" (Beebom, gta6.house) — unresolved discrepancy, held.
  */
 
+import { CHARACTER_GUIDES } from "./character-guides";
+
 export type CharacterProfileFacts = {
   roleLabel: string;
+  /** Empty when no official artwork exists: the page shows an initials card. */
   portrait: string;
+  portraitCredit?: { credit: string; href: string; position?: string };
   /** Character Information panel rows. */
   info: { label: string; value: string }[];
   /** Key Traits chips — only traits the bio itself supports. */
@@ -402,3 +406,36 @@ export const characterProfiles: Record<string, CharacterProfileFacts> = {
     ],
   },
 };
+
+// Post-launch facts from src/lib/character-guides.ts. Jason and Lucia keep
+// their licence-sourced age rows from the pre-launch profiles.
+for (const [slug, guide] of Object.entries(CHARACTER_GUIDES)) {
+  const base = characterProfiles[slug];
+  const keep = (base?.info ?? []).filter((row) => row.label === "Age" || row.label === "Date of Birth");
+  characterProfiles[slug] = {
+    roleLabel: guide.roleLabel,
+    portrait: guide.portrait?.src ?? "",
+    portraitCredit: guide.portrait ? { credit: guide.portrait.credit, href: guide.portrait.href, position: guide.portrait.position } : undefined,
+    info: [
+      { label: "Full Name", value: guide.name },
+      ...keep,
+      { label: "Role", value: guide.roleLabel },
+      ...(guide.actor ? [{ label: "Voice Actor", value: guide.actor }] : []),
+      { label: "First Mission", value: guide.firstMet },
+      { label: "Chapter", value: guide.chapter },
+      { label: "Location", value: guide.location },
+    ],
+    traits: guide.traits,
+    quickFacts: [
+      { label: "Game", value: "Grand Theft Auto VI" },
+      { label: "First Mission", value: guide.firstMet },
+      { label: "Region", value: guide.location },
+      ...(guide.actor ? [{ label: "Played By", value: guide.actor }] : []),
+    ],
+    trailer: base?.trailer ?? T2,
+    relationships: guide.related.map((rel) => ({
+      ...rel,
+      portrait: CHARACTER_GUIDES[rel.slug]?.portrait?.src ?? "",
+    })),
+  };
+}

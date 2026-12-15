@@ -14,32 +14,32 @@ const KEYS_AND_EARLY: CastRow[] = [
   { name: "Lucia Caminos", role: "Playable lead. Starts the game in prison", meet: "Prologue", actor: "Manni L. Perez", href: "/characters/lucia" },
   { name: "Brian Heder", role: "Jason’s landlord and boss, a veteran smuggler", meet: "End of Gone Fishing, at his marina (Chapter 1)", actor: "Stephen Root", href: "/characters/brian-heder" },
   { name: "Cal Hampton", role: "Jason’s friend and one of Brian’s associates", meet: "Gone Fishing (Chapter 1)", actor: "Bobby Moynihan", href: "/characters/cal" },
-  { name: "Donnie", role: "Brian’s pilot, who drops packages", meet: "Gone Fishing (Chapter 1)", actor: "Brad Carter" },
-  { name: "Lori Heder", role: "Brian’s third wife, who runs the boat yard", meet: "Coming Home (Chapter 2)", actor: "Orlagh Cassidy" },
-  { name: "Kenton Rees", role: "Treasure hunter on Key Lento", meet: "Island Dreams", actor: "Machel Montano" },
+  { name: "Donnie", role: "Brian’s pilot, who drops packages", meet: "Gone Fishing (Chapter 1)", actor: "Brad Carter", href: "/characters/donnie" },
+  { name: "Lori Heder", role: "Brian’s third wife, who runs the boat yard", meet: "Coming Home (Chapter 2)", actor: "Orlagh Cassidy", href: "/characters/lori-heder" },
+  { name: "Kenton Rees", role: "Treasure hunter on Key Lento", meet: "Island Dreams", actor: "Machel Montano", href: "/characters/kenton-rees" },
   { name: "Andy", role: "Lucia’s friend, who kept her clothes", meet: "Coming Home (Chapter 2)", actor: "Mallory Wu" },
-  { name: "Vicki", role: "Lucia’s neighbour at the motel", meet: "Girls’ Trip (Chapter 2)", actor: "Taryn Manning" },
+  { name: "Vicki", role: "Lucia’s neighbour at the motel", meet: "Girls’ Trip (Chapter 2)", actor: "Taryn Manning", href: "/characters/vicki" },
   { name: "Dunk", role: "Vicki’s friend", meet: "Girls’ Trip", actor: "Brad Fleischer" },
-  { name: "Moses “Mo” Watkins", role: "Car booster who registers stolen cars", meet: "Moses", actor: "Aaron Morton" },
+  { name: "Moses “Mo” Watkins", role: "Car booster who registers stolen cars", meet: "Moses", actor: "Aaron Morton", href: "/characters/mo-watkins" },
 ];
 
 const VICE_CITY: CastRow[] = [
-  { name: "Mia Caminos", role: "Lucia’s mother, who works in real estate", meet: "Mami Knows Best (Chapter 3)", actor: "Roselyn Sanchez" },
+  { name: "Mia Caminos", role: "Lucia’s mother, who works in real estate", meet: "Mami Knows Best (Chapter 3)", actor: "Roselyn Sanchez", href: "/characters/mia-caminos" },
   { name: "Boobie Ike", role: "Owns the Jack of Hearts club, real estate and a studio", meet: "Welcome to Vice City (Chapter 3)", actor: "Mike Forbs", href: "/characters/boobie-ike" },
   { name: "Dre’Quan Priest", role: "Runs Only Raw Records from Boobie’s club", meet: "Welcome to Vice City (Chapter 3)", actor: "Naiqui Macabroad", href: "/characters/drequan-priest" },
   { name: "Real Dimez (Roxy and Bae-Luxe)", role: "Rap duo signed to Only Raw", meet: "Top Billing", actor: "Krissy Celess and Hood Brat", href: "/characters/real-dimez" },
   { name: "Raul Bautista", role: "Bank robber, Brian’s old cellmate and crew leader", meet: "Chapter 3", actor: "Manny Perez", href: "/characters/raul-bautista" },
-  { name: "Karim", role: "Raul’s tech man for alarms and cameras", meet: "Credit Check (Chapter 3)", actor: "Rafi Silver" },
-  { name: "Andrea", role: "Runs cons for Raul’s crew", meet: "Credit Check (Chapter 3)", actor: "Christine Spang" },
-  { name: "Valentina", role: "Moves Raul’s money through shell companies", meet: "Credit Check (Chapter 3)", actor: "Josephine Phoenix" },
-  { name: "DWNPLY", role: "Rival rapper", meet: "Top Billing", actor: "Denzel Curry" },
+  { name: "Karim", role: "Raul’s tech man for alarms and cameras", meet: "Credit Check (Chapter 3)", actor: "Rafi Silver", href: "/characters/rauls-crew" },
+  { name: "Andrea", role: "Runs cons for Raul’s crew", meet: "Credit Check (Chapter 3)", actor: "Christine Spang", href: "/characters/rauls-crew" },
+  { name: "Valentina", role: "Moves Raul’s money through shell companies", meet: "Credit Check (Chapter 3)", actor: "Josephine Phoenix", href: "/characters/rauls-crew" },
+  { name: "DWNPLY", role: "Rival rapper", meet: "Top Billing", actor: "Denzel Curry", href: "/characters/dwnply" },
 ];
 
 const LATE_STORY: CastRow[] = [
-  { name: "Captain Aldo Méndez", role: "Serious Crime Task Force officer", meet: "Sunset (Chapter 4)", actor: "Chris McKinney" },
-  { name: "Kordell Grant", role: "Runs a bodybuilder gym crew", meet: "Making Gainz (Chapter 4)", actor: "Michael Jai White" },
+  { name: "Captain Aldo Méndez", role: "Serious Crime Task Force officer", meet: "Sunset (Chapter 4)", actor: "Chris McKinney", href: "/characters/aldo-mendez" },
+  { name: "Kordell Grant", role: "Runs a bodybuilder gym crew", meet: "Making Gainz (Chapter 4)", actor: "Michael Jai White", href: "/characters/kordell-grant" },
   { name: "Andrés de León", role: "Businessman you guard", meet: "Party Hard (Chapter 4)", actor: "J. Eddie Martinez" },
-  { name: "Giorgio Gallo", role: "Owns the penthouse you wake up in", meet: "Bird in the Hand (Chapter 5)", actor: "Sergio Castellitto" },
+  { name: "Giorgio Gallo", role: "Owns the penthouse you wake up in", meet: "Bird in the Hand (Chapter 5)", actor: "Sergio Castellitto", href: "/characters/giorgio-gallo" },
   { name: "Vinny Capsik", role: "Runs Gallo’s crew", meet: "Chapter 5", actor: "Roger Wayne" },
 ];
 
@@ -118,7 +118,7 @@ export function CastGuide() {
         <div className="mt-4 space-y-4">
           <CastTable rows={LATE_STORY} caption="GTA 6 characters from Chapters 4 and 5" />
           <p className="text-sm text-muted-foreground">
-            Two characters from earlier games make cameos: Jimmy De Santa from GTA 5 in Chapter 4, and Niko Bellic from GTA 4 in Chapter 5 (
+            Lucia’s son also has a <Link href="/characters/tommy" className="text-primary underline">profile</Link>. Two characters from earlier games make cameos: Jimmy De Santa from GTA 5 in Chapter 4, and Niko Bellic from GTA 4 in Chapter 5 (
             <a href={OUTPUT_LAG} className="text-primary underline">Output Lag</a>). Read more in our{" "}
             <Link href="/news/gta-6-niko-bellic-cameo" className="text-primary underline">Niko Bellic cameo article</Link>.
           </p>

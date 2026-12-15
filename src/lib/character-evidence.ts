@@ -1,6 +1,8 @@
 export const CHARACTER_SOURCE =
   "https://www.rockstargames.com/VI/only-in-leonida";
-export const CHARACTER_REVIEWED_AT = "2026-10-30";
+import { CHARACTER_GUIDES, GUIDE_LINKS, GUIDE_REVIEWED_AT } from "./character-guides";
+
+export const CHARACTER_REVIEWED_AT = GUIDE_REVIEWED_AT;
 type CharacterEvidence = {
   name: string;
   summary: string;
@@ -118,3 +120,18 @@ export const characterEvidence: Record<
     ],
   },
 };
+
+// Post-launch guides (src/lib/character-guides.ts) replace the pre-launch
+// summaries and add the profiles introduced after release.
+for (const [slug, guide] of Object.entries(CHARACTER_GUIDES)) {
+  const base = characterEvidence[slug];
+  const places = (base?.related ?? []).filter((link) => !link.href.startsWith("/characters/"));
+  characterEvidence[slug] = {
+    name: guide.name,
+    summary: guide.description,
+    context: guide.sections[0].body.join(" "),
+    question: guide.faq[0][0],
+    answer: guide.faq[0][1],
+    related: [...(GUIDE_LINKS[slug] ?? []), ...places.filter((link) => !(GUIDE_LINKS[slug] ?? []).some((own) => own.href === link.href))],
+  };
+}

@@ -62,6 +62,9 @@ const INFO_ICONS: Record<string, typeof User> = {
   "Key Connection": Link2,
   "First Appearance": Clapperboard,
   "Known For": Target,
+  "Voice Actor": Users,
+  "First Mission": Clapperboard,
+  Chapter: Calendar,
 };
 
 const TRAIT_ICONS: Record<string, typeof Zap> = {
@@ -94,6 +97,8 @@ const QUICK_FACT_ICONS: Record<string, typeof Gamepad2> = {
   Region: MapPin,
   "Affiliation Type": Users,
   Focus: Tag,
+  "First Mission": Clapperboard,
+  "Played By": Users,
 };
 
 function Panel({
@@ -121,6 +126,34 @@ function Panel({
       </div>
       <div className="mt-4">{children}</div>
     </section>
+  );
+}
+
+function initials(name: string) {
+  return name.replace(/[“”"()]/g, "").split(/[\s,&]+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+}
+
+/** Shown when Rockstar has published no artwork of this character. */
+function InitialsCard({ name }: { name: string }) {
+  return (
+    <div
+      role="img"
+      aria-label={`${name}: no official artwork yet`}
+      className="grid aspect-[3/4] w-full place-content-center justify-items-center gap-3 rounded-2xl bg-[radial-gradient(circle_at_50%_35%,#ff2e9a,#5b21b6_55%,#10102a)] text-white shadow-2xl ring-2 ring-[#FF2E9A]/50"
+    >
+      <span className="font-display text-6xl font-black tracking-tight">{initials(name)}</span>
+      <span className="px-4 text-center text-xs font-semibold uppercase tracking-wide text-white/75">No official artwork yet</span>
+    </div>
+  );
+}
+
+function Avatar({ name, src, size }: { name: string; src: string; size: string }) {
+  return src ? (
+    <img src={src} alt={name} className={`${size} shrink-0 rounded-full object-cover ring-2 ring-[#FF2E9A]/60`} />
+  ) : (
+    <span aria-hidden className={`${size} grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#FF2E9A] to-violet-600 text-sm font-black text-white ring-2 ring-[#FF2E9A]/60`}>
+      {initials(name)}
+    </span>
   );
 }
 
@@ -162,11 +195,25 @@ export function CharacterProfileClient({
         <div className="container-site relative">
           <div className="flex flex-col gap-8 py-10 sm:flex-row sm:items-end sm:py-14">
             <div className="w-52 shrink-0 sm:w-64">
-              <img
-                src={facts.portrait}
-                alt={`${name} — official Rockstar portrait`}
-                className="aspect-[3/4] w-full rounded-2xl object-cover shadow-2xl ring-2 ring-[#FF2E9A]/50 dark:shadow-[0_0_44px_rgba(255,46,154,0.35)]"
-              />
+              {facts.portrait ? (
+                <figure>
+                  <img
+                    src={facts.portrait}
+                    alt={`${name} in GTA 6`}
+                    style={{ objectPosition: facts.portraitCredit?.position }}
+                    className="aspect-[3/4] w-full rounded-2xl object-cover shadow-2xl ring-2 ring-[#FF2E9A]/50 dark:shadow-[0_0_44px_rgba(255,46,154,0.35)]"
+                  />
+                  {facts.portraitCredit && (
+                    <figcaption className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                      <a href={facts.portraitCredit.href} className="underline" target="_blank" rel="noreferrer">
+                        {facts.portraitCredit.credit}
+                      </a>
+                    </figcaption>
+                  )}
+                </figure>
+              ) : (
+                <InitialsCard name={name} />
+              )}
             </div>
             <div className="min-w-0 pb-1">
               <Link
@@ -290,11 +337,7 @@ export function CharacterProfileClient({
                         href={`/characters/${rel.slug}`}
                         className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3 transition hover:border-[#FF2E9A]/50 dark:border-white/10 dark:bg-white/5 dark:hover:border-[#FF2E9A]/50"
                       >
-                        <img
-                          src={rel.portrait}
-                          alt={rel.name}
-                          className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-[#FF2E9A]/60"
-                        />
+                        <Avatar name={rel.name} src={rel.portrait} size="h-12 w-12" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[15px] font-bold text-slate-900 dark:text-slate-100">
                             {rel.name}
@@ -429,7 +472,7 @@ export function CharacterProfileClient({
                 Relationships — {name}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Only connections Rockstar&rsquo;s published bios actually state.
+                Connections shown in Rockstar&rsquo;s bios and the released game.
               </p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {facts.relationships.map((rel) => (
@@ -438,11 +481,7 @@ export function CharacterProfileClient({
                     href={`/characters/${rel.slug}`}
                     className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-[#FF2E9A]/50 dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none dark:hover:border-[#FF2E9A]/50"
                   >
-                    <img
-                      src={rel.portrait}
-                      alt={rel.name}
-                      className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-[#FF2E9A]/60"
-                    />
+                    <Avatar name={rel.name} src={rel.portrait} size="h-16 w-16" />
                     <span>
                       <span className="block text-base font-bold text-slate-900 dark:text-slate-100">
                         {rel.name}
@@ -494,11 +533,9 @@ export function CharacterProfileClient({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Rockstar Games, {name} section
-                </a>
-                . Reviewed November 4, 2026. Background summaries cite
-                Rockstar&rsquo;s published biographies. This is a source-based
-                profile, not a first-hand gameplay test.{" "}
+                  Rockstar Games character bios
+                </a>{" "}
+                and the released game, as cited in the sources list on this page. Reviewed December 15, 2026.{" "}
                 <Link className="underline" href="/corrections">
                   Send a correction
                 </Link>
