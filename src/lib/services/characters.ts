@@ -96,6 +96,32 @@ function rowToAdminCharacter(row: DatabaseCharacterRow): AdminCharacter {
  * database is unreachable — an empty table must show an empty state, never
  * resurrect deleted characters.
  */
+/** Adds the sourced profiles in character-guides.ts that the CMS doesn't list yet. */
+function withGuideCharacters(rows: Character[]): Character[] {
+  const known = new Set(rows.map((row) => row.id));
+  const roleFor = (label: string): Character["role"] =>
+    /protagonist/i.test(label) ? "Protagonist"
+      : /antagonist/i.test(label) ? "Antagonist"
+        : /law/i.test(label) ? "Law Enforcement"
+          : "Supporting";
+  const added = Object.entries(CHARACTER_GUIDES)
+    .filter(([slug]) => !known.has(slug))
+    .map(([slug, guide]): Character => ({
+      id: slug,
+      name: guide.name,
+      role: roleFor(guide.roleLabel),
+      desc: guide.description,
+      img: guide.portrait?.src ?? "",
+      featured: false,
+      voiceActor: guide.actor,
+      status: "Active",
+      weapons: [],
+      bio: [],
+      tags: guide.spoiler ? ["spoiler"] : [],
+    }));
+  return [...rows, ...added];
+}
+
 export async function getPublicCharacters(): Promise<Character[]> {
   try {
     const supabase = createPublicClient();
@@ -105,7 +131,7 @@ export async function getPublicCharacters(): Promise<Character[]> {
       .order("created_at", { ascending: true });
 
     if (!error && data) {
-      return (data as DatabaseCharacterRow[]).map(rowToCharacter);
+      return withGuideCharacters((data as DatabaseCharacterRow[]).map(rowToCharacter));
     }
     console.error("getPublicCharacters: database error", error?.message);
   } catch {
