@@ -2151,7 +2151,7 @@ export function SatelliteInteractiveMap({
         {edition === "community" && (
           <img
             src={MAP_OVERVIEW}
-            alt="Community reconstruction of Leonida by GTADB contributors, not official game geography"
+            alt="Map of Leonida rendered from Rockstar’s official GTA VI map"
             width={1536}
             height={1536}
             fetchPriority="high"
@@ -3325,8 +3325,8 @@ export function SatelliteInteractiveMap({
             Browse {visiblePOIs.length} visible pins as a text list
           </summary>
           <p className="my-3 text-sm text-muted-foreground">
-            Community reconstructions and original planning pins are not
-            official coordinates. The list shows the first 100 search matches.
+            Pins are community-placed positions, checked against the released
+            game, not official coordinates. The list shows the first 100 search matches.
             Your marks and notes are kept in your workspace; signed-in accounts
             sync through the account connection.
           </p>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { isRetiredNews } from "@/lib/retired-news";
 import { getSeoSettings } from "@/lib/services/seo";
 import { getPublicGuides } from "@/lib/services/guides";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -99,7 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("status", "published");
     if (error) throw error;
     for (const a of (data || []).map(correctPublishedArticle))
-      if (a.slug && hasArticleBody(a)) {
+      if (a.slug && !isRetiredNews(a.slug) && hasArticleBody(a)) {
         const { published, modified } = articlePublicationDates(a.published_at, a.updated_at);
         const lm = realDate(modified) || realDate(published);
         articleEntries.push({

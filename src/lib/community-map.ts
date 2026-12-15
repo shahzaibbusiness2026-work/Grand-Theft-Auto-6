@@ -30,7 +30,7 @@ export function applyCommunityOverrides(markers: AdminMapMarker[] = []) {
   });
 }
 export const COMMUNITY_MAP_CREDIT =
-  "GTA VI Map Tiles & Landmarks Data — GTADB and contributors, CC BY 4.0. Community reconstruction; not an official map.";
+  "Map © Rockstar Games, tiles rendered by GTADB. Landmarks Data — GTADB and contributors, CC BY 4.0. Pin positions are community-placed.";
 export function communityCategory(types: string[]) {
   const tokens = types.map((t) =>
     t.toLowerCase().replace(/^(#|\/\/)+/, "").trim(),
@@ -44,6 +44,7 @@ export function communityCategory(types: string[]) {
       "safehouse",
       "modshop",
       "pay'n'spray",
+      "paynspray",
       "carwash",
       "bikeshop",
     ) ||
@@ -88,6 +89,19 @@ export function communityCategory(types: string[]) {
       "pharmacy",
       "shoes",
       "vendor",
+      "convenience",
+      "deli",
+      "streetfood",
+      "beer",
+      "ice",
+      "jewels",
+      "pawn",
+      "loans",
+      "bank",
+      "souvenirs",
+      "thrift",
+      "casual",
+      "formal",
     ) ||
     /shop|store|restaurant|cafe|food|clothing|gas_station|bar\b/.test(label)
   )

@@ -90,6 +90,16 @@ export function EvidenceDetail({
         {nameClaim ? "Source-reviewed name" : "Editorial identification"} · {entry.category}
       </p>
       <h1 className="font-display text-4xl font-bold">{entry.name}</h1>
+      {!artwork && (
+        <figure className="overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="relative aspect-[21/9]">
+            <CatalogArtwork kind={kind} entry={entry} priority sizes="(max-width: 768px) 100vw, 850px" />
+          </div>
+          <figcaption className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+            We only show images matched to this exact {kind === "vehicles" ? "vehicle" : "weapon"}, and we haven’t verified one for the {entry.name} yet. The details below are sourced. If you have a clear in-game capture, send it with the correction link at the bottom of this page.
+          </figcaption>
+        </figure>
+      )}
       {artwork && (
         <figure className="overflow-hidden rounded-2xl border border-border bg-card">
           <div className="relative aspect-video">

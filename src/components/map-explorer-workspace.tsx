@@ -299,7 +299,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
             </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element -- matches the tiled view's local overview
-            <img src={MAP_OVERVIEW} alt="GTADB and Yanis community reconstruction of Leonida" fetchPriority="high"
+            <img src={MAP_OVERVIEW} alt="Map of Leonida rendered from Rockstar’s official GTA VI map" fetchPriority="high"
               className="pointer-events-none absolute inset-0 h-full w-full object-contain p-3" />
           )}
         </div>
@@ -316,9 +316,10 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
         </div>
         <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end gap-2 text-xs font-medium text-white">
           <p className="rounded-md bg-[#10282e] px-2 py-1">
-            <a href="https://map.gtadb.org/" className="underline">GTADB, Yanis and contributors</a>{" · "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>{" · "}
-            <a href="/maps/gtadb-yanis17/source.json" className="underline">Changes</a>
+            Map © Rockstar Games{" · "}
+            <a href="https://map.gtadb.org/" className="underline">Tiles and pins: GTADB</a>{" · "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" className="underline">Pins CC BY 4.0</a>{" · "}
+            <a href="/maps/gtadb-official-day/source.json" className="underline">Changes</a>
           </p>
           {place && <p className="rounded-md bg-[#10282e] px-2 py-1 text-[#b7e4e3]">{place.name}</p>}
         </div>

@@ -1,7 +1,8 @@
 """Refresh the attributed local community snapshot; run from this repository. Requires Pillow.
 Review source changes before committing generated files. No live-site writes.
 
-Tiles are the Yanis Community Map via GTADB (CC BY 4.0), self-hosted.
+Tiles are GTADB's "day" tileset, rendered from Rockstar's official GTA VI map
+(map artwork (c) Rockstar Games), self-hosted. Landmark data is GTADB, CC BY 4.0.
 Set MAP_IMPORT_TILES_ONLY=1 to refresh tiles only and leave the landmark
 data file (src/lib/community-map-data.json) untouched.
 
@@ -15,9 +16,9 @@ if not (root/'src/lib/player-state.ts').is_file(): raise SystemExit('Run from th
 tiles_only=os.environ.get('MAP_IMPORT_TILES_ONLY')=='1'
 (root/'tmp').mkdir(exist_ok=True)
 # Change this pin only after checking the new artwork and right-side trim.
-sha='d406fea099e1df2bce42fd6b87eed04bce646629'
+sha='d9a123218243bbad5d963015d9d6d5a231fe5761'
 base='https://raw.githubusercontent.com/rolux/gtadb.org/'+sha+'/'
-out=root/'public/maps/gtadb-yanis17';out.mkdir(parents=True,exist_ok=True)
+out=root/'public/maps/gtadb-official-day';out.mkdir(parents=True,exist_ok=True)
 if tiles_only:
  print('Tiles-only mode: landmark data file left untouched.',flush=True)
  old_manifest=json.loads((out/'source.json').read_text(encoding='utf-8')) if (out/'source.json').is_file() else {}
@@ -43,7 +44,7 @@ else:
 bounds={int(level):value for level,value in CONFIG["upstreamRanges"].items()}
 jobs=[(z,x,y) for z,(x0,y0,x1,y1) in bounds.items() for x in range(x0,x1+1) if visible_width(z,x) for y in range(y0,y1+1)]
 def download(job):
- z,x,y=job;relative=f'maps/tiles/6/yanis,18/{z}/{z},{y},{x}.jpg';dest=out/f'tiles/{z}/{z},{y},{x}.jpg';dest.parent.mkdir(parents=True,exist_ok=True)
+ z,x,y=job;relative=f'maps/tiles/6/day/{z}/{z},{y},{x}.jpg';dest=out/f'tiles/{z}/{z},{y},{x}.jpg';dest.parent.mkdir(parents=True,exist_ok=True)
  if dest.exists(): return True
  staged=root/'tmp'/f'community-tile-{z},{y},{x}.jpg'
  for attempt in range(3):
@@ -67,7 +68,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
   if count%1000==0: print('Processed',count,'downloaded',downloaded,'skipped',skipped,flush=True)
 print('Tiles downloaded',downloaded,'skipped (404 upstream)',skipped,flush=True)
 render_overview()
-manifest={'sourceRepository':'https://github.com/rolux/gtadb.org','commit':sha,'license':'CC BY 4.0','licenseUrl':'https://creativecommons.org/licenses/by/4.0/','map':'Yanis Community Map v18, via GTADB contributors','landmarks':landmarks_count,'positioned':positioned_count,'importedAt':'2026-11-20'}
+manifest={'sourceRepository':'https://github.com/rolux/gtadb.org','commit':sha,'map':'GTADB "day" tileset, rendered from Rockstar Games\' official GTA VI map','mapCopyright':'Map artwork (c) Rockstar Games. Tiles rendered by GTADB.ORG.','landmarksLicense':'CC BY 4.0 (GTADB.ORG and contributors)','licenseUrl':'https://creativecommons.org/licenses/by/4.0/','landmarks':landmarks_count,'positioned':positioned_count,'importedAt':__import__('datetime').date.today().isoformat()}
 (out/'source.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
 update_manifest()
 print('Complete. Local map bytes:',sum(p.stat().st_size for p in out.rglob('*') if p.is_file()),flush=True)

@@ -1,4 +1,4 @@
-"""Keep the Yanis basemap and remove the trailer stills and side panel from the actual files."""
+"""Trim tiles to the configured artwork bounds and rebuild the overview image."""
 
 import json
 from pathlib import Path
@@ -46,9 +46,9 @@ def update_manifest() -> None:
     manifest = json.loads(path.read_text(encoding="utf-8"))
     manifest["cleanArtworkVersion"] = CONFIG["artworkVersion"]
     manifest["changes"] = (
-        "Yanis v18 map tiles at zoom levels 0–5. Removed the side panel, "
-        "including trailer and screenshot thumbnails, from the served artwork "
-        "and regenerated the overview. Positions are community estimates."
+        "Zoom levels 0–5 of the GTADB day tileset, served unchanged. Overview "
+        "image regenerated from level 2. Landmark names, types and positions "
+        "synchronized to the pinned GTADB revision."
     )
     path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
