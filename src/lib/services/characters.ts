@@ -6,6 +6,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 
 import type { Character } from "@/lib/data";
 import { logActivity } from "./activity";
+import { CHARACTER_GUIDES } from "@/lib/character-guides";
 
 export interface AdminCharacter {
   id: string;
@@ -51,7 +52,9 @@ function rowToCharacter(row: DatabaseCharacterRow): Character {
     name: row.name,
     role: (row.role as Character["role"]) || "Supporting",
     desc: row.description,
-    img: row.img || "",
+    // Prefer the official Rockstar portrait from the character guides over
+    // older CMS images, some of which are fan-made.
+    img: CHARACTER_GUIDES[row.id]?.portrait?.src || row.img || "",
     featured: Boolean(row.featured),
     alias: row.alias || undefined,
     voiceActor: row.voice_actor || undefined,

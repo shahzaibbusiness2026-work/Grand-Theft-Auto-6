@@ -27,7 +27,7 @@ export default function RegionsHubPage() {
             Rockstar highlights six Leonida destinations, from Vice City to
             Mount Kalaga, in <a href={ROCKSTAR_LEONIDA_PLACES_URL} className="underline text-white">Only in Leonida</a>.
             Rockstar also offers an <a href={ROCKSTAR_LEONIDA_MAP_URL} className="underline text-white">official printable Leonida map</a>.
-            Our fan-map positions and detailed boundaries remain provisional.
+            Region boundaries on our interactive map follow the county names on Rockstar’s map.
           </p>
           <p className="mt-3 max-w-3xl text-white/70">
             The six regions are Vice City — Rockstar&apos;s sun and fun capital

@@ -315,12 +315,6 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15" aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={toggleFullscreen}>{fullscreen ? <Minimize size={18} /> : <Maximize size={18} />}</button>
         </div>
         <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end gap-2 text-xs font-medium text-white">
-          <p className="rounded-md bg-[#10282e] px-2 py-1">
-            Map © Rockstar Games{" · "}
-            <a href="https://map.gtadb.org/" className="underline">Tiles and pins: GTADB</a>{" · "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" className="underline">Pins CC BY 4.0</a>{" · "}
-            <a href="/maps/gtadb-official-day/source.json" className="underline">Changes</a>
-          </p>
           {place && <p className="rounded-md bg-[#10282e] px-2 py-1 text-[#b7e4e3]">{place.name}</p>}
         </div>
       </div>

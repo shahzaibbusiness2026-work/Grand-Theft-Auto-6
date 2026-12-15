@@ -43,16 +43,16 @@ export function MapClient({ view, initialPlace, markers = [], embedded = false }
           </p>
         ) : (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Browse {named.length.toLocaleString("en-US")} named community locations and manage your planning pins. Pin positions are community-placed.
+            Every location in Leonida with its in-game icon: gun stores, mod shops, safehouses, banks, garages and {named.length.toLocaleString("en-US")} named places in all. Filter by category, search, and save your own pins.
           </p>
         )}
         {!embedded && <nav aria-label="Leonida map sources" className="flex flex-wrap gap-2">
-          <Link href="/map" scroll={false} aria-current={view === "explore" ? "page" : undefined}
-            className="rounded-lg border border-border px-3 py-2 text-sm font-semibold aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">Leonida map</Link>
+          <Link href="/map" scroll={false} aria-current={view === "planner" ? "page" : undefined}
+            className="rounded-lg border border-border px-3 py-2 text-sm font-semibold aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">Full map</Link>
           <Link href="/map?view=vice-city" scroll={false} aria-current={viceCity ? "page" : undefined}
             className="rounded-lg border border-border px-3 py-2 text-sm font-semibold aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">Vice City</Link>
-          <Link href="/map?view=community" scroll={false} aria-current={view === "planner" ? "page" : undefined}
-            className="rounded-lg border border-border px-3 py-2 text-sm font-semibold aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">Map planner</Link>
+          <Link href="/map?view=search" scroll={false} aria-current={view === "explore" ? "page" : undefined}
+            className="rounded-lg border border-border px-3 py-2 text-sm font-semibold aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">Search places</Link>
         </nav>}
       </header>
       <section
