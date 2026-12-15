@@ -14,6 +14,15 @@ const allThingsAnchor = "https://allthings.how/?p=365131";
 const gamerblurbAutoDrive = "https://gamerblurb.com/articles/gta-6-how-to-auto-drive-boat";
 const gamerblurbPush = "https://gamerblurb.com/articles/gta-6-how-to-push-boat-back-into-water";
 const powerpyxWatercraft = "https://www.powerpyx.com/gta-6-all-watercraft/";
+// Sources for the 15 Dec 2026 wildlife expansion (Search Console demand:
+// "are there crocodiles and alligators", "where to find alligators").
+const allThingsAlligators = "https://allthings.how/?p=366656";
+const dexertoCrocodile = "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/american-crocodile/";
+const gtabossCrocodile = "https://www.gtaboss.gg/gta-6/animals/american-crocodile";
+const dexertoAlbinoAlligator = "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/albino-american-alligator/";
+const raiderKingGolfAlligator = "https://raiderking.com/?p=28849";
+const keenGamerHunting = "https://www.keengamer.com/articles/guides/gta-6-hunting-guide-all-61-hunting-animals-and-locations/";
+const spawningPointWildlife = "https://spawningpoint.com/article/gta-6-fishing-hunting-wildlife-animal-index-guide-2026";
 const rockstarLocations = "https://www.rockstargames.com/VI/only-in-leonida";
 const bowlingWalkthrough = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/";
 const rockstarLaunchUpdates = "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s";
@@ -169,31 +178,55 @@ Rockstar’s [Ultimate Edition contents](https://www.rockstargames.com/VI/add-on
       "Are There Alligators in GTA 6? Sightings and Wildlife",
     ],
     marker: "How many animals are actually in GTA 6?",
-    title: "GTA 6 Wildlife Guide: Animals in Grassrivers, the Keys and Mount Kalaga",
+    reviewedAt: "2026-12-14T21:30:00.000Z",
+    title: "GTA 6 Alligators and Crocodiles: Where to Find Them and How to Hunt",
     seoTitle: "Are There Alligators in GTA 6? Wildlife",
     description: "Yes — GTA 6 has alligators in Grassrivers. See where flamingos, deer and sea turtles appear, plus hunting and fishing in Mount Kalaga.",
-    content: `**Yes, GTA 6 has alligators.** Rockstar shows one entering a convenience store in Trailer 1 and others in the Grassrivers wetlands. Look to the **Leonida Keys for marine life** and **Mount Kalaga for woodland animals**. [Game Informer’s wildlife feature](${wildlifeFeature}) reports more than 170 species across the game.
+    content: `**Yes, GTA 6 has alligators, and American crocodiles too.** Alligators live in Leonida’s freshwater wetlands, from Grassrivers to the Atlee River. Crocodiles keep to the tropical coast. Both can be hunted, and both are dangerous on foot. [Game Informer’s wildlife feature](${wildlifeFeature}) reports more than 170 animal species across the game.
 
-## Where to look for GTA 6 animals
+## Where to find alligators in GTA 6
 
-| Animal | Where the source shows it |
+- **Grassrivers and the Atlee River.** Look along the waterways and in the long grass. Alligators also lie on dry land, so watch your feet during Donnie’s lost-drugs job ([All Things How](${allThingsAlligators})).
+- **Keep your distance.** An alligator can kill you if you’re on foot ([All Things How](${allThingsAlligators})). An airboat is the safer way to search the swamp.
+- **Rare albino alligator.** An uncommon albino variant turns up occasionally in the wetlands ([Dexerto](${dexertoAlbinoAlligator})).
+- **Unique alligators.** Bret texts you about one-off animals. One is the golf course alligator, logged as a “Unique Alligator” when you find and shoot it ([Raider King](${raiderKingGolfAlligator})).
+
+Our [American alligator page](/wildlife/american-alligator) shows the scene from Rockstar’s first trailer, where one walks into a convenience store.
+
+## Are there crocodiles in GTA 6?
+
+Yes. The **American crocodile** is the largest reptile in Leonida. It prefers salt water, so search the coast in the tropical south rather than the swamps ([Dexerto](${dexertoCrocodile})). From Chapter 2, you need one for **“Crocodile Meat and Cottonmouth Glands”**, Bret Vogel’s sixth Target Deck ([GTABoss](${gtabossCrocodile})).
+
+| | Alligator | Crocodile |
+| --- | --- | --- |
+| Habitat | Freshwater wetlands: Grassrivers, Atlee River | Salt-water coast in tropical Leonida |
+| Rare variant | Albino American alligator | Unique crocodile (one-off) |
+| Needed for | “Alligator Kills” challenge (3 kills) | Bret’s sixth Target Deck |
+
+## How to hunt alligators and crocodiles
+
+1. **Unlock hunting through Bret Vogel.** His hunting requests then show up as purple markers on your map ([KeenGamer](${keenGamerHunting})).
+2. **Bring the Shrewsbury SM-69.** It’s the recommended weapon for both reptiles, so a single clean shot does the job ([GTABoss](${gtabossCrocodile})).
+3. **Check the name before you shoot.** A request for a specific animal only counts that exact animal ([KeenGamer](${keenGamerHunting})).
+4. **Keep the carcass pristine.** It sells for more money ([KeenGamer](${keenGamerHunting})).
+
+For the **“Alligator Kills”** challenge, kill three wild alligators. It’s the first tile in the animal challenges ([All Things How](${allThingsAlligators})). All 15 of Bret’s Target Decks count towards 100% completion ([Spawning Point](${spawningPointWildlife})).
+
+## Where to find other GTA 6 animals
+
+| Region | What to look for |
 | --- | --- |
-| Alligators | Rockstar shows them in the Grassrivers wetlands, and Trailer 1 also shows one entering a convenience store. |
-| Flamingos | A flock appears in Rockstar’s wetland footage. Check our [flamingo evidence page](/wildlife/american-flamingo) for the documented scene. |
-| Deer | Look for the forest stream in Rockstar’s Mount Kalaga screenshot set. |
-| Sea turtles | The Leonida Keys screenshot set shows a turtle underwater near a diver and a wreck. |
+| Mount Kalaga National Park | Deer, bears and foxes ([KeenGamer](${keenGamerHunting})) |
+| Grassrivers | Alligators, flamingos and other wetland birds. See our [flamingo evidence page](/wildlife/american-flamingo) |
+| Leonida Keys | Sea turtles and reef fish. Rockstar’s screenshots show a turtle beside a diver and a wreck |
 
-Open [Rockstar’s screenshots](https://www.rockstargames.com/VI/media/screenshots) and choose the region you want to compare. The [wildlife directory](/wildlife) links individual sightings and their sources. Use these examples to recognize a habitat. Repeatable spawns, time windows and the exact identities of animals in the background need separate checks.
+Fishing in free roam is catch-and-release and doesn’t pay ([Spawning Point](${spawningPointWildlife})), so hunting is where the money is.
 
-## What does the species count cover?
+## How many animals are actually in GTA 6?
 
-[Game Informer](${wildlifeFeature}) describes birds, land mammals, fish and reptiles, including native and invasive animals. Its reported total is for the wider game. If you’re trying to identify a specific animal, start with the examples in the table and compare the source image with what you see.
+[Game Informer](${wildlifeFeature}) puts the total above 170 species, covering birds, land mammals, fish and reptiles, both native and invasive. Rockstar’s [Mount Kalaga profile](${rockstarLocations}) names hunting and fishing among the region’s activities.
 
-## Can you hunt or fish?
-
-Rockstar’s [Mount Kalaga profile](${rockstarLocations}) names hunting and fishing among the region’s activities. Check the available options in your own session before assuming an animal shown in a trailer has a related activity, reward or checklist entry.
-
-If you’re exploring on foot, compare the [Grassrivers region guide](/regions/grassrivers) for mangrove and waterway landmarks with the [Mount Kalaga guide](/regions/mount-kalaga) for forest trails. The [community map](/map) helps you find the general area.`,
+Exploring on foot? The [Grassrivers region guide](/regions/grassrivers) covers mangrove and waterway landmarks, and the [Mount Kalaga guide](/regions/mount-kalaga) covers forest trails. The [community map](/map) helps you find the general area.`,
   },
   "gta-6-port-gellhorn-forgotten-coast-guide": {
     originalTitles: ["Port Gellhorn in GTA 6: Locations, Story Clues and What Rockstar Confirmed"],

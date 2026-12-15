@@ -155,7 +155,8 @@ test("priority editorial corrections target the current public version and prese
   const newer = {
     ...wildlife,
     content: `${wildlife.content}\n\nThe headline number comes from Game Informer:`,
-    updated_at: "2026-11-28T14:00:00Z",
+    // Any CMS edit made after the revision's reviewedAt (14 Dec 2026) must win.
+    updated_at: "2026-12-15T09:00:00Z",
   };
   assert.equal(correctPublishedArticle(newer), newer);
   assert.doesNotThrow(() => correctPublishedArticle({ ...wildlife, slug: "constructor" }));
@@ -841,4 +842,20 @@ test("the water-vehicle guide answers the searches it ranks for, with sources", 
   // Every new section links its source; no template placeholders leak.
   assert.doesNotMatch(article.content, /\$\{|undefined/);
   assert.equal(article.updated_at, "2026-12-14T21:00:00.000Z");
+});
+
+test("the wildlife guide answers crocodile and alligator-location searches with sources", () => {
+  const article = correctPublishedArticle({
+    slug: "vice-city-wildlife-ecosystem",
+    title: "Are There Alligators in GTA 6? Sightings and Wildlife",
+    excerpt: "Wildlife observations.",
+    content: "## How many animals are actually in GTA 6?\n\nOriginal coverage.",
+    updated_at: "2026-11-24T21:05:41.569Z",
+  });
+  assert.match(article.content, /^\*\*Yes, GTA 6 has alligators, and American crocodiles too\.\*\*/);
+  assert.match(article.content, /## Are there crocodiles in GTA 6\?/);
+  assert.match(article.content, /## Where to find alligators in GTA 6/);
+  assert.match(article.content, /Shrewsbury SM-69/);
+  assert.doesNotMatch(article.content, /\$\{|undefined/);
+  assert.equal(article.updated_at, "2026-12-14T21:30:00.000Z");
 });
