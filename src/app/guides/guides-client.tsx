@@ -52,7 +52,7 @@ function toCard(g: GuideRecord): GuideCard {
 
 // Link to maintained pages; do not invent guide records to fill the catalogue.
 const resources: GuideCard[] = [
-  { title: "GTA 6 map size: evidence and unknowns", desc: "What can and cannot be established about playable area and comparisons with GTA V.", href: "/news/map-size-comparison-gtav-rdr2", category: "Locations", read: "", img: "/img/taish-location-guide.jpg" },
+  { title: "GTA 6 map size vs GTA 5 and RDR2", desc: "Rockstar’s official size comparisons, the land area measured from the printable map, and the drive time across Leonida.", href: "/news/map-size-comparison-gtav-rdr2", category: "Locations", read: "", img: "/img/taish-location-guide.jpg" },
   { title: "GTA 6 release date, preload and editions", desc: "The console release, official preload information and what to check before buying.", href: "/news/gta-6-release-date-pre-order-editions", category: "Getting Started", read: "", img: "/img/taish-gaming-logo.png" },
   { title: "Leonida's six named destinations", desc: "Source-linked destination profiles, with confirmed place names separated from fan-map positions.", href: "/regions", category: "Locations", read: "", img: "/img/taish-location-guide.jpg" },
   { title: "GTA 6 character backgrounds and relationships", desc: "Meet Jason, Lucia and the supporting cast through Rockstar's published character backgrounds.", href: "/characters", category: "Characters", read: "", img: "/img/taish-coastal-skyline.jpg" },
