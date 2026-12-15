@@ -5,6 +5,7 @@ export const revalidate = 3600;
 
 import { CharactersClient } from "./characters-client";
 import { CastGuide } from "./cast-guide";
+import { CHARACTER_GUIDES } from "@/lib/character-guides";
 import { getPublicCharacters } from "@/lib/services/queries";
 import { RelatedArticles } from "@/components/related-articles";
 import { SiteShell } from "@/components/shells";
@@ -23,9 +24,9 @@ export default async function CharactersPage() {
             itemListJsonLd(
               "GTA 6 Characters",
               "Profiles of the people of Leonida in GTA 6, from Rockstar's published biographies.",
-              characters.map((c) => ({
-                name: c.name,
-                url: `https://www.taishgaming.com/characters/${c.id}`,
+              Object.entries(CHARACTER_GUIDES).map(([slug, guide]) => ({
+                name: guide.name,
+                url: `https://www.taishgaming.com/characters/${slug}`,
               })),
             ),
           ),

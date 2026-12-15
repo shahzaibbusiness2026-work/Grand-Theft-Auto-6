@@ -940,3 +940,27 @@ test("merged news slugs redirect to final destinations", () => {
     assert.ok(!Object.hasOwn(retired, destination.slice(6)), `${slug} chains`);
   }
 });
+
+test("every character guide has SEO-length metadata, a profile, real links and existing portraits", () => {
+  const { CHARACTER_GUIDES } = require("../src/lib/character-guides.ts");
+  const { characterEvidence } = require("../src/lib/character-evidence.ts");
+  const { characterProfiles } = require("../src/lib/character-profile.ts");
+  const slugs = Object.keys(CHARACTER_GUIDES);
+  assert.equal(slugs.length, 20);
+  for (const slug of slugs) {
+    const guide = CHARACTER_GUIDES[slug];
+    assert.ok(guide.seoTitle.length <= 60, `${slug} title ${guide.seoTitle.length}`);
+    assert.ok(guide.description.length <= 160, `${slug} description ${guide.description.length}`);
+    assert.ok(characterEvidence[slug] && characterProfiles[slug], slug);
+    assert.equal(characterEvidence[slug].summary, guide.description);
+    assert.ok(guide.sources.length >= 2 && guide.faq.length >= 2 && guide.missions.length >= 1, slug);
+    for (const rel of guide.related) assert.ok(CHARACTER_GUIDES[rel.slug], `${slug} -> ${rel.slug}`);
+    if (guide.portrait) {
+      assert.ok(fs.existsSync(require("node:path").join(__dirname, "../public", guide.portrait.src)), guide.portrait.src);
+      assert.match(guide.portrait.credit, /^Official Rockstar Games/);
+    }
+    const words = [guide.description, ...guide.sections.flatMap((s) => s.body), ...guide.faq.flat()].join(" ").split(/\s+/).length;
+    assert.ok(words >= 120, `${slug} has ${words} words`);
+  }
+  assert.deepEqual(characterProfiles.jason.info.find((row) => row.label === "Age"), { label: "Age", value: "30" });
+});
