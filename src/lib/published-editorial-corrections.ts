@@ -26,12 +26,23 @@ const gameInformerWildlife =
 const gamesRadarStatement =
   "https://www.gamesradar.com/games/grand-theft-auto/as-gta-6-finally-releases-rockstar-boss-sam-houser-issues-rare-statement-we-are-incredibly-grateful-and-look-forward-to-many-more-years-of-sharing-these-experiences-with-you/";
 
+// Sources for the 15 Dec 2026 sales tracker ("gta 6 sales" 1,900/mo, "sales so far" 1,000/mo).
+const salesHubRefresh = "2026-12-15T10:00:00.000Z";
+const gtaBoomSales = "https://www.gtaboom.com/gta-6-is-estimated-to-have-sold-60-million-copies-in-three-weeks-fe1a";
+const levelUpWeekend = "https://www.levelup.com/en/news/gta-6-has-reportedly-sold-more-than-44-million-copies-and-its-revenue-nearly-matches-the-combined-box-office-earnings-of-spider-man-and-the-odyssey/";
+const tweakTownSales = "https://www.tweaktown.com/news/115150/gta-6-is-approaching-60-million-sales-and-5-billion-in-revenue-with-ps5-driving-77-of-sales/index.html";
+const dotEsportsGta5 = "https://dotesports.com/gta/news/gta-6-release-date-reconfirmed";
+
 const editorialDestinations = [
   ["/news/gta-6-radio-stations-music-guide", "/news/gta-6-radio-stations-podcasts-revealed"],
   // Each destination must be final (no further redirect in next.config.mjs).
   ["/news/gta-6-robberies-heists-money-guide", "/money-guide"],
   ["/news/gta-6-money-guide-robberies-fences-economy", "/money-guide"],
   ["/news/gta-6-fps-30-fps-ps5-xbox-ps5-pro", "/news/gta-6-fps-performance"],
+  ["/news/gta-6-60-fps-patch-jailbroken-ps5", "/news/gta-6-fps-performance"],
+  ["/news/gta-6-preload-ps5-xbox-how-to", "/news/gta-6-file-size-210-gb-ps5-storage-guide"],
+  ["/news/gta-6-preload-times-by-country", "/news/gta-6-file-size-210-gb-ps5-storage-guide"],
+  ["/news/gta-6-passes-5-billion-revenue", "/news/gta-6-day-one-sales-3-79-billion"],
   ["/tools/photo-spot-finder", "/guides/gta-6-photo-mode-locations"],
   ["/tools/wanted-level-guide", "/guides/gta-6-beginners-guide"],
   ["/news/gta-6-gameplay-confirmed-features-mechanics", "/guides/gta-6-beginners-guide"],
@@ -369,6 +380,44 @@ ${articleBodyMarkdown(content, article.title)}`,
         .replace('The Microsoft Store lists only "Single player" among its capabilities', `[Xbox](${xboxListing}) lists single-player capability`)
         .replace(/Read that second half carefully:[^\r\n]*exactly what that sentence describes\./, `That statement was about Take-Two’s spending forecast. The [PlayStation listing](${playstationListing}) shows optional in-game purchases.`)
         .replace(/^ *\| *No microtransactions at launch *\|[^\r\n]*$/m, `| Optional in-game purchases | Listed | [PlayStation listing](${playstationListing}) |`),
+    };
+  }
+
+  if (slug === "gta-6-day-one-sales-3-79-billion" &&
+      article.title === "GTA 6 Sales Hit $3.79 Billion on Day One" &&
+      !content.includes("## GTA 6 sales so far")) {
+    // Search demand is for the running total ("gta 6 sales", "sales so far"),
+    // so the launch story leads with a dated tracker of every figure.
+    const description = "GTA 6 has sold an estimated 60 million copies in 21 days. See Take-Two’s official $3.79 billion launch figure and every sales estimate since, by date.";
+    return {
+      ...article,
+      title: "GTA 6 Sales So Far: $3.79 Billion Day One and an Estimated 60 Million Copies",
+      seo_title: "GTA 6 Sales So Far: Copies Sold and Revenue",
+      seo_description: description,
+      excerpt: description,
+      subtitle: null,
+      updated_at: Date.parse(article.updated_at || "") > Date.parse(salesHubRefresh) ? article.updated_at : salesHubRefresh,
+      content: `**GTA 6 has sold an estimated 60 million copies in its first 21 days**, according to Alinea Analytics’ December 10 estimate ([GTA Boom](${gtaBoomSales})). The only official figures come from Take-Two: **32.5 million copies sold before release** and **$3.79 billion in day-one retail sales**. Everything else is a third-party estimate.
+
+## GTA 6 sales so far
+
+| Date | Source | Figure | Type |
+| --- | --- | --- | --- |
+| November 19 | Take-Two | 32.5 million units sold before release, $3.79 billion in day-one retail sales | Official |
+| November 22 | Alinea Analytics | 44.9 million copies by the end of the first weekend, 75.1% on PS5 ([LevelUp](${levelUpWeekend})) | Estimate |
+| November 30 | GameDiscoverCo | 58.5 million copies and about $5 billion gross, 77% on PS5 ([TweakTown](${tweakTownSales})) | Estimate |
+| December 3 | Alinea Analytics | More than $5 billion in revenue, 76.3% from PS5 ([GTA Boom](${gtaBoomSales})) | Estimate |
+| December 10 | Alinea Analytics | 60 million copies in 21 days ([GTA Boom](${gtaBoomSales})) | Estimate |
+
+GameDiscoverCo splits its November figure into **45.5 million copies on PS5** and **13 million on Xbox Series X and S** ([TweakTown](${tweakTownSales})). Take-Two hasn’t confirmed any figure after launch day. Its next earnings report is the next chance for an official total.
+
+## How GTA 6 compares with GTA 5
+
+GTA 5 has sold more than 225 million copies since 2013, according to Take-Two’s February 2026 earnings ([Dot Esports](${dotEsportsGta5})). At an estimated 60 million copies in three weeks, GTA 6 has already passed a quarter of that lifetime total.
+
+The sections below explain each figure in detail, from Take-Two’s announcement to the weekly estimates.
+
+${content}`,
     };
   }
 

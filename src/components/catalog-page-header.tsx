@@ -64,8 +64,8 @@ export function CatalogPageHeader({
           {compare
             ? `Compare up to four GTA 6 ${kind} side by side, with a reviewed image and source links for each pick.`
             : vehicles
-              ? "Browse GTA 6 cars, motorcycles, boats and aircraft with reviewed images and sources for their in-game appearances."
-              : "Browse GTA 6 weapons with reviewed images and sources for their in-game appearances."}
+              ? "Browse GTA 6 cars, motorcycles, boats and aircraft with sourced stats, prices and locations. Reviewed images appear where we have matched one to the exact model."
+              : "Browse GTA 6 weapons with sourced stats, prices and locations. Reviewed images appear where we have matched one to the exact weapon."}
         </p>
         <div className={styles.heroActions}>
           <Link
