@@ -44848,5 +44848,85 @@
   "locator": "Intro: no tracker and $5,400 to register. Xboxplay’s guide gives the same $5,400 fee and a $1,450 sell value.",
   "reviewedAt": "2026-12-17",
   "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "rauls-tempesta",
+  "field": "Acquisition method",
+  "value": "Gift from Randy once his car jobs are finished: collect it from the Domestic Timbers garage in Balsero, Vice City (registered automatically, garage included)",
+  "source": "https://games.gg/grand-theft-auto-vi/guides/where-to-find-pegassi-tempesta-supercar-gta-6/",
+  "locator": "‘How to get Raul’s Tempesta to keep’ section: reward for finishing Randy’s vehicle jobs, automatically registered, plus the Domestic Timbers garage. MetaForge’s Raul items guide gives the same garage in Balsero.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "oubliette-coquette",
+  "field": "Observed location",
+  "value": "Inside a SCOOP shipping container on the south side of La Perle, Vice City",
+  "source": "https://games.gg/grand-theft-auto-vi/guides/invetero-oubliette-coquette-shipping-container-location-grand-theft-auto-6/",
+  "locator": "Location section: SCOOP container on the south side of La Perle. GTABase’s vehicle page gives the same container and Rankedboost the lot behind a building in south La Perle.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "oubliette-coquette",
+  "field": "Acquisition method",
+  "value": "Cut the container lock with the Cut-Off Tool",
+  "source": "https://www.gtabase.com/de/gta-6/fahrzeuge/oubliette-coquette",
+  "locator": "Location text: inside a SCOOP container, open it with the Cut-Off Tool. Rankedboost’s Coquette page shows the same lock-cutting steps.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "dragon-gate-furia",
+  "field": "Observed location",
+  "value": "Valet drop-off outside the Y Hotel, Ocean Beach, Vice City (a guest’s car; it does not appear on every visit)",
+  "source": "https://alcasthq.com/?p=88994",
+  "locator": "Location section: outside the Y Hotel in Ocean Beach, at the valet drop-off. GAMES.GG and Insider Gaming give the same hotel and note the spawn varies.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "dragon-gate-furia",
+  "field": "Acquisition method",
+  "value": "Available from Chapter 4; Advanced security, so you need the Key Cloner",
+  "source": "https://games.gg/grand-theft-auto-vi/guides/where-to-find-piccia-dragon-gate-furia-gta-6/",
+  "locator": "Guide intro and security note: Chapter 4 requirement and key cloner needed. Insider Gaming lists the same Chapter 4 unlock and Advanced (Key Cloner) security.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "beast-chino",
+  "field": "Observed location",
+  "value": "Driveway of the Evergreen Cabin at Lake Tallaloko, East Lummox County",
+  "source": "https://stealthygaming.com/gta-6-dundreary-chino/",
+  "locator": "Quick answer and variants table. Beebom’s and TalkEsport’s Chino guides also place the Beast Chino at Lake Tallaloko.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "beast-chino",
+  "field": "Acquisition method",
+  "value": "Already unlocked: no Slim Jim or Key Cloner needed",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-dundreary-65-chino-and-all-standout-variants/",
+  "locator": "Standout variants section: the Beast Chino is already unlocked, no Slim Jim or Key Cloner needed. StealthyGaming’s table says the same.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "memorial-sanchez",
+  "field": "Observed location",
+  "value": "Waning Sands, Leonard County",
+  "source": "https://www.gtaboss.gg/gta-6/map/standout-vehicles-maibatsu-memorial-sanchez",
+  "locator": "Map entry lists it under Standout Vehicles in Waning Sands, Leonard County. Critical Hits’ guide gives the same area. Guides disagree on whether a side quest is needed first, so no unlock step is listed.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
  }
 ]
