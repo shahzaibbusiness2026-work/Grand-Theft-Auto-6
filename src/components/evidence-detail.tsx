@@ -9,7 +9,7 @@ import type { CatalogKind, EvidenceClaim, EvidenceEntry } from "@/lib/catalog-ev
 import { isCatalogStat } from "@/lib/comparison-fields";
 import { CatalogArtwork } from "./catalog-artwork";
 import { catalogArtwork } from "@/lib/catalog-artwork";
-import { catalogSummary } from "@/lib/catalog-summary";
+import { catalogSummary, formatRatingValue, missingKeyFacts, pluralCategory, similarEntries } from "@/lib/catalog-summary";
 
 function EvidenceFields({ claims }: { claims: EvidenceClaim[] }) {
   return (
@@ -63,6 +63,11 @@ export function EvidenceDetail({
   const stats = fields.filter((claim) => isCatalogStat(kind, claim.field));
   const details = fields.filter((claim) => !isCatalogStat(kind, claim.field));
   const summary = catalogSummary(kind, entry, peers);
+  const similar = similarEntries(kind, entry, peers);
+  const missing = missingKeyFacts(kind, entry);
+  const noun = kind === "vehicles" ? "vehicle" : "weapon";
+  const similarLabel = entry.category ? pluralCategory(entry.category, noun) : `${noun}s`;
+  const compareIds = [entry.id, ...similar.slice(0, 3).map((s) => s.entry.id)];
   return (
     <article className="container-site max-w-4xl py-10 space-y-6">
       <script
@@ -160,6 +165,15 @@ export function EvidenceDetail({
           </div>
         )}
       </section>
+      {missing.length > 0 && (
+        <p className="rounded-lg border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
+          Not verified yet: {missing.join(", ")}. We add these only once a source confirms them.{" "}
+          <Link href="/corrections" className="underline">
+            Send a source
+          </Link>
+          .
+        </p>
+      )}
       {stats.length > 0 && (
         <section className="rounded-xl border border-border bg-card p-6 space-y-4">
           <h2 className="text-2xl font-bold">Documented in-game stats</h2>
@@ -169,6 +183,35 @@ export function EvidenceDetail({
               : "Weapon-menu ratings use a 10-point scale. Magazine and ammo counts describe the specific item or loadout shown."}
           </p>
           <EvidenceFields claims={stats} />
+        </section>
+      )}
+      {similar.length > 0 && (
+        <section aria-labelledby="similar-heading" className="rounded-xl border border-border bg-card p-6 space-y-4">
+          <h2 id="similar-heading" className="text-2xl font-bold">
+            Similar {similarLabel}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            The closest {similarLabel} by reviewed menu ratings.
+          </p>
+          <ul className="space-y-2">
+            {similar.map(({ entry: peer, shared }) => (
+              <li key={peer.slug}>
+                <Link href={`/${kind}/${peer.slug}`} className="font-semibold underline">
+                  {peer.name}
+                </Link>
+                <span className="text-sm text-muted-foreground">
+                  {" "}
+                  · {shared.map((r) => `${r.label} ${formatRatingValue(r.theirs)} vs ${formatRatingValue(r.mine)}`).join(" · ")}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            className="inline-block underline"
+            href={`/compare/${kind}?ids=${compareIds.map(encodeURIComponent).join(",")}`}
+          >
+            Compare {entry.name} with these side by side
+          </Link>
         </section>
       )}
       <section className="rounded-xl border border-border bg-card p-6 space-y-4">
