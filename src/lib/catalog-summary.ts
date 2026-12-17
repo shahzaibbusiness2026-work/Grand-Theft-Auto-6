@@ -153,3 +153,69 @@ export function catalogSummary(
 
   return { lead: sentences.join(" "), glance, ranks };
 }
+
+export interface SimilarEntry {
+  entry: EvidenceEntry;
+  /** Up to two shared ratings, for a one-line comparison. */
+  shared: { label: string; mine: number; theirs: number }[];
+}
+
+/**
+ * The closest published entries in the same category, by the menu ratings
+ * both entries have reviewed values for. Entries need at least three shared
+ * ratings to be compared, so a page with no stats gets no suggestions rather
+ * than a guess. Ties break by name, so the list is stable between builds.
+ */
+export function similarEntries(
+  kind: CatalogKind,
+  entry: EvidenceEntry,
+  peers: EvidenceEntry[],
+  limit = 4,
+): SimilarEntry[] {
+  const category = entry.category?.trim();
+  if (!category) return [];
+  const fields = RATING_FIELDS[kind].filter((field) => ratingOf(entry, field) !== null);
+  if (fields.length < 3) return [];
+  return peers
+    .filter((peer) => peer.slug !== entry.slug && peer.category === category)
+    .map((peer) => {
+      const pairs = fields
+        .map((field) => ({ field, mine: ratingOf(entry, field)!, theirs: ratingOf(peer, field) }))
+        .filter((p): p is { field: string; mine: number; theirs: number } => p.theirs !== null);
+      const distance = pairs.length
+        ? Math.sqrt(pairs.reduce((sum, p) => sum + (p.mine - p.theirs) ** 2, 0) / pairs.length)
+        : Infinity;
+      return { peer, pairs, distance };
+    })
+    .filter((row) => row.pairs.length >= 3)
+    .sort((a, b) => a.distance - b.distance || a.peer.name.localeCompare(b.peer.name))
+    .slice(0, limit)
+    .map((row) => ({
+      entry: row.peer,
+      shared: row.pairs.slice(0, 2).map((p) => ({ label: RATING_LABELS[p.field], mine: p.mine, theirs: p.theirs })),
+    }));
+}
+
+const KEY_FACTS: Record<CatalogKind, { label: string; fields: string[] }[]> = {
+  vehicles: [
+    { label: "where to find it or how to get it", fields: ["Acquisition method", "Observed location", "Spawn location"] },
+    { label: "its price or registration cost", fields: ["Registration cost", "Price shown", "Scanned sell value"] },
+    { label: "its menu ratings", fields: RATING_FIELDS.vehicles },
+  ],
+  weapons: [
+    { label: "how to get it", fields: ["Acquisition method", "Observed location", "Purchase locations"] },
+    { label: "its price", fields: ["Price shown"] },
+    { label: "its menu ratings", fields: RATING_FIELDS.weapons },
+  ],
+};
+
+/** Key facts this entry has no reviewed claim for, in plain words. */
+export function missingKeyFacts(kind: CatalogKind, entry: EvidenceEntry): string[] {
+  return KEY_FACTS[kind]
+    .filter(({ fields }) => !fields.some((field) => claimValue(entry, field)))
+    .map(({ label }) => label);
+}
+
+export function formatRatingValue(n: number): string {
+  return formatRating(n);
+}
