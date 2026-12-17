@@ -28,6 +28,7 @@ import {
 } from "@/lib/editorial-quality";
 import { PUBLICATION, canonicalOrigin } from "@/lib/site-identity";
 import { PlayerBookmarkButton } from "@/components/player-bookmark-button";
+import { NEWS_SEO_OVERRIDES } from "@/lib/news-seo-overrides";
 
 export const revalidate = 300;
 // An explicit runtime path list enables ISR for newly published CMS slugs.
@@ -57,8 +58,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImage = rawOgImage?.startsWith("/")
     ? `${base}${rawOgImage}`
     : rawOgImage;
-  const title = article.seo_title || article.title;
-  const description = article.seo_description || article.excerpt;
+  const override = Object.hasOwn(NEWS_SEO_OVERRIDES, article.slug) ? NEWS_SEO_OVERRIDES[article.slug] : undefined;
+  const title = override?.title || article.seo_title || article.title;
+  const description = override?.description || article.seo_description || article.excerpt;
 
   return {
     title,
@@ -239,7 +241,7 @@ export default async function ArticleDetailPage({ params }: Props) {
           <div className="relative min-h-56 sm:min-h-72">
             <SafeImage
               src={cover}
-              alt=""
+              alt={article.title}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 900px"

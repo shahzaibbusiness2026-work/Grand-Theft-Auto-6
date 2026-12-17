@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -52,8 +52,11 @@ function rowToMarker(row: DatabaseMapMarkerRow): AdminMapMarker {
  * Fetch public map markers. An unavailable database returns no markers; it
  * must never make demo markers look like saved site content.
  */
-export async function getMapMarkers(): Promise<AdminMapMarker[]> {
-  try {
+// Up to five sequential Supabase reads ran on every /map request (about 2 s
+// TTFB in the 17 Dec 2026 audit). Cache the merged result; saveMapMarker and
+// deleteMapMarker clear it through the "map-markers" tag. A failed read
+// throws inside the cache, so an outage is never cached as an empty map.
+async function loadMapMarkers(): Promise<AdminMapMarker[]> {
     const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("map_markers")
@@ -102,11 +105,22 @@ export async function getMapMarkers(): Promise<AdminMapMarker[]> {
       }
       return [...publicRows.map(rowToMarker), ...overrides];
     }
-    console.error("getMapMarkers: database error", error?.message);
-  } catch {
+    throw new Error(`getMapMarkers: database error ${error?.message ?? ""}`.trim());
+}
+
+const cachedMapMarkers = unstable_cache(loadMapMarkers, ["public-map-markers"], {
+  revalidate: 600,
+  tags: ["map-markers"],
+});
+
+export async function getMapMarkers(): Promise<AdminMapMarker[]> {
+  try {
+    return await cachedMapMarkers();
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : "getMapMarkers failed");
     // Public map degrades to an empty dataset when the database is unavailable.
+    return [];
   }
-  return [];
 }
 
 /** Admin reads fail loudly so database errors cannot masquerade as an empty map. */
@@ -180,6 +194,7 @@ export async function saveMapMarker(
       targetLabel: marker.name,
     });
 
+    revalidateTag("map-markers");
     revalidatePath("/map");
     revalidatePath("/map-explorer");
     revalidatePath("/admin/map");
@@ -214,6 +229,7 @@ export async function deleteMapMarker(id: string) {
       targetId: id,
     });
 
+    revalidateTag("map-markers");
     revalidatePath("/map");
     revalidatePath("/map-explorer");
     revalidatePath("/admin/map");

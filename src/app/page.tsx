@@ -69,6 +69,13 @@ const STARTER_GUIDES = [
     tag: "Guide",
   },
   {
+    href: "/guides/gta-6-easter-eggs-found-first-24-hours",
+    title: "GTA 6 Easter egg locations",
+    desc: "Find 40+ secrets across Leonida, from the Skunk Ape and the UFO to the Marbelle Hotel.",
+    img: "/img/taish-location-guide.jpg",
+    tag: "Guide",
+  },
+  {
     href: "/controls",
     title: "GTA 6 controls for PS5 and Xbox",
     desc: "Look up the default controls for moving, driving and using the in-game phone.",
@@ -134,7 +141,7 @@ export default async function HomePage() {
       {!showSection("hero") && (
         <div className="container-site pt-8">
           <h1 className="font-display text-2xl font-black leading-tight text-foreground sm:text-4xl">
-            {settings.heroHeading?.trim() || "Grand Theft Auto VI"}
+            {settings.heroHeading?.trim() || "GTA 6 Map, Vehicles, Weapons and Guides"}
           </h1>
         </div>
       )}
