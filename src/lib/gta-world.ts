@@ -747,17 +747,104 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     slug: "tv-shows-media",
     image: "/img/world/tv-halloween-horrors-poster.jpg",
     imageAlt: "Trailer still: in-game Halloween Horrors poster art",
-    title: "TV Shows & Media",
-    seoTitle: "GTA 6 TV Shows & Fictional Media",
+    title: "GTA 6 TV Shows and Channels",
+    seoTitle: "All GTA 6 TV Shows, Channels & How to Watch",
     seoDescription:
-      "Fictional TV shows and broadcasts named in official GTA 6 material, with sources for every show, station and clip spotted in trailers and artwork so far.",
+      "GTA 6 has three TV channels: Weazel, Megamundo and Visit Leonida. See every show reported on each, from Barnyard Blue to The Tyrone Show, and how to watch.",
     intro:
-      "From in-game commercials to TV news shots, Leonida has its own media. This page lists only shows and broadcasts named or clearly shown in official material, and keeps fictional broadcast content separate from fan speculation.",
+      "GTA 6 has three TV channels: Weazel, Megamundo and Visit Leonida. Coverage of the released game names about nine shows across them. To watch on PS5, walk up to a safehouse TV such as the Starlet Motel room in Port Gellhorn (Chapter 2) and hold L2 at the TV prompt. Press left or right on the d-pad to change channel, up or down for volume, Triangle to hide the controls, and R3 to get up.",
+    retail: {
+      title: "Every GTA 6 TV show by channel",
+      reviewedOn: "2026-12-17",
+      entries: [
+        {
+          name: "Weazel News · Weazel",
+          observation:
+            "Weazel's newscast covers Leonida crime, odd local stories and events tied to Jason and Lucia.",
+          source: "Gfinity TV and channel guide",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Barnyard Blue · Weazel",
+          observation:
+            "An animated police show set among farm animals. Gfinity reports it was made with the animation studio Titmouse; Inverse describes a child officer and her cat partner.",
+          source: "Gfinity TV guide; Inverse show ranking",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "The Johnsons · Weazel",
+          observation:
+            "An adult animated sitcom about a dysfunctional suburban family, in the style of Family Guy.",
+          source: "Gfinity TV guide; Inverse show ranking",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Right Wing · Weazel",
+          observation:
+            "An animated superhero satire about a patriotic, culture-war hero.",
+          source: "Gfinity TV guide; Inverse show ranking",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Macca show · Weazel",
+          observation:
+            "An animated comedy about a pink alligator. Gfinity lists it as Macca & Friends; Inverse calls it Macca’s Magical Smokeboat Tour. The on-screen title is unconfirmed here.",
+          source: "Gfinity TV guide; Inverse show ranking (titles conflict)",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "The Tyrone Show · Weazel",
+          observation:
+            "A live-action sitcom. Gfinity reports The Boondocks creator Aaron McGruder co-wrote it.",
+          source: "Gfinity TV guide; Inverse show ranking",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "El Destino Extiende Sus Alas · Megamundo",
+          observation:
+            "A Spanish-language telenovela parody full of melodrama and family scheming.",
+          source: "Gfinity TV guide; Inverse show ranking",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Where Does It Hurt? · Megamundo",
+          observation:
+            "A Spanish-language hospital comedy following a confident doctor and her co-workers.",
+          source: "Gfinity TV guide; Inverse show ranking",
+          sourceHref: "https://www.gfinityesports.com/article/every-tv-show-and-channel-in-gta-6-complete-leonida-broadcast-guide",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "The Doctor Will See You Now · channel unconfirmed",
+          observation:
+            "A daytime health talk show with a flamboyant host. Only Inverse lists it, and it does not name the channel.",
+          source: "Inverse show ranking",
+          sourceHref: "https://www.inverse.com/entertainment/grand-theft-auto-6-fake-tv-shows-ranked",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Visit Leonida · state channel",
+          observation:
+            "Live-action tourism blocks, state public-service announcements and local business infomercials rather than named series.",
+          source: "All Things How motel TV walkthrough; Gfinity TV guide",
+          sourceHref: "https://allthings.how/?p=366864",
+          tier: "Observed in retail gameplay",
+        },
+      ],
+    },
     notConfirmed: [
-      "No in-game TV show has been officially named; the animated series is unnamed.",
-      "No watchable TV schedule or broadcast mechanic has been confirmed by Rockstar.",
-      "The GTA Wiki in-game TV channel list (Weazel 107, CCC 108, CNT 109, MeTV 110) is leak-sourced and excluded.",
-      "Macca & Friends “Coming November 19 on Weazel” is a real-world Miami billboard, not a confirmed in-game show.",],
+      "Show names come from retail-game coverage, not a Rockstar list. Gfinity and Inverse disagree on the Macca show’s title.",
+      "No episode counts or broadcast schedules have been published.",
+      "The controls above are the PS5 layout from one walkthrough; Xbox buttons are not yet verified here.",
+      "The GTA Wiki channel numbers (Weazel 107, CCC 108, CNT 109, MeTV 110) are leak-sourced and excluded.",
+    ],
         entries: [
       {
             "name": "Phil's Ammu-Nation commercial",
@@ -770,12 +857,6 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
             "observation": "In the Extended Look, a TV plays commercials in the background; the player can watch with the room visible or switch to a full-screen view.",
             "source": "Extended Look (preview coverage)",
             "tier": "Observed in official media"
-      },
-      {
-            "name": "Untitled animated series",
-            "observation": "Rockstar hired an external animation studio for multiple episodes of an animated series for in-game TV; previewers described it as similar to Family Guy. Studio name and episode count undisclosed.",
-            "source": "Preview coverage (press)",
-            "tier": "Community identification"
       },
       {
             "name": "Weazel News",
@@ -793,8 +874,9 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
       }
     ],
     related: [
+      { label: "GTA 6 radio stations", href: "/radio" },
+      { label: "GTA 6 Easter egg locations", href: "/guides/gta-6-easter-eggs-found-first-24-hours" },
       { label: "News", href: "/news" },
-      { label: "Easter Eggs", href: "/guides/gta-6-easter-eggs-found-first-24-hours" },
     ],
   },
   {
@@ -964,11 +1046,11 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     image: "/img/taish-coastal-skyline.jpg",
     imageAlt: "Trailer still: Vice City skyline at night over the water",
     title: "Hotels and Motels You Can Enter",
-    seoTitle: "GTA 6 Hotel Rooms: Hotels & Motels",
+    seoTitle: "GTA 6 Hotel Rooms: Can You Rent One?",
     seoDescription:
-      "Can you rent a hotel room in GTA 6? Enter the Marbelle Hotel and Starlet Motel, see Chapter 2 room access, and what is known about rentals.",
+      "Can you rent a hotel room in GTA 6? Reported: no. The Starlet Motel is a story safehouse where you can save, and the Marbelle Hotel is explorable.",
     intro:
-      "Use the rear door to explore the abandoned Marbelle Hotel in Vice City. At the Starlet Motel in Port Gellhorn, Jason and Lucia use a room during Chapter 2. You can also enter the lobby to start the missing-persons trail. A general option to rent hotel rooms remains unverified.",
+      "Reported answer: no. Game databases report that motels have no rooms to rent, so you sleep and save at your story safehouse instead. The Starlet Motel room in Port Gellhorn, where Jason and Lucia stay in Chapter 2, is that safehouse: you can save there and store one vehicle. You can also enter its lobby to start the missing-persons trail, and use the rear door to explore the abandoned Marbelle Hotel in Vice City.",
     retail: {
       title: "Entrances and story access",
       reviewedOn: "2026-12-04",
@@ -991,10 +1073,27 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
           image: "/img/taish-location-guide.jpg",
           imageAlt: "The Starlet Motel in Port Gellhorn",
         },
+        {
+          name: "Starlet Motel room · Safehouse",
+          observation:
+            "GTABase lists the Starlet Motel room as a free safehouse in Port Gellhorn, Kelly County. You can save your game there, and it holds one vehicle.",
+          source: "GTABase Starlet Motel safehouse entry",
+          sourceHref: "https://www.gtabase.com/properties/gta-6/starlet-motel-safehouse",
+          tier: "Observed in retail gameplay",
+        },
+        {
+          name: "Renting a room · Not available",
+          observation:
+            "MeowDB’s list of features missing from GTA 6 reports that motels have no rooms to rent and that you cannot sleep in your car.",
+          source: "MeowDB: What's not in GTA 6",
+          sourceHref: "https://meowdb.com/gta6/not-in-gta-6",
+          tier: "Observed in retail gameplay",
+        },
       ],
     },
     notConfirmed: [
-      "Room rental prices and hotel purchases remain unverified.",
+      "No Rockstar statement on hotel rentals; the no-rentals answer comes from game databases, not an official list.",
+      "Which named Vice City hotels have enterable lobbies is not verified here.",
     ],
         entries: [
       {

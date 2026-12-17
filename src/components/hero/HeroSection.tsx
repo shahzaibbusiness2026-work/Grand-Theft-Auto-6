@@ -23,7 +23,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
         {/* Page H1 kept for SEO / screen readers only — no visible
             headline in the hero (per the 2026-11-07 request). */}
         <h1 className="sr-only">
-          {settings?.heroHeading?.trim() || "Grand Theft Auto VI"}
+          {settings?.heroHeading?.trim() || "GTA 6 Map, Vehicles, Weapons and Guides"}
         </h1>
         {/* Post-launch hero — GTA 6 released 19 Nov 2026 */}
         <div className="hero-enter w-full" style={{ animationDelay: "0.05s" }}>

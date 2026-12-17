@@ -8,8 +8,8 @@ import { CONTROL_SCREEN_SOURCE, ROCKSTAR_ACCESSIBILITY } from "@/lib/published-g
 
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/controls"),
-  title: "GTA 6 Controls PS5 & Xbox: Helicopter, Driving",
-  description: "GTA 6 PS5 and Xbox controls: helicopter and plane flying, shooting while driving, headlights, radio, turn signals, melee block and dodge, and more.",
+  title: "GTA 6 Controls: Full PS5 & Xbox Button Layout",
+  description: "Every GTA 6 control for PS5 and Xbox: on foot, driving, flying helicopters and planes, shooting while driving, headlights, radio, melee and dodge.",
   alternates: { canonical: "/controls" },
 };
 
