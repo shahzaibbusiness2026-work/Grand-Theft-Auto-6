@@ -1,3 +1,4 @@
+import { editorSchema } from "@/lib/site-identity";
 /**
  * Shared Open Graph defaults for pages that set their own openGraph.
  *
@@ -78,12 +79,7 @@ export function articleJsonLd(args: {
     ...(args.dateModified ? { dateModified: args.dateModified } : {}),
     "@id": `${args.url}#article`,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    author: {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/team#editorial-team`,
-      name: "Taish Gaming Editorial Team",
-      url: `${SITE_URL}/team`,
-    },
+    author: editorSchema(SITE_URL),
     publisher: {
       "@type": "Organization",
       name: "Taish Gaming",

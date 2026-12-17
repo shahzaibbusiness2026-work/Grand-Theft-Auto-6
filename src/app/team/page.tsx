@@ -2,45 +2,55 @@ import Link from "next/link";
 import { SiteShell } from "@/components/shells";
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from "@/lib/page-metadata";
 export const metadata = {
-  title: "Taish Gaming Editorial Team",
+  title: "Shah Zaib, Founder and Editor",
   description:
-    "Who runs Taish Gaming: Shahzaib, founder and editor, and the editorial team behind its GTA 6 coverage, evidence labels and corrections process.",
+    "Who runs Taish Gaming: Shah Zaib chooses, source-checks, edits and approves every GTA 6 guide and news article on the site, and handles corrections.",
   alternates: { canonical: "/team" },
   openGraph: {
     type: "website",
     url: "/team",
     images: [{ url: DEFAULT_OG_IMAGE, alt: DEFAULT_OG_IMAGE_ALT }],
-    title: "Taish Gaming Editorial Team",
+    title: "Shah Zaib, Founder and Editor of Taish Gaming",
     description:
-      "Who runs Taish Gaming: Shahzaib, founder and editor, and the editorial team behind its GTA 6 coverage.",
+      "Shah Zaib source-checks, edits and approves every GTA 6 guide and news article on Taish Gaming.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Taish Gaming Editorial Team",
+    title: "Shah Zaib, Founder and Editor of Taish Gaming",
     description:
-      "Who runs Taish Gaming: Shahzaib, founder and editor, and the editorial team behind its GTA 6 coverage.",
+      "Shah Zaib source-checks, edits and approves every GTA 6 guide and news article on Taish Gaming.",
   },
 };
 export default function Page() {
   return (
     <SiteShell>
       <article className="container-site max-w-3xl py-12 space-y-6 leading-relaxed">
-        <h1 id="editorial-team" className="font-display text-4xl font-bold">
-          Taish Gaming Editorial Team
+        <span id="editorial-team" aria-hidden="true" />
+        <h1 id="shah-zaib" className="font-display text-4xl font-bold">
+          Shah Zaib, founder and editor
         </h1>
         <p>
-          Taish Gaming is an independent fan publication about Grand Theft Auto
-          VI, based in Pakistan. Articles attributed to the Taish Gaming
-          Editorial Team use a shared editorial byline for the publication.
+          Taish Gaming is an independent, one-person fan publication about Grand
+          Theft Auto VI, based in Pakistan. Shah Zaib founded it and is responsible
+          for every guide and news article on the site: he chooses the topics,
+          checks the sources, and edits and approves each piece before it goes
+          live. Articles once credited to the &ldquo;Taish Gaming Editorial
+          Team&rdquo; are his work as well.
         </p>
-        <h2 className="text-2xl font-bold">Founder and editor</h2>
+        <h2 className="text-2xl font-bold">How he works</h2>
         <p>
-          Shahzaib founded Taish Gaming and edits its GTA 6 coverage. He
-          researches Rockstar trailers and official material, checks articles
-          against their sources, and reviews corrections before publication.
-          He does not have firsthand access to Rockstar Games, review copies
-          or inside information, and no article on this site should be read
-          as claiming otherwise.
+          He checks each article against its sources before publishing: Rockstar
+          announcements and patch notes first, then documented gameplay from
+          established outlets. Claims carry evidence labels, conflicting reports
+          are flagged rather than settled by guesswork, and corrections are
+          logged on the corrections page. Drafting tools, including AI
+          assistance, get the same source review as everything else, as the{" "}
+          <Link href="/editorial-policy" className="underline">
+            editorial policy
+          </Link>{" "}
+          explains. He does not have firsthand access to
+          Rockstar Games, review copies or inside information, and no article on
+          this site should be read as claiming otherwise.
         </p>
         <p>
           Readers can reach the publication through our{" "}

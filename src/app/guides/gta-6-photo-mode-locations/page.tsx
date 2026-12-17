@@ -90,7 +90,7 @@ export default function PhotoModeGuide() {
             {title}
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            <Link href="/team" className="underline">Taish Gaming Editorial Team</Link>
+            <Link href="/team#shah-zaib" className="underline">Shah Zaib</Link>
             {" · Reviewed "}<time dateTime={reviewDate}>November 29, 2026</time>
           </p>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed">

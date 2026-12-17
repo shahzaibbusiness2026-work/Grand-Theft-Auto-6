@@ -1,5 +1,6 @@
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
+import { editorSchema } from "@/lib/site-identity";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
@@ -178,13 +179,7 @@ export default async function GuideDetailPage({
               ...(guide.updated_at
                 ? { dateModified: guide.updated_at }
                 : {}),
-              author: {
-                "@type": "Organization",
-                "@id":
-                  "https://www.taishgaming.com/team#editorial-team",
-                name: "Taish Gaming Editorial Team",
-                url: "https://www.taishgaming.com/team",
-              },
+              author: editorSchema(),
               mainEntityOfPage: absoluteUrl(`/guides/${guide.slug}`),
             }),
           }}
