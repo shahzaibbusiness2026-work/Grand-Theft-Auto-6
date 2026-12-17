@@ -44928,5 +44928,55 @@
   "locator": "Map entry lists it under Standout Vehicles in Waning Sands, Leonard County. Critical Hits’ guide gives the same area. Guides disagree on whether a side quest is needed first, so no unlock step is listed.",
   "reviewedAt": "2026-12-17",
   "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "mamba-gt-64",
+  "field": "Acquisition method",
+  "value": "Randy’s ¡Dale Mamba! job, one of his later cars: wait for Randy’s call, then take it from a mansion in Leaf Links (you need the mansion key). A separate Endurance Mamba GT comes from Wyman’s restoration job on the Ultimate Edition",
+  "source": "https://games.gg/grand-theft-auto-vi/guides/where-to-find-mamba-gt-gta-6/",
+  "locator": "Intro and steps: Randy’s Mamba GT in Leaf Links, find the mansion key, escape the police. Insider Gaming says the car only becomes stealable after Randy calls and marks it; PowerPyx lists the mission as Dale Mamba (Steal the Declasse Mamba GT). Wyman route: MetaForge and Timesaver (Ultimate Edition, four wreck scans, $1,500 labour).",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "mamba-gt-64",
+  "field": "Observed location",
+  "value": "Mansion on Delamore Drive in southern Leaf Links, by the golf course (marked by Randy)",
+  "source": "https://gamingpromax.com/gta-6-mamba-gt-guide/",
+  "locator": "All Mamba GT Locations section: property on Delamore Drive near the golf course. GAMES.GG’s map caption gives the mansion in southern Leaf Links, Delamore Dr.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "ascot-paragon",
+  "field": "Observed location",
+  "value": "Street parking on Shore Dr, Ocean Beach, Vice Beach, in front of the bars and shops (not on every visit; also outside large houses in northern Capri)",
+  "source": "https://insider-gaming.com/where-to-find-the-ascot-paragon-in-gta-6/",
+  "locator": "Location section: Shore Dr, Ocean Beach, in front of the restaurants and shops. GAMES.GG gives Shore Dr plus northern Capri and notes parked cars change between visits.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "ascot-paragon",
+  "field": "Acquisition method",
+  "value": "On Randy’s Wish List: one sits in the detached garage next to the Chateau Cellerica mansion, north of Belville; clone the key to take it",
+  "source": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ascot-paragon-location/",
+  "locator": "Main section: garage next to the Cellerica mansion, parked beside the plane, clone the key. GIGA’s Randy wish-list entry shows the same estate; Timesaver gives Chateau Cellerica, north of Belville.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "bullion-gauntlet",
+  "field": "Observed location",
+  "value": "Inside a freight container at the Port Millport container yard",
+  "source": "https://www.magicgameworld.com/gta-6-bullion-gauntlet-millport-docks/",
+  "locator": "Intro: dark ’69 muscle car inside a freight container at Port Millport; counts toward Ripped & Shredded. Rankedboost’s ’69 Gauntlet Custom page gives the same Millport port container.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
  }
 ]
