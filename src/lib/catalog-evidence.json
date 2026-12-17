@@ -44758,5 +44758,95 @@
   "locator": "GTABase item page lists the GILF Windsor as the pink Buckingham Windsor Drop from the Girlypop Standout set; in-game description: 'Buckingham Windsor Drop with a custom paint job. Discovered outside a luxury residence in Capri.' Corroborated by GameSpot and Dexerto Girlypop location guides (checked 7 Dec 2026).",
   "reviewedAt": "2026-12-14",
   "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "sals-chino",
+  "field": "Acquisition method",
+  "value": "Reward for helping Sal in the One for the Road random encounter in Port Gellhorn",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-how-to-get-dundreary-65-chino-and-all-standout-variants/",
+  "locator": "Standout variants table: Sal’s Chino requires completing the One for the Road encounter. GAMES.GG’s Chino guide also names it as Sal’s reward.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "kds-sfb-1000",
+  "field": "Acquisition method",
+  "value": "Dre’Quan’s gift: after Photo/Shoot (Chapter 4), collect it from the back yard of Ronald’s Auto Repair & Body Shop (Pay ’n’ Spray), La Perle",
+  "source": "https://allthings.how/gta-6-drequans-gift/",
+  "locator": "Location section and vehicle-card screenshots. TheClick’s Dre’Quan’s Gift guide gives the same place and the Photo/Shoot trigger.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "kds-sfb-1000",
+  "field": "Registration cost",
+  "value": "$3,150",
+  "source": "https://allthings.how/gta-6-drequans-gift/",
+  "locator": "Register prompt screenshot shows $3,150. TheClick’s guide and MeowDB’s scan give the same fee.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "karin-contender",
+  "field": "Registration cost",
+  "value": "$29,150",
+  "source": "https://www.technerdiness.com/gta/karin-contender-gta-6-location/",
+  "locator": "Registration section. IGGM’s Contender guide cites the same $29,150 from GTA Playbook (30 November). Some trucks carry an Advanced Tracker that blocks registration until later.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "karin-contender",
+  "field": "Observed location",
+  "value": "No fixed spawn; reported in the parking bays by the grandstand on Gloriana Key (recorded sighting)",
+  "source": "https://www.magicgameworld.com/gta-6-karin-contender-location-gloriana-key-and-backup-search-spots/",
+  "locator": "Gloriana Key map and parking-bay screenshots. IGGM also lists Gloriana Key as a documented spawn. Treat it as a sighting because spawns vary.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "lagoon-schafter",
+  "field": "Observed location",
+  "value": "Inside a SCOOP shipping container by the baseball field, Ocean Beach, Vice City",
+  "source": "https://www.dexerto.com/wikis/gta-6/vehicles/standout/street-racer/lagoon-schafter/",
+  "locator": "Vehicle description: discovered in a shipping container in Ocean Beach. GTABase places it in a SCOOP container next to the baseball field.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "lagoon-schafter",
+  "field": "Acquisition method",
+  "value": "Cut the container lock with the Cut-Off Tool (unlocked in the Meet the Heders mission)",
+  "source": "https://rankedboost.com/gta/vehicle/schafter-s/",
+  "locator": "Where-to-find steps: the SCOOP container stays locked without the Cut-Off Tool from Meet the Heders. KeenGamer’s supercar guide also lists the Cut-Off Tool for container cars.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "emilios-lectro",
+  "field": "Observed location",
+  "value": "Locked rear garage at Emilio’s Auto Center, south-east Rockridge, Vice City",
+  "source": "https://games.gg/grand-theft-auto-vi/guides/where-to-find-principe-emilios-lectro-gta-6/",
+  "locator": "Location steps: break into a rear garage door at Emilio’s Auto Center. AlcastHQ, Insider Gaming and Dexerto give the same place.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "vehicles",
+  "id": "emilios-lectro",
+  "field": "Registration cost",
+  "value": "$5,400",
+  "source": "https://alcasthq.com/gta-6-emilios-lectro/",
+  "locator": "Intro: no tracker and $5,400 to register. Xboxplay’s guide gives the same $5,400 fee and a $1,450 sell value.",
+  "reviewedAt": "2026-12-17",
+  "reviewer": "Taish Gaming source review"
  }
 ]
