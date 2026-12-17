@@ -5,6 +5,25 @@ export const PUBLICATION = {
   teamPath: "/team",
   logo: "/img/taish-gaming-logo.png",
 };
+
+/** Taish Gaming is a one-person publication: every article is written,
+ * sourced and edited by its founder. Shared byline for code and schema. */
+export const EDITOR = {
+  name: "Shah Zaib",
+  id: "shah-zaib",
+  role: "Founder and editor",
+  path: "/team#shah-zaib",
+};
+
+export function editorSchema(origin = "https://www.taishgaming.com") {
+  return {
+    "@type": "Person",
+    "@id": `${origin}${EDITOR.path}`,
+    name: EDITOR.name,
+    jobTitle: EDITOR.role,
+    url: `${origin}${EDITOR.path}`,
+  };
+}
 export function canonicalOrigin(candidate?: string | null) {
   try {
     const u = new URL(candidate || SITE_CONFIG.url);

@@ -1,17 +1,20 @@
-import { PUBLICATION } from "./site-identity";
+import { EDITOR, PUBLICATION } from "./site-identity";
 
+/** Older rows carry the collective "Editorial Team" byline; the site has one
+ * writer, so those are credited to the founder. Other names keep their own
+ * credit. Done in code, not the CMS: editing rows moves updated_at and would
+ * switch off the dated revisions in published-*-revisions.ts. */
 export function authorIdentity(value?: string | null) {
   const name = value?.trim() || PUBLICATION.teamName;
   const collective = /team|editorial|staff/i.test(name);
-  const id = collective
-    ? "editorial-team"
-    : name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  if (collective || name === EDITOR.name) {
+    return { name: EDITOR.name, collective: false, path: EDITOR.path, role: EDITOR.role };
+  }
+  const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   return {
-    name: collective ? PUBLICATION.teamName : name,
-    collective,
+    name,
+    collective: false,
     path: `/team#${id}`,
-    role: collective
-      ? "Collective publication byline"
-      : "Contributor credit; biography unverified",
+    role: "Contributor credit; biography unverified",
   };
 }

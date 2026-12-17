@@ -141,7 +141,7 @@ const noindex = (html) =>
       const { html } = await page(
         "/news/gta-6-port-gellhorn-forgotten-coast-guide",
       );
-      assert.match(html, /href="\/team#editorial-team"/);
+      assert.match(html, /href="\/team#shah-zaib"/);
       const graphs = [
         ...html.matchAll(
           /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
@@ -150,10 +150,10 @@ const noindex = (html) =>
       const a = graphs
         .flatMap((x) => x["@graph"] || [x])
         .find((x) => x["@type"] === "Article");
-      assert.equal(a.author.name, "Taish Gaming Editorial Team");
+      assert.equal(a.author.name, "Shah Zaib");
       assert.equal(
         a.author["@id"],
-        "https://www.taishgaming.com/team#editorial-team",
+        "https://www.taishgaming.com/team#shah-zaib",
       );
     },
   );

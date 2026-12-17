@@ -54,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template,
     },
     description,
-    authors: [{ name: PUBLICATION.teamName, url: "/team" }],
+    authors: [{ name: "Shah Zaib", url: "/team#shah-zaib" }],
     creator: PUBLICATION.name,
     icons: {
       icon: [

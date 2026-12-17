@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { editorSchema } from "@/lib/site-identity";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { SiteShell } from "@/components/shells";
@@ -191,12 +192,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
         ...(retail ? { dateModified: retail.reviewedOn } : {}),
         ...(media ? { image: [absoluteUrl(media.src)] } : {}),
         isPartOf: { "@id": pageUrl + "#webpage" },
-        author: {
-          "@type": "Organization",
-          "@id": "https://www.taishgaming.com/team#editorial-team",
-          name: "Taish Gaming Editorial Team",
-          url: "https://www.taishgaming.com/team",
-        },
+        author: editorSchema(),
         publisher: {
           "@type": "Organization",
           name: "Taish Gaming",
