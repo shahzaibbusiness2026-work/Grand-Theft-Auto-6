@@ -40,7 +40,7 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
     <section className="relative w-full overflow-hidden bg-background px-4 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-16 lg:px-14">
       <HeroBackground />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+      <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         {/* Page H1 kept for SEO / screen readers only — no visible
             headline in the hero (per the 2026-11-07 request). */}
         <h1 className="sr-only">
@@ -56,7 +56,7 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
           </p>
         </div>
 
-        <div className="hero-enter mt-7 w-full" style={{ animationDelay: "0.2s" }}>
+        <div className="hero-enter relative z-30 mt-7 w-full" style={{ animationDelay: "0.2s" }}>
           <HeroSearch />
         </div>
 
@@ -76,7 +76,7 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
               </span>
               <span className="min-w-0">
                 <span className="block font-display text-lg font-bold leading-tight text-white">{label}</span>
-                <span className="block truncate text-xs text-white/65">{hint}</span>
+                <span className="hidden truncate text-xs text-white/65 sm:block">{hint}</span>
               </span>
             </Link>
           ))}
@@ -92,8 +92,8 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
 
       {latest.length > 0 && (
         <div
-          className="hero-enter relative z-10 mx-auto mt-7 w-full max-w-5xl border-t border-white/10 pt-5"
-          style={{ animationDelay: "0.55s" }}
+          className="hero-enter relative z-0 mx-auto mt-7 w-full max-w-5xl border-t pt-5"
+          style={{ animationDelay: "0.55s", borderColor: "rgba(255,255,255,0.12)" }}
         >
           <p className="mb-3 text-left font-display text-sm font-bold uppercase tracking-[0.14em] text-[#FF5CAD]">
             This week

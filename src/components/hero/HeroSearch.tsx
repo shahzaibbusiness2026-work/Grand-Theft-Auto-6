@@ -77,6 +77,7 @@ export function HeroSearch() {
   return (
     <div ref={boxRef} className="relative mx-auto w-full max-w-2xl text-left">
       <form
+        className="relative"
         role="search"
         aria-label="Search Taish Gaming"
         onSubmit={(e) => {
@@ -88,7 +89,7 @@ export function HeroSearch() {
           Search vehicles, weapons, locations and guides
         </label>
         <Search
-          className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-white/60"
+          className="pointer-events-none absolute left-5 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-white/70"
           aria-hidden="true"
         />
         <input
@@ -100,7 +101,7 @@ export function HeroSearch() {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={showList && results[active] ? `${listId}-${active}` : undefined}
-          placeholder="Search a car, weapon, location or guide…"
+          placeholder="Search cars, weapons, places, guides…"
           value={query}
           onFocus={() => {
             load();
@@ -122,7 +123,7 @@ export function HeroSearch() {
               setOpen(false);
             }
           }}
-          className="h-14 w-full rounded-full border border-white/20 bg-black/55 pl-14 pr-6 text-base text-white shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl placeholder:text-white/55 focus:border-[#FF2E9A] focus:outline-none focus:ring-2 focus:ring-[#FF2E9A]/40 sm:h-16 sm:text-lg"
+          className="hero-search-input h-14 w-full rounded-full border border-white/20 bg-black/55 pl-14 pr-6 text-base text-white shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl placeholder:text-white/55 focus:border-[#FF2E9A] focus:outline-none focus:ring-2 focus:ring-[#FF2E9A]/40 sm:h-16 sm:text-lg"
         />
       </form>
 
@@ -130,7 +131,7 @@ export function HeroSearch() {
         <ul
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[22rem] overflow-y-auto rounded-2xl border border-white/15 bg-[#0d1220]/95 p-1.5 shadow-2xl backdrop-blur-xl"
+          className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[19rem] overflow-y-auto rounded-2xl border border-white/15 bg-[#0d1220] p-1.5 shadow-2xl backdrop-blur-xl"
         >
           {!items ? (
             <li className="px-4 py-3 text-sm text-white/60">Loading…</li>
