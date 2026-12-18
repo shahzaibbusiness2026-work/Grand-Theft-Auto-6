@@ -52,7 +52,18 @@ const editorialDestinations = [
   ["/guides/gta-6-xbox-controls", "/controls"],
   ["/tools/business-profit-calculator", "/money-guide"],
   ["/tools/business-income-calculator", "/money-guide"],
+  // 18 Dec 2026 Ahrefs audit: internal links that returned 404.
+  ["/news/bafta-2027-longlist-12-entries", "/news/gta-6-bafta-2027-longlist-12-entries"],
+  ["/news/confirmed-vehicle-list-leonida", "/vehicles"],
 ] as const;
+
+// Unpublished (draft) articles that published copy still links to. The link
+// text stays; the link is dropped so readers and crawlers do not hit a 404.
+// Remove an entry once that article is published.
+const unpublishedEditorialPaths = new Set([
+  "/news/gta-6-missions-list",
+  "/news/gta-6-kentons-treasures-locations-guide",
+]);
 
 const canonicalEditorialLinks = new Map<string, string>(editorialDestinations);
 
@@ -66,6 +77,9 @@ function updateEditorialLinks(content: string) {
       const destination = canonicalEditorialLinks.get(path);
       return destination ? `](${destination}` : match;
     },
+  ).replace(
+    /(?<!!)\[([^\]\r\n]+)\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/news\/[a-z0-9-]+)\/?\)/g,
+    (match, label: string, path: string) => (unpublishedEditorialPaths.has(path) ? label : match),
   );
   return withCanonicalLinks.replace(
     /(?<!!)\[([^\]\r\n]+)\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?\/(vehicles|weapons)\/([a-z0-9-]+)\/?\)/g,
