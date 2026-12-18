@@ -1,16 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Car, Crosshair, Users, Wrench } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SafeImage } from "@/components/safe-image";
 import { NewsletterForm } from "@/components/newsletter-form";
 import type { Article, Character } from "@/lib/data";
 import { toIsoDate } from "@/lib/utils";
 
-const QUICK = [
-  { label: "Vehicles", href: "/vehicles", icon: Car },
-  { label: "Weapons", href: "/weapons", icon: Crosshair },
-  { label: "Characters", href: "/characters", icon: Users },
-  { label: "Tools", href: "/tools", icon: Wrench },
-];
 function Heading({
   id,
   title,
@@ -63,28 +57,7 @@ export function MobileHomepage({
       className="container-site space-y-6 pb-7 pt-5 sm:hidden"
       data-mobile-home
     >
-      <nav
-        aria-label="Explore Taish Gaming"
-        className="grid grid-cols-2 gap-2.5"
-      >
-        {QUICK.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="card-surface flex min-h-[64px] min-w-0 items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-bold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            <item.icon
-              className="h-5 w-5 shrink-0 text-current"
-              aria-hidden="true"
-            />
-            <span>{item.label}</span>
-            <ArrowRight
-              className="ml-auto h-3.5 w-3.5 shrink-0"
-              aria-hidden="true"
-            />
-          </Link>
-        ))}
-      </nav>
+      {/* Quick links now live in the hero task tiles. */}
       {show("news") && articles.length > 0 && (
         <section aria-labelledby="mobile-news-heading">
           <Heading

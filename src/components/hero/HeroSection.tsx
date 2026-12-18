@@ -1,151 +1,127 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowRight, Car, Gauge, Newspaper } from "lucide-react";
+import { ArrowRight, BookOpen, Car, Coins, Crosshair, Gamepad2, Map, Newspaper, Star } from "lucide-react";
 import { HeroBackground } from "./HeroBackground";
-import { HeroSignup } from "./HeroSignup";
+import { HeroSearch } from "./HeroSearch";
 import type { ComprehensiveSiteSettings } from "@/lib/services/settings";
+
+export interface HeroLatest {
+  label: string;
+  title: string;
+  href: string;
+  meta?: string;
+}
 
 interface HeroSectionProps {
   settings?: ComprehensiveSiteSettings;
+  /** Newest items for the "This week" strip, newest first. */
+  latest?: HeroLatest[];
+  counts?: { vehicles?: number; weapons?: number };
 }
 
-export function HeroSection({ settings }: HeroSectionProps) {
+// The most common reasons people land on the homepage.
+const TASKS = [
+  { href: "/vehicles", label: "Find a car", hint: "Locations & stats", icon: Car },
+  { href: "/weapons", label: "Weapons & prices", hint: "Prices & stats", icon: Crosshair },
+  { href: "/map", label: "Interactive map", hint: "All of Leonida", icon: Map },
+  { href: "/money-guide", label: "Make money", hint: "Best ways to earn", icon: Coins },
+  { href: "/collectibles", label: "Collectibles", hint: "Checklists", icon: Star },
+  { href: "/controls", label: "Controls", hint: "PS5 & Xbox", icon: Gamepad2 },
+] as const;
+
+export function HeroSection({ settings, latest = [], counts }: HeroSectionProps) {
+  const trust = [
+    counts?.vehicles ? `${counts.vehicles} vehicles` : null,
+    counts?.weapons ? `${counts.weapons} weapons` : null,
+    "every stat sourced",
+    "updated daily",
+  ].filter(Boolean);
+
   return (
-    <section
-      className="relative w-full overflow-hidden bg-background pt-12 pb-6 sm:pt-16 sm:pb-7 lg:pt-16 lg:pb-6 px-4 sm:px-8 lg:px-14 min-h-0 sm:min-h-[520px] flex flex-col justify-between transition-colors duration-300"
-    >
-      {/* 1. CINEMATIC BACKGROUND CANVAS */}
+    <section className="relative w-full overflow-hidden bg-background px-4 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-16 lg:px-14">
       <HeroBackground />
 
-      {/* 2. MAIN HERO CONTENT (Centered Post-Launch Hero) */}
-      <div className="relative z-10 mx-auto w-full max-w-5xl 3xl:max-w-6xl 4xl:max-w-7xl flex flex-col items-center justify-center flex-1 pb-3 sm:pb-8 text-center">
+      <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         {/* Page H1 kept for SEO / screen readers only — no visible
             headline in the hero (per the 2026-11-07 request). */}
         <h1 className="sr-only">
           {settings?.heroHeading?.trim() || "GTA 6 Map, Vehicles, Weapons and Guides"}
         </h1>
-        {/* Post-launch hero — GTA 6 released 19 Nov 2026 */}
+
         <div className="hero-enter w-full" style={{ animationDelay: "0.05s" }}>
-          <p className="font-display text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl">
-            GTA 6 is <span className="text-primary">OUT NOW</span>
+          <p className="font-display text-5xl font-extrabold leading-none text-white sm:text-6xl lg:text-7xl">
+            GTA 6 is <span className="text-[#FF2E9A]">OUT NOW</span>
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
-            Start GTA 6 with a spoiler-light checklist, find your controller
-            buttons, and explore Leonida.
+            Prices, locations and stats for every car and weapon, each with its source.
           </p>
         </div>
 
-        {/* Action Buttons Centered Below Headline */}
-        <div
-          className="hero-enter flex w-full flex-wrap items-center justify-center gap-3 pt-3 sm:gap-4 sm:pt-6"
+        <div className="hero-enter relative z-30 mt-7 w-full" style={{ animationDelay: "0.2s" }}>
+          <HeroSearch />
+        </div>
+
+        <nav
+          aria-label="Popular sections"
+          className="hero-enter mt-6 grid w-full grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6"
+          style={{ animationDelay: "0.35s" }}
+        >
+          {TASKS.map(({ href, label, hint, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex items-center gap-3 rounded-2xl border border-white/15 bg-black/45 px-3.5 py-3 text-left backdrop-blur-xl transition-colors hover:border-[#FF2E9A]/70 hover:bg-black/65 lg:flex-col lg:items-start lg:gap-2"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FF2E9A]/35 bg-[#FF2E9A]/10 text-[#FF5CAD]">
+                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-lg font-bold leading-tight text-white">{label}</span>
+                <span className="hidden truncate text-xs text-white/65 sm:block">{hint}</span>
+              </span>
+            </Link>
+          ))}
+        </nav>
+
+        <p
+          className="hero-enter mt-5 text-xs font-medium uppercase tracking-[0.12em] text-white/65 sm:text-[13px]"
           style={{ animationDelay: "0.45s" }}
         >
-          <Link
-            href="/guides/gta-6-beginners-guide"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#FF2E9A] hover:bg-[#FF5CAD] px-8 py-3.5 text-sm sm:text-base font-bold text-white transition-all shadow-[0_4px_24px_rgba(255,46,154,0.4)] hover:shadow-[0_6px_30px_rgba(255,46,154,0.55)] active:scale-95"
-          >
-            <span>Read the First-Session Guide</span>
-            <ArrowRight className="h-4 w-4 text-white" />
-          </Link>
-
-          <Link
-            href="/controls"
-            className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/25 bg-black/60 hover:bg-black/80 px-8 py-3.5 text-sm sm:text-base font-bold text-white transition-all backdrop-blur-xl hover:border-[#00F0FF]/60 active:scale-95 shadow-lg"
-          >
-            <span>PS5 &amp; Xbox Controls</span>
-          </Link>
-
-          <Link
-            href="/map"
-            className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/25 bg-black/60 hover:bg-black/80 px-8 py-3.5 text-sm sm:text-base font-bold text-white transition-all backdrop-blur-xl hover:border-[#00F0FF]/60 active:scale-95 shadow-lg"
-          >
-            <span>Explore the Map</span>
-          </Link>
-        </div>
-        {/* Rockstar release information */}
-        <div
-          className="hero-enter mt-4 flex w-full flex-wrap items-center justify-center gap-5 text-sm"
-          style={{ animationDelay: "0.55s" }}
-        >
-          <a
-            className="inline-flex min-h-11 items-center underline text-white/85 hover:text-white"
-            href="https://www.rockstargames.com/VI"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Rockstar release information
-          </a>
-        </div>
-        {/* Optional updates after the main product links */}
-        <div
-          className="hero-enter hidden w-full justify-center sm:flex"
-          style={{ animationDelay: "0.3s" }}
-        >
-          <HeroSignup />
-        </div>
+          {trust.join(" · ")}
+        </p>
       </div>
 
-      {/* 3. BOTTOM QUICK-ACCESS FEATURE BAR */}
-      <div
-        className="hero-enter relative z-10 hidden sm:block w-full border-t border-white/10 pt-5 mt-6 max-w-7xl mx-auto"
-        style={{ animationDelay: "0.65s" }}
-      >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {/* Feature 1: Latest stories */}
-          <Link
-            href="/news"
-            className="group flex items-center gap-4 transition-colors"
-          >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400 group-hover:border-purple-400 group-hover:bg-purple-500/20 transition-all">
-              <Newspaper className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                <span>Latest stories</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </div>
-              <p className="text-xs text-white/70">GTA 6 updates and reporting</p>
-            </div>
-          </Link>
-
-          {/* Feature 2: Vehicle database */}
-          <Link
-            href="/vehicles"
-            className="group flex items-center gap-4 md:border-l md:border-white/10 md:pl-6 lg:pl-8 transition-colors"
-          >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400 group-hover:border-purple-400 group-hover:bg-purple-500/20 transition-all">
-              <Car className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                <span>Vehicle database</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </div>
-              <p className="text-xs text-white/70">
-                Cars, bikes, boats and more
-              </p>
-            </div>
-          </Link>
-
-          {/* Feature 3: Console performance */}
-          <Link
-            href="/news/gta-6-fps-performance"
-            className="group flex items-center gap-4 md:border-l md:border-white/10 md:pl-6 lg:pl-8 transition-colors"
-          >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400 group-hover:border-purple-400 group-hover:bg-purple-500/20 transition-all">
-              <Gauge className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                <span>FPS &amp; Performance</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </div>
-              <p className="text-xs text-white/70">See how GTA 6 runs on console</p>
-            </div>
-          </Link>
+      {latest.length > 0 && (
+        <div
+          className="hero-enter relative z-0 mx-auto mt-7 w-full max-w-5xl border-t pt-5"
+          style={{ animationDelay: "0.55s", borderColor: "rgba(255,255,255,0.12)" }}
+        >
+          <p className="mb-3 text-left font-display text-sm font-bold uppercase tracking-[0.14em] text-[#FF5CAD]">
+            This week
+          </p>
+          <ul className="grid gap-3 md:grid-cols-3">
+            {latest.slice(0, 3).map((item) => {
+              const Icon = item.label === "Guide" ? BookOpen : Newspaper;
+              return (
+                <li key={item.href}>
+                  <Link href={item.href} className="group flex items-start gap-3 text-left">
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-white/55" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-white/55">
+                        {item.label}
+                        {item.meta ? ` · ${item.meta}` : ""}
+                      </span>
+                      <span className="line-clamp-2 text-sm font-semibold text-white group-hover:text-[#FF8CC6]">
+                        {item.title}
+                        <ArrowRight className="ml-1 inline h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </div>
+      )}
     </section>
   );
 }

@@ -559,6 +559,21 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
   color: #94a3b8 !important;
 }
 
+/* The homepage hero search sits on the dark hero photo in both themes. */
+.light input.hero-search-input:not([type="checkbox"]):not([type="radio"]),
+.light input.hero-search-input:not([type="checkbox"]):not([type="radio"]):focus {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.light input.hero-search-input:not([type="checkbox"]):not([type="radio"]):focus {
+  border-color: #ff2e9a !important;
+  box-shadow: 0 0 0 2px rgba(255, 46, 154, 0.4) !important;
+}
+.light input.hero-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
 /* Hero signup keeps dark styling in light mode (matches dark mode exactly) */
 .light input.hero-dark-input:not([type="checkbox"]):not([type="radio"]),
 .light input.hero-dark-input:not([type="checkbox"]):not([type="radio"]):focus {
