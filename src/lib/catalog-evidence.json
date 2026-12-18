@@ -44978,5 +44978,445 @@
   "locator": "Intro: dark ’69 muscle car inside a freight container at Port Millport; counts toward Ripped & Shredded. Rankedboost’s ’69 Gauntlet Custom page gives the same Millport port container.",
   "reviewedAt": "2026-12-17",
   "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "scorpio-nipper-38",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Chuck’s Tackle & Shot in Key Lento, Hamlet Traders and Big Shots in Hamlet",
+  "source": "https://gta.exputer.com/gta-6/properties/chucks-tackle-and-shot/",
+  "locator": "Handguns list: Scorpio Nipper .38 at Chuck’s. KeenGamer’s table gives Ammu-Nation, Standard or Expanded stock.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "schlamm-drx",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "girardi-es18",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "klose-k17-mcd",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "fairview-kalinga-50",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "wortham-wcr1",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 4 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Revolvers: Wortham WCR1, ‘Buy 4 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer: Ammu-Nation, after unlocking more inventory.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "hawk-and-little-38",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 4 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Revolvers: Hawk & Little .38, ‘Buy 4 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer lists it as an Ammu-Nation purchase.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "duke-mustang-357",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 2 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Revolvers: Duke Mustang .357, ‘Buy 2 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer lists it as an Ammu-Nation purchase.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "scorpio-akulus",
+  "field": "Purchase locations",
+  "value": "Sold at Expanded or Hunting Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Revolvers: Expanded or Hunting Ammu-Nation. allthings.how lists it at Big Shots only, sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "zhang-wu-type-9",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "bzi-vatra",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "deever-tech-dsg-smg",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "schlamm-dw-9",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "vom-feuer-vf5",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "adb-pd-90",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "shrewsbury-drifter-shotgun",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; needs a bank account to buy",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it. Both mark it ‘Requires a bank account’.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "mason-and-keen-longshot",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 2 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Shotguns: ‘Buy 2 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer lists it as an Ammu-Nation purchase.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "mason-and-keen-shortstraw",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 2 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Shotguns: ‘Buy 2 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer: Ammu-Nation, after unlocking more inventory.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "girardi-verro",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 4 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Shotguns: ‘Buy 4 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer: Ammu-Nation, after unlocking more inventory.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "girardi-super400",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "kozlov-kvga-12",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "goodwin-comshot-12",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "kozlov-kz-59",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 2 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Assault rifles: ‘Buy 2 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer: Ammu-Nation, after unlocking more inventory.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "duke-556",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Chuck’s Tackle & Shot in Key Lento, Hamlet Traders and Big Shots in Hamlet; needs a bank account to buy",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Assault rifles: Ammu-Nation, including Chuck’s. allthings.how’s Big Shots and Hamlet Traders lists show it, marked ‘Requires a bank account’.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "kozlov-hind",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it as an Ammu-Nation purchase. allthings.how’s Big Shots and Hamlet Traders stock lists both show it.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "hillinger-heathen",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "adb-fra",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Hamlet Traders and Big Shots in Hamlet; unlocks after you buy 2 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Assault rifles: ‘Buy 2 more guns to unlock’ at Big Shots and Hamlet Traders. KeenGamer: Ammu-Nation, after unlocking more inventory.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "vom-feuer-vf-g1",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "wortham-w-14",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including Chuck’s Tackle & Shot in Key Lento, Hamlet Traders and Big Shots in Hamlet; needs a bank account to buy",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Tactical rifles: Big Shots and Hamlet Traders, ‘Requires a bank account’. Gta.exputer’s Chuck’s page lists it at $1,400; KeenGamer gives Ammu-Nation.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "hillinger-m306",
+  "field": "Purchase locations",
+  "value": "Sold at Expanded or Hunting Ammu-Nation stores, such as Big Shots in Hamlet; unlocks after you buy 4 more guns",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Tactical rifles: Big Shots only, ‘Buy 4 more guns to unlock’. KeenGamer: Expanded or Hunting Ammu-Nation, after unlocking more inventory.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "fortune-and-son-laird-350",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores with Standard stock or bigger, including hunting stores, Chuck’s Tackle & Shot, Hamlet Traders and Big Shots in Hamlet",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Sniper rifles: Ammu-Nation including hunting stores. allthings.how’s Big Shots and Hamlet Traders lists show it; gta.exputer’s Chuck’s page lists it at $950.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "fairview-ff-50",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "adb-m350",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores, such as Big Shots in Hamlet (shows as sold out early in the story)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "KeenGamer’s weapons table lists it under Expanded Ammu-Nation. allthings.how’s stock lists show it at Big Shots but not at Hamlet Traders (Standard), marked sold out at first.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "goodwin-lmg-6",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Machine guns: Expanded Ammu-Nation, $15,250. KeenGamer’s gun-store guide says all six Expanded stores carry the same heavy-weapon lineup.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "deever-tech-glr40",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Launchers: Expanded Ammu-Nation, $15,500. KeenGamer’s gun-store guide says all six Expanded stores carry the same heavy-weapon lineup.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "hauners-h-at",
+  "field": "Purchase locations",
+  "value": "Sold only at Expanded Ammu-Nation stores",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Launchers: Expanded Ammu-Nation, $16,000. KeenGamer’s gun-store guide says all six Expanded stores carry the same heavy-weapon lineup.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "switchblade-knife",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Melee: Switchblade, Ammu-Nation, $290. Gtaplaybook’s melee table lists it at gun stores for $290.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "diving-knife",
+  "field": "Purchase locations",
+  "value": "Sold at Ammu-Nation gun stores, including Chuck’s Tackle & Shot in Key Lento",
+  "source": "https://gta.exputer.com/gta-6/properties/chucks-tackle-and-shot/",
+  "locator": "Close combat: Diving Knife $300 at Chuck’s. Gtaplaybook’s melee table lists it at gun stores.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "sand-storm-es9",
+  "field": "Purchase locations",
+  "value": "Big Shots exclusive (Hamlet); needs a bank account to buy",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Exclusive pistols section: ‘A unique variant exclusive to Big Shots’, requires a bank account. KeenGamer’s gun-store table lists Sand Storm ES9 as a Big Shots variant.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "the-silver-1922",
+  "field": "Purchase locations",
+  "value": "Big Shots exclusive (Hamlet); needs a bank account to buy",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Exclusive pistols section: ‘A unique variant exclusive to Big Shots’, requires a bank account. KeenGamer’s gun-store table lists The Silver 1922 as a Big Shots variant.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "shrewsbury-sms-01",
+  "field": "Acquisition method",
+  "value": "Unlocked by finishing Bret Vogel’s ninth hunting quest, then bought at Expanded stores such as Big Shots",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Sniper rifles: unlocked by completing Bret Vogel’s ninth hunting quest, $2,150. PlayHub’s weapons table gives Big Shots, Hamlet after Bret’s ninth hunting quest.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "black-eagle-import-m306-tmr",
+  "field": "Acquisition method",
+  "value": "Unlocked by getting gold in every shooting range challenge, then bought at Expanded stores such as Big Shots",
+  "source": "https://allthings.how/gta-6-big-shots-gun-store/",
+  "locator": "Tactical rifles: Hillinger M306 TMR, ‘Get gold in all ranges’, Big Shots only. KeenGamer and gtaplaybook give the same gold-medal unlock at $2,550.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "backdoor-hobo",
+  "field": "Purchase locations",
+  "value": "Sold only at Zenon’s Pawn Shop, after the Chapter 1 mission ‘Gear Up’",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/shotguns/backdoor-hobo/",
+  "locator": "Where to buy: Zenon’s Pawn Shop only. The Games Wiki entry gives the Gear Up unlock; MeowDB’s store capture shows it at Zenon’s for $2,780.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "hawk-little-morgan-revolvers",
+  "field": "Acquisition method",
+  "value": "Ultimate Edition bonus: a personalised pair for Ultimate Edition owners, collected from Ammu-Nation",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/",
+  "locator": "Revolvers: Hawk & Little Morgan, Ammu-Nation, personalised version for Ultimate Edition owners. The PlayStation Store Ultimate Edition listing includes the Morgan revolvers.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
  }
 ]
