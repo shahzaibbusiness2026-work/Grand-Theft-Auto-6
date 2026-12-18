@@ -252,7 +252,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl transition-colors">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF2E9A]/30 to-transparent"
         aria-hidden="true"
       />
 
@@ -414,7 +414,7 @@ export function Navbar() {
             {mounted && resolvedTheme === "light" ? (
               <Sun className="h-4 w-4 text-gold" />
             ) : (
-              <Moon className="h-4 w-4 text-cyan-400" />
+              <Moon className="h-4 w-4 text-gold-light" />
             )}
           </button>
 
@@ -481,7 +481,7 @@ export function Navbar() {
               className="mb-3 flex min-h-[48px] w-full items-center gap-2.5 rounded-xl border border-border bg-muted/40 px-4 py-3 text-left text-[15px] font-semibold text-foreground/90 transition-colors hover:text-[#FF2E9A]"
             >
               {mounted && resolvedTheme === "light" ? (
-                <Moon className="h-4 w-4 shrink-0 text-cyan-400" />
+                <Moon className="h-4 w-4 shrink-0 text-accent" />
               ) : (
                 <Sun className="h-4 w-4 shrink-0 text-gold" />
               )}

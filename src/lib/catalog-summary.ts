@@ -199,7 +199,7 @@ export function standing(row: RatingRow): string {
   if (row.rank === null) return "";
   if (row.rank === 1) return `${row.tied ? "Joint best" : "Best"} of ${row.total}`;
   if (row.lowest) return `${row.tied ? "Joint lowest" : "Lowest"} of ${row.total}`;
-  return `${ordinal(row.rank)}${row.tied ? "=" : ""} of ${row.total}`;
+  return `${row.tied ? "Joint " : ""}${ordinal(row.rank)} of ${row.total}`;
 }
 
 export interface SimilarEntry {

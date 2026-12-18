@@ -230,7 +230,7 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
           {/* Garage capacity */}
           <div className="card-surface p-6 rounded-3xl border border-border">
             <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-4 flex items-center gap-2">
-              <Warehouse className="h-4 w-4 text-cyan-400" /> Garage Capacity
+              <Warehouse className="h-4 w-4 text-accent" /> Garage Capacity
             </h3>
             <div className="space-y-4">
               {garageStats.map((g) => (
@@ -253,7 +253,7 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
                         "h-full rounded-full transition-all duration-500",
                         g.over
                           ? "bg-gradient-to-r from-red-500 to-red-400"
-                          : "bg-gradient-to-r from-cyan-500 to-cyan-400"
+                          : "bg-gradient-to-r from-[#C40E6E] to-[#FF2E9A]"
                       )}
                       style={{ width: `${g.pct}%` }}
                     />

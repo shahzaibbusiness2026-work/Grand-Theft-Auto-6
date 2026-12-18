@@ -374,7 +374,7 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
                 </span>
               </div>
               <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <Timer className="h-4 w-4 text-cyan-600 dark:text-[#00F0FF] mx-auto mb-1" />
+                <Timer className="h-4 w-4 text-accent mx-auto mb-1" />
                 <span className="font-mono text-lg font-black text-foreground">
                   {stats.timeToEmpty.toFixed(1)}s
                 </span>

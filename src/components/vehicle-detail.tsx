@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Barlow, Barlow_Condensed } from "next/font/google";
 import { EvidenceSourceLink } from "./evidence-source-link";
 import { FavoriteButton } from "./favorite-button";
 import { CatalogVisit } from "./catalog-visit";
@@ -26,19 +25,6 @@ import imageSizes from "@/lib/vehicle-image-sizes.json";
 // Same layout as the weapon page (weapon-detail.tsx), with vehicle facts.
 
 const SIZES = imageSizes as unknown as Record<string, [number, number]>;
-
-const display = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-weapon-display",
-  display: "swap",
-});
-const text = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-weapon-text",
-  display: "swap",
-});
 
 // Menu ratings, with the short column headings used in the similar table.
 const RATINGS: [string, string][] = [
@@ -121,7 +107,8 @@ export function VehicleDetail({
     ...moneyFields.slice(1).map((m) => ({ label: m.label, value: splitPrice(short(m.c.value)).amount })),
     ...SPECS.map(([field, label]) => ({ label, value: claim(entry, field)?.value })),
   ]
-    .map((s) => ({ label: s.label, value: s.value ? short(s.value) : undefined }))
+    // "2 seats" under a "Seats" label reads twice: keep the number.
+    .map((s) => ({ label: s.label, value: s.value ? short(s.value).replace(/^(\d+) seats?$/i, "$1") : undefined }))
     .filter((s): s is { label: string; value: string } => Boolean(s.value));
 
   const rows = ratingRows("vehicles", entry, peers);
@@ -148,7 +135,7 @@ export function VehicleDetail({
 
   return (
     <article
-      className={`container-site ${display.variable} ${text.variable} ${styles.page}`}
+      className={`container-site ${styles.page}`}
       style={{ "--stat-label": "9.5rem" } as CSSProperties}
     >
       <script

@@ -27,7 +27,7 @@ export default function NotFound() {
         <div className="container-site relative flex flex-col items-center pt-16 text-center">
           <p
             className="font-display text-[110px] font-extrabold leading-none tracking-widest text-transparent sm:text-[160px]"
-            style={{ WebkitTextStroke: "3px #0ea5e9", textShadow: "0 0 40px rgba(14,165,233,.5)" }}
+            style={{ WebkitTextStroke: "3px #FF2E9A", textShadow: "0 0 40px rgba(255,46,154,.5)" }}
             aria-hidden="true"
           >
             404

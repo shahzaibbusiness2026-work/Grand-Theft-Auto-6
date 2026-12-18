@@ -9,7 +9,7 @@
   --wd-panel: hsl(var(--card));
   --wd-accent: hsl(var(--primary));
   --wd-well: #0a0e18;
-  font-family: var(--font-weapon-text), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--wd-ink);
@@ -38,11 +38,11 @@
   margin-top: 1.75rem;
 }
 .name {
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 800;
   font-size: clamp(2.75rem, 9vw, 5.75rem);
   line-height: 0.88;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   margin: 0;
   text-wrap: balance;
 }
@@ -73,6 +73,7 @@
 }
 .shot img {
   display: block;
+  margin: 0 auto;
   width: auto;
   max-width: 100%;
   height: auto;
@@ -80,6 +81,7 @@
 }
 .wellCaption {
   margin-top: 0.5rem;
+  text-align: center;
   font-size: 0.8125rem;
   color: var(--wd-quiet);
 }
@@ -107,7 +109,7 @@
   color: var(--wd-quiet);
 }
 .price {
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 3.25rem;
   line-height: 1;
@@ -137,7 +139,7 @@
 }
 .specs dd {
   margin: 0;
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 600;
   font-size: 1.375rem;
   line-height: 1.2;
@@ -147,7 +149,7 @@
   margin-top: 3rem;
 }
 .h2 {
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 2rem;
   line-height: 1;
@@ -175,7 +177,7 @@
   font-weight: 600;
 }
 .statValue {
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 2.25rem;
   line-height: 1;
@@ -241,12 +243,12 @@
   color: var(--wd-quiet);
 }
 .table tbody td {
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 600;
 }
 .table tbody td:first-child {
-  font-family: var(--font-weapon-text), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 500;
 }
@@ -299,7 +301,7 @@
 .sources summary {
   cursor: pointer;
   padding: 1.1rem 0;
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.5rem;
   list-style-position: inside;
@@ -370,7 +372,7 @@
   color: var(--wd-quiet);
 }
 .pager strong {
-  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.375rem;
 }

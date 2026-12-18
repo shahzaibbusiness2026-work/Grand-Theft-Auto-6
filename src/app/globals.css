@@ -39,8 +39,10 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
     --secondary-foreground: 218 27% 77%; /* #B5C0D4 */
     --muted: 221 40% 13%; /* #141C2E */
     --muted-foreground: 218 22% 66%; /* #94A3BD */
-    --accent: 7 81% 77%; /* #F3A398 Coral accent */
-    --accent-foreground: 256 39% 11%;
+    /* Accent follows the brand pink (lighter on dark for text contrast);
+       coral stays available as --coral. */
+    --accent: 327 100% 72%; /* #FF70B8 */
+    --accent-foreground: 223 48% 8%;
     --coral: 7 81% 77%; /* #F3A398 */
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -87,7 +89,7 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
     --secondary-foreground: 218 19% 40%; /* #536179 */
     --muted: 223 30% 95%; /* #EEF1F7 */
     --muted-foreground: 219 19% 38%; /* Meets normal-text contrast on light surfaces. */
-    --accent: 3 49% 44%; /* #A84039 Coral accent */
+    --accent: 327 87% 41%; /* #C40E6E, same as primary on light */
     --accent-foreground: 0 0% 100%;
     --coral: 3 49% 44%; /* #A84039 */
     --destructive: 0 72% 51%;
@@ -138,24 +140,28 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
   h5,
   h6 {
     @apply font-display;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    /* Barlow Condensed: tight leading, no negative tracking. */
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
     font-weight: 800;
+    line-height: 1;
   }
   h2 {
-    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
     font-weight: 700;
+    line-height: 1.05;
   }
   h3 {
-    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    font-size: clamp(1.25rem, 2.5vw, 1.625rem);
     font-weight: 700;
   }
   h4 {
-    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
     font-weight: 600;
   }
 
@@ -185,23 +191,23 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
     margin-bottom: 1.5rem;
   }
   .article-body h2 {
-    font-size: 1.875rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
+    font-size: 2.125rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.1;
     margin: 2.75rem 0 1.25rem;
     color: hsl(var(--foreground));
   }
   .article-body h3 {
-    font-size: 1.4rem;
+    font-size: 1.625rem;
     font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.35;
+    letter-spacing: 0;
+    line-height: 1.15;
     margin: 2.25rem 0 1rem;
     color: hsl(var(--foreground));
   }
   .article-body h4 {
-    font-size: 1.15rem;
+    font-size: 1.3rem;
     font-weight: 700;
     margin: 1.75rem 0 0.75rem;
     color: hsl(var(--foreground));
@@ -296,21 +302,17 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
 
   .btn-primary {
     @apply inline-flex items-center justify-center rounded-xl font-bold tracking-wider transition-all duration-200 active:scale-95 disabled:pointer-events-none disabled:opacity-50;
-    background: #b8aaff;
-    color: #171127;
-    box-shadow: 0 4px 16px rgba(184, 170, 255, 0.25);
+    /* Brand pink, matching the navbar sign-in and active nav pill. */
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 16px hsl(var(--primary) / 0.25);
   }
   .btn-primary:hover {
-    background: #c9bfff;
-    box-shadow: 0 6px 20px rgba(184, 170, 255, 0.35);
-  }
-  .light .btn-primary {
-    background: #6340cc;
-    color: #ffffff;
-    box-shadow: 0 4px 16px rgba(99, 64, 204, 0.25);
+    background: hsl(var(--primary-hover));
+    box-shadow: 0 6px 20px hsl(var(--primary) / 0.35);
   }
   .light .btn-primary:hover {
-    background: #5232b3;
+    background: hsl(327 87% 34%);
   }
 
   .btn-secondary {
@@ -1292,3 +1294,11 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
 
 .light .dashboard-type .player-button-primary.player-button-primary { background: #be185d !important; border-color: #be185d !important; color: #fff !important; }
 .dashboard-type .player-avatar.player-avatar { color: #fff !important; background: #be185d !important; }
+
+/* Barlow Condensed is already narrow: negative tracking from older
+   heading classes makes letters collide, so it is neutralised here.
+   900 is not loaded, so font-black renders at 800. */
+.font-display:is(.tracking-tight, .tracking-tighter),
+:is(h1, h2, h3, h4, h5, h6):is(.tracking-tight, .tracking-tighter) {
+  letter-spacing: 0;
+}
