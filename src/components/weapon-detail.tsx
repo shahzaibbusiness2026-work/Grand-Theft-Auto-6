@@ -19,7 +19,7 @@ import {
   similarEntries,
   standing,
 } from "@/lib/catalog-summary";
-import styles from "./weapon-detail.module.css";
+import styles from "./catalog-detail.module.css";
 import { SafeImage } from "./safe-image";
 import imageSizes from "@/lib/weapon-image-sizes.json";
 
