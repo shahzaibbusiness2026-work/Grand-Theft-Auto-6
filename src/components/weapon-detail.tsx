@@ -142,7 +142,7 @@ export function WeaponDetail({
           />
         </figure>
       ) : (
-        <figure className={styles.well}>
+        <figure className={artwork ? styles.well : `${styles.well} ${styles.wellEmpty}`}>
           <CatalogArtwork
             kind="weapons"
             entry={entry}

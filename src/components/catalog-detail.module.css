@@ -68,6 +68,11 @@
   border-top: 1px solid var(--wd-rule);
   border-bottom: 1px solid var(--wd-rule);
 }
+/* No checked image yet: a short band, not a screen-filling empty box. */
+.wellEmpty {
+  aspect-ratio: auto;
+  height: 9rem;
+}
 .shot {
   margin: 2rem 0 0;
 }
