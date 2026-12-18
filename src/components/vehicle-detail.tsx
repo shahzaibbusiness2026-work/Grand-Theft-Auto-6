@@ -181,7 +181,7 @@ export function VehicleDetail({
           />
         </figure>
       ) : (
-        <figure className={styles.well}>
+        <figure className={artwork ? styles.well : `${styles.well} ${styles.wellEmpty}`}>
           <CatalogArtwork
             kind="vehicles"
             entry={entry}
