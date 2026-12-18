@@ -11,8 +11,8 @@ import { Clock } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/section-header";
-import { HeroSection } from "@/components/hero/HeroSection";
-import { FloatingStats } from "@/components/hero/FloatingStats";
+import { getPublicGuides } from "@/lib/services/guides";
+import { HeroSection, type HeroLatest } from "@/components/hero/HeroSection";
 import { DeferredHome } from "@/components/deferred-home";
 import { MobileHomepage } from "@/components/mobile-homepage";
 import { HOME_TRAILERS as TRAILERS } from "@/lib/home-content";
@@ -113,14 +113,30 @@ const STARTER_GUIDES = [
 ];
 
 export default async function HomePage() {
-  const [allArticles, allCharacters, settings, stats, mapMarkers] =
+  const [allArticles, allCharacters, settings, stats, mapMarkers, guides] =
     await Promise.all([
       getPublicArticles(),
       getPublicCharacters(),
       getSiteSettings(),
       getDashboardStats(),
       getMapMarkers(),
+      getPublicGuides(),
     ]);
+
+  // "This week" strip in the hero: two newest stories and the most
+  // recently updated guide.
+  const newestGuide = guides
+    .filter((g) => g.slug)
+    .sort((a, b) => (b.updated_at || b.created_at || "").localeCompare(a.updated_at || a.created_at || ""))[0];
+  const heroLatest: HeroLatest[] = [
+    ...allArticles.slice(0, 2).map((a) => ({
+      label: "News",
+      title: a.title,
+      href: `/news/${a.slug}`,
+      meta: a.date,
+    })),
+    ...(newestGuide ? [{ label: "Guide", title: newestGuide.title, href: `/guides/${newestGuide.slug}` }] : []),
+  ];
 
   const newsPosts = allArticles.slice(0, 3);
   const blogPosts = allArticles.slice(3, 6);
@@ -134,7 +150,11 @@ export default async function HomePage() {
       {showSection("hero") && (
         <>
           {/* 1 — CINEMATIC AAA HERO SECTION */}
-          <HeroSection settings={settings} />
+          <HeroSection
+            settings={settings}
+            latest={heroLatest}
+            counts={{ vehicles: stats?.totalVehicles, weapons: stats?.totalWeapons }}
+          />
         </>
       )}
 
@@ -158,9 +178,6 @@ export default async function HomePage() {
         characters={allCharacters}
         sections={sectionToggles}
       />
-      <section className="container-site hidden pt-2 sm:block">
-        <FloatingStats stats={stats} />
-      </section>
 
       {showSection("trailers") && (
         <section aria-labelledby="trailers-heading" className="container-site pt-6 sm:pt-8">
