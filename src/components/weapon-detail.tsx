@@ -84,7 +84,8 @@ export function WeaponDetail({
   // If the gun has both a way to get it and a spot, show the spot as a second line.
   const spot =
     where && where.c.field !== "Observed location" ? claim(entry, "Observed location") : undefined;
-  const specs = SPECS.map(([field, label]) => ({ label, value: claim(entry, field)?.value })).filter(
+  // The bracketed note ("recorded configuration") stays in the sources list.
+  const specs = SPECS.map(([field, label]) => ({ label, value: claim(entry, field)?.value?.replace(/\s*\([^)]*\)\s*$/, "") })).filter(
     (s): s is { label: string; value: string } => Boolean(s.value),
   );
 
