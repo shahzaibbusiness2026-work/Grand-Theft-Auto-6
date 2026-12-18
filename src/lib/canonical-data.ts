@@ -13847,7 +13847,7 @@ export const canonicalWeapons: CanonicalWeapon[] = [
   {
     id: "marabunta-grande-hobo",
     slug: "marabunta-grande-hobo",
-    name: "Hobo \"Marabunta Grande\"",
+    name: "Marabunta Grande Hobo",
     klass: "Shotgun",
     damage: null,
     fireRate: null,

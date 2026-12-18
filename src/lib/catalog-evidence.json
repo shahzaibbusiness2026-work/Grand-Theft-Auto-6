@@ -45418,5 +45418,155 @@
   "locator": "Revolvers: Hawk & Little Morgan, Ammu-Nation, personalised version for Ultimate Edition owners. The PlayStation Store Ultimate Edition listing includes the Morgan revolvers.",
   "reviewedAt": "2026-12-18",
   "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "clunker-556",
+  "field": "Observed location",
+  "value": "Upstairs office of the small east building at Brooks Boatworks, Port Gellhorn (a Kolt & Associates Illegal Operation)",
+  "source": "https://rankedboost.com/gta/weapon/clunker-556/",
+  "locator": "Where to find: upstairs office of the small east building at Brooks Boatworks, no key or code needed. AlcastHQ and LibertyCity’s map give the same Brooks Boatworks operation.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "crabshack-vf5-smg",
+  "field": "Observed location",
+  "value": "Boathouse floor at the Pelican Valley research outpost, Mariana County. Computer password CLEAVES, safe code 0072, boathouse door code 0212",
+  "source": "https://rankedboost.com/gta/weapon/crabshack-vf5/",
+  "locator": "Where to find: boathouse at the marsh research outpost, safe 0072 then door code 0212. AlcastHQ gives the outpost boathouse and code 0212; MeowDB lists CLEAVES, 0072 and 0212.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "cockroach-xtreme-556",
+  "field": "Observed location",
+  "value": "Behind a stack of toilet paper in a one-car garage in the Sunrise Motel courtyard, Tequesta",
+  "source": "https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/cockroach-xtreme-556/",
+  "locator": "How to Get section. GTABase and AlcastHQ give the same Sunrise Motel garage.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "marabunta-grande-hobo",
+  "field": "Observed location",
+  "value": "Open gun case inside the warehouse behind the pawn shop in Hamlet (M7 gang members inside)",
+  "source": "https://www.gtaboss.gg/gta-6/weapons/marabunta-grande-hobo",
+  "locator": "Location section: warehouse behind the Hamlet pawn shop, two M7 members. GTABase and AlcastHQ give the same storage building.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "smuggler-gorse-425",
+  "field": "Observed location",
+  "value": "Beside an abandoned smuggler’s boat on the northernmost Permit Keys island, east of Mile Zero Air Station",
+  "source": "https://rankedboost.com/gta/weapon/smuggler-gorse-425/",
+  "locator": "Where to find: wrecked boat on a small island in northern Permit Keys, free pickup. AlcastHQ and Of Zen and Computing give the same island.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "swamp-bait-akulus",
+  "field": "Observed location",
+  "value": "On the floor of the larger shack at the wrecked hunter’s cabin in the Pelican Valley swamp, southwest of Hamlet",
+  "source": "https://rankedboost.com/gta/weapon/swamp-bait-akulus/",
+  "locator": "Where to find: larger shack in the Pelican Valley swamp, free pickup. GTABoom and AlcastHQ give the same cabin.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "cruel-huntsmans-sm-69",
+  "field": "Observed location",
+  "value": "On the side deck / boardwalk of the same hunter’s cabin in the Pelican Valley swamp, next to alligator carcasses",
+  "source": "https://rankedboost.com/gta/weapon/cruel-huntsmans-sm-69/",
+  "locator": "Where to find: side deck of the larger shack, comes with sniper ammo. GTABoom and The Games Wiki give the boardwalk by the carcasses.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "kingfishers-laird-350",
+  "field": "Observed location",
+  "value": "In a weapon case in the room left of the SPEED LIVE graffiti at Manatee Motel, south of Hamlet (Kingfishers Illegal Operation, from Chapter 2)",
+  "source": "https://thegameswiki.com/gta6/wiki/manatee-motel",
+  "locator": "Key Valuable 2 section. Gamingpromax gives the same room; Gamingdeputy gives the Chapter 2 availability.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "kingfishers-w-22",
+  "field": "Observed location",
+  "value": "Weapon case on the kitchen counter of the main house at the Fishing Shacks, Wetman Bay (Kingfishers Illegal Operation; reach it by boat)",
+  "source": "https://www.keengamer.com/articles/guides/gta-6-fishing-shacks-walkthrough-all-valuables/",
+  "locator": "Key valuables section: main house on the dock, left of the sink. MetaForge and AlcastHQ give the same Fishing Shacks gun case.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "la-polilla-negra-vf-g1",
+  "field": "Observed location",
+  "value": "Black hard case on the table by the window in the room off the kitchen, Watson Bay Safehouse (La Polilla Negra Illegal Operation)",
+  "source": "https://insider-gaming.com/gta-6-watson-bay-safehouse-all-key-valuables/",
+  "locator": "Steps section: last room past the kitchen, on the table. KeenGamer and MetaForge give the same safehouse (safe code 1819).",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "hunters-laird-350",
+  "field": "Acquisition method",
+  "value": "Random encounter: drive an injured hunter (Todd) to the hospital and he gives you the rifle. Missable; can appear once free roam opens",
+  "source": "https://www.theclick.gg/gta-6-hunting-accident/",
+  "locator": "Rewards section: Hunter’s Laird 350 for taking Todd to hospital. GTABoom (Adams-Olson Medical Center) and AlcastHQ (random event, missable) agree.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "killtelligence-sm-69",
+  "field": "Acquisition method",
+  "value": "Given by Bret Vogel when his hunting quests start, with a $500 payment",
+  "source": "https://thegameswiki.com/gta6/wiki/hunting",
+  "locator": "Bret’s first mission pays $500 plus the Killtelligence SM-69. AlcastHQ and Gtaplaybook list it as Bret’s reward.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "mister-mangrove-laird-350",
+  "field": "Acquisition method",
+  "value": "Kirk gives it to you on his last Skunk Ape mission, Help Kirk Find Mr. Mangrove (Lucia). You keep it whatever ending you choose",
+  "source": "https://allthings.how/gta-6-advanced-skunk-apeonomics-walkthrough/",
+  "locator": "Rifle section: Jason keeps the rifle from the shack. Gamesfuze says it is handed over on boarding Kirk’s helicopter; TechWiser says you keep it in every ending. Guides disagree on the chapter, so none is listed.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "rauls-cqb-556",
+  "field": "Acquisition method",
+  "value": "Taken from Raul’s gun locker on his yacht during the story mission Sunset; you keep it afterwards",
+  "source": "https://metaforge.app/gta-6/gta-6-rauls-items",
+  "locator": "Raul’s CQB 556 entry: from the gun locker during Sunset, you keep it. GameTrek gives the same Sunset mission and yacht locker.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
+ },
+ {
+  "kind": "weapons",
+  "id": "caminos-signature-k17",
+  "field": "Acquisition method",
+  "value": "Ultimate Edition bonus (Lucia’s personalised K17): take it from the Variants menu of any Ammu-Nation weapon locker",
+  "source": "https://gmtreks.com/gta6/page/01M870X9E8XSA9G8JF2TGP8FCA",
+  "locator": "Steps: own the Ultimate Edition, open an Ammu-Nation weapon locker, K17 Variants. AlcastHQ lists it as Ultimate Edition; GTABase notes Lucia’s personalised K17 in the Ultimate Edition.",
+  "reviewedAt": "2026-12-18",
+  "reviewer": "Taish Gaming source review"
  }
 ]
