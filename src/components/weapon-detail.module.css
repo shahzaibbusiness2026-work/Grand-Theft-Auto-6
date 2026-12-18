@@ -1,0 +1,396 @@
+/* Weapon detail page. Type: Barlow Condensed for names and numbers, Barlow
+   for reading text. Colour stays on the site palette (navy, Taish pink). */
+
+.page {
+  --wd-ink: hsl(var(--foreground));
+  --wd-quiet: hsl(var(--muted-foreground));
+  --wd-rule: hsl(var(--border));
+  --wd-panel: hsl(var(--card));
+  --wd-accent: hsl(var(--primary));
+  --wd-well: #0a0e18;
+  font-family: var(--font-weapon-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--wd-ink);
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--wd-quiet);
+}
+.crumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crumbs a:hover {
+  color: var(--wd-ink);
+}
+
+/* Title block: the name is the loudest thing on the page. */
+.head {
+  margin-top: 1.75rem;
+}
+.name {
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.75rem, 9vw, 5.75rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+.klass {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  color: var(--wd-quiet);
+}
+.klass a {
+  color: var(--wd-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--wd-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Image well: plain dark ground, no blur, gun shown whole. */
+.well {
+  position: relative;
+  margin: 2rem 0 0;
+  aspect-ratio: 16 / 8;
+  background: var(--wd-well);
+  border-top: 1px solid var(--wd-rule);
+  border-bottom: 1px solid var(--wd-rule);
+}
+.wellCaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--wd-quiet);
+}
+.wellCaption a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Price and where to get it: the two facts most visitors came for. */
+.facts {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) 1fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--wd-rule);
+}
+.factLabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--wd-quiet);
+}
+.price {
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 3.25rem;
+  line-height: 1;
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.priceWhere {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--wd-quiet);
+}
+.where {
+  margin-top: 0.35rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  max-width: 38rem;
+}
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.25rem;
+  margin-top: 1.5rem;
+}
+.specs dt {
+  font-size: 0.875rem;
+  color: var(--wd-quiet);
+}
+.specs dd {
+  margin: 0;
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.section {
+  margin-top: 3rem;
+}
+.h2 {
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  margin: 0;
+}
+.sub {
+  margin-top: 0.5rem;
+  color: var(--wd-quiet);
+  font-size: 0.9375rem;
+}
+
+/* Ratings: a 0-10 scale with a tick per point, like the in-game menu bar. */
+.stats {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.stat {
+  display: grid;
+  grid-template-columns: 7.5rem 4rem 1fr 8.5rem;
+  align-items: center;
+  gap: 1rem;
+}
+.statLabel {
+  font-weight: 600;
+}
+.statValue {
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.track {
+  position: relative;
+  height: 0.75rem;
+  background: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(10% - 2px),
+      var(--wd-well) calc(10% - 2px),
+      var(--wd-well) 10%
+    ),
+    hsl(var(--elevated));
+}
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--tick) - 2px),
+      var(--wd-well) calc(var(--tick) - 2px),
+      var(--wd-well) var(--tick)
+    ),
+    var(--wd-accent);
+}
+.standing {
+  font-size: 0.9375rem;
+  color: var(--wd-quiet);
+  text-align: right;
+}
+
+/* Similar weapons: a real table, so the numbers line up. */
+.tableWrap {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 0.7rem 0.75rem;
+  text-align: right;
+  border-bottom: 1px solid var(--wd-rule);
+  white-space: nowrap;
+}
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+  padding-left: 0;
+  white-space: normal;
+}
+.table thead th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--wd-quiet);
+}
+.table tbody td {
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.table tbody td:first-child {
+  font-family: var(--font-weapon-text), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.table a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.self td {
+  background: hsl(var(--elevated) / 0.6);
+}
+.better {
+  color: #7ee2a8;
+}
+.worse {
+  color: #f59f8f;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--wd-ink);
+  font-weight: 600;
+  color: var(--wd-ink);
+}
+.button:hover {
+  background: var(--wd-ink);
+  color: hsl(var(--background));
+}
+
+.note {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--wd-accent);
+  background: var(--wd-panel);
+  font-size: 0.9375rem;
+}
+.note a {
+  text-decoration: underline;
+}
+
+/* Sources: kept, but folded so they don't crowd the facts. */
+.sources {
+  margin-top: 3rem;
+  border-top: 1px solid var(--wd-rule);
+  border-bottom: 1px solid var(--wd-rule);
+}
+.sources summary {
+  cursor: pointer;
+  padding: 1.1rem 0;
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  list-style-position: inside;
+}
+.sourceList {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.1rem;
+}
+.sourceList li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+.sourceField {
+  font-weight: 600;
+}
+.sourceList a {
+  color: var(--wd-quiet);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sourceList a:hover {
+  color: var(--wd-ink);
+}
+.reviewed {
+  color: var(--wd-quiet);
+  font-size: 0.8125rem;
+}
+.policy {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--wd-quiet);
+}
+.policy a {
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 2rem;
+}
+.actions a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--wd-rule);
+}
+.pager a {
+  display: grid;
+  gap: 0.15rem;
+}
+.pager span {
+  font-size: 0.8125rem;
+  color: var(--wd-quiet);
+}
+.pager strong {
+  font-family: var(--font-weapon-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+}
+.pager a:last-child {
+  text-align: right;
+}
+
+.page a:focus-visible,
+.page summary:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--wd-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .stat {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+  }
+  .track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .standing {
+    grid-column: 1 / -1;
+    order: 4;
+    text-align: left;
+  }
+  .sourceList li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

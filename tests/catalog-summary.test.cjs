@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { similarEntries, missingKeyFacts } = require("../src/lib/catalog-summary.ts");
+const { similarEntries, missingKeyFacts, ratingRows, standing } = require("../src/lib/catalog-summary.ts");
 
 const claim = (field, value) => ({ field, value, source: "https://example.com", locator: "x", reviewedAt: "2026-12-01", reviewer: "t" });
 const car = (slug, category, [s, a, h, o, st], extra = []) => ({
@@ -31,4 +31,21 @@ test("entries without ratings get no suggestions, never a guess", () => {
 test("missing key facts names only what has no reviewed claim", () => {
   const priced = car("p", "Sports Car", [6, 7, 5, 4, 3], [claim("Registration cost", "$1,600")]);
   assert.deepEqual(missingKeyFacts("vehicles", priced), ["where to find it or how to get it"]);
+});
+
+const gun = (slug, d) => ({ id: slug, slug, name: slug, category: "Shotgun", claims: [claim("Damage", `${d}/10`)] });
+
+test("rating rows rank a weapon within its class and say best, lowest or position", () => {
+  const peers = [gun("a", 9), gun("b", 7.4), gun("c", 5), gun("d", 3)];
+  const row = (e) => ratingRows("weapons", e, peers)[0];
+  assert.equal(standing(row(peers[0])), "Best of 4");
+  assert.equal(standing(row(peers[1])), "2nd of 4");
+  assert.equal(standing(row(peers[3])), "Lowest of 4");
+  const tiedLow = [gun("x", 3), ...peers];
+  assert.equal(standing(ratingRows("weapons", tiedLow[0], tiedLow)[0]), "Joint lowest of 5");
+});
+
+test("rating rows give no standing when too few peers are rated", () => {
+  const only = [gun("solo", 6), gun("other", 5)];
+  assert.equal(standing(ratingRows("weapons", only[0], only)[0]), "");
 });
