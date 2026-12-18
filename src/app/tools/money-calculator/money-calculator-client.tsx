@@ -144,7 +144,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
               className="block text-xs font-bold text-muted-foreground mb-1.5 flex justify-between"
             >
               <span>Target Asset Goal ($)</span>
-              <span className="font-mono text-cyan-700 dark:text-[#00F0FF] font-bold">
+              <span className="font-mono text-accent font-bold">
                 ${targetMoney.toLocaleString()}
               </span>
             </label>
@@ -253,7 +253,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
                 </div>
               </div>
               <div className="text-right">
-                <span className="font-mono text-2xl font-black text-cyan-700 dark:text-[#00F0FF]">
+                <span className="font-mono text-2xl font-black text-accent">
                   {calculations.progressPct}%
                 </span>
                 <span className="block text-xs uppercase font-bold text-muted-foreground">
@@ -265,7 +265,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
             {/* Progress Bar */}
             <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-muted/80 border border-border">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-accent via-purple-500 to-[#00F0FF] transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#C40E6E] to-[#FF2E9A] transition-all duration-500"
                 style={{ width: `${calculations.progressPct}%` }}
               />
             </div>
@@ -283,7 +283,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
               </div>
 
               <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <Clock className="h-4 w-4 text-cyan-700 dark:text-[#00F0FF] mx-auto mb-1" />
+                <Clock className="h-4 w-4 text-accent mx-auto mb-1" />
                 <span className="font-mono text-lg font-black text-foreground">
                   {typeof calculations.hoursNeeded === "number"
                     ? calculations.hoursNeeded + "h"
@@ -347,7 +347,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
       <div className="grid gap-6 md:grid-cols-2 pt-6 border-t border-border">
         <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
           <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
-            <Info className="h-4 w-4 text-cyan-700 dark:text-[#00F0FF]" /> How
+            <Info className="h-4 w-4 text-accent" /> How
             the Formula Works
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
@@ -356,7 +356,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
               Target - Current Cash
             </code>
             . Total grinding hours equal{" "}
-            <code className="bg-muted/80 px-1.5 py-0.5 rounded text-cyan-700 dark:text-[#00F0FF]">
+            <code className="bg-muted/80 px-1.5 py-0.5 rounded text-accent">
               Remaining / Hourly Earnings
             </code>
             . Real-world days needed equal{" "}

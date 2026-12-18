@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Barlow, Barlow_Condensed } from "next/font/google";
 import { EvidenceSourceLink } from "./evidence-source-link";
 import { FavoriteButton } from "./favorite-button";
 import { CatalogVisit } from "./catalog-visit";
@@ -24,19 +23,6 @@ import { SafeImage } from "./safe-image";
 import imageSizes from "@/lib/weapon-image-sizes.json";
 
 const SIZES = imageSizes as unknown as Record<string, [number, number]>;
-
-const display = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-weapon-display",
-  display: "swap",
-});
-const text = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-weapon-text",
-  display: "swap",
-});
 
 const RATINGS = ["Damage", "Accuracy", "Handling", "Range"] as const;
 
@@ -112,7 +98,7 @@ export function WeaponDetail({
   const shownRatings = RATINGS.filter((field) => tableRows.some(({ e }) => ratingOf(e, field) !== null));
 
   return (
-    <article className={`container-site ${display.variable} ${text.variable} ${styles.page}`}>
+    <article className={`container-site ${styles.page}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

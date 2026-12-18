@@ -43,7 +43,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
         >
           <Link
             href="/guides/gta-6-beginners-guide"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 dark:from-[#00D2FF] dark:via-[#00A3FF] dark:to-[#0066FF] hover:from-sky-400 hover:to-indigo-500 dark:hover:from-[#38BDF8] dark:hover:to-[#0055EE] px-8 py-3.5 text-sm sm:text-base font-bold text-white transition-all shadow-[0_4px_20px_rgba(14,165,233,0.35)] dark:shadow-[0_0_30px_rgba(0,210,255,0.45)] hover:shadow-[0_6px_25px_rgba(14,165,233,0.5)] dark:hover:shadow-[0_0_40px_rgba(0,210,255,0.7)] active:scale-95"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#FF2E9A] hover:bg-[#FF5CAD] px-8 py-3.5 text-sm sm:text-base font-bold text-white transition-all shadow-[0_4px_24px_rgba(255,46,154,0.4)] hover:shadow-[0_6px_30px_rgba(255,46,154,0.55)] active:scale-95"
           >
             <span>Read the First-Session Guide</span>
             <ArrowRight className="h-4 w-4 text-white" />

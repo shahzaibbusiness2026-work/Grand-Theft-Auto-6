@@ -32,7 +32,7 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
       href: "/characters",
       icon: Users,
       iconColor: "text-gold dark:text-gold-light",
-      iconBg: "bg-gold/15 border-gold/30",
+      iconBg: "bg-gold/10 border-gold/25",
     },
     {
       metric:
@@ -40,16 +40,16 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
       label: "Catalog entries",
       href: "/vehicles",
       icon: Car,
-      iconColor: "text-sky-500 dark:text-cyan-400",
-      iconBg: "bg-sky-500/15 border-sky-500/30",
+      iconColor: "text-gold dark:text-gold-light",
+      iconBg: "bg-gold/10 border-gold/25",
     },
     {
       metric: stats?.totalWeapons !== undefined ? `${stats.totalWeapons}` : "—",
       label: "Weapon entries",
       href: "/weapons",
       icon: Crosshair,
-      iconColor: "text-orange-500 dark:text-orange-400",
-      iconBg: "bg-orange-500/15 border-orange-500/30",
+      iconColor: "text-gold dark:text-gold-light",
+      iconBg: "bg-gold/10 border-gold/25",
     },
     {
       metric:
@@ -57,8 +57,8 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
       label: "Mission concepts",
       href: "/missions",
       icon: Target,
-      iconColor: "text-emerald-500 dark:text-emerald-400",
-      iconBg: "bg-emerald-500/15 border-emerald-500/30",
+      iconColor: "text-gold dark:text-gold-light",
+      iconBg: "bg-gold/10 border-gold/25",
     },
     {
       metric:
@@ -67,7 +67,7 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
       href: "/locations",
       icon: MapPin,
       iconColor: "text-gold dark:text-gold-light",
-      iconBg: "bg-gold/15 border-gold/30",
+      iconBg: "bg-gold/10 border-gold/25",
     },
     {
       metric:
@@ -75,8 +75,8 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
       label: stats?.totalMapMarkers !== undefined ? "Map Intel" : "Completion",
       href: "/map",
       icon: Trophy,
-      iconColor: "text-yellow-500 dark:text-yellow-400",
-      iconBg: "bg-yellow-500/15 border-yellow-500/30",
+      iconColor: "text-gold dark:text-gold-light",
+      iconBg: "bg-gold/10 border-gold/25",
     },
   ];
 
@@ -99,7 +99,7 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
                   <Icon className={`h-4 w-4 ${stat.iconColor}`} />
                 </div>
                 <div className="min-w-0">
-                  <span className="block font-display text-sm sm:text-base font-black text-foreground leading-none tracking-tight group-hover:text-gold dark:group-hover:text-gold-light transition-colors">
+                  <span className="block font-display text-lg sm:text-xl font-bold text-foreground leading-none group-hover:text-gold dark:group-hover:text-gold-light transition-colors">
                     {stat.metric}
                   </span>
                   <span className="block text-xs font-semibold text-muted-foreground truncate mt-0.5">
@@ -113,7 +113,7 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
 
         {/* Right Quote Section */}
         <div className="hidden xl:flex flex-col items-end text-right border-l border-border pl-6 shrink-0">
-          <span className="font-serif italic text-xs font-bold tracking-wider text-foreground/90 uppercase">
+          <span className="font-display text-sm font-semibold tracking-wide text-foreground/90 uppercase">
             &ldquo;VICE CITY LIVES AGAIN.&rdquo;
           </span>
           <span className="font-mono text-xs font-extrabold tracking-[0.25em] text-gold dark:text-gold-light uppercase mt-0.5">

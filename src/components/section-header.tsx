@@ -22,7 +22,7 @@ export function SectionHeader({
   return (
     <div className={cn("mb-4 flex items-end justify-between gap-4", className)}>
       <div>
-        <h2 id={id} className="font-display text-xl font-extrabold uppercase tracking-wider text-foreground">
+        <h2 id={id} className="font-display text-2xl font-bold leading-none text-foreground sm:text-3xl">
           {title}
         </h2>
         {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}

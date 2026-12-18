@@ -266,7 +266,7 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
                 </span>
               </div>
               <div className="text-right">
-                <span className="font-mono text-2xl font-black text-cyan-600 dark:text-[#00F0FF]">
+                <span className="font-mono text-2xl font-black text-accent">
                   +{calculations.perfPoints}
                 </span>
                 <span className="block text-xs uppercase font-bold text-muted-foreground">
@@ -283,7 +283,7 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/80 border border-border">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-accent via-purple-500 to-[#00F0FF] transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#C40E6E] to-[#FF2E9A] transition-all duration-500"
                   style={{ width: `${perfPct}%` }}
                 />
               </div>
@@ -300,7 +300,7 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
               </div>
 
               <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <Gauge className="h-4 w-4 text-cyan-600 dark:text-[#00F0FF] mx-auto mb-1" />
+                <Gauge className="h-4 w-4 text-accent mx-auto mb-1" />
                 <span className="font-mono text-lg font-black text-foreground">
                   {calculations.perfPoints > 0
                     ? `$${calculations.costPerPoint.toLocaleString()}`
@@ -388,12 +388,12 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
       <div className="grid gap-6 md:grid-cols-2 pt-6 border-t border-border">
         <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
           <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
-            <Info className="h-4 w-4 text-cyan-600 dark:text-[#00F0FF]" /> How the Formula Works
+            <Info className="h-4 w-4 text-accent" /> How the Formula Works
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
             Total build cost is <code className="bg-muted/80 px-1.5 py-0.5 rounded text-gold-light">Base Price + Sum of Mod Costs</code>.
             Example performance points are the sum of the selected preset values. Cost per performance
-            point equals <code className="bg-muted/80 px-1.5 py-0.5 rounded text-cyan-600 dark:text-[#00F0FF]">Mods Cost / Total Perf Points</code> —
+            point equals <code className="bg-muted/80 px-1.5 py-0.5 rounded text-accent">Mods Cost / Total Perf Points</code> —
             the example cosmetic presets add cost but no performance points. These points are not measured speed gains.
           </p>
         </div>

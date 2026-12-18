@@ -1,6 +1,7 @@
 import { OptionalIntegrations } from "@/components/optional-integrations";
 import { WebVitals } from "@/components/web-vitals";
 import type { Metadata } from "next";
+import { Barlow_Condensed } from "next/font/google";
 import { publicImageSource } from "@/lib/public-image-source";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -12,13 +13,14 @@ import "./globals.css";
 import { PlayerSyncProvider } from "@/components/player-sync-provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-// Generic system font stacks - clean, familiar, non-robotic
-const fontDisplay = {
+// Headings and display numbers: Barlow Condensed (the face the catalog detail
+// pages were designed with). Body text keeps the system sans stack.
+const fontDisplay = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
-};
-const fontSans = {
-  variable: "--font-sans",
-};
+  display: "swap",
+});
 
 const FALLBACK_SITE_URL = "https://www.taishgaming.com";
 
@@ -154,7 +156,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${fontDisplay.variable} ${fontSans.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
+        className={`${fontDisplay.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >
         <ThemeProvider>
           <WebVitals />

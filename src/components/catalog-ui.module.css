@@ -62,7 +62,7 @@
   max-width: 780px;
   font-size: clamp(32px, 4.5vw, 62px);
   font-weight: 900;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
   line-height: 1.06;
   color: #fff;
 }
@@ -634,7 +634,7 @@
 }
 .workspaceHeading h2 {
   font-size: 20px;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   font-weight: 850;
 }
 .workspaceHeading p {
@@ -807,7 +807,7 @@
 .detailsHeader h2 {
   font-size: 24px;
   font-weight: 850;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 .detailsHeader p {
   margin-top: 7px;
