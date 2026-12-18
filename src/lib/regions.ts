@@ -33,9 +33,9 @@ export const REGION_PAGES: RegionPage[] = [
     seoTitle: "Vice City in GTA 6: Official Details",
     seoDescription:
       "Explore Rockstar's confirmed Vice City details, including Ocean Beach, Little Cuba and VC Port. Exact district boundaries remain unconfirmed.",
-    hero: "/img/taish-coastal-skyline.jpg",
-    heroAlt: "Taish Gaming illustration of a coastal skyline at dusk",
-    heroSource: "Original Taish Gaming illustration",
+    hero: "/img/gta-6-vice-city-aerial-trailer.jpg",
+    heroAlt: "Aerial view of a crowded Vice City beach with hotel towers behind it",
+    heroSource: "Official GTA VI trailer frame (Rockstar Games)",
     tagline: "Beaches, neighbourhoods and the harbour",
     intro: [
       "Vice City puts several kinds of neighbourhood within a short drive. Use Ocean Beach for the beachfront hotels, Little Cuba for the bakeries and VC Port for the cruise docks. These are names Rockstar publishes for the city.",
@@ -72,15 +72,22 @@ export const REGION_PAGES: RegionPage[] = [
     seoTitle: "GTA 6 Leonida Keys: Official Details",
     seoDescription:
       "Explore GTA 6’s Leonida Keys, including Jason’s Chapter 1 safehouse on the Key Lento waterfront. See the region and open the house pin.",
-    hero: "/img/taish-location-guide.jpg",
-    heroAlt: "Taish Gaming location guide illustration",
-    heroSource: "Original Taish Gaming illustration",
+    hero: "/img/regions/leonida-keys-boats.webp",
+    heroAlt: "Boats and yachts on the water in the Leonida Keys",
+    heroSource: "IGTA screenshot archive — official GTA VI screenshot",
     tagline: "Island roads and boatyards",
     intro: [
       "Bridges connect the islands of the Leonida Keys. Look for low waterfront buildings, working boatyards and small roadside businesses in Rockstar’s location material. The Keys also provide the setting for Jason’s arrangement with Brian Heder.",
       "The community map puts Jason’s Chapter 1 home beside Gambit Bay on Key Lento. Use the house pin as a navigation aid. Jason’s accommodation is introduced through the story.",
     ],
-    images: [],
+    images: [
+      {
+        src: "/img/regions/leonida-keys-street.jpg",
+        alt: "A Keys street with a woman on a mobility scooter and an iguana crossing the road",
+        caption:
+          "Keys street life: an iguana crossing the road in front of a food truck (official screenshot rehost).",
+      },
+    ],
     confirmed: [
       "Tropical archipelago of bridge-linked islands — Rockstar, Only in Leonida.",
       "Relaxed waterfront homes and heavy boat activity — Rockstar description; bridge crossings and stilt housing appear in trailers.",
@@ -106,9 +113,9 @@ export const REGION_PAGES: RegionPage[] = [
     seoTitle: "GTA 6 Grassrivers: Official Details",
     seoDescription:
       "Explore Rockstar's description of Grassrivers' wetlands and mangroves. Exact region borders and some community map placements remain unverified.",
-    hero: "/img/taish-location-guide.jpg",
-    heroAlt: "Taish Gaming location guide illustration",
-    heroSource: "Original Taish Gaming illustration",
+    hero: "/img/regions/grassrivers-airboat.jpg",
+    heroAlt: "An airboat in dark wetland water surrounded by lily pads and alligators",
+    heroSource: "Rockstar Games official CDN — official screenshot",
     tagline: "Wetlands and narrow waterways",
     intro: [
       "In Grassrivers, water is the main feature. The official images show low mangroves, shallow channels and wetland wildlife. Rockstar’s airboat images give a sense of the terrain visitors will see here.",
@@ -140,9 +147,9 @@ export const REGION_PAGES: RegionPage[] = [
     seoTitle: "GTA 6 Port Gellhorn: Official Details",
     seoDescription:
       "Rockstar describes Port Gellhorn as Leonida's forgotten coast. Review the official details and keep fan-mapped places separate.",
-    hero: "/img/taish-location-guide.jpg",
-    heroAlt: "Taish Gaming location guide illustration",
-    heroSource: "Original Taish Gaming illustration",
+    hero: "/img/regions/port-gellhorn-starlet-motel.webp",
+    heroAlt: "The Starlet Motel neon sign at dusk in Port Gellhorn",
+    heroSource: "GTA Vice screenshot archive — official GTA VI screenshot",
     tagline: "Roadside motels and commercial strips",
     intro: [
       "Port Gellhorn grew around tourism, and the remaining motels and commercial strips still shape the way the town looks. Use the Starlet Motel’s neon sign as a visual reference when comparing the promotional footage with the area guide.",
@@ -175,9 +182,9 @@ export const REGION_PAGES: RegionPage[] = [
     seoTitle: "GTA 6 Ambrosia: Official Details",
     seoDescription:
       "Rockstar identifies Ambrosia's sugar refinery and local biker presence. Details beyond its official description need attributed reporting.",
-    hero: "/img/taish-location-guide.jpg",
-    heroAlt: "Taish Gaming location guide illustration",
-    heroSource: "Original Taish Gaming illustration",
+    hero: "/img/regions/ambrosia-refinery.webp",
+    heroAlt: "The Allied Crystal sugar refinery at sunset in Ambrosia",
+    heroSource: "OutlawDB — official GTA VI imagery (refinery)",
     tagline: "The refinery and the biker scene",
     intro: [
       "Allied Crystal’s refinery is a useful landmark for Ambrosia. Rockstar presents it as a local employer and connects the town’s culture to a biker gang. The industrial setting and the clubhouse scenes offer two different ways to recognize the area.",
@@ -209,9 +216,9 @@ export const REGION_PAGES: RegionPage[] = [
     seoTitle: "GTA 6 Mount Kalaga: Official Details",
     seoDescription:
       "Rockstar describes Mount Kalaga as a northern landmark with hunting, fishing and off-road trails. Its exact map position remains unknown.",
-    hero: "/img/taish-location-guide.jpg",
-    heroAlt: "Taish Gaming location guide illustration",
-    heroSource: "Original Taish Gaming illustration",
+    hero: "/img/regions/mount-kalaga-kayak.webp",
+    heroAlt: "A kayaker on a river under a train bridge in Mount Kalaga backwoods",
+    heroSource: "GTAFinder screenshot archive — official GTA VI screenshot",
     tagline: "Forest roads, rivers and trails",
     intro: [
       "Mount Kalaga marks the northern edge of the state in Rockstar’s description. Its published outdoor activities include hunting, fishing and off-road driving. In the gallery, the river and railway bridge offer practical landmarks for recognizing the area.",
