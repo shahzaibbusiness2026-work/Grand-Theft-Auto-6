@@ -20,6 +20,10 @@ import {
   standing,
 } from "@/lib/catalog-summary";
 import styles from "./weapon-detail.module.css";
+import { SafeImage } from "./safe-image";
+import imageSizes from "@/lib/weapon-image-sizes.json";
+
+const SIZES = imageSizes as unknown as Record<string, [number, number]>;
 
 const display = Barlow_Condensed({
   subsets: ["latin"],
@@ -107,7 +111,7 @@ export function WeaponDetail({
   const shownRatings = RATINGS.filter((field) => tableRows.some(({ e }) => ratingOf(e, field) !== null));
 
   return (
-    <article className={`${display.variable} ${text.variable} ${styles.page}`}>
+    <article className={`container-site ${display.variable} ${text.variable} ${styles.page}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -138,16 +142,30 @@ export function WeaponDetail({
         )}
       </header>
 
-      <figure className={styles.well}>
-        <CatalogArtwork
-          kind="weapons"
-          entry={entry}
-          priority
-          backdrop={false}
-          showLabel={false}
-          sizes="(max-width: 1024px) 100vw, 1000px"
-        />
-      </figure>
+      {artwork && SIZES[artwork.src] ? (
+        // Known size: show the capture at its own shape, no bars, no crop.
+        <figure className={styles.shot}>
+          <SafeImage
+            src={artwork.src}
+            alt={artwork.alt}
+            width={SIZES[artwork.src][0]}
+            height={SIZES[artwork.src][1]}
+            priority
+            sizes="(max-width: 1024px) 100vw, 1000px"
+          />
+        </figure>
+      ) : (
+        <figure className={styles.well}>
+          <CatalogArtwork
+            kind="weapons"
+            entry={entry}
+            priority
+            backdrop={false}
+            showLabel={false}
+            sizes="(max-width: 1024px) 100vw, 1000px"
+          />
+        </figure>
+      )}
       {artwork ? (
         artwork.sourceUrl && (
           <p className={styles.wellCaption}>
