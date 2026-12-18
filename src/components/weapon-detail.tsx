@@ -23,7 +23,7 @@ import styles from "./weapon-detail.module.css";
 import { SafeImage } from "./safe-image";
 import imageSizes from "@/lib/weapon-image-sizes.json";
 
-const SIZES = imageSizes as Record<string, [number, number]>;
+const SIZES = imageSizes as unknown as Record<string, [number, number]>;
 
 const display = Barlow_Condensed({
   subsets: ["latin"],
