@@ -208,6 +208,7 @@ export function EvidenceDetail({
           </ul>
           <Link
             className="inline-block underline"
+            rel="nofollow"
             href={`/compare/${kind}?ids=${compareIds.map(encodeURIComponent).join(",")}`}
           >
             Compare {entry.name} with these side by side
@@ -242,6 +243,7 @@ export function EvidenceDetail({
         <FavoriteButton type={kind} id={entry.id} />
         <Link
           className="underline"
+          rel="nofollow"
           href={"/compare/" + kind + "?ids=" + encodeURIComponent(entry.id)}
         >
           Compare evidence

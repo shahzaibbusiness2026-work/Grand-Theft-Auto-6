@@ -294,6 +294,7 @@ export function WeaponDetail({
           </div>
           <Link
             className={styles.button}
+            rel="nofollow"
             href={`/compare/weapons?ids=${compareIds.map(encodeURIComponent).join(",")}`}
           >
             Compare these side by side
@@ -338,7 +339,7 @@ export function WeaponDetail({
 
       <div className={styles.actions}>
         <FavoriteButton type="weapons" id={entry.id} />
-        <Link href={`/compare/weapons?ids=${encodeURIComponent(entry.id)}`}>Compare with another weapon</Link>
+        <Link rel="nofollow" href={`/compare/weapons?ids=${encodeURIComponent(entry.id)}`}>Compare with another weapon</Link>
         <Link href="/corrections">Report a mistake</Link>
       </div>
 

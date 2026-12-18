@@ -98,6 +98,9 @@ const nextConfig = {
       // hub around the same articles. /news is canonical; /blog 301s to it.
       { source: "/blog", destination: "/news", permanent: true },
       { source: "/countdown", destination: "/", permanent: true },
+      // 18 Dec 2026 Ahrefs audit: 404s that published pages linked to.
+      { source: "/news/bafta-2027-longlist-12-entries", destination: "/news/gta-6-bafta-2027-longlist-12-entries", permanent: true },
+      { source: "/news/confirmed-vehicle-list-leonida", destination: "/vehicles", permanent: true },
       // Duplicate compare routes: the /compare/* versions are canonical.
       {
         source: "/weapons/compare",

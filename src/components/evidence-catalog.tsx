@@ -736,6 +736,7 @@ export function EvidenceCatalog({
                 </button>
                 <Link
                   className={styles.primary}
+                  rel="nofollow"
                   href={`/compare/${kind}?ids=${encodeURIComponent(selected.join(","))}`}
                 >
                   Compare picks
