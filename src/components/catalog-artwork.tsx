@@ -12,12 +12,15 @@ export function CatalogArtwork({
   sizes,
   priority = false,
   showLabel = true,
+  backdrop = true,
 }: {
   kind: CatalogKind;
   entry: Parameters<typeof catalogArtwork>[1] & { category?: string };
   sizes: string;
   priority?: boolean;
   showLabel?: boolean;
+  /** Blurred copy behind contained images; off where the frame is styled. */
+  backdrop?: boolean;
 }) {
   const art = catalogArtwork(kind, entry);
   const [unavailableSrc, setUnavailableSrc] = useState("");
@@ -27,7 +30,7 @@ export function CatalogArtwork({
   const contain = art.fit === "contain";
   return (
     <>
-      {contain && !unavailable && (
+      {contain && backdrop && !unavailable && (
         // Blurred copy of the same image fills the frame behind a contained
         // image, so tightly cropped captures don't get letterbox bars.
         // eslint-disable-next-line @next/next/no-img-element

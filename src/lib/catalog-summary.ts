@@ -154,6 +154,54 @@ export function catalogSummary(
   return { lead: sentences.join(" "), glance, ranks };
 }
 
+export interface RatingRow {
+  field: string;
+  label: string;
+  value: number;
+  /** 1-based position in the category, or null with fewer than 3 rated peers. */
+  rank: number | null;
+  total: number;
+  tied: boolean;
+  lowest: boolean;
+}
+
+/** Menu ratings with their standing in the entry's category, for stat bars. */
+export function ratingRows(
+  kind: CatalogKind,
+  entry: EvidenceEntry,
+  peers: EvidenceEntry[],
+): RatingRow[] {
+  const category = entry.category?.trim();
+  const group = peers.filter(
+    (peer) => peer.slug !== entry.slug && (!category || peer.category === category),
+  );
+  return RATING_FIELDS[kind]
+    .map((field) => ({ field, value: ratingOf(entry, field) }))
+    .filter((r): r is { field: string; value: number } => r.value !== null)
+    .map(({ field, value }) => {
+      const others = group.map((peer) => ratingOf(peer, field)).filter((n): n is number => n !== null);
+      const label = RATING_LABELS[field][0].toUpperCase() + RATING_LABELS[field].slice(1);
+      if (others.length < 2) return { field, label, value, rank: null, total: others.length + 1, tied: false, lowest: false };
+      return {
+        field,
+        label,
+        value,
+        rank: others.filter((n) => n > value).length + 1,
+        total: others.length + 1,
+        tied: others.some((n) => n === value),
+        lowest: others.every((n) => n >= value) && others.some((n) => n > value),
+      };
+    });
+}
+
+/** "3rd of 12" style standing, or "" when there aren't enough rated peers. */
+export function standing(row: RatingRow): string {
+  if (row.rank === null) return "";
+  if (row.rank === 1) return `${row.tied ? "Joint best" : "Best"} of ${row.total}`;
+  if (row.lowest) return `${row.tied ? "Joint lowest" : "Lowest"} of ${row.total}`;
+  return `${ordinal(row.rank)}${row.tied ? "=" : ""} of ${row.total}`;
+}
+
 export interface SimilarEntry {
   entry: EvidenceEntry;
   /** Up to two shared ratings, for a one-line comparison. */
