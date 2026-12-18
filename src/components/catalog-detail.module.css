@@ -1,5 +1,6 @@
-/* Weapon detail page. Type: Barlow Condensed for names and numbers, Barlow
-   for reading text. Colour stays on the site palette (navy, Taish pink). */
+/* Weapon and vehicle detail pages. Type: Barlow Condensed for names and
+   numbers, Barlow for reading text. Colour stays on the site palette (navy,
+   Taish pink). */
 
 .page {
   --wd-ink: hsl(var(--foreground));
@@ -96,6 +97,10 @@
   padding-bottom: 2.5rem;
   border-bottom: 1px solid var(--wd-rule);
 }
+/* No price to lead with: the "where" column takes the full width. */
+.factsWide {
+  grid-template-columns: 1fr;
+}
 .factLabel {
   font-size: 0.9375rem;
   font-weight: 600;
@@ -162,7 +167,7 @@
 }
 .stat {
   display: grid;
-  grid-template-columns: 7.5rem 4rem 1fr 8.5rem;
+  grid-template-columns: var(--stat-label, 7.5rem) 4rem 1fr 8.5rem;
   align-items: center;
   gap: 1rem;
 }

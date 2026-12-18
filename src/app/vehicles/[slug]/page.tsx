@@ -2,7 +2,7 @@ import { catalogDetailMetadata } from "@/lib/catalog-metadata";
 import { canonicalCatalogSlug, matchingCatalogEntries } from "@/lib/catalog-url-state";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SiteShell } from "@/components/shells";
-import { EvidenceDetail } from "@/components/evidence-detail";
+import { VehicleDetail } from "@/components/vehicle-detail";
 import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { catalogEntryPath, indexReady } from "@/lib/catalog-detail-availability";
 export const revalidate = 3600;
@@ -49,8 +49,7 @@ export default async function Detail({
     index >= 0 && index < sorted.length - 1 ? sorted[index + 1] : null;
   return (
     <SiteShell>
-      <EvidenceDetail
-        kind="vehicles"
+      <VehicleDetail
         entry={entry}
         peers={sorted}
         prev={prev ? { name: prev.name, slug: prev.slug } : null}
