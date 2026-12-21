@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { catalogArtwork } from "./catalog-artwork";
-import { indexReady, type CatalogKind, type EvidenceEntry } from "./catalog-evidence";
+import { indexReady, searchIndexable, type CatalogKind, type EvidenceEntry } from "./catalog-evidence";
 import { catalogCanonicalPath, isCatalogVariant } from "./catalog-url-state";
 
 const catalogCovers = {
@@ -139,23 +139,6 @@ function detailDescription(kind: CatalogKind, entry: EvidenceEntry): string {
   );
 }
 
-function detailKeywords(kind: CatalogKind, entry: EvidenceEntry): string[] {
-  const label = kind === "vehicles" ? "vehicle" : "weapon";
-  const keywords = [
-    `${entry.name} GTA 6`,
-    `GTA 6 ${entry.category}`,
-    `GTA 6 ${label}`,
-  ];
-  const hasPrice =
-    claimValue(entry, "Price shown") ||
-    claimValue(entry, "Registration cost") ||
-    claimValue(entry, "Scanned sell value");
-  if (hasPrice) keywords.push(`${entry.name} price GTA 6`);
-  if (claimValue(entry, "Observed location"))
-    keywords.push(`${entry.name} location GTA 6`);
-  return keywords.slice(0, 6);
-}
-
 // Per-entry snippet overrides for pages with proven search demand whose
 // generated title/description under-sell the verified facts on the page.
 // Facts must come from the entry's own claims (14 Dec 2026 GSC review:
@@ -198,13 +181,12 @@ export function catalogDetailMetadata(kind: CatalogKind, entry: EvidenceEntry): 
   return {
     title: title.length + 15 > 60 ? { absolute: title } : title,
     description,
-    keywords: detailKeywords(kind, entry),
     alternates: { canonical: path },
     ...socialMetadata(path, title, description, image),
     robots: {
-      index: indexReady(entry),
+      index: searchIndexable(entry),
       follow: true,
-      googleBot: { index: indexReady(entry), follow: true, "max-image-preview": "large" },
+      googleBot: { index: searchIndexable(entry), follow: true, "max-image-preview": "large" },
     },
   };
 }

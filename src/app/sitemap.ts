@@ -7,7 +7,7 @@ import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { canonicalOrigin } from "@/lib/site-identity";
 import { articlePublicationDates, hasArticleBody } from "@/lib/editorial-quality";
 import { correctPublishedArticle } from "@/lib/published-editorial-corrections";
-import { indexReady } from "@/lib/catalog-evidence";
+import { searchIndexable } from "@/lib/catalog-evidence";
 import { characterEvidence, CHARACTER_REVIEWED_AT } from "@/lib/character-evidence";
 import { WORLD_CATEGORIES } from "@/lib/gta-world";
 export const revalidate = 3600;
@@ -125,7 +125,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: lm,
       });
     }
-  // Standalone catalog URLs require a matched image and field-specific evidence.
+  // Standalone catalog URLs require a location, acquisition method or price
+  // (or proven search demand), not just ratings.
   const evidenceLastModified = (e: {
     claims?: { reviewedAt?: string }[];
   }) => {
@@ -138,13 +139,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
   const detailEntries: MetadataRoute.Sitemap = [
     ...vehicles
-      .filter(indexReady)
+      .filter(searchIndexable)
       .map((e) => ({
         url: base + "/vehicles/" + e.slug,
         lastModified: evidenceLastModified(e),
       })),
     ...weapons
-      .filter(indexReady)
+      .filter(searchIndexable)
       .map((e) => ({
         url: base + "/weapons/" + e.slug,
         lastModified: evidenceLastModified(e),

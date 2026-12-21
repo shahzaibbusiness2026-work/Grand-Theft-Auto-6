@@ -95,7 +95,7 @@ export default function DownloadTimeCalculatorPage() {
               <p className="mt-1 text-sm text-muted-foreground">Midnight-local release on 19 November 2026 and pre-load start times.</p>
             </li>
             <li className="card-surface rounded-2xl p-4">
-              <Link className="font-bold underline" href="/news/gta-6-preload-ps5-xbox-how-to">How to pre-load GTA 6 on PS5 and Xbox</Link>
+              <Link className="font-bold underline" href="/news/gta-6-file-size-210-gb-ps5-storage-guide">GTA 6 file size and PS5 storage guide</Link>
               <p className="mt-1 text-sm text-muted-foreground">Platform start times, setup steps and fixes for the 212 GB download.</p>
             </li>
             <li className="card-surface rounded-2xl p-4">

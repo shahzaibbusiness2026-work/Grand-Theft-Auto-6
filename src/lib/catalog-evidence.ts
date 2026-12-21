@@ -6,7 +6,7 @@
 import records from "./catalog-evidence.json";
 import { canonicalCatalogSlug } from "./catalog-url-state";
 import { reviewedCatalogImage, type ReviewedCatalogImage } from "./catalog-image-evidence";
-export { indexReady } from "./catalog-detail-availability";
+export { indexReady, searchIndexable } from "./catalog-detail-availability";
 export type CatalogKind = "vehicles" | "weapons";
 export interface EvidenceClaim {
   kind: CatalogKind;
