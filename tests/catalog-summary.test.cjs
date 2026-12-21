@@ -49,3 +49,15 @@ test("rating rows give no standing when too few peers are rated", () => {
   const only = [gun("solo", 6), gun("other", 5)];
   assert.equal(standing(ratingRows("weapons", only[0], only)[0]), "");
 });
+
+const { searchIndexable } = require("../src/lib/catalog-detail-availability.ts");
+
+test("search index gate: ratings alone stay out of Google, location or price gets in", () => {
+  const appear = claim("GTA VI appearance", "Listed");
+  const ratingsOnly = { ...car("ratings-only", "Sports Car", [5, 5, 5, 5, 5]), claims: [appear, ...car("x", "Sports Car", [5, 5, 5, 5, 5]).claims] };
+  assert.equal(searchIndexable(ratingsOnly), false);
+  assert.equal(searchIndexable({ ...ratingsOnly, claims: [...ratingsOnly.claims, claim("Observed location", "Dock")] }), true);
+  assert.equal(searchIndexable({ ...ratingsOnly, claims: [...ratingsOnly.claims, claim("Registration cost", "$6,550")] }), true);
+  assert.equal(searchIndexable({ ...ratingsOnly, slug: "vapid-dominator-65" }), true);
+  assert.equal(searchIndexable({ id: "n", slug: "n", name: "n", category: "Boat", claims: [claim("Observed location", "Dock")] }), false);
+});
