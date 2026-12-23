@@ -22,7 +22,7 @@ interface HeroSectionProps {
 const TASKS = [
   { href: "/vehicles", label: "Find a car", hint: "Locations & stats", icon: Car },
   { href: "/weapons", label: "Weapons & prices", hint: "Prices & stats", icon: Crosshair },
-  { href: "/map", label: "Interactive map", hint: "All of Leonida", icon: Map },
+  { href: "/map", label: "GTA 6 map", hint: "Interactive, all of Leonida", icon: Map },
   { href: "/money-guide", label: "Make money", hint: "Best ways to earn", icon: Coins },
   { href: "/collectibles", label: "Collectibles", hint: "Checklists", icon: Star },
   { href: "/controls", label: "Controls", hint: "PS5 & Xbox", icon: Gamepad2 },
