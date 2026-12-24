@@ -14,6 +14,7 @@ import { SectionHeader } from "@/components/section-header";
 import { getPublicGuideSummaries } from "@/lib/services/guides";
 import { HeroSection, type HeroLatest } from "@/components/hero/HeroSection";
 import { DeferredHome } from "@/components/deferred-home";
+import { HomeMapPreview } from "@/components/home-map-preview";
 import { MobileHomepage } from "@/components/mobile-homepage";
 import { HOME_TRAILERS as TRAILERS } from "@/lib/home-content";
 import { YouTubeLite } from "@/components/youtube-lite";
@@ -23,7 +24,6 @@ import {
   getPublicCharacters,
   getDashboardStats,
 } from "@/lib/services/queries";
-import { getMapMarkers } from "@/lib/services/map";
 import { roleColor } from "@/lib/data";
 
 import { cn, toIsoDate } from "@/lib/utils";
@@ -113,13 +113,12 @@ const STARTER_GUIDES = [
 ];
 
 export default async function HomePage() {
-  const [allArticles, allCharacters, settings, stats, mapMarkers, guides] =
+  const [allArticles, allCharacters, settings, stats, guides] =
     await Promise.all([
       getPublicArticles(),
       getPublicCharacters(),
       getSiteSettings(),
       getDashboardStats(),
-      getMapMarkers(),
       getPublicGuideSummaries().catch(() => []),
     ]);
 
@@ -212,7 +211,7 @@ export default async function HomePage() {
             viewAllHref="/map"
             viewAllLabel="Open Full Map"
           />
-          <DeferredHome kind="map" markers={mapMarkers} />
+          <HomeMapPreview />
         </section>
       )}
 
@@ -267,7 +266,7 @@ export default async function HomePage() {
             </section>
 
             {/* 5 — PROTAGONIST SHOWCASE (LUCIA & JASON, CMS-DRIVEN) */}
-            <DeferredHome kind="cast" characters={allCharacters} />
+            <DeferredHome characters={allCharacters} />
           </>
         )}
 

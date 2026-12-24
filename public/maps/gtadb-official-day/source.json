@@ -8,5 +8,5 @@
   "landmarks": 6545,
   "importedAt": "2026-12-15",
   "cleanArtworkVersion": "official-day-v1",
-  "changes": "Zoom levels 0–5 of the GTADB day tileset, served unchanged. Overview image regenerated from level 2. Landmark names, types and positions synchronized to the pinned GTADB revision."
+  "changes": "Zoom levels 0–5 of the GTADB day tileset, served unchanged. Overview image regenerated from level 2. Homepage preview image cropped from level 2. Landmark names, types and positions synchronized to the pinned GTADB revision."
 }

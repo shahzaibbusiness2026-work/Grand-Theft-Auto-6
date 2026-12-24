@@ -350,3 +350,20 @@ test("catalog list entries drop evidence text but keep what cards and tabs need"
     assert.equal(catalogListEntry(kind, entry, true).claims.length, indexReady(entry) ? 0 : 1);
   }
 });
+
+test("the review-scores article shows the corrected Metascore until the CMS row is edited", () => {
+  const { correctPublishedArticle } = require("../src/lib/published-editorial-corrections.ts");
+  const slug = "gta-6-review-scores-metacritic-99";
+  const row = {
+    slug,
+    title: "GTA 6 Review Scores: 99 on Metacritic",
+    content: "a **99 on Metacritic from 165 critic reviews — with 100% of them positive**",
+    updated_at: "2026-12-10T11:05:36.083176+00:00",
+  };
+  const live = correctPublishedArticle(slug, row);
+  assert.match(live.title, /98/);
+  assert.match(live.content, /\*\*98 on Metacritic\*\*/);
+  assert.doesNotMatch(live.content, /6\.2 out of 10|127,152/);
+  const edited = { ...row, updated_at: "2027-01-05T00:00:00.000Z" };
+  assert.equal(correctPublishedArticle(slug, edited).title, row.title);
+});

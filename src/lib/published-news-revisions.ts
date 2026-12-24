@@ -1,3 +1,5 @@
+import { reviewScoresRevision } from "./published-review-scores-revision";
+
 export const priorityEditorialRefresh = "2026-11-28T13:08:45.000Z";
 
 const aircraftWalkthrough = "https://www.pcgamer.com/games/grand-theft-auto/gta-6-first-plane-and-helicopter/";
@@ -55,6 +57,7 @@ interface NewsRevision {
 }
 
 export const publishedNewsRevisions: Record<string, NewsRevision> = {
+  "gta-6-review-scores-metacritic-99": reviewScoresRevision,
   "gta-6-golden-bill-fake": {
     originalTitles: ["GTA 6 $100K Golden Bill Is Fake"],
     marker: "Game Rant checked the spot in the game",
