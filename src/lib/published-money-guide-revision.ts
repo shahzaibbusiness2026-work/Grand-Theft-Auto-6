@@ -65,20 +65,20 @@ Those figures are from [Red Bull’s guide](${redbull}). Sell loot to Donnie fir
 
 ### Race the demolition derby
 
-The derby is the safest repeatable money in the game. Go to Ambrosia Raceway beside US-35 in Kelly County ([map](/map)) and talk to the organizer under the Team 360 tent. Winning the Oval race opens the Figure 8.
+The derby is the safest repeatable money in the game. Go to Ambrosia Raceway beside US-35 in Kelly County and talk to the organizer under the Team 360 tent. Winning the Oval race opens the Figure 8.
 
 | Race | Win alone | Win with your partner racing |
 | --- | --- | --- |
 | Oval | $1,900 | $3,800 |
 | Figure 8 | $3,150 | $6,300 |
 
-The race card shows the higher number, which is why guides disagree ([All Things How](${derbyMenu}), [GTA6Ops](${derbyWins})). You rent the car, so a wreck costs you nothing extra. On the Figure 8, park near the raised crossover and let the other cars destroy each other. You win by being the last one running. A first win in each race also counts towards [100% completion](/guides/100-percent-completion-guide).
+The race card shows the higher number, which is why guides disagree ([All Things How](${derbyMenu}), [GTA6Ops](${derbyWins})). You rent the car, so a wreck costs you nothing extra. On the Figure 8, park near the raised crossover and let the other cars destroy each other. You win by being the last one running.
 
 ### Sell cars to Moses
 
 Moses buys cars without a tracker for about $1,000 to $2,000. Scan each car with the WAiNK app before you steal it, because he refuses any with a tracker. Damage lowers the price.
 
-Jason can also hunt for Bret Vogel. A wild boar can bring about $2,500 ([Red Bull](${redbull})). Our [alligator and crocodile guide](/news/vice-city-wildlife-ecosystem) explains how his hunting requests work.
+Jason can also hunt for Bret Vogel. A wild boar can bring about $2,500 ([Red Bull](${redbull})).
 
 ## How to make money in Chapter 3
 
@@ -153,7 +153,7 @@ Pete calls Jason after Pool Day. The first flight pays $12,000 and the other fou
 
 | Loot | Best buyer | Where |
 | --- | --- | --- |
-| Marked bills | Yasmani | [Little Cuba](/news/gta-6-little-cuba-guide) |
+| Marked bills | Yasmani | Little Cuba |
 | Jewelry | Yasmani | Little Cuba |
 | Narcotics | Tyrone | La Perle |
 | Cars without a tracker | Moses | Kelly County |
@@ -181,13 +181,13 @@ As of 21 December 2026, two stash bag glitches still work on patch 1.003.001 ([G
 3. Press R1 or RB at once to run into cover.
 4. Choose Hand Over Bag again before the first handover ends.
 
-Each success raises the bag’s value. Don’t push one bag too far, because the value can drop sharply. GamesRadar+ stopped at about $172,000. A separate [God Mode glitch](/news/gta-6-god-mode-money-glitch-drone-race) also makes robberies easier.
+Each success raises the bag’s value. Don’t push one bag too far, because the value can drop sharply. GamesRadar+ stopped at about $172,000.
 
 These no longer work: dropping and picking up a bag, and the red warehouse that refilled its loot.
 
 ## A free payout to watch for
 
-If you see a Sahara truck beside a burning car in Vice City, stop. Pull the driver out, accept his bribe, wait until he makes his phone call, then blackmail him. He sends $18,750 through BuckMe a few in-game days later ([The Leonida](${burned})). It’s one of many [random events](/news/gta-6-random-events), and players haven’t reported it repeating.
+If you see a Sahara truck beside a burning car in Vice City, stop. Pull the driver out, accept his bribe, wait until he makes his phone call, then blackmail him. He sends $18,750 through BuckMe a few in-game days later ([The Leonida](${burned})). It’s a random event, and players haven’t reported it repeating.
 
 ## GTA 6 money FAQ
 
@@ -211,7 +211,7 @@ We haven’t found evidence of one you can trade on.
 
 Gibson Brothers Bank in Capri is the reported exception. Players enter by the second floor and keep about $9,000. Read the safe code on the laptop there, because it changes every time.
 
-Planning a big purchase? The [money calculator](/tools/money-calculator) shows how many jobs you need. For story robberies, see the [heists guide](/guides/heists-big-score-guide). For which cars to keep, see [early cars](/guides/gta-6-best-early-cars-steal-keep-guide).
+Planning a big purchase? The [money calculator](/tools/money-calculator) shows how many jobs you need. For story robberies, see the [heists guide](/guides/heists-big-score-guide).
 
 *Checked 24 December 2026 against patch 1.003.001.*`,
 };

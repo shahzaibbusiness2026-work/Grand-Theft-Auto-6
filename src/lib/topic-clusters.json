@@ -1,5 +1,5 @@
 [
-  {"topic": "Money and robberies", "pages": [
+  {"topic": "Money and robberies", "tool": ["/tools/money-calculator", "Money calculator"], "pages": [
     ["/guides/make-money-fast", "Best ways to make money fast"],
     ["/guides/heists-big-score-guide", "Heists and robberies guide"],
     ["/news/gta-6-yasmani-jewelry-jobs-safe-codes", "Yasmani’s jewelry jobs and safe codes"],
@@ -11,7 +11,7 @@
     ["/news/gta-6-golden-bill-fake", "Is the golden bill real?"],
     ["/news/gta-6-drug-supply-chain", "How the drug supply chain works"]
   ]},
-  {"topic": "Easter eggs and mysteries", "pages": [
+  {"topic": "Easter eggs and mysteries", "tool": ["/map", "GTA 6 interactive map"], "pages": [
     ["/guides/gta-6-easter-eggs-found-first-24-hours", "Every GTA 6 Easter egg location"],
     ["/news/gta-6-bigfoot-location", "Where to find Bigfoot"],
     ["/news/gta-6-ufo-abduction-aliens-secret-lab-guide", "UFO abduction and secret lab"],
@@ -26,7 +26,7 @@
     ["/news/gta-6-fountain-of-youth-location", "Fountain of Youth location"],
     ["/news/gta-6-missing-tourists-serial-killer-guide", "Missing tourists and the serial killer"]
   ]},
-  {"topic": "Collectibles and 100%", "pages": [
+  {"topic": "Collectibles and 100%", "tool": ["/map", "GTA 6 interactive map"], "pages": [
     ["/guides/100-percent-completion-guide", "100% completion checklist"],
     ["/guides/gta-6-trophy-list", "All 55 trophies"],
     ["/news/gta-6-missables-guide", "Everything you can miss"],
@@ -41,7 +41,7 @@
     ["/guides/gta-6-ultimate-edition-bonus-locations", "Ultimate Edition bonus locations"],
     ["/news/gta-6-random-events", "Random events explained"]
   ]},
-  {"topic": "Weapons and combat", "pages": [
+  {"topic": "Weapons and combat", "tool": ["/compare/weapons", "Compare weapons side by side"], "pages": [
     ["/guides/best-weapons-tier-list", "Best weapons tier list"],
     ["/guides/gta-6-free-unique-weapons-early", "Free unique weapons you can get early"],
     ["/guides/gta-6-shotguns-guide", "All shotguns ranked"],
@@ -51,7 +51,7 @@
     ["/news/gta-6-cheat-codes", "All cheat codes"],
     ["/news/gta-6-beat-without-killing-anyone", "Can you finish without killing anyone?"]
   ]},
-  {"topic": "Cars, boats and planes", "pages": [
+  {"topic": "Cars, boats and planes", "tool": ["/compare/vehicles", "Compare vehicles side by side"], "pages": [
     ["/guides/gta-6-best-early-cars-steal-keep-guide", "Best early cars to steal and keep"],
     ["/guides/gta-6-best-pickup-trucks", "Best pickup trucks"],
     ["/guides/gta-6-car-customization", "Mod shops and car customization"],
@@ -64,7 +64,7 @@
     ["/news/gta-6-e-scooter-glitch", "E-scooter launch glitch"],
     ["/news/gta-6-vehicle-physics", "How driving physics work"]
   ]},
-  {"topic": "Missions and getting started", "pages": [
+  {"topic": "Missions and getting started", "tool": ["/controls", "PS5 and Xbox controls"], "pages": [
     ["/guides/gta-6-beginners-guide", "Beginner’s guide"],
     ["/news/how-to-switch-characters-in-gta-6", "How to switch characters"],
     ["/guides/gta-6-fresh-evidence-mission-guide", "Fresh Evidence walkthrough"],
@@ -76,7 +76,7 @@
     ["/guides/gta-6-how-to-get-gloves", "How to get gloves"],
     ["/news/gta-6-first-person-mode", "Is there a first-person mode?"]
   ]},
-  {"topic": "Map and world", "pages": [
+  {"topic": "Map and world", "tool": ["/map", "GTA 6 interactive map"], "pages": [
     ["/news/map-size-comparison-gtav-rdr2", "How big the map is"],
     ["/news/gta-6-port-gellhorn-forgotten-coast-guide", "Port Gellhorn map and motel"],
     ["/guides/gta-6-photo-mode-locations", "Best photo mode locations"],
@@ -88,7 +88,7 @@
     ["/news/gta-6-vs-gta-5-differences", "GTA 6 vs GTA 5"],
     ["/news/gta-6-macca-friends-tv-show", "Macca & Friends TV show"]
   ]},
-  {"topic": "Characters and story", "pages": [
+  {"topic": "Characters and story", "tool": ["/tools/character-quiz", "Which GTA 6 character are you?"], "pages": [
     ["/guides/all-main-characters-explained", "Characters explained"],
     ["/news/gta-6-characters-lucia-jason-cast", "Full cast guide"],
     ["/news/gta-6-cal-hampton", "Who is Cal Hampton?"],
@@ -98,7 +98,7 @@
     ["/news/gta-6-florida-joker-credits", "Is Florida Joker in the game?"],
     ["/news/gta-6-sam-houser-statement-launch", "Sam Houser’s launch statement"]
   ]},
-  {"topic": "Settings and performance", "pages": [
+  {"topic": "Settings and performance", "tool": ["/settings-guide", "Settings guide for every console"], "pages": [
     ["/news/gta-6-fps-performance", "FPS on every console"],
     ["/guides/best-gta-6-settings-ps5", "Best PS5 settings"],
     ["/guides/best-gta-6-settings-ps5-pro", "PS5 Pro settings"],
@@ -111,7 +111,7 @@
     ["/news/gta-6-samsung-tv-xbox-cloud-gaming", "Play on a Samsung TV"],
     ["/news/gta-6-ps-plus-premium-cloud-streaming", "Stream it with PS Plus Premium"]
   ]},
-  {"topic": "Updates, editions and online", "pages": [
+  {"topic": "Updates, editions and online", "tool": ["/tools/download-time-calculator", "Download time calculator"], "pages": [
     ["/news/gta-6-update-1-003-001-patch-notes-size", "Patch 1.003.001 notes"],
     ["/news/gta-6-update-1-003-000-patch-notes-size", "Patch 1.003.000 notes"],
     ["/news/gta-6-update-1-002-002-patch-notes-size", "Patch 1.002.002 notes"],

@@ -17,20 +17,26 @@ const CHARACTER_NAMES: readonly (readonly [RegExp, string])[] = [
   [/\bCal Hampton\b/, "cal"],
 ];
 
+/** A page about the whole cast would otherwise link every name. */
+const MAX_LINKS = 2;
+
 // Existing links, images, code and bare URLs must not be touched.
-export const PROTECTED_MARKDOWN = /(!?\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]*>|https?:\/\/\S+)/;
+const PROTECTED = /(!?\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]*>|https?:\/\/\S+)/;
 
 export function linkCharacterNames(content: string): string {
   let result = content;
+  let added = 0;
   for (const [name, slug] of CHARACTER_NAMES) {
+    if (added >= MAX_LINKS) break;
     if (!name.test(result) || result.includes(`/characters/${slug}`)) continue;
     let done = false;
     result = result.split("\n").map((line) => {
       // Headings and tables stay as they are.
       if (done || /^\s*(#|\||!|\[[^\]]*$)/.test(line) || !name.test(line)) return line;
-      return line.split(PROTECTED_MARKDOWN).map((part, index) => {
+      return line.split(PROTECTED).map((part, index) => {
         if (done || index % 2 || !name.test(part)) return part;
         done = true;
+        added += 1;
         return part.replace(name, (match) => `[${match}](/characters/${slug})`);
       }).join("");
     }).join("\n");
