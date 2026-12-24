@@ -1,5 +1,6 @@
 "use server";
 
+import { linkTopicPhrases } from "@/lib/internal-links";
 import mergedPages from "@/lib/merged-pages.json";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { queuePublishedIndexNow } from "./indexnow";
@@ -111,7 +112,11 @@ export async function getPublicGuideBySlug(
   // A failed read is not a missing guide: returning null here cached a 404 for
   // a live page. Throwing lets ISR keep the last good version.
   if (error) throw new Error("Guide data unavailable");
-  return data ? publicGuide(data as GuideRecord) : null;
+  if (!data) return null;
+  const guide = publicGuide(data as GuideRecord);
+  return guide?.content
+    ? { ...guide, content: linkTopicPhrases(guide.content, `/guides/${slug}`) }
+    : guide;
 }
 
 export async function getAdminGuides(): Promise<GuideRecord[]> {

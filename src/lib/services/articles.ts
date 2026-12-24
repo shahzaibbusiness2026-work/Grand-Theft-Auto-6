@@ -13,6 +13,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { queuePublishedIndexNow } from "./indexnow";
 import { PUBLISHED_ARTICLES_TAG } from "@/lib/article-cache";
 import { correctPublishedArticle } from "@/lib/published-editorial-corrections";
+import { linkTopicPhrases } from "@/lib/internal-links";
 import { isRetiredNews } from "@/lib/retired-news";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -171,7 +172,12 @@ export const getPublicArticleBySlug = cache(
         .maybeSingle();
 
       if (error) throw new Error("Article data unavailable");
-      if (data) return correctPublishedArticle(data as DatabaseArticleRow);
+      if (data) {
+        const article = correctPublishedArticle(data as DatabaseArticleRow);
+        return article.content
+          ? { ...article, content: linkTopicPhrases(article.content, `/news/${slug}`) }
+          : article;
+      }
     } catch {
       // A transient backend failure is not evidence that a published URL is gone.
       // ISR keeps the prior successful render when regeneration throws.

@@ -4,6 +4,7 @@ import { authorIdentity } from "@/lib/editorial-authors";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
 import { SafeImage } from "@/components/safe-image";
+import { ReadNext } from "@/components/read-next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -376,6 +377,8 @@ export default async function ArticleDetailPage({ params }: Props) {
           </div>
 
         </div>
+
+        <ReadNext path={`/news/${article.slug}`} />
 
         {related.length > 0 && (
           <section className="mt-8 pb-4">

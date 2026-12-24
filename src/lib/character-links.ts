@@ -18,7 +18,7 @@ const CHARACTER_NAMES: readonly (readonly [RegExp, string])[] = [
 ];
 
 // Existing links, images, code and bare URLs must not be touched.
-const PROTECTED = /(!?\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]*>|https?:\/\/\S+)/;
+export const PROTECTED_MARKDOWN = /(!?\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]*>|https?:\/\/\S+)/;
 
 export function linkCharacterNames(content: string): string {
   let result = content;
@@ -28,7 +28,7 @@ export function linkCharacterNames(content: string): string {
     result = result.split("\n").map((line) => {
       // Headings and tables stay as they are.
       if (done || /^\s*(#|\||!|\[[^\]]*$)/.test(line) || !name.test(line)) return line;
-      return line.split(PROTECTED).map((part, index) => {
+      return line.split(PROTECTED_MARKDOWN).map((part, index) => {
         if (done || index % 2 || !name.test(part)) return part;
         done = true;
         return part.replace(name, (match) => `[${match}](/characters/${slug})`);

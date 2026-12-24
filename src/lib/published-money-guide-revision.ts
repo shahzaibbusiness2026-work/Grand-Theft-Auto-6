@@ -65,26 +65,26 @@ Those figures are from [Red Bull’s guide](${redbull}). Sell loot to Donnie fir
 
 ### Race the demolition derby
 
-The derby is the safest repeatable money in the game. Go to Ambrosia Raceway beside US-35 in Kelly County and talk to the organizer under the Team 360 tent. Winning the Oval race opens the Figure 8.
+The derby is the safest repeatable money in the game. Go to Ambrosia Raceway beside US-35 in Kelly County ([map](/map)) and talk to the organizer under the Team 360 tent. Winning the Oval race opens the Figure 8.
 
 | Race | Win alone | Win with your partner racing |
 | --- | --- | --- |
 | Oval | $1,900 | $3,800 |
 | Figure 8 | $3,150 | $6,300 |
 
-The race card shows the higher number, which is why guides disagree ([All Things How](${derbyMenu}), [GTA6Ops](${derbyWins})). You rent the car, so a wreck costs you nothing extra. On the Figure 8, park near the raised crossover and let the other cars destroy each other. You win by being the last one running.
+The race card shows the higher number, which is why guides disagree ([All Things How](${derbyMenu}), [GTA6Ops](${derbyWins})). You rent the car, so a wreck costs you nothing extra. On the Figure 8, park near the raised crossover and let the other cars destroy each other. You win by being the last one running. A first win in each race also counts towards [100% completion](/guides/100-percent-completion-guide).
 
 ### Sell cars to Moses
 
 Moses buys cars without a tracker for about $1,000 to $2,000. Scan each car with the WAiNK app before you steal it, because he refuses any with a tracker. Damage lowers the price.
 
-Jason can also hunt for Bret Vogel. A wild boar can bring about $2,500 ([Red Bull](${redbull})).
+Jason can also hunt for Bret Vogel. A wild boar can bring about $2,500 ([Red Bull](${redbull})). Our [alligator and crocodile guide](/news/vice-city-wildlife-ecosystem) explains how his hunting requests work.
 
 ## How to make money in Chapter 3
 
 Two story unlocks matter here:
 
-- **Yasmani’s Jewelry Jobs** gives you the Snap Gun, which opens back doors quietly, and lets you rob jewelry stores.
+- **[Yasmani’s jewelry jobs](/news/gta-6-yasmani-jewelry-jobs-safe-codes)** give you the Snap Gun, which opens back doors quietly, and let you rob jewelry stores.
 - **Credit Check** gives you the Dye Pack Jammer. Without it, a dye pack can ruin bank and ATM cash.
 
 ### Pull ATMs out of walls
@@ -118,7 +118,7 @@ Do the back room before you touch the glass. Breaking a display case is what bri
 
 ### Sell cars to Randy
 
-Finish the mission Car Service to meet Randy. He is the only buyer who takes cars with advanced trackers, and he pays most for the models on his wish list ([GamesRadar+](${fences})). Cars with a standard tracker can go to Pay ’n’ Spray instead, up to three in 24 in-game hours.
+Finish the mission Car Service to meet Randy. He is the only buyer who takes cars with advanced trackers, and he pays most for the models on his wish list ([GamesRadar+](${fences})). Cars with a standard tracker can go to Pay ’n’ Spray instead, up to three in 24 in-game hours. If you’d rather keep a car, see [how registration and mod shops work](/guides/gta-6-car-customization).
 
 ## How to make money in Chapter 4
 
@@ -147,13 +147,13 @@ Steps and payouts are from [Timesaver](${timesaver}), which uses PowerPyx’s ma
 
 ### Fly for Pilot Pete
 
-Pete calls Jason after Pool Day. The first flight pays $12,000 and the other four pay $20,000 each if you beat the deadline ([LeonidaGuide](${pete})). Before you board the first plane, go through the red door in the hangar. His unique KZ-59 rifle is on the table, and the safe opens with 3718. You can’t go back for the rifle.
+Pete calls Jason after Pool Day. The first flight pays $12,000 and the other four pay $20,000 each if you beat the deadline ([LeonidaGuide](${pete})). Before you board the first plane, go through the red door in the hangar. His unique KZ-59 rifle is on the table, and the safe opens with 3718. You can’t go back for the rifle. It’s one of several [free unique weapons](/guides/gta-6-free-unique-weapons-early).
 
 ## Where to sell loot for the most money
 
 | Loot | Best buyer | Where |
 | --- | --- | --- |
-| Marked bills | Yasmani | Little Cuba |
+| Marked bills | Yasmani | [Little Cuba](/news/gta-6-little-cuba-guide) |
 | Jewelry | Yasmani | Little Cuba |
 | Narcotics | Tyrone | La Perle |
 | Cars without a tracker | Moses | Kelly County |
@@ -181,13 +181,13 @@ As of 21 December 2026, two stash bag glitches still work on patch 1.003.001 ([G
 3. Press R1 or RB at once to run into cover.
 4. Choose Hand Over Bag again before the first handover ends.
 
-Each success raises the bag’s value. Don’t push one bag too far, because the value can drop sharply. GamesRadar+ stopped at about $172,000.
+Each success raises the bag’s value. Don’t push one bag too far, because the value can drop sharply. GamesRadar+ stopped at about $172,000. A separate [God Mode glitch](/news/gta-6-god-mode-money-glitch-drone-race) also makes robberies easier.
 
 These no longer work: dropping and picking up a bag, and the red warehouse that refilled its loot.
 
 ## A free payout to watch for
 
-If you see a Sahara truck beside a burning car in Vice City, stop. Pull the driver out, accept his bribe, wait until he makes his phone call, then blackmail him. He sends $18,750 through BuckMe a few in-game days later ([The Leonida](${burned})). It’s a random event, and players haven’t reported it repeating.
+If you see a Sahara truck beside a burning car in Vice City, stop. Pull the driver out, accept his bribe, wait until he makes his phone call, then blackmail him. He sends $18,750 through BuckMe a few in-game days later ([The Leonida](${burned})). It’s one of many [random events](/news/gta-6-random-events), and players haven’t reported it repeating.
 
 ## GTA 6 money FAQ
 
