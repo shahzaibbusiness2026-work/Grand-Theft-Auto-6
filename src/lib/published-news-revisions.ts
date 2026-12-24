@@ -340,7 +340,7 @@ There’s no free teleport from the pause map. You can take a Paradise Taxi stra
 
 Rockstar’s destination profiles introduce six regions: Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park ([Only in Leonida](${rockstarLocations})). The printable map also names five counties, Vice-Dale, Mariana, Kelly, Leonard and Lummox, but doesn’t draw borders between them ([Spawning Point](${spawningPointMap})).
 
-To find a place, open the [interactive Leonida map](/map), read the [region profiles](/regions), or use the [GTA 6 map guide](/guides/vice-city-map-guide) to plan a route.
+To find a place, open the [interactive Leonida map](/map) or read the [region profiles](/regions) to plan a route.
 
 ## Why do GTA 6 map size estimates differ?
 

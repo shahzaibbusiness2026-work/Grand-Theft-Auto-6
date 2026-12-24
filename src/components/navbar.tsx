@@ -73,7 +73,6 @@ const MORE_SECTIONS: MoreSection[] = [
   {
     title: "Discover",
     links: [
-      { href: "/locations", label: "Locations & POIs", icon: MapPin },
       { href: "/properties", label: "Properties & Real Estate", icon: Building2 },
       { href: "/characters", label: "Characters", icon: Users },
     ],

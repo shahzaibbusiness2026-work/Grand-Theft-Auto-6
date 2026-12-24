@@ -169,7 +169,7 @@ Xbox One access is through cloud streaming in eligible markets. Check the game p
 | Before your first drive | Open the map and set a waypoint. Watch how the route changes when you miss a turn. |
 | When you have room to practice | Try turning and braking at a low speed before taking a faster car through a busy street. |
 | If aiming or the camera feels off | Change one setting at a time, then try the same task again. Use the [console settings guide](/settings-guide) to find the options. |
-| When you are ready to explore | Pick an area near your current story objective. The [Leonida map guide](/guides/vice-city-map-guide) helps you match region names to roads and nearby places. |
+| When you are ready to explore | Pick an area near your current story objective. The [Leonida map](/map) helps you match region names to roads and nearby places. |
 
 ## What can wait until later?
 
@@ -208,7 +208,7 @@ Find the Leonida Keys first, then follow Sunbelt Highway toward Southwind. Use S
 
 Rockstar’s printable map is best for the state layout. Our community map is useful for zooming, sharing locations and getting a rough bearing. Its pin positions are estimates. The in-game map is the best place to check an active objective or put a waypoint on the road you plan to use.
 
-For the original download and notes on playable-area measurements, see the [official Leonida map reference](/news/gta-6-map-guide-leonida-regions-size).`,
+For the original download and notes on playable-area measurements, see the [Leonida map](/map).`,
   },
   "complete-beginner-guide": {
     originalTitle: "GTA 6 Beginner's Guide: Story, Map, Characters and Basics",

@@ -169,7 +169,7 @@ export default function PhotoModeGuide() {
               </div>
             ))}
             <p>
-              See the <Link href="/guides/vice-city-map-guide">Leonida map guide</Link> for more help finding a region
+              See the <Link href="/map">GTA 6 map</Link> for more help finding a region
               or the <Link href="/controls">PS5 and Xbox controls reference</Link> for regular gameplay buttons.
             </p>
           </section>

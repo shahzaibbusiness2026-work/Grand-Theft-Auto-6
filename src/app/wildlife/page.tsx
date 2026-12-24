@@ -118,6 +118,20 @@ export default function WildlifeHubPage() {
             </p>
           </section>
 
+          <section aria-labelledby="species" className="mt-8 max-w-3xl">
+            <h2 id="species" className="text-xl font-bold">Which animals are in GTA 6?</h2>
+            <p className="mt-3 text-base leading-relaxed text-white/75">
+              Game Informer’s count includes more than 60 birds and more than 30 land
+              mammals. Some animals are tracked as Rare, Discoverable or Legendary.
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-white/75">
+              <li><strong className="text-white">In the water:</strong> manatees, several shark species, whales, rays and jellyfish. Rockstar’s footage also shows dolphins, a sea turtle, reef fish and an eel near the Keys.</li>
+              <li><strong className="text-white">Birds:</strong> American flamingos and brown pelicans are named.</li>
+              <li><strong className="text-white">Invasive species:</strong> green iguanas, cane toads, feral cats and rhesus macaques.</li>
+              <li><strong className="text-white">Pets:</strong> dogs walk with their owners, and Jason can pet one.</li>
+            </ul>
+          </section>
+
           <h2 className="mt-10 text-xl font-bold">Animals seen in Rockstar’s trailers</h2>
 
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
@@ -153,19 +167,6 @@ export default function WildlifeHubPage() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5">
-            <p className="text-sm leading-relaxed text-white/70">
-              For every sighting with its source, see{" "}
-              <Link href="/gta-6-world/animals-wildlife" className="font-bold text-white underline">
-                Animals &amp; Wildlife
-              </Link>{" "}
-              and{" "}
-              <Link href="/gta-6-world/birds-marine-life" className="font-bold text-white underline">
-                Birds &amp; Marine Life
-              </Link>{" "}
-              in GTA VI World.
-            </p>
-          </div>
         </div>
       </div>
     </SiteShell>

@@ -48,6 +48,14 @@ export function MapGuide() {
         an active mission.
       </p>
 
+      <h2 className="mt-10 font-display text-2xl font-bold">Where to download the official GTA 6 map</h2>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
+        Rockstar offers a free printable map of Leonida. Open its{" "}
+        <a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" className="text-accent underline" target="_blank" rel="noopener noreferrer">artwork and wallpapers page</a>{" "}
+        and look for Leonida Map &amp; Cover Art Poster. It shows the towns, roads and islands, but not shops
+        or collectibles.
+      </p>
+
       <h2 className="mt-10 font-display text-2xl font-bold">How big is the GTA 6 map?</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">
         Rockstar says Leonida is about twice the size of GTA 5’s map (

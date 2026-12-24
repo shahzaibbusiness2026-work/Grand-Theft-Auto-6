@@ -21,7 +21,6 @@ const featuredReading = [
   ["gta-6-watercraft-aircraft-guide", "Dodo seaplane location"],
   ["vice-city-wildlife-ecosystem", "Alligators and other wildlife"],
   ["gta-6-port-gellhorn-forgotten-coast-guide", "Port Gellhorn map and Chapter 2 landmarks"],
-  ["gta-6-map-guide-leonida-regions-size", "Official Leonida map download"],
   ["gta-6-release-date-pre-order-editions", "GTA 6 release date, platforms and editions"],
   ["gta-6-fps-performance", "PS5 and Xbox performance comparison"],
   ["gta-6-file-size-210-gb-ps5-storage-guide", "Download size and storage requirements"],

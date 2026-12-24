@@ -60,7 +60,6 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "gta-6-xbox-controls": "GTA 6 Xbox Controls: Button Guide",
   "heists-big-score-guide": "GTA 6 Heists & Robberies Guide",
   "make-money-fast": "How to Make Money in GTA 6",
-  "vice-city-map-guide": "GTA 6 Map Guide: Navigate Vice City & Leonida",
 };
 
 function guideSeoTitle(guide: { slug?: string | null; title: string }) {

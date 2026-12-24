@@ -1,0 +1,12 @@
+{
+  "/gta-6-world/animals-wildlife": "/wildlife",
+  "/gta-6-world/birds": "/wildlife",
+  "/gta-6-world/mammals": "/wildlife",
+  "/gta-6-world/marine-life": "/wildlife",
+  "/gta-6-world/birds-marine-life": "/wildlife",
+  "/wildlife/birds-marine-life": "/wildlife",
+  "/wildlife/eel": "/wildlife",
+  "/guides/vice-city-map-guide": "/map",
+  "/locations": "/map",
+  "/tools/countdown-widget": "/tools"
+}

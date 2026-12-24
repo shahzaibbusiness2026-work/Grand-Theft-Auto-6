@@ -64,7 +64,7 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
       metric:
         stats?.totalLocations !== undefined ? `${stats.totalLocations}` : "—",
       label: "Locations",
-      href: "/locations",
+      href: "/map",
       icon: MapPin,
       iconColor: "text-gold dark:text-gold-light",
       iconBg: "bg-gold/10 border-gold/25",

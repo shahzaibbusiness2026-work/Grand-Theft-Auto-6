@@ -88,13 +88,6 @@ export const TOOL_SEARCH_ITEMS: SearchItem[] = (
       href: "/collectibles",
     },
     {
-      id: "tool-locations",
-      title: "Locations & POI Directory",
-      subtitle: "Directory of landmarks, gun shops & estates",
-      category: "Tool",
-      href: "/locations",
-    },
-    {
       id: "tool-properties",
       title: "Properties & Real Estate",
       subtitle: "Safehouses, luxury penthouses, chop shops & nightclubs",

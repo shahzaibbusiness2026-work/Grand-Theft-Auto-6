@@ -25,7 +25,7 @@ async function check(name, run) {
     assert.equal((main.match(/>Interactive World Map<\/h2>/gi) || []).length, 1);
     assert.equal((main.match(/aria-label="Play GTA 6 Official Trailer 1"/g) || []).length, 1);
     assert.ok(!main.includes("News, leaks and analysis"));
-    for (const path of ["/guides/gta-6-beginners-guide", "/controls", "/guides/vice-city-map-guide", "/regions/vice-city", "/regions/leonida-keys", "/regions/port-gellhorn"]) {
+    for (const path of ["/guides/gta-6-beginners-guide", "/controls", "/map", "/regions/vice-city", "/regions/leonida-keys", "/regions/port-gellhorn"]) {
       assert.ok(main.includes(`href="${path}"`), path);
     }
   });
@@ -117,7 +117,7 @@ async function check(name, run) {
     const html = await page("/guides");
     assert.match(html, /Browse Guides/);
     assert.doesNotMatch(html, />Popular Guides</);
-    for (const path of ["/guides/vice-city-map-guide", "/news/map-size-comparison-gtav-rdr2", "/news/gta-6-release-date-pre-order-editions", "/characters", "/regions"])
+    for (const path of ["/news/map-size-comparison-gtav-rdr2", "/news/gta-6-release-date-pre-order-editions", "/characters", "/regions"])
       assert.ok(html.includes(`href="${path}"`), path);
   });
   await check("all eight character profiles explain source limits and connect the cast", async () => {
@@ -161,7 +161,7 @@ async function check(name, run) {
   });
   await check("sitemap includes maintained utilities while noindex evidence details stay excluded", async () => {
     const xml = await page("/sitemap.xml");
-    for (const path of ["/tools/vehicle-upgrade-calculator", "/tools/heist-payout-splitter", "/tools/garage-planner", "/tools/countdown-widget"])
+    for (const path of ["/tools/vehicle-upgrade-calculator", "/tools/heist-payout-splitter", "/tools/garage-planner"])
       assert.ok(xml.includes(path), path);
     for (const path of ["/controls", "/money-guide"])
       assert.ok(xml.includes(path), path);

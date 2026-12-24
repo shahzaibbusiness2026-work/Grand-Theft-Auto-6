@@ -39,29 +39,8 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
     cards: [
       {
         title: "Animals & Wildlife",
-        subtitle: "Alligators, dogs, wild animals and more",
-        href: "/gta-6-world/animals-wildlife",
-        image: "",
-        imageAlt: "",
-      },
-      {
-        title: "Birds",
-        subtitle: "Flamingos and wetland birds in official footage",
-        href: "/gta-6-world/birds",
-        image: "",
-        imageAlt: "",
-      },
-      {
-        title: "Mammals",
-        subtitle: "Deer and dog sightings with direct sources",
-        href: "/gta-6-world/mammals",
-        image: "",
-        imageAlt: "",
-      },
-      {
-        title: "Marine Life",
-        subtitle: "Sea turtle and fish in official screenshots",
-        href: "/gta-6-world/marine-life",
+        subtitle: "Where to find animals, and how hunting works",
+        href: "/wildlife",
         image: "",
         imageAlt: "",
       },
@@ -143,13 +122,6 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
         href: "/properties",
         image: "/img/taish-coastal-skyline.jpg",
         imageAlt: "Trailer still: a daytime street scene in Leonida",
-      },
-      {
-        title: "Nightclubs & Entertainment",
-        subtitle: "Clubs, bars, concerts and nightlife",
-        href: "/locations",
-        image: "/img/taish-coastal-skyline.jpg",
-        imageAlt: "Trailer still: outside the Jack of Hearts club in Vice City",
       },
     ],
   },
@@ -353,7 +325,6 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
       }
     ],
     related: [
-      { label: "Locations & POIs", href: "/locations" },
       { label: "Interactive Map", href: "/map" },
       { label: "Activities", href: "/activities" },
       { label: "Easter Eggs", href: "/guides/gta-6-easter-eggs-found-first-24-hours" },
@@ -449,7 +420,6 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     ],
     related: [
       { label: "Interactive Map", href: "/map" },
-      { label: "Locations & POIs", href: "/locations" },
     ],
   },
   {
@@ -548,7 +518,6 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
     ],
     related: [
       { label: "Interactive Map", href: "/map" },
-      { label: "Locations & POIs", href: "/locations" },
       { label: "Leonida region guides", href: "/regions" },
     ],
   },
@@ -690,7 +659,6 @@ const WORLD_CATEGORY_CONTENT: WorldCategory[] = [
       }
     ],
     related: [
-      { label: "Locations & POIs", href: "/locations" },
       { label: "News", href: "/news" },
     ],
   },
