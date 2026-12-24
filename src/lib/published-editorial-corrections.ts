@@ -36,6 +36,7 @@ const tweakTownSales = "https://www.tweaktown.com/news/115150/gta-6-is-approachi
 const dotEsportsGta5 = "https://dotesports.com/gta/news/gta-6-release-date-reconfirmed";
 
 const editorialDestinations = [
+  ["/news/gta-6-best-early-cars-steal-keep-guide", "/guides/gta-6-best-early-cars-steal-keep-guide"],
   ["/guides/complete-beginner-guide", "/guides/gta-6-beginners-guide"],
   ["/news/gta-6-radio-stations-music-guide", "/news/gta-6-radio-stations-podcasts-revealed"],
   // Each destination must be final (no further redirect in next.config.mjs).
