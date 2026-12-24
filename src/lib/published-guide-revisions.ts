@@ -1,3 +1,4 @@
+import { earlyCarsRevision } from "./published-early-cars-revision";
 import { moneyGuideRevision } from "./published-money-guide-revision";
 export const CONTROL_SCREEN_SOURCE =
   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout";
@@ -48,6 +49,7 @@ const settingsGuideDowngradeReview = "2026-11-29T17:04:00.000Z";
 
 export const publishedGuideRevisions: Record<string, GuideRevision> = {
   "make-money-fast": moneyGuideRevision,
+  "gta-6-best-early-cars-steal-keep-guide": earlyCarsRevision,
   "best-gta-6-settings-ps5": {
     originalTitle: "Best GTA 6 Settings for PS5: HDR, Audio & Controls",
     marker: "What to inspect inside GTA VI after release",
