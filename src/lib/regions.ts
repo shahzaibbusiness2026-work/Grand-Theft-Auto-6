@@ -62,7 +62,7 @@ export const REGION_PAGES: RegionPage[] = [
       { label: "Where to order food in Vice City", href: "/gta-6-world/restaurants-food" },
       { label: "Hotel interiors and access", href: "/gta-6-world/hotels-motels" },
       { label: "Interactive Vice City map", href: "/map?view=vice-city" },
-      { label: "Locations", href: "/locations" },
+      { label: "GTA 6 Map", href: "/map" },
     ],
   },
   {
@@ -136,7 +136,7 @@ export const REGION_PAGES: RegionPage[] = [
     related: [
       { label: "All six regions", href: "/regions" },
       { label: "American Alligator", href: "/wildlife/american-alligator" },
-      { label: "GTA VI World: Animals & Wildlife", href: "/gta-6-world/animals-wildlife" },
+      { label: "GTA 6 Animals", href: "/wildlife" },
       { label: "GTA VI World: Nature & Environment", href: "/gta-6-world/nature-environment" },
     ],
   },

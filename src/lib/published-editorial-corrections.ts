@@ -36,6 +36,20 @@ const tweakTownSales = "https://www.tweaktown.com/news/115150/gta-6-is-approachi
 const dotEsportsGta5 = "https://dotesports.com/gta/news/gta-6-release-date-reconfirmed";
 
 const editorialDestinations = [
+  ["/locations", "/map"],
+  // 24 Dec 2026: overlapping pages merged (merged-pages.json, retired-news.json).
+  ["/gta-6-world/animals-wildlife", "/wildlife"],
+  ["/gta-6-world/birds", "/wildlife"],
+  ["/gta-6-world/mammals", "/wildlife"],
+  ["/gta-6-world/marine-life", "/wildlife"],
+  ["/gta-6-world/birds-marine-life", "/wildlife"],
+  ["/wildlife/birds-marine-life", "/wildlife"],
+  ["/wildlife/eel", "/wildlife"],
+  ["/guides/vice-city-map-guide", "/map"],
+  ["/tools/countdown-widget", "/tools"],
+  ["/news/gta-6-map-guide-leonida-regions-size", "/map"],
+  ["/news/gta-6-weapons-confirmed-guns-gunplay", "/weapons"],
+  ["/news/gta-6-launch-week-checklist", "/guides/gta-6-beginners-guide"],
   ["/news/gta-6-best-early-cars-steal-keep-guide", "/guides/gta-6-best-early-cars-steal-keep-guide"],
   ["/guides/complete-beginner-guide", "/guides/gta-6-beginners-guide"],
   ["/news/gta-6-radio-stations-music-guide", "/news/gta-6-radio-stations-podcasts-revealed"],
@@ -86,7 +100,7 @@ function updateEditorialLinks(content: string) {
     /https:\/\/gtaboom-prod-roll-[a-z0-9]+\.[0-9-]+\.sslip\.io\//g,
     "https://www.gtaboom.com/",
   ).replace(
-    /\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+)\/?(?=[)\s])/g,
+    /\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+|\/locations)\/?(?=[)\s])/g,
     (match, path: string) => {
       const destination = canonicalEditorialLinks.get(path);
       return destination ? `](${destination}` : match;

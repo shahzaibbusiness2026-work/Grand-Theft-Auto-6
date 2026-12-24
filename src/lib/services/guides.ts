@@ -1,5 +1,6 @@
 "use server";
 
+import mergedPages from "@/lib/merged-pages.json";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { queuePublishedIndexNow } from "./indexnow";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -88,7 +89,8 @@ const cachedGuideSummaries = unstable_cache(loadGuideSummaries, ["public-guide-s
  */
 export async function getPublicGuideSummaries(): Promise<GuideRecord[]> {
   try {
-    return await cachedGuideSummaries();
+    // Guides merged into another page redirect, so nothing should list them.
+    return (await cachedGuideSummaries()).filter((guide) => !Object.hasOwn(mergedPages, `/guides/${guide.slug}`));
   } catch (err) {
     console.error(err instanceof Error ? err.message : "getPublicGuideSummaries failed");
     if (process.env.NEXT_PHASE === "phase-production-build") return [];

@@ -83,7 +83,7 @@ const STARTER_GUIDES = [
     tag: "Guide",
   },
   {
-    href: "/guides/vice-city-map-guide",
+    href: "/map",
     title: "GTA 6 map guide",
     desc: "Find your bearings across Leonida and learn which map to use for your next waypoint.",
     img: "/maps/gtadb-official-day/overview.webp",

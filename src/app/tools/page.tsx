@@ -58,8 +58,7 @@ export default function ToolsPage() {
               { "@type": "ListItem", position: 8, name: "Heist Payout Splitter", item: "https://www.taishgaming.com/tools/heist-payout-splitter" },
               { "@type": "ListItem", position: 9, name: "Garage Planner", item: "https://www.taishgaming.com/tools/garage-planner" },
               { "@type": "ListItem", position: 10, name: "Which GTA 6 Character Are You?", item: "https://www.taishgaming.com/tools/character-quiz" },
-              { "@type": "ListItem", position: 11, name: "Countdown Embed Widget", item: "https://www.taishgaming.com/tools/countdown-widget" },
-              { "@type": "ListItem", position: 12, name: "Download Time Calculator", item: "https://www.taishgaming.com/tools/download-time-calculator" },
+              { "@type": "ListItem", position: 11, name: "Download Time Calculator", item: "https://www.taishgaming.com/tools/download-time-calculator" },
             ],
           }),
         }}

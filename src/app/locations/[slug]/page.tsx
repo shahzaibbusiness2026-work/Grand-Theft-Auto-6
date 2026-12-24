@@ -198,10 +198,10 @@ export default async function LocationDetailPage({ params }: PageProps) {
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link
-            href="/locations"
+            href="/map"
             className="hover:text-primary transition-colors"
           >
-            Locations
+            Map
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <span className="text-foreground truncate max-w-xs">{loc.name}</span>
@@ -210,10 +210,10 @@ export default async function LocationDetailPage({ params }: PageProps) {
         {/* Back link */}
         <div className="mb-6">
           <Link
-            href="/locations"
+            href="/map"
             className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-accent transition-colors font-semibold"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to All Locations
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to the GTA 6 map
           </Link>
         </div>
 

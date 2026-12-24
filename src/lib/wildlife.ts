@@ -63,9 +63,7 @@ export const WILDLIFE_PAGES: WildlifePage[] = [
     ],
     related: [
       { label: "American Alligator", href: "/wildlife/american-alligator" },
-      { label: "Birds & Marine Life in the Trailers", href: "/wildlife/birds-marine-life" },
-      { label: "GTA VI World: Birds & Marine Life", href: "/gta-6-world/birds-marine-life" },
-      { label: "GTA VI World: Animals & Wildlife", href: "/gta-6-world/animals-wildlife" },
+      { label: "All GTA 6 Animals", href: "/wildlife" },
     ],
   },
   {
@@ -120,7 +118,7 @@ export const WILDLIFE_PAGES: WildlifePage[] = [
     related: [
       { label: "American Flamingo", href: "/wildlife/american-flamingo" },
       { label: "Green Iguana", href: "/wildlife/green-iguana" },
-      { label: "GTA VI World: Animals & Wildlife", href: "/gta-6-world/animals-wildlife" },
+      { label: "All GTA 6 Animals", href: "/wildlife" },
     ],
   },
   {
@@ -161,69 +159,7 @@ export const WILDLIFE_PAGES: WildlifePage[] = [
       "Correction: an earlier version of this site credited this shot to Trailer 2 and described the iguana as heading toward a house. The frame is from the Launch Trailer at 0:21, and no house is visible in it.",
     related: [
       { label: "American Alligator", href: "/wildlife/american-alligator" },
-      { label: "GTA VI World: Animals & Wildlife", href: "/gta-6-world/animals-wildlife" },
-    ],
-  },
-  {
-    slug: "birds-marine-life",
-    name: "Birds & Marine Life",
-    title: "Birds & Marine Life in the Trailers",
-    seoTitle: "Unidentified Birds & Marine Life in GTA 6",
-    seoDescription:
-      "Birds over the marina, distant birds over the wetlands, and marine life near a yacht — trailer frames where the species itself is not identified.",
-    tier: "Observed in official media",
-    hero: "/img/wildlife/brown-pelican.webp",
-    heroAlt:
-      "A brown pelican in close-up among wetland grass in GTA VI",
-    heroSource: "GTA Tracker animal catalog — official GTA VI game screenshot",
-    tagline: "Brown pelican hero image; the trailer frames below show birds and marine life without an identified species.",
-    intro: [
-      "Not every animal in a trailer can be named honestly. These four frames show birds and marine life clearly enough to publish, but not clearly enough to pin a species on — so this page describes exactly what is visible and stops there.",
-      "That restraint is deliberate. A page that guessed species from distant shapes would break the same confirmed-only rule the rest of this site follows.",
-    ],
-    footage: [
-      {
-        src: "/img/wildlife/marina-birds.jpg",
-        alt: "Birds flying over marina water in the GTA VI Launch Trailer, with dark shapes in the water",
-        caption:
-          "Launch Trailer, 0:14 — birds in flight over a marina, with dark shapes in the water that may be dolphins. Identification uncertain.",
-      },
-      {
-        src: "/img/wildlife/wetlands-birds.jpg",
-        alt: "Distant birds flying over wetlands at sunset in the GTA VI Launch Trailer",
-        caption:
-          "Launch Trailer, 0:28 — distant birds over wetlands at sunset. Species not identified.",
-      },
-      {
-        src: "/img/wildlife/yacht-marine-life.jpg",
-        alt: "Dark marine shapes in the water near a yacht in GTA VI Trailer 1",
-        caption:
-          "Trailer 1, 0:11 — dark shapes near the surface beside a yacht, most likely dolphins \u2014 but the same frame is claimed as a tiger shark by other fan sources, so the reading is genuinely ambiguous. Treated as probable, not certain.",
-      },
-      {
-        src: "/img/wildlife/t2-keys-birds-007.jpg",
-        alt: "Small distant birds flying over a Keys aerial in GTA VI Trailer 2",
-        caption:
-          "Trailer 2, 0:07 — small distant birds over the Keys aerial. Species not identified \u2014 this corrects the earlier 'no wildlife in Trailer 2' conclusion, which came from a thumbnail review; at full resolution, birds are present but unidentifiable.",
-      },
-    ],
-    confirmed: [
-      "Birds are visible in flight in the Launch Trailer at 0:14 and 0:28.",
-      "Marine life is visible near the surface in Trailer 1 at 0:11.",
-      "Rockstar confirms more than 60 bird species in total; that total does not identify these frames.",
-      "Brown pelican: named by Rockstar; the hero image shows one in wetland grass.",
-      "Dolphins are separately observed in official media (\u201cbottlenose\u201d is a fan species ID, not Rockstar\u2019s word), but these specific frames are not confirmed as dolphins.",
-      "Birds are present in Trailer 2 at 0:07 (small, distant, species unidentified) \u2014 verified at full resolution.",
-    ],
-    notConfirmed: [
-      "Species identification for any of the three frames.",
-      "Whether the water shapes at 0:14 and 0:11 are dolphins, rays, or another species.",
-      "Fishing, diving, or any marine-interaction mechanic.",
-    ],
-    related: [
-      { label: "American Flamingo", href: "/wildlife/american-flamingo" },
-      { label: "GTA VI World: Birds & Marine Life", href: "/gta-6-world/birds-marine-life" },
-      { label: "GTA VI World: Animals & Wildlife", href: "/gta-6-world/animals-wildlife" },
+      { label: "All GTA 6 Animals", href: "/wildlife" },
     ],
   },
   {
@@ -262,48 +198,7 @@ export const WILDLIFE_PAGES: WildlifePage[] = [
       "Whether turtles are huntable, trackable, or in any tracking tier.",
     ],
     related: [
-      { label: "Birds & Marine Life in the Trailers", href: "/wildlife/birds-marine-life" },
-      { label: "GTA VI World: Birds & Marine Life", href: "/gta-6-world/birds-marine-life" },
-      { label: "GTA VI World: Animals & Wildlife", href: "/gta-6-world/animals-wildlife" },
-    ],
-  },
-  {
-    slug: "eel",
-    name: "Eel",
-    title: "Eel in GTA 6",
-    seoTitle: "GTA 6 Eel: Keys Diving Screenshot",
-    seoDescription:
-      "GTA 6 eel: the Leonida Keys diving screenshot, what the frame shows, why the species label is not Rockstar's, and what remains unconfirmed about it.",
-    tier: "Community identification",
-    hero: "/img/wildlife/american-eel.webp",
-    heroAlt: "A long eel swimming underwater in GTA VI",
-    heroSource: "GTA Tracker animal catalog — official GTA VI game screenshot (soft, low-detail image)",
-    tagline: "A long eel underwater, from the Keys diving screenshot.",
-    intro: [
-      "Fish and an eel appear in an official underwater screenshot with divers and a coral reef in the Leonida Keys — the eel at the far left of the Keys diving scene, per fan-wiki description.",
-      "This frame comes from the GTA Tracker animal catalog: eye-verified as game-style graphics with no watermark and no person, but soft and low-detail. The catalog's 'American' species label is the catalog's, not Rockstar's word — so this page calls it an eel, not an American eel.",
-    ],
-    footage: [
-      {
-        src: "/img/wildlife/american-eel.webp",
-        alt: "A long eel swimming in dark underwater in GTA VI",
-        caption:
-          "Official underwater screenshot (catalog host) — a long eel swimming in dark water.",
-      },
-    ],
-    confirmed: [
-      "An eel appears in an official underwater screenshot with divers and a coral reef in the Keys.",
-      "No fish species is named by Rockstar.",
-    ],
-    notConfirmed: [
-      "Species: 'American eel' is the catalog's label, not Rockstar's.",
-      "Fishing, diving, or any marine-interaction mechanic.",
-      "Stingray presence in high-bitrate trailer footage is a fan-sighting claim, not verified here.",
-    ],
-    related: [
-      { label: "Sea Turtle", href: "/wildlife/sea-turtle" },
-      { label: "Birds & Marine Life in the Trailers", href: "/wildlife/birds-marine-life" },
-      { label: "GTA VI World: Birds & Marine Life", href: "/gta-6-world/birds-marine-life" },
+      { label: "All GTA 6 Animals", href: "/wildlife" },
     ],
   },
   {
@@ -343,8 +238,7 @@ export const WILDLIFE_PAGES: WildlifePage[] = [
     ],
     related: [
       { label: "American Alligator", href: "/wildlife/american-alligator" },
-      { label: "GTA VI World: Animals & Wildlife", href: "/gta-6-world/animals-wildlife" },
-      { label: "GTA VI World: Birds & Marine Life", href: "/gta-6-world/birds-marine-life" },
+      { label: "All GTA 6 Animals", href: "/wildlife" },
     ],
   }
 ];

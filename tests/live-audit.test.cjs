@@ -383,3 +383,14 @@ test("no published news text still states the old Metascore as current", () => {
   const fixed = correctPublishedArticle({ slug, title: "t", excerpt: "e", content: `Intro. ${from}.` });
   assert.ok(fixed.content.includes(to));
 });
+
+test("merged pages redirect once and are not listed in the sitemap source", async () => {
+  const merged = require("../src/lib/merged-pages.json");
+  const retired = require("../src/lib/retired-news.json");
+  const sources = new Set([...Object.keys(merged), ...Object.keys(retired).map((slug) => `/news/${slug}`)]);
+  const { default: config } = await import("../next.config.mjs");
+  for (const { source, destination } of await config.redirects())
+    assert.ok(!sources.has(destination.split("?")[0]), `${source} -> ${destination} would redirect twice`);
+  const sitemap = fs.readFileSync("src/app/sitemap.ts", "utf8");
+  for (const source of Object.keys(merged)) assert.ok(!sitemap.includes(`"${source}"`), source);
+});

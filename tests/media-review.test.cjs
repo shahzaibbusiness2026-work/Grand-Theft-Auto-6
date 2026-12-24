@@ -59,7 +59,7 @@ test("every GTA6 hub card has a reviewed image matching its visible description"
     assert.equal(card.image, media.src);
     assert.equal(card.imageAlt, media.alt);
   }
-  assert.ok(WORLD_SECTIONS.flatMap((s) => s.cards).length >= 18);
+  assert.ok(WORLD_SECTIONS.flatMap((s) => s.cards).length >= 14);
 });
 
 test("birds, mammals and marine life remain distinct source-backed destinations", () => {

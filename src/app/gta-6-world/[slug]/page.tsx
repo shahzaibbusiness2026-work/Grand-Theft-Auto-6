@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import mergedPages from "@/lib/merged-pages.json";
 import { editorSchema } from "@/lib/site-identity";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -16,12 +17,13 @@ import { formatArticleDate } from "@/lib/editorial-quality";
 import { serializeJsonLd } from "@/lib/utils";
 import { SafeImage } from "@/components/safe-image";
 import { WorldMediaFigure } from "@/components/world-media-figure";
-import { WildlifeNavigation } from "@/components/wildlife-navigation";
 import { getWorldMedia, worldImageSchema } from "@/lib/world-media";
 import { absoluteUrl } from "@/lib/page-metadata";
 
 export function generateStaticParams() {
-  return WORLD_CATEGORIES.map((c) => ({ slug: c.slug }));
+  return WORLD_CATEGORIES
+    .filter((c) => !Object.hasOwn(mergedPages, `/gta-6-world/${c.slug}`))
+    .map((c) => ({ slug: c.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -230,17 +232,6 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
             <span className="text-white">{category.title}</span>
           </nav>
 
-          {[
-            "animals-wildlife",
-            "birds",
-            "mammals",
-            "marine-life",
-            "birds-marine-life",
-          ].includes(category.slug) && (
-            <div className="mb-6">
-              <WildlifeNavigation active={`/gta-6-world/${category.slug}`} />
-            </div>
-          )}
 
           <header className="max-w-3xl">
             <p

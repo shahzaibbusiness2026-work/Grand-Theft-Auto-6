@@ -1,5 +1,6 @@
 import htmlBots from "next/dist/shared/lib/router/utils/html-bots.js";
 import retiredPublicImages from "./src/lib/retired-public-images.json" with { type: "json" };
+import mergedPages from "./src/lib/merged-pages.json" with { type: "json" };
 import retiredNews from "./src/lib/retired-news.json" with { type: "json" };
 
 const defaultHtmlLimitedBots = htmlBots.HTML_LIMITED_BOT_UA_RE;
@@ -57,6 +58,8 @@ const nextConfig = {
       ...Object.entries(retiredPublicImages).map(([source, destination]) => ({ source, destination, permanent: true })),
       // News articles merged into a stronger page (src/lib/retired-news.json).
       ...Object.entries(retiredNews).map(([slug, destination]) => ({ source: `/news/${slug}`, destination, permanent: true })),
+      // Overlapping pages merged on 24 Dec 2026 (src/lib/merged-pages.json).
+      ...Object.entries(mergedPages).map(([source, destination]) => ({ source, destination, permanent: true })),
       // Retired URLs from the admin SEO redirect defaults — real routes,
       // not just rows in a settings table.
       { source: "/old-map", destination: "/map", permanent: true },
@@ -122,24 +125,24 @@ const nextConfig = {
       // hubs. None of these URLs is in sitemap.xml. The hubs keep the
       // entries, so no content is lost — only the thin detail page goes.
       // Location detail pages (18) -> /locations
-      { source: "/locations/loc-1", destination: "/locations", permanent: true },
-      { source: "/locations/loc-2", destination: "/locations", permanent: true },
-      { source: "/locations/loc-3", destination: "/locations", permanent: true },
-      { source: "/locations/loc-4", destination: "/locations", permanent: true },
-      { source: "/locations/ocean-drive-waterfront", destination: "/locations", permanent: true },
-      { source: "/locations/ammu-nation-downtown", destination: "/locations", permanent: true },
-      { source: "/locations/the-malibu-nightclub", destination: "/locations", permanent: true },
-      { source: "/locations/port-gellhorn-docks", destination: "/locations", permanent: true },
-      { source: "/locations/leonida-keys-smuggler-marina", destination: "/locations", permanent: true },
-      { source: "/locations/grassrivers-everglades-sanctuary", destination: "/locations", permanent: true },
-      { source: "/locations/starfish-island-estates", destination: "/locations", permanent: true },
-      { source: "/locations/vice-city-international-airport", destination: "/locations", permanent: true },
-      { source: "/locations/cryptic-ufo-radar-dome", destination: "/locations", permanent: true },
-      { source: "/locations/customs-garage-ocean-drive", destination: "/locations", permanent: true },
-      { source: "/locations/high-end-bayfront-penthouse", destination: "/locations", permanent: true },
-      { source: "/locations/northern-wilds-fire-lookout", destination: "/locations", permanent: true },
-      { source: "/locations/port-gellhorn-underground-safehouse", destination: "/locations", permanent: true },
-      { source: "/locations/submerged-biscayne-smuggler-cache", destination: "/locations", permanent: true },
+      { source: "/locations/loc-1", destination: "/map", permanent: true },
+      { source: "/locations/loc-2", destination: "/map", permanent: true },
+      { source: "/locations/loc-3", destination: "/map", permanent: true },
+      { source: "/locations/loc-4", destination: "/map", permanent: true },
+      { source: "/locations/ocean-drive-waterfront", destination: "/map", permanent: true },
+      { source: "/locations/ammu-nation-downtown", destination: "/map", permanent: true },
+      { source: "/locations/the-malibu-nightclub", destination: "/map", permanent: true },
+      { source: "/locations/port-gellhorn-docks", destination: "/map", permanent: true },
+      { source: "/locations/leonida-keys-smuggler-marina", destination: "/map", permanent: true },
+      { source: "/locations/grassrivers-everglades-sanctuary", destination: "/map", permanent: true },
+      { source: "/locations/starfish-island-estates", destination: "/map", permanent: true },
+      { source: "/locations/vice-city-international-airport", destination: "/map", permanent: true },
+      { source: "/locations/cryptic-ufo-radar-dome", destination: "/map", permanent: true },
+      { source: "/locations/customs-garage-ocean-drive", destination: "/map", permanent: true },
+      { source: "/locations/high-end-bayfront-penthouse", destination: "/map", permanent: true },
+      { source: "/locations/northern-wilds-fire-lookout", destination: "/map", permanent: true },
+      { source: "/locations/port-gellhorn-underground-safehouse", destination: "/map", permanent: true },
+      { source: "/locations/submerged-biscayne-smuggler-cache", destination: "/map", permanent: true },
       // Mission detail pages (11) -> /missions
       { source: "/missions/mis-1", destination: "/missions", permanent: true },
       { source: "/missions/mis-2", destination: "/missions", permanent: true },

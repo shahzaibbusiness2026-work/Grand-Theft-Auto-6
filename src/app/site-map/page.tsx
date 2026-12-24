@@ -69,11 +69,6 @@ export default function SiteMapPage() {
           desc: "Safehouses & businesses",
         },
         {
-          label: "Locations & POIs",
-          href: "/locations",
-          desc: "Landmarks across Leonida",
-        },
-        {
           label: "Collectibles",
           href: "/collectibles",
           desc: "Hidden packages & caches",
@@ -110,23 +105,8 @@ export default function SiteMapPage() {
         },
         {
           label: "Animals & Wildlife",
-          href: "/gta-6-world/animals-wildlife",
-          desc: "Alligators, dogs, wild animals and more",
-        },
-        {
-          label: "Birds",
-          href: "/gta-6-world/birds",
-          desc: "Flamingos and wetland birds in official footage",
-        },
-        {
-          label: "Mammals",
-          href: "/gta-6-world/mammals",
-          desc: "Deer and dog sightings",
-        },
-        {
-          label: "Marine Life",
-          href: "/gta-6-world/marine-life",
-          desc: "Sea turtle and fish in official screenshots",
+          href: "/wildlife",
+          desc: "Where to find animals, and how hunting works",
         },
         {
           label: "Nature & Environment",

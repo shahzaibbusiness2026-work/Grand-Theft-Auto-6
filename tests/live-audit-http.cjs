@@ -116,7 +116,6 @@ const noindex = (html) =>
   await check("article and guide tables are semantic HTML", async () => {
     for (const path of [
       "/news/gta-6-trailer-2-breakdown",
-      "/guides/vice-city-map-guide",
     ]) {
       const { html } = await page(path);
       assert.match(html, /<table/);

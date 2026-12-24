@@ -296,5 +296,20 @@
     "reviewedAt": "2026-11-03",
     "sha256": "5fb3bad591624215d00506de347936dc9816d70439cc5ce6bcfa84c68b19f13e",
     "originalUrl": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_04.0hce1rw1s8pd9.jpg"
+  },
+  "/wildlife": {
+    "src": "/img/world-evidence/gta-6-alligator-pool-trailer-1.webp",
+    "alt": "An alligator beside a backyard swimming pool in GTA 6 Trailer 1.",
+    "note": "A trailer sighting does not establish animal interaction mechanics.",
+    "width": 1280,
+    "height": 720,
+    "source": "Trailer 1",
+    "sourceUrl": "https://www.rockstargames.com/VI/trailer-1",
+    "kind": "trailer",
+    "credit": "Rockstar Games",
+    "reviewedAt": "2026-11-03",
+    "sha256": "58c244ed993be8ada47eb4660c6ace7f8933c1be82d341c6aadc9f8dd6c5729a",
+    "seconds": 43,
+    "originalUrl": "https://media-rockstargames-com.akamaized.net/VI/downloads/videos/GTAVI_Trailer_1/GTAVI_Trailer_1.mp4"
   }
 }

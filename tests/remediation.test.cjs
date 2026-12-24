@@ -936,7 +936,7 @@ test("the launch sales story leads with a dated sales tracker", () => {
 test("merged news slugs redirect to final destinations", () => {
   const retired = require("../src/lib/retired-news.json");
   for (const [slug, destination] of Object.entries(retired)) {
-    assert.match(destination, /^\/news\/[a-z0-9-]+$/);
+    assert.match(destination, /^(?:\/[a-z0-9-]+)+$/);
     assert.ok(!Object.hasOwn(retired, destination.slice(6)), `${slug} chains`);
   }
 });
