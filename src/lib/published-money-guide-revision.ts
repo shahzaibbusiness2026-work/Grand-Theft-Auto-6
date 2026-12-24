@@ -35,18 +35,18 @@ export const moneyGuideRevision = {
 
 ## Best ways to make money in GTA 6
 
-| Method | Opens | Payout | Risk |
+| Method | Chapter | Payout | Risk |
 | --- | --- | --- | --- |
-| Large bank vaults | Late Chapter 4 | $65,000–$205,000 each | Instant four stars |
-| ATMs with a winch | Chapter 3 | About $7,000–$13,000 each | Police |
-| Randy’s wish-list cars | Chapter 3 | $5,000–$30,000 or more each | Guards, trackers |
-| Jewelry stores | Chapter 3 | $10,000–$25,000 each | Low if you kill the alarm |
-| Small banks | Chapter 3 | $5,000–$45,000 each | High |
-| Pilot Pete’s flights | Early Chapter 4 | $92,000 for all five, once | Timed drops |
-| Tracked cars at Pay ’n’ Spray | Chapter 3 | About $2,000–$4,000 each | Low |
-| Demolition derby | Chapter 2 | $1,900–$6,300 per win | None, it’s legal |
-| Untracked cars to Moses | Chapter 2 | About $1,000–$2,000 each | Low |
-| Store robberies | Chapter 1 | A few hundred each | Medium |
+| Large bank vaults | 4 (late) | $65,000–$205,000 each | Four stars |
+| ATMs with a winch | 3 | About $7,000–$13,000 each | Police |
+| Randy’s wish-list cars | 3 | $5,000–$30,000 or more each | Guards, trackers |
+| Jewelry stores | 3 | $10,000–$25,000 each | Low, alarm off |
+| Small banks | 3 | $5,000–$45,000 each | High |
+| Pilot Pete’s flights | 4 (early) | $92,000 for all five, once | Timed drops |
+| Tracked cars at Pay ’n’ Spray | 3 | About $2,000–$4,000 each | Low |
+| Demolition derby | 2 | $1,900–$6,300 per win | None, it’s legal |
+| Untracked cars to Moses | 2 | About $1,000–$2,000 each | Low |
+| Store robberies | 1 | A few hundred each | Medium |
 
 These are figures other outlets recorded, not our own tests. Vault and small bank ranges come from the in-game map cards ([PowerPyx](${powerpyxBanks}), [KeenGamer](${keengamer})). The rest are compared across [ConquestCapped](${conquest}), [Red Bull](${redbull}) and [RetroBroker](${retrobroker}).
 
