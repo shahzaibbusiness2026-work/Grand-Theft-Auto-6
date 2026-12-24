@@ -59,7 +59,7 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "gta-6-ultimate-edition-bonus-locations": "GTA 6 Ultimate Edition Bonus Locations",
   "gta-6-xbox-controls": "GTA 6 Xbox Controls: Button Guide",
   "heists-big-score-guide": "GTA 6 Heists & Robberies Guide",
-  "make-money-fast": "How to Make Money in GTA 6",
+  "make-money-fast": "How to Make Money Fast in GTA 6: Best Methods",
 };
 
 function guideSeoTitle(guide: { slug?: string | null; title: string }) {

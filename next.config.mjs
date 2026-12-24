@@ -86,16 +86,16 @@ const nextConfig = {
       // Content audit (15 Dec 2026): the business calculators modelled invented
       // businesses and payouts, but GTA VI has no businesses for sale (see the
       // money guide). Consolidate into the verified money guide.
-      { source: "/tools/business-profit-calculator", destination: "/money-guide", permanent: true },
-      { source: "/tools/business-income-calculator", destination: "/money-guide", permanent: true },
+      { source: "/tools/business-profit-calculator", destination: "/guides/make-money-fast", permanent: true },
+      { source: "/tools/business-income-calculator", destination: "/guides/make-money-fast", permanent: true },
       // Thin per-console controls guides (~280 words each) duplicate /controls,
       // which lists both PS5 and Xbox bindings side by side.
       { source: "/guides/gta-6-ps5-controls", destination: "/controls", permanent: true },
       { source: "/guides/gta-6-xbox-controls", destination: "/controls", permanent: true },
-      { source: "/news/gta-6-robberies-heists-money-guide", destination: "/money-guide", permanent: true },
+      { source: "/news/gta-6-robberies-heists-money-guide", destination: "/guides/make-money-fast", permanent: true },
       // Deleted thin pages (4 Dec 2026 removal): 301 to the closest live page.
       { source: "/news/gta-6-gameplay-confirmed-features-mechanics", destination: "/guides/gta-6-beginners-guide", permanent: true },
-      { source: "/news/gta-6-money-guide-robberies-fences-economy", destination: "/money-guide", permanent: true },
+      { source: "/news/gta-6-money-guide-robberies-fences-economy", destination: "/guides/make-money-fast", permanent: true },
       // Beginner-guide merge (10 Dec 2026 audit fix #1): complete-beginner-guide
       // folded into gta-6-beginners-guide; the retired slug 301s to the survivor.
       // Addresses our own articles linked to that never existed (audit, 24 Dec 2026).

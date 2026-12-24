@@ -36,6 +36,7 @@ const tweakTownSales = "https://www.tweaktown.com/news/115150/gta-6-is-approachi
 const dotEsportsGta5 = "https://dotesports.com/gta/news/gta-6-release-date-reconfirmed";
 
 const editorialDestinations = [
+  ["/money-guide", "/guides/make-money-fast"],
   ["/locations", "/map"],
   // 24 Dec 2026: overlapping pages merged (merged-pages.json, retired-news.json).
   ["/gta-6-world/animals-wildlife", "/wildlife"],
@@ -54,8 +55,8 @@ const editorialDestinations = [
   ["/guides/complete-beginner-guide", "/guides/gta-6-beginners-guide"],
   ["/news/gta-6-radio-stations-music-guide", "/news/gta-6-radio-stations-podcasts-revealed"],
   // Each destination must be final (no further redirect in next.config.mjs).
-  ["/news/gta-6-robberies-heists-money-guide", "/money-guide"],
-  ["/news/gta-6-money-guide-robberies-fences-economy", "/money-guide"],
+  ["/news/gta-6-robberies-heists-money-guide", "/guides/make-money-fast"],
+  ["/news/gta-6-money-guide-robberies-fences-economy", "/guides/make-money-fast"],
   ["/news/gta-6-fps-30-fps-ps5-xbox-ps5-pro", "/news/gta-6-fps-performance"],
   ["/news/gta-6-60-fps-patch-jailbroken-ps5", "/news/gta-6-fps-performance"],
   ["/news/gta-6-preload-ps5-xbox-how-to", "/news/gta-6-file-size-210-gb-ps5-storage-guide"],
@@ -68,8 +69,8 @@ const editorialDestinations = [
   // 15 Dec 2026 content audit consolidations.
   ["/guides/gta-6-ps5-controls", "/controls"],
   ["/guides/gta-6-xbox-controls", "/controls"],
-  ["/tools/business-profit-calculator", "/money-guide"],
-  ["/tools/business-income-calculator", "/money-guide"],
+  ["/tools/business-profit-calculator", "/guides/make-money-fast"],
+  ["/tools/business-income-calculator", "/guides/make-money-fast"],
   // 18 Dec 2026 Ahrefs audit: internal links that returned 404.
   ["/news/bafta-2027-longlist-12-entries", "/news/gta-6-bafta-2027-longlist-12-entries"],
   ["/news/confirmed-vehicle-list-leonida", "/vehicles"],
@@ -100,7 +101,7 @@ function updateEditorialLinks(content: string) {
     /https:\/\/gtaboom-prod-roll-[a-z0-9]+\.[0-9-]+\.sslip\.io\//g,
     "https://www.gtaboom.com/",
   ).replace(
-    /\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+|\/locations)\/?(?=[)\s])/g,
+    /\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+|\/locations|\/money-guide)\/?(?=[)\s])/g,
     (match, path: string) => {
       const destination = canonicalEditorialLinks.get(path);
       return destination ? `](${destination}` : match;
@@ -156,7 +157,7 @@ export function correctPublishedGuide<T extends {
   const titleMatches = revision && normalizeRevisionText(guide.title) === normalizeRevisionText(revision.originalTitle);
   const content = revision && (
     !titleMatches ||
-    Date.parse(guide.updated_at || "") > Date.parse(refresh)
+    (!revision.untilReplaced && Date.parse(guide.updated_at || "") > Date.parse(refresh))
   ) ? updateEditorialLinks(guide.content) : correctPublishedGuideContent(guide.slug, guide.content);
   if (revision && content === updateEditorialLinks(revision.content) && titleMatches) {
     return { ...guide, title: revision.title, description: revision.description, content, updated_at: refresh };

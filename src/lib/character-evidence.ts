@@ -103,7 +103,7 @@ export const characterEvidence: Record<
     related: [
       { label: "Jason Duval: central character background", href: "/characters/jason" },
       { label: "Lucia Caminos: central character background", href: "/characters/lucia" },
-      { label: "Money guide: verified context and open questions", href: "/money-guide" },
+      { label: "Money guide: verified context and open questions", href: "/guides/make-money-fast" },
     ],
   },
   "brian-heder": {

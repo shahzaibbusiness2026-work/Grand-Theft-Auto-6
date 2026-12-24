@@ -335,7 +335,7 @@ export const ALL_TOOLS: ToolItem[] = (
       name: "Money Guide",
       category: "Guides & Reference",
       desc: "Review GTA VI money claims and corrections. Confirmed payouts, earning methods and efficiency rankings are not available here.",
-      href: "/money-guide",
+      href: "/guides/make-money-fast",
       badge: "Tool 30",
       icon: DollarSign,
     },

@@ -41,7 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/radio",
     "/controls",
     "/settings-guide",
-    "/money-guide",
     "/guides",
     "/guides/gta-6-photo-mode-locations",
     "/gta-6-world",
