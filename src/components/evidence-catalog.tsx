@@ -131,12 +131,15 @@ export function EvidenceCatalog({
   compare = false,
   initialState = { q: "", category: "", tab: "", sort: "name", page: 1 },
   initialSelection = [],
+  initialDetails = [],
 }: {
   kind: CatalogKind;
   entries: EvidenceEntry[];
   compare?: boolean;
   initialState?: PublicCatalogState;
   initialSelection?: string[];
+  /** Full evidence for the items already picked, when `entries` are summaries. */
+  initialDetails?: EvidenceEntry[];
 }) {
   const [state, setState] = useState(initialState);
   const { q: query, category, tab, sort } = state;
@@ -146,6 +149,11 @@ export function EvidenceCatalog({
   const [selected, setSelected] = useState(initialSelection);
   const [recent, setRecent] = useState<string[]>([]);
   const [recentOnly, setRecentOnly] = useState(false);
+  const [details, setDetails] = useState<Record<string, EvidenceEntry>>(() =>
+    Object.fromEntries(initialDetails.map((entry) => [entry.id, entry])),
+  );
+  const [detailsFailed, setDetailsFailed] = useState(false);
+  const [detailsAttempt, setDetailsAttempt] = useState(0);
   const [pickerOpen, setPickerOpen] = useState(false);
   const picker = useRef<HTMLDialogElement>(null);
   // Slots shown in the comparison workspace. Two by default; picking more
@@ -275,6 +283,34 @@ export function EvidenceCatalog({
   const comparison = selected
     .map((id) => entries.find((e) => e.id === id))
     .filter((e): e is EvidenceEntry => !!e);
+  // Summaries have no evidence, so the comparison table waits for full entries.
+  const compared = comparison.flatMap((e) => (e.summary ? details[e.id] ?? [] : e));
+  const missingDetails = compare
+    ? comparison.filter((e) => e.summary && !details[e.id]).map((e) => e.id).join(",")
+    : "";
+  useEffect(() => {
+    if (!missingDetails) return;
+    const controller = new AbortController();
+    setDetailsFailed(false);
+    fetch(`/api/catalog-entries?kind=${kind}&ids=${encodeURIComponent(missingDetails)}`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json() as Promise<{ entries: EvidenceEntry[] }>;
+      })
+      .then(({ entries: loaded }) => {
+        if (!loaded.length) throw new Error("No entries returned");
+        setDetails((previous) => ({
+          ...previous,
+          ...Object.fromEntries(loaded.map((entry) => [entry.id, entry])),
+        }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setDetailsFailed(true);
+      });
+    return () => controller.abort();
+  }, [missingDetails, kind, detailsAttempt]);
   const activeFilters = Number(!!category) + Number(saved) + Number(recentOnly);
   const filters: FiltersProps = {
     entries,
@@ -643,15 +679,37 @@ export function EvidenceCatalog({
             </div>
           </section>
           {comparison.length ? (
-            <EvidenceComparison
-              kind={kind}
-              entries={comparison}
-              onRemove={toggle}
-              onReset={() => {
-                select([]);
-                setSlotCount(2);
-              }}
-            />
+            <>
+              {missingDetails && (
+                <div className={styles.empty} role="status">
+                  {detailsFailed ? (
+                    <>
+                      <p>The details for your latest pick did not load.</p>
+                      <button
+                        className={styles.secondary}
+                        type="button"
+                        onClick={() => setDetailsAttempt((n) => n + 1)}
+                      >
+                        Try again
+                      </button>
+                    </>
+                  ) : (
+                    <p>Loading details…</p>
+                  )}
+                </div>
+              )}
+              {compared.length > 0 && (
+                <EvidenceComparison
+                  kind={kind}
+                  entries={compared}
+                  onRemove={toggle}
+                  onReset={() => {
+                    select([]);
+                    setSlotCount(2);
+                  }}
+                />
+              )}
+            </>
           ) : (
             <div className={styles.empty}>
               <Layers2 size={32} aria-hidden="true" />

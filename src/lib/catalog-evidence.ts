@@ -26,6 +26,8 @@ export interface EvidenceEntry {
   img: string;
   reviewedImage?: ReviewedCatalogImage;
   claims: EvidenceClaim[];
+  /** Set only on list summaries (catalogListEntry), whose claims are dropped. */
+  summary?: { hasDetail: boolean; stats: Record<string, number> };
 }
 
 const evidenceRows = records as EvidenceClaim[];

@@ -334,3 +334,19 @@ test("published stories and guides need useful text beyond a placeholder or summ
   assert.equal(hasArticleBody({ content, title, excerpt }), true);
   assert.equal(hasGuideBody({ content, title, description: excerpt }), true);
 });
+
+test("catalog list entries drop evidence text but keep what cards and tabs need", () => {
+  const { catalogListEntry } = require("../src/lib/catalog-list-entry.ts");
+  const { indexReady } = require("../src/lib/catalog-detail-availability.ts");
+  const { statClaimValue } = require("../src/lib/catalog-url-state.ts");
+  for (const [kind, stat, klass] of [["vehicles", "Speed rating", "Sports Car"], ["weapons", "Damage", "Pistol"]]) {
+    const claim = { kind, id: "x", field: stat, value: "7.5/10", source: "https://example.com", locator: "l", reviewedAt: "2026-12-01", reviewer: "r" };
+    const entry = { id: "x", slug: "x", name: "X", category: klass, img: "", claims: [claim] };
+    const slim = catalogListEntry(kind, entry);
+    assert.deepEqual(slim.claims, []);
+    assert.equal(indexReady(slim), indexReady(entry));
+    assert.equal(statClaimValue(slim, stat), 7.5);
+    // An entry without its own page keeps its evidence on the listing card.
+    assert.equal(catalogListEntry(kind, entry, true).claims.length, indexReady(entry) ? 0 : 1);
+  }
+});
