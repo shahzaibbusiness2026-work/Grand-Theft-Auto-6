@@ -81,17 +81,17 @@ export default function WildlifeHubPage() {
           <section aria-labelledby="animal-locations" className="mt-8 max-w-4xl">
             <h2 id="animal-locations" className="text-xl font-bold">Where to find animals in GTA 6</h2>
             <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
-              <table className="w-full text-left text-sm">
+              <table role="table" className="w-full text-left text-sm">
                 <thead className="bg-white/5 text-white/70">
                   <tr>
-                    <th scope="col" className="!bg-transparent px-4 py-3 !text-white/70">Animal</th>
-                    <th scope="col" className="!bg-transparent px-4 py-3 !text-white/70">Where to look</th>
+                    <td role="columnheader" className="px-4 py-3 font-semibold">Animal</td>
+                    <td role="columnheader" className="px-4 py-3 font-semibold">Where to look</td>
                   </tr>
                 </thead>
                 <tbody>
                   {ANIMAL_LOCATIONS.map((row) => (
                     <tr key={row.animal} className="border-t border-white/10">
-                      <th scope="row" className="!bg-transparent px-4 py-3 align-top font-semibold !text-white">{row.animal}</th>
+                      <td role="rowheader" className="px-4 py-3 align-top font-semibold text-white">{row.animal}</td>
                       <td className="px-4 py-3 text-white/75">
                         {row.where} (
                         <a href={row.href} className="underline" rel="noopener noreferrer" target="_blank">{row.source}</a>)
