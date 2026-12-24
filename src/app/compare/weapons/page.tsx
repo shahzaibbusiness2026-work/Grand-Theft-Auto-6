@@ -13,6 +13,7 @@ import {
   readCatalogState,
   type CatalogSearchParams,
 } from "@/lib/catalog-url-state";
+import { catalogListEntry } from "@/lib/catalog-list-entry";
 import { selectionFromParams } from "@/lib/catalog-selection";
 
 type PageProps = { searchParams: Promise<CatalogSearchParams> };
@@ -24,6 +25,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
 export default async function ComparisonPage({ searchParams }: PageProps) {
   const params = catalogSearchParams(await searchParams);
   const entries = await getEvidenceCatalog("weapons");
+  const selection = selectionFromParams(params, "weapons", entries);
   return (
     <SiteShell>
       <CatalogPageHeader
@@ -36,10 +38,11 @@ export default async function ComparisonPage({ searchParams }: PageProps) {
         <CatalogSwitcher kind="weapons" compare />
         <EvidenceCatalog
           kind="weapons"
-          entries={entries}
+          entries={entries.map((entry) => catalogListEntry("weapons", entry))}
           compare
           initialState={readCatalogState(params, entries, COMPARE_PAGE_SIZE, "weapons")}
-          initialSelection={selectionFromParams(params, "weapons", entries)}
+          initialSelection={selection}
+          initialDetails={entries.filter((entry) => selection.includes(entry.id))}
         />
       </div>
     </SiteShell>

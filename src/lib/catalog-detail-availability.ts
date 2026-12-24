@@ -13,6 +13,8 @@ export function isPublicCatalogEntry(entry: EvidenceEntry): boolean {
 // A detail page is indexable with one sourced detail beyond identity when it has
 // a reviewed image, or two when it is text-only, so thin pages stay out of search.
 export function indexReady(entry: EvidenceEntry): boolean {
+  // List summaries carry the answer, because their claims are left out.
+  if (entry.summary) return entry.summary.hasDetail;
   if (!isPublicCatalogEntry(entry)) return false;
   const details = new Set(entry.claims.filter((claim) => !identityFields.has(claim.field)).map((claim) => claim.field)).size;
   return details >= (entry.reviewedImage ? 1 : 2);

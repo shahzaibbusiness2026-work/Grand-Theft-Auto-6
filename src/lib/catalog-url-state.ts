@@ -62,6 +62,7 @@ export function tabFilteredEntries(
 
 /** Numeric value of a "8.7/10" style claim, or null when the entry has none. */
 export function statClaimValue(entry: EvidenceEntry, field: string): number | null {
+  if (entry.summary) return entry.summary.stats[field] ?? null;
   const claim = entry.claims.find((entryClaim) => entryClaim.field === field);
   if (!claim) return null;
   const match = claim.value.match(/(\d+(?:\.\d+)?)\s*\/\s*10/);

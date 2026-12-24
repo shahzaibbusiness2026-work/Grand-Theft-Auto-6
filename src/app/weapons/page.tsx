@@ -20,6 +20,7 @@ import {
   readCatalogState,
   type CatalogSearchParams,
 } from "@/lib/catalog-url-state";
+import { catalogListEntry } from "@/lib/catalog-list-entry";
 import { selectionFromParams } from "@/lib/catalog-selection";
 import styles from "@/components/catalog-ui.module.css";
 
@@ -63,7 +64,7 @@ export default async function CatalogPage({ searchParams }: PageProps) {
         <SectionErrorBoundary fallbackTitle="Could not load weapons. Please try refreshing.">
           <EvidenceCatalog
             kind="weapons"
-            entries={entries}
+            entries={entries.map((entry) => catalogListEntry("weapons", entry, true))}
             initialState={state}
             initialSelection={selectionFromParams(params, "weapons", entries)}
           />
