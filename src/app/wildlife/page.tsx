@@ -7,7 +7,7 @@ import { serializeJsonLd } from "@/lib/utils";
 import { SafeImage } from "@/components/safe-image";
 
 export const metadata: Metadata = {
-  title: "GTA 6 Animals: Wildlife List & Where to Find Them",
+  title: "GTA 6 Animals: Wildlife List & Locations",
   description:
     "GTA 6 has more than 170 animal species. See where to find alligators, crocodiles, deer, bears, flamingos and sea turtles, and how hunting works.",
   alternates: { canonical: "/wildlife" },
