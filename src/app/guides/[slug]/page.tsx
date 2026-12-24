@@ -1,7 +1,8 @@
 import { searchTitle } from "@/lib/search-title";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
-import { editorSchema } from "@/lib/site-identity";
+import { ReadNext } from "@/components/read-next";
+import { PUBLICATION, editorSchema } from "@/lib/site-identity";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
@@ -59,7 +60,7 @@ const GUIDE_SEO_TITLES: Record<string, string> = {
   "gta-6-ultimate-edition-bonus-locations": "GTA 6 Ultimate Edition Bonus Locations",
   "gta-6-xbox-controls": "GTA 6 Xbox Controls: Button Guide",
   "heists-big-score-guide": "GTA 6 Heists & Robberies Guide",
-  "make-money-fast": "How to Make Money in GTA 6",
+  "make-money-fast": "How to Make Money Fast in GTA 6: Best Methods",
 };
 
 function guideSeoTitle(guide: { slug?: string | null; title: string }) {
@@ -123,11 +124,13 @@ export default async function GuideDetailPage({
   const sameCategory = all.filter(
     (g) => g.slug !== guide.slug && g.category === guide.category,
   );
-  const related = (
-    sameCategory.length > 0
-      ? sameCategory
-      : all.filter((g) => g.slug !== guide.slug)
-  ).slice(0, 4);
+  // Start after this guide and wrap round. Taking the first four gave the same
+  // four guides every link.
+  const pool = sameCategory.length > 0 ? all.filter((g) => g.category === guide.category) : all;
+  const position = Math.max(0, pool.findIndex((g) => g.slug === guide.slug));
+  const related = [...pool.slice(position + 1), ...pool.slice(0, position)]
+    .filter((g) => g.slug !== guide.slug)
+    .slice(0, 4);
   const ready = hasGuideBody(guide);
   const body = articleBodyMarkdown(guide.content || "", guide.title);
   const headings = extractHeadings(body);
@@ -189,6 +192,12 @@ export default async function GuideDetailPage({
                 ? { dateModified: guide.updated_at }
                 : {}),
               author: editorSchema(),
+              publisher: {
+                "@type": "Organization",
+                "@id": absoluteUrl("/#organization"),
+                name: PUBLICATION.name,
+                logo: { "@type": "ImageObject", url: absoluteUrl(PUBLICATION.logo) },
+              },
               mainEntityOfPage: absoluteUrl(`/guides/${guide.slug}`),
             }),
           }}
@@ -301,6 +310,8 @@ export default async function GuideDetailPage({
             </div>
           )}
         </div>
+
+        <ReadNext path={`/guides/${guide.slug}`} />
 
         <div className="mt-8 flex justify-start">
           <Link

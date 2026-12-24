@@ -144,7 +144,7 @@ export default function MoneyCalculatorPage() {
               </li>
               <li>
                 Add story rewards to your bankroll as you receive them. See the{" "}
-                <Link href="/money-guide" className="underline">GTA 6 money guide</Link>{" "}
+                <Link href="/guides/make-money-fast" className="underline">GTA 6 money guide</Link>{" "}
                 for earning methods available in your chapter.
               </li>
             </ul>

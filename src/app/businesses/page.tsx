@@ -43,7 +43,7 @@ export default function BusinessesPage() {
           ))}
         </div>
         <div className="flex flex-wrap gap-3 mt-8">
-          <Link href="/money-guide" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-bold">Money Guide</Link>
+          <Link href="/guides/make-money-fast" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-bold">Money Guide</Link>
         </div>
       </div>
     </SiteShell>

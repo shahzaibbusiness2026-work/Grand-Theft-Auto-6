@@ -82,7 +82,7 @@ const MORE_SECTIONS: MoreSection[] = [
     links: [
       { href: "/tools", label: "All Tools", icon: Wrench },
       { href: "/tools/money-calculator", label: "Money Calculator", icon: Calculator },
-      { href: "/money-guide", label: "Money Guide", icon: TrendingUp },
+      { href: "/guides/make-money-fast", label: "Money Guide", icon: TrendingUp },
       { href: "/tools/money-maker", label: "Money-Making Method Finder", icon: DollarSign },
       { href: "/tools/loadout-builder", label: "Tactical Loadout Builder", icon: Crosshair },
     ],

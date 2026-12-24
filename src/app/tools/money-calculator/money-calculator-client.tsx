@@ -332,7 +332,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
               </Button>
 
               <Link
-                href="/money-guide"
+                href="/guides/make-money-fast"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:text-foreground transition-colors"
               >
                 <span>See verified ways to make money</span>

@@ -1,3 +1,4 @@
+import { moneyGuideRevision } from "./published-money-guide-revision";
 export const CONTROL_SCREEN_SOURCE =
   "https://www.gtabase.com/articles/gta-6/gta-6-controls-guide-ps5-xbox-button-layout";
 export const ROCKSTAR_CONTROL_SETTINGS =
@@ -36,6 +37,8 @@ interface GuideRevision {
   description: string;
   content: string;
   reviewedAt?: string;
+  /** Keeps winning over later CMS saves for as long as the old text (marker) is there. */
+  untilReplaced?: boolean;
 }
 
 const currentGuideReview = "2026-11-28T13:08:45.000Z";
@@ -44,6 +47,7 @@ const settingsGuideBatteryReview = "2026-11-29T13:20:00.000Z";
 const settingsGuideDowngradeReview = "2026-11-29T17:04:00.000Z";
 
 export const publishedGuideRevisions: Record<string, GuideRevision> = {
+  "make-money-fast": moneyGuideRevision,
   "best-gta-6-settings-ps5": {
     originalTitle: "Best GTA 6 Settings for PS5: HDR, Audio & Controls",
     marker: "What to inspect inside GTA VI after release",

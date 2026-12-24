@@ -17,12 +17,17 @@ const CHARACTER_NAMES: readonly (readonly [RegExp, string])[] = [
   [/\bCal Hampton\b/, "cal"],
 ];
 
+/** A page about the whole cast would otherwise link every name. */
+const MAX_LINKS = 2;
+
 // Existing links, images, code and bare URLs must not be touched.
 const PROTECTED = /(!?\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]*>|https?:\/\/\S+)/;
 
 export function linkCharacterNames(content: string): string {
   let result = content;
+  let added = 0;
   for (const [name, slug] of CHARACTER_NAMES) {
+    if (added >= MAX_LINKS) break;
     if (!name.test(result) || result.includes(`/characters/${slug}`)) continue;
     let done = false;
     result = result.split("\n").map((line) => {
@@ -31,6 +36,7 @@ export function linkCharacterNames(content: string): string {
       return line.split(PROTECTED).map((part, index) => {
         if (done || index % 2 || !name.test(part)) return part;
         done = true;
+        added += 1;
         return part.replace(name, (match) => `[${match}](/characters/${slug})`);
       }).join("");
     }).join("\n");

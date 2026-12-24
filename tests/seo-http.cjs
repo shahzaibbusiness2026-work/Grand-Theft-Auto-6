@@ -131,7 +131,7 @@ async function check(name, run) {
     }
   });
   await check("money landing page withdraws unsupported payout rankings", async () => {
-    const html = await page("/money-guide");
+    const html = await page("/guides/make-money-fast");
     assert.match(html, /earlier payout and effort rankings were unsupported and have been withdrawn/);
     assert.doesNotMatch(html, /Confirmed structure|High \(passive\)|pay the biggest single sums/);
   });
@@ -163,9 +163,9 @@ async function check(name, run) {
     const xml = await page("/sitemap.xml");
     for (const path of ["/tools/vehicle-upgrade-calculator", "/tools/heist-payout-splitter", "/tools/garage-planner"])
       assert.ok(xml.includes(path), path);
-    for (const path of ["/controls", "/money-guide"])
+    for (const path of ["/controls", "/guides/make-money-fast"])
       assert.ok(xml.includes(path), path);
-    // Consolidated 15 Dec 2026: these 301 to /money-guide and /controls.
+    // Consolidated 15 Dec 2026: these 301 to /guides/make-money-fast and /controls.
     for (const path of ["/tools/business-income-calculator", "/tools/business-profit-calculator", "/guides/gta-6-ps5-controls", "/guides/gta-6-xbox-controls"])
       assert.ok(!xml.includes(path), path);
     for (const path of ["/dmca", "/pricing", "/tools/character-quiz"])

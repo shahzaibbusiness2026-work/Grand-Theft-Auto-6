@@ -394,3 +394,23 @@ test("merged pages redirect once and are not listed in the sitemap source", asyn
   const sitemap = fs.readFileSync("src/app/sitemap.ts", "utf8");
   for (const source of Object.keys(merged)) assert.ok(!sitemap.includes(`"${source}"`), source);
 });
+
+test("topic clusters give every page the same number of links and skip merged pages", () => {
+  const clusters = require("../src/lib/topic-clusters.json");
+  const merged = require("../src/lib/merged-pages.json");
+  const retired = require("../src/lib/retired-news.json");
+  const { readNext } = require("../src/lib/internal-links.ts");
+  const paths = clusters.flatMap(({ pages }) => pages.map(([href]) => href));
+  assert.equal(new Set(paths).size, paths.length, "a page belongs to one topic");
+  const inbound = new Map();
+  for (const path of paths) {
+    assert.ok(!Object.hasOwn(merged, path) && !Object.hasOwn(retired, path.replace("/news/", "")), path);
+    assert.ok(readNext(path).links.length <= 3, path);
+    for (const { href, label } of readNext(path).links) {
+      assert.notEqual(href, path);
+      assert.ok(label.length <= 60, label);
+      inbound.set(href, (inbound.get(href) || 0) + 1);
+    }
+  }
+  for (const path of paths) assert.ok(inbound.get(path) >= 2, path);
+});
