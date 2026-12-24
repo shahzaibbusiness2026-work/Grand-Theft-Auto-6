@@ -44,7 +44,7 @@ export default function SiteMapPage() {
         },
         {
           label: "Vehicle Rankings",
-          href: "/rankings",
+          href: "/vehicles?tab=fastest-cars",
           desc: "Fastest, best overall & more",
         },
         {

@@ -1,3 +1,4 @@
+import { searchTitle } from "@/lib/search-title";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
 import { editorSchema } from "@/lib/site-identity";
@@ -22,6 +23,12 @@ export const revalidate = 3600;
    — this map overrides only the <title> (and OG/Twitter titles) so the
    on-page headings keep their full wording. Add a row here whenever a new
    guide's title exceeds 45 characters. */
+// Shorter search descriptions where the CMS one is cut off (over 160 characters).
+const GUIDE_SEO_DESCRIPTIONS: Record<string, string> = {
+  "gta-6-free-unique-weapons-early":
+    "Free unique weapons you can get early in GTA 6, with locations and safe codes, including the Arras Bullhead speargun and La Polilla Negra KZ-59.",
+};
+
 const GUIDE_SEO_TITLES: Record<string, string> = {
   "100-percent-completion-guide": "GTA 6 100% Completion Guide",
   "all-main-characters-explained": "GTA 6 Story and Characters Explained",
@@ -79,12 +86,13 @@ export async function generateMetadata({
   const guide = await getPublicGuideBySlug(slug);
   if (!guide) return { title: "Guide Not Found" };
   const seoTitle = guideSeoTitle(guide);
+  const description = (Object.hasOwn(GUIDE_SEO_DESCRIPTIONS, slug) ? GUIDE_SEO_DESCRIPTIONS[slug] : undefined) ?? (guide.description || undefined);
   return {
     robots: hasGuideBody(guide)
       ? { index: true, follow: true, "max-image-preview": "large" }
       : { index: false, follow: true },
-    title: seoTitle,
-    description: guide.description || undefined,
+    title: searchTitle(seoTitle),
+    description,
     alternates: { canonical: `/guides/${guide.slug}` },
     openGraph: {
       type: "article",

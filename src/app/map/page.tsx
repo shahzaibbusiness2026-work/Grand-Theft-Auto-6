@@ -4,6 +4,7 @@ import { MapClient } from "./map-client";
 import { getSiteSettings } from "@/lib/services/settings";
 import { FeatureDisabled } from "@/components/feature-disabled";
 import { getMapMarkers } from "@/lib/services/map";
+import { MapGuide } from "./map-guide";
 import { MAP_OVERVIEW, mapView } from "@/lib/map-explorer";
 
 const title = "GTA 6 Map: Interactive Leonida Map with 2,000+ Locations";
@@ -59,6 +60,7 @@ export default async function MapPage({ searchParams }: MapPageProps) {
         fetchPriority="high"
       />
       <MapClient view={view} initialPlace={initialPlace} markers={await getMapMarkers()} />
+      {view === "full" && <MapGuide />}
     </SiteShell>
   );
 }
