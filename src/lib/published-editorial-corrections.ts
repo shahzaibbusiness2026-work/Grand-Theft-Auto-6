@@ -55,6 +55,8 @@ const editorialDestinations = [
   // 18 Dec 2026 Ahrefs audit: internal links that returned 404.
   ["/news/bafta-2027-longlist-12-entries", "/news/gta-6-bafta-2027-longlist-12-entries"],
   ["/news/confirmed-vehicle-list-leonida", "/vehicles"],
+  ["/guides/gta-6-missables-guide", "/news/gta-6-missables-guide"],
+  ["/news/gta-6-raul-bautista-character-guide", "/characters/raul-bautista"],
 ] as const;
 
 // Unpublished (draft) articles that published copy still links to. The link

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { isRetiredNews } from "@/lib/retired-news";
 import { getSeoSettings } from "@/lib/services/seo";
-import { getPublicGuides } from "@/lib/services/guides";
+import { getPublicGuideSummaries } from "@/lib/services/guides";
 import { createPublicClient } from "@/lib/supabase/public";
 import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { canonicalOrigin } from "@/lib/site-identity";
@@ -108,11 +108,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: lm,
         });
       }
-  } catch {
-    /* No invented article URLs or timestamps during an outage. */
+  } catch (err) {
+    // Never invent URLs during an outage. Failing here keeps the last good
+    // sitemap; saving a partial one would drop every article for an hour.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw err;
   }
   const [guides, vehicles, weapons] = await Promise.all([
-    getPublicGuides(),
+    getPublicGuideSummaries(),
     getEvidenceCatalog("vehicles"),
     getEvidenceCatalog("weapons"),
   ]);

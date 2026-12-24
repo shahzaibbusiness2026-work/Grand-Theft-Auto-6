@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { catalogEntryPath } from "@/lib/catalog-detail-availability";
 import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { getPublicArticles } from "@/lib/services/articles";
-import { getPublicGuides } from "@/lib/services/guides";
+import { getPublicGuideSummaries } from "@/lib/services/guides";
 import {
   canonicalMissions,
   canonicalLocations,
@@ -65,7 +65,7 @@ export async function GET() {
     });
 
     // Published guides
-    const guides = await getPublicGuides();
+    const guides = await getPublicGuideSummaries().catch(() => []);
     guides.forEach((g) => {
       items.push({
         id: `gui-${g.slug || g.id}`,
