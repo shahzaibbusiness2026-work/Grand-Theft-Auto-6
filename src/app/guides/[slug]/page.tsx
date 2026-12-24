@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
-import { getPublicGuideBySlug, getPublicGuides } from "@/lib/services/guides";
+import { getPublicGuideBySlug, getPublicGuideSummaries } from "@/lib/services/guides";
 import ReactMarkdown from "react-markdown";
 import { publicImageSource } from "@/lib/public-image-source";
 import { articleBodyMarkdown, formatArticleDate, hasGuideBody, readingTime } from "@/lib/editorial-quality";
@@ -64,7 +64,7 @@ function guideSeoTitle(guide: { slug?: string | null; title: string }) {
 // Without this the route is fully dynamic and every request pays a
 // Supabase round-trip (~1.4s TTFB, Ahrefs Nov 2026 slow-page flag).
 export async function generateStaticParams() {
-  const guides = await getPublicGuides();
+  const guides = await getPublicGuideSummaries();
   return guides
     .filter((g) => g.slug)
     .map((g) => ({ slug: g.slug as string }));
@@ -111,7 +111,8 @@ export default async function GuideDetailPage({
   const guide = await getPublicGuideBySlug(slug);
   if (!guide) notFound();
 
-  const all = await getPublicGuides();
+  // Related links are optional: a failed list must not take the guide down.
+  const all = await getPublicGuideSummaries().catch(() => []);
   const sameCategory = all.filter(
     (g) => g.slug !== guide.slug && g.category === guide.category,
   );

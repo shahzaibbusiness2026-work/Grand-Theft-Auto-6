@@ -11,7 +11,7 @@ import { Clock } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/section-header";
-import { getPublicGuides } from "@/lib/services/guides";
+import { getPublicGuideSummaries } from "@/lib/services/guides";
 import { HeroSection, type HeroLatest } from "@/components/hero/HeroSection";
 import { DeferredHome } from "@/components/deferred-home";
 import { MobileHomepage } from "@/components/mobile-homepage";
@@ -120,7 +120,7 @@ export default async function HomePage() {
       getSiteSettings(),
       getDashboardStats(),
       getMapMarkers(),
-      getPublicGuides(),
+      getPublicGuideSummaries().catch(() => []),
     ]);
 
   // "This week" strip in the hero: two newest stories and the most

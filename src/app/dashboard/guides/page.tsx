@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { getPublicGuides } from "@/lib/services/guides";
+import { getPublicGuideSummaries } from "@/lib/services/guides";
 export default async function PlayerGuidesPage() {
-  const guides = await getPublicGuides();
+  const guides = await getPublicGuideSummaries().catch(() => []);
   return (
     <section className="player-panel">
       <h1 className="text-2xl font-bold">Guides</h1>

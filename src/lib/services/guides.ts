@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { queuePublishedIndexNow } from "./indexnow";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { RETIRED_GUIDE_SLUGS } from "@/lib/retired-guides";
@@ -38,24 +38,62 @@ function publicGuide(record: GuideRecord): GuideRecord {
   return guide.image ? { ...guide, image: publicImageSource(guide.image) } : guide;
 }
 
-export async function getPublicGuides(): Promise<GuideRecord[]> {
+// Listings need titles, dates and images, not the article text. All published
+// guides together are about 2 MB, which overran the 6 s fetch limit: the
+// sitemap then dropped every guide for an hour, and /guides shipped the full
+// text of each guide to the browser (audit, 24 Dec 2026).
+async function fetchGuideBatch(ids: string[], attempt = 0): Promise<GuideRecord[]> {
+  const { data, error } = await createPublicClient()
+    .from("guides")
+    .select("*")
+    .in("id", ids)
+    .eq("status", "published");
+  if (!error && data) return data as GuideRecord[];
+  if (attempt < 1) return fetchGuideBatch(ids, attempt + 1);
+  throw new Error(`Could not load guides: ${error?.message ?? "no data"}`);
+}
+
+async function loadGuideSummaries(): Promise<GuideRecord[]> {
+  const { data, error } = await createPublicClient()
+    .from("guides")
+    .select("id")
+    .eq("status", "published")
+    .order("views", { ascending: false });
+  if (error || !data) throw new Error(`Could not list guides: ${error?.message ?? "no data"}`);
+  const ids = (data as { id: string }[]).map((row) => row.id);
+  const batches: string[][] = [];
+  for (let start = 0; start < ids.length; start += 10) batches.push(ids.slice(start, start + 10));
+  const byId = new Map((await Promise.all(batches.map((batch) => fetchGuideBatch(batch)))).flat().map((g) => [g.id, g]));
+  return ids
+    .map((id) => byId.get(id))
+    .filter((g): g is GuideRecord => !!g && (!g.slug || !RETIRED_GUIDE_SLUGS.has(g.slug)))
+    // Editorial corrections and the completeness check read the text, so they
+    // run here, before it is dropped.
+    .map(publicGuide)
+    .filter(hasGuideBody)
+    .map(({ content, ...g }) => ({ ...g, read_time: readingTime(content || "") }));
+}
+
+const cachedGuideSummaries = unstable_cache(loadGuideSummaries, ["public-guide-summaries"], {
+  revalidate: 300,
+  tags: ["guides"],
+});
+
+/**
+ * Published guides without their text, for listings and links.
+ *
+ * Throws when the database is unavailable, so a statically cached page keeps
+ * its last good copy instead of saving an empty list. Dynamic callers should
+ * catch. A build has no earlier copy to keep, so it falls back to an empty list.
+ */
+export async function getPublicGuideSummaries(): Promise<GuideRecord[]> {
   try {
-    const supabase = createPublicClient();
-    const { data, error } = await supabase
-      .from("guides")
-      .select("*")
-      .eq("status", "published")
-      .order("views", { ascending: false });
-    if (!error && data)
-      return (data as GuideRecord[])
-        .filter((g) => !g.slug || !RETIRED_GUIDE_SLUGS.has(g.slug))
-        .map(publicGuide)
-        .filter(hasGuideBody)
-        .map((g) => ({ ...g, read_time: readingTime(g.content || "") }));
-  } catch {
-    // Graceful fallback to static guides
+    return await cachedGuideSummaries();
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : "getPublicGuideSummaries failed");
+    if (process.env.NEXT_PHASE === "phase-production-build") return [];
+    throw err;
   }
-  return [];
 }
 
 export async function getPublicGuideBySlug(
@@ -146,6 +184,7 @@ export async function saveGuide(
       targetLabel: guide.title,
     });
 
+    revalidateTag("guides");
     revalidatePath("/guides");
     revalidatePath("/guides/[slug]", "page");
     revalidatePath("/sitemap.xml");
@@ -167,6 +206,7 @@ export async function deleteGuide(id: string) {
 
     await logActivity({ action: "delete", targetType: "guide", targetId: id });
 
+    revalidateTag("guides");
     revalidatePath("/guides");
     revalidatePath("/guides/[slug]", "page");
     revalidatePath("/sitemap.xml");

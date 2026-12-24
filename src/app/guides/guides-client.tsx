@@ -13,12 +13,10 @@ import {
   Car,
   Crosshair,
   DollarSign,
-  ChevronDown,
 } from "lucide-react";
 import { PremiumCard } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import type { GuideRecord } from "@/lib/services/guides";
 import { cn } from "@/lib/utils";
 import { SafeImage } from "@/components/safe-image";
@@ -72,7 +70,6 @@ const quickLinks = [
 export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
   const [cat, setCat] = useState("All Guides");
   const [search, setSearch] = useState("");
-  const [expanded, setExpanded] = useState(false);
 
   const cards = [...(guides || []).filter((g) => g.slug).map(toCard), ...resources];
 
@@ -193,7 +190,9 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
             <h2 className="font-display text-xl font-extrabold uppercase tracking-wider text-foreground">Browse Guides</h2>
           </div>
           <ul className="mt-5 space-y-3">
-            {(expanded ? allFiltered : allFiltered.slice(0, 6)).map((g) => (
+            {/* Every guide is a plain link in the HTML. Behind a button, crawlers
+                saw six of them and never found the rest. */}
+            {allFiltered.map((g) => (
               <li key={g.title} className="flex items-center gap-4 rounded-lg border border-border/60 p-3">
                 <Link href={g.href} className="flex min-w-0 flex-1 items-center gap-4">
                 <SafeImage loading="lazy" src={g.img} alt={g.title} width={80} height={45} sizes="80px" style={g.filter ? { filter: g.filter } : undefined} className="aspect-video w-20 shrink-0 rounded-md object-contain" />
@@ -215,13 +214,6 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
             ))}
           </ul>
           {allFiltered.length === 0 && <p role="status" className="mt-5 text-sm text-muted-foreground">No guides match these filters. Try another category or search.</p>}
-          {allFiltered.length > 6 && (
-            <div className="mt-6 flex justify-center">
-              <Button variant="ghost" size="default" className="min-h-[44px]" onClick={() => setExpanded((v) => !v)}>
-                {expanded ? "Show Fewer Guides" : "View More Guides"} <ChevronDown className={cn("h-4 w-4 transition-transform", expanded && "rotate-180")} />
-              </Button>
-            </div>
-          )}
         </div>
       </div>
 

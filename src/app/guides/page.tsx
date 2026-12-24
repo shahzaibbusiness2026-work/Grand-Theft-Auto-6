@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
 import { GuidesClient } from "./guides-client";
-import { getPublicGuides } from "@/lib/services/guides";
+import { getPublicGuideSummaries } from "@/lib/services/guides";
 import { serializeJsonLd } from "@/lib/utils";
 import { itemListJsonLd } from "@/lib/page-metadata";
 
@@ -28,13 +28,9 @@ export const metadata: Metadata = {
 };
 
 export default async function GuidesPage() {
-  // Live guides from Supabase; empty array falls back to the static set client-side.
-  let guides = [] as Awaited<ReturnType<typeof getPublicGuides>>;
-  try {
-    guides = await getPublicGuides();
-  } catch {
-    // Static fallback renders
-  }
+  // Summaries only: the guide text stays on each guide's own page. A database
+  // failure throws, so the last good copy of this page keeps being served.
+  const guides = await getPublicGuideSummaries();
 
   return (
     <AppShell>

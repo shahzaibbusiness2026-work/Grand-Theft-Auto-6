@@ -93,6 +93,9 @@ const nextConfig = {
       { source: "/news/gta-6-money-guide-robberies-fences-economy", destination: "/money-guide", permanent: true },
       // Beginner-guide merge (10 Dec 2026 audit fix #1): complete-beginner-guide
       // folded into gta-6-beginners-guide; the retired slug 301s to the survivor.
+      // Addresses our own articles linked to that never existed (audit, 24 Dec 2026).
+      { source: "/guides/gta-6-missables-guide", destination: "/news/gta-6-missables-guide", permanent: true },
+      { source: "/news/gta-6-raul-bautista-character-guide", destination: "/characters/raul-bautista", permanent: true },
       { source: "/guides/complete-beginner-guide", destination: "/guides/gta-6-beginners-guide", permanent: true },
       // Editorial consolidation (P0 SEO fix): /blog duplicates the /news
       // hub around the same articles. /news is canonical; /blog 301s to it.
