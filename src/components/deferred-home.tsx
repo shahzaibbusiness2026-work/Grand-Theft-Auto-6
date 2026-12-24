@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import type { Character } from "@/lib/data";
 const Cast = dynamic(
   () => import("./protagonists-showcase").then((m) => m.ProtagonistsShowcase),
@@ -37,9 +38,9 @@ export function DeferredHome({
         <Cast characters={characters} />
       ) : (
         <p className="container-site py-8">
-          <a href="/characters" className="underline">
+          <Link href="/characters" className="underline">
             Explore character profiles
-          </a>
+          </Link>
         </p>
       )}
     </div>
