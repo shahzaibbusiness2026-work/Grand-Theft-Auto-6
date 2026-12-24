@@ -11,7 +11,9 @@ const nextConfig = {
   poweredByHeader: false,
   // Send canonicals in the initial head to Googlebot and keep Next's other
   // crawler and social preview defaults. Human browsers still stream metadata.
-  htmlLimitedBots: new RegExp(`${defaultHtmlLimitedBots.source}|Googlebot`, defaultHtmlLimitedBots.flags),
+  // AI search and SEO crawlers do not run scripts, so streamed metadata looked
+  // missing to them (102 "missing title" pages in the 24 Dec 2026 crawl).
+  htmlLimitedBots: new RegExp(`${defaultHtmlLimitedBots.source}|Googlebot|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|PerplexityBot|Perplexity-User|CCBot|Amazonbot|Bytespider|meta-externalagent|AhrefsBot|SemrushBot|SiteAuditBot|Screaming Frog|Planditor`, defaultHtmlLimitedBots.flags),
   devIndicators: false,
   compiler: {
     removeConsole:

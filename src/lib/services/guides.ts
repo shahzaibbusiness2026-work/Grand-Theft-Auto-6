@@ -99,21 +99,17 @@ export async function getPublicGuideSummaries(): Promise<GuideRecord[]> {
 export async function getPublicGuideBySlug(
   slug: string,
 ): Promise<GuideRecord | null> {
-  try {
-    const supabase = createPublicClient();
-    const { data, error } = await supabase
-      .from("guides")
-      .select("*")
-      .eq("slug", slug)
-      .eq("status", "published")
-      .maybeSingle();
-    if (!error && data) {
-      return publicGuide(data as GuideRecord);
-    }
-  } catch {
-    // Guide detail falls back to a 404 below
-  }
-  return null;
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("guides")
+    .select("*")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  // A failed read is not a missing guide: returning null here cached a 404 for
+  // a live page. Throwing lets ISR keep the last good version.
+  if (error) throw new Error("Guide data unavailable");
+  return data ? publicGuide(data as GuideRecord) : null;
 }
 
 export async function getAdminGuides(): Promise<GuideRecord[]> {

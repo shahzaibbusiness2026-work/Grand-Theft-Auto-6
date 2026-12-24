@@ -177,7 +177,7 @@ You can leave safes, collectibles and other side activities for a second session
 
 When you start choosing what to carry, open the [GTA 6 weapon comparison](/compare/weapons) to check the exact models, their images and which stats or pickups have sources.
 
-If you want some background without a mission walkthrough, read the [spoiler-free introduction to Jason, Lucia and Leonida](/guides/complete-beginner-guide).`,
+If you want some background without a mission walkthrough, read the [character profiles](/characters).`,
   },
   "vice-city-map-guide": {
     originalTitle: "GTA 6 Map Guide: Vice City & Leonida",

@@ -1,3 +1,4 @@
+import { brianHederRevision, calHamptonRevision } from "./published-character-revisions";
 import { reviewScoresRevision } from "./published-review-scores-revision";
 
 export const priorityEditorialRefresh = "2026-11-28T13:08:45.000Z";
@@ -58,6 +59,8 @@ interface NewsRevision {
 
 export const publishedNewsRevisions: Record<string, NewsRevision> = {
   "gta-6-review-scores-metacritic-99": reviewScoresRevision,
+  "gta-6-cal-hampton": calHamptonRevision,
+  "gta-6-brian-heder-deep-dive": brianHederRevision,
   "gta-6-golden-bill-fake": {
     originalTitles: ["GTA 6 $100K Golden Bill Is Fake"],
     marker: "Game Rant checked the spot in the game",

@@ -1,5 +1,7 @@
 import { CONTROL_SCREEN_SOURCE, publishedGuideRevisions } from "./published-guide-revisions";
 import { priorityEditorialRefresh, publishedNewsRevisions } from "./published-news-revisions";
+import { SCORE_CORRECTIONS } from "./published-score-corrections";
+import { linkCharacterNames } from "./character-links";
 import { articleBodyMarkdown } from "./editorial-quality";
 import { reviseEasterEggGuide } from "./published-easter-revision";
 import { reviewedCatalogImage } from "./catalog-image-evidence";
@@ -34,6 +36,7 @@ const tweakTownSales = "https://www.tweaktown.com/news/115150/gta-6-is-approachi
 const dotEsportsGta5 = "https://dotesports.com/gta/news/gta-6-release-date-reconfirmed";
 
 const editorialDestinations = [
+  ["/guides/complete-beginner-guide", "/guides/gta-6-beginners-guide"],
   ["/news/gta-6-radio-stations-music-guide", "/news/gta-6-radio-stations-podcasts-revealed"],
   // Each destination must be final (no further redirect in next.config.mjs).
   ["/news/gta-6-robberies-heists-money-guide", "/money-guide"],
@@ -74,6 +77,14 @@ function updateEditorialLinks(content: string) {
     "https://insider-gaming.com/wp-content/uploads/2026/11/GTA-6-Paul-Walker-Mitsubishi-Eclipse-Location.mp4",
     "https://insider-gaming.com/paul-walker-gta-6-easter-egg/",
   ).replace(
+    // Source page was removed (404, 24 Dec 2026): keep the name, drop the link.
+    /\[(The Daily Checkpoint[^\]]*)\]\(https:\/\/thedailycheckpoint\.com\/gta-6-bonnie-and-clyde-easter-egg\/?\)/g,
+    "$1",
+  ).replace(
+    // A source was pasted as a GTA BOOM build address with a broken certificate.
+    /https:\/\/gtaboom-prod-roll-[a-z0-9]+\.[0-9-]+\.sslip\.io\//g,
+    "https://www.gtaboom.com/",
+  ).replace(
     /\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/[a-z0-9-]+\/[a-z0-9-]+)\/?(?=[)\s])/g,
     (match, path: string) => {
       const destination = canonicalEditorialLinks.get(path);
@@ -83,7 +94,7 @@ function updateEditorialLinks(content: string) {
     /(?<!!)\[([^\]\r\n]+)\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?(\/news\/[a-z0-9-]+)\/?\)/g,
     (match, label: string, path: string) => (unpublishedEditorialPaths.has(path) ? label : match),
   );
-  return withCanonicalLinks.replace(
+  return linkCharacterNames(withCanonicalLinks).replace(
     /(?<!!)\[([^\]\r\n]+)\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?\/(vehicles|weapons)\/([a-z0-9-]+)\/?\)/g,
     (_match, label: string, kind: "vehicles" | "weapons", slug: string) => {
       const canonical = canonicalCatalogSlug(kind, slug);
@@ -155,7 +166,7 @@ export function correctPublishedArticle<
   const { slug } = article;
   const sourceContent = slug === "gta-6-missables-guide"
     ? article.content.replace(/\]\((?:https:\/\/(?:www\.)?taishgaming\.com)?\/weapons\/(?:moreland-850|moreland-850-shotgun)\/?(?=\))/g, "](/weapons/gutterball-moreland-850")
-    : article.content;
+    : (Object.hasOwn(SCORE_CORRECTIONS, slug) ? SCORE_CORRECTIONS[slug] : []).reduce((text, [from, to]) => text.replace(from, () => to), article.content);
   const content = updateEditorialLinks(correctRightsArticle(slug, sourceContent)).replace(
     /\[GTA 6 missions series\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/gta-6-missions-series\)/i,
     "[GTA 6 beginner’s guide](/guides/gta-6-beginners-guide)",

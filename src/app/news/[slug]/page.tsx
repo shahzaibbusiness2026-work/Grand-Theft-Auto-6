@@ -1,3 +1,4 @@
+import { searchTitle } from "@/lib/search-title";
 import { articleResources, relatedArticles } from "@/lib/article-discovery";
 import { authorIdentity } from "@/lib/editorial-authors";
 import remarkGfm from "remark-gfm";
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = override?.description || article.seo_description || article.excerpt;
 
   return {
-    title,
+    title: searchTitle(title),
     description,
     authors: [{ name: byline.name, url: `${base}${byline.path}` }],
     alternates: { canonical },

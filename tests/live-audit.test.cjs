@@ -367,3 +367,19 @@ test("the review-scores article shows the corrected Metascore until the CMS row 
   const edited = { ...row, updated_at: "2027-01-05T00:00:00.000Z" };
   assert.equal(correctPublishedArticle(edited).title, row.title);
 });
+
+test("character names link once, outside headings, tables and existing links", () => {
+  const { linkCharacterNames } = require("../src/lib/character-links.ts");
+  const out = linkCharacterNames("## Lori Heder\n| Lori Heder | x |\n[Lori Heder](/x) and Lori Heder, then Lori Heder.");
+  assert.equal(out, "## Lori Heder\n| Lori Heder | x |\n[Lori Heder](/x) and [Lori Heder](/characters/lori-heder), then Lori Heder.");
+  assert.equal(linkCharacterNames(out), out);
+});
+
+test("no published news text still states the old Metascore as current", () => {
+  const { SCORE_CORRECTIONS } = require("../src/lib/published-score-corrections.ts");
+  const { correctPublishedArticle } = require("../src/lib/published-editorial-corrections.ts");
+  const slug = "gta-6-album-billboard-200-number-1";
+  const [[from, to]] = SCORE_CORRECTIONS[slug];
+  const fixed = correctPublishedArticle({ slug, title: "t", excerpt: "e", content: `Intro. ${from}.` });
+  assert.ok(fixed.content.includes(to));
+});

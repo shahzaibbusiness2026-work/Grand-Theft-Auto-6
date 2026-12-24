@@ -7,12 +7,23 @@ import { serializeJsonLd } from "@/lib/utils";
 import { SafeImage } from "@/components/safe-image";
 
 export const metadata: Metadata = {
-  title: "GTA 6 Wildlife: Animals in Trailers",
+  title: "GTA 6 Animals: Wildlife List & Where to Find Them",
   description:
-    "Review wildlife shown in official GTA VI media, including flamingos, alligators, an iguana and marine life, with species labels and evidence limits.",
+    "GTA 6 has more than 170 animal species. See where to find alligators, crocodiles, deer, bears, flamingos and sea turtles, and how hunting works.",
   alternates: { canonical: "/wildlife" },
   openGraph: { type: "website", url: "/wildlife", images: [{ url: "/img/taish-coastal-skyline.jpg", alt: "Taish Gaming coastal skyline illustration" }] },
 };
+
+const GAME_INFORMER = "https://gameinformer.com/exclusive/2026/09/28/exclusive-grand-theft-auto-vi-includes-over-170-animal-species";
+const KEENGAMER_HUNTING = "https://www.keengamer.com/articles/guides/gta-6-hunting-guide-all-61-hunting-animals-and-locations/";
+
+const ANIMAL_LOCATIONS = [
+  { animal: "American alligator", where: "Grassrivers and the Atlee River, in the water and in long grass", source: "All Things How", href: "https://allthings.how/?p=366656" },
+  { animal: "American crocodile", where: "Salt-water coast in the tropical south", source: "Dexerto", href: "https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/american-crocodile/" },
+  { animal: "Deer, bears and foxes", where: "Mount Kalaga National Park", source: "KeenGamer", href: KEENGAMER_HUNTING },
+  { animal: "Flamingos", where: "Wetlands, as in Trailer 1", source: "Rockstar Trailer 1", href: "https://www.rockstargames.com/VI/trailer-1" },
+  { animal: "Sea turtles and reef fish", where: "Around the Leonida Keys", source: "Rockstar screenshots", href: "https://www.rockstargames.com/VI/media/screenshots" },
+] as const;
 
 const TIER_STYLES: Record<EvidenceTier, string> = {
   "Rockstar confirmed":
@@ -57,17 +68,59 @@ export default function WildlifeHubPage() {
               GTA VI Wildlife
             </p>
             <h1 className="mt-2 font-display text-3xl font-black leading-tight sm:text-4xl">
-              GTA 6 Wildlife
+              GTA 6 Animals and Wildlife
             </h1>
             <p className="mt-3 text-base leading-relaxed text-white/75">
-              Animals in GTA VI, shown only where the official trailers actually
-              show them. Every frame below is a real trailer still, and every
-              species claim carries its evidence level. Nothing here is guessed,
-              and no species gets a page without a real frame.
+              GTA 6 has more than 170 animal species, according to{" "}
+              <a href={GAME_INFORMER} className="font-bold text-white underline">Game Informer</a>.
+              Alligators live in the Grassrivers wetlands, crocodiles keep to the
+              southern coast, and deer and bears are in Mount Kalaga.
             </p>
           </header>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <section aria-labelledby="animal-locations" className="mt-8 max-w-4xl">
+            <h2 id="animal-locations" className="text-xl font-bold">Where to find animals in GTA 6</h2>
+            <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
+              <table role="table" className="w-full text-left text-sm">
+                <thead className="bg-white/5 text-white/70">
+                  <tr>
+                    <td role="columnheader" className="px-4 py-3 font-semibold">Animal</td>
+                    <td role="columnheader" className="px-4 py-3 font-semibold">Where to look</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ANIMAL_LOCATIONS.map((row) => (
+                    <tr key={row.animal} className="border-t border-white/10">
+                      <td role="rowheader" className="px-4 py-3 align-top font-semibold text-white">{row.animal}</td>
+                      <td className="px-4 py-3 text-white/75">
+                        {row.where} (
+                        <a href={row.href} className="underline" rel="noopener noreferrer" target="_blank">{row.source}</a>)
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="hunting" className="mt-8 max-w-3xl">
+            <h2 id="hunting" className="text-xl font-bold">How hunting works</h2>
+            <p className="mt-3 text-base leading-relaxed text-white/75">
+              Hunting opens up through Bret Vogel. His requests then show as purple
+              markers on your map, and a request for one animal only counts that
+              animal. Keep the carcass clean, because it sells for more. Fishing in
+              free roam is catch-and-release and pays nothing. For weapons and the
+              crocodile request, read the{" "}
+              <Link href="/news/vice-city-wildlife-ecosystem" className="font-bold text-white underline">
+                alligator and crocodile guide
+              </Link>
+              .
+            </p>
+          </section>
+
+          <h2 className="mt-10 text-xl font-bold">Animals seen in Rockstar’s trailers</h2>
+
+          <div className="mt-4 grid gap-5 sm:grid-cols-2">
             {WILDLIFE_PAGES.map((page) => (
               <Link
                 key={page.slug}
@@ -83,9 +136,9 @@ export default function WildlifeHubPage() {
                 />
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-bold leading-snug text-white group-hover:underline">
+                    <h3 className="text-base font-bold leading-snug text-white group-hover:underline">
                       {page.name}
-                    </h2>
+                    </h3>
                     <span
                       className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${TIER_STYLES[page.tier]}`}
                     >
@@ -102,8 +155,7 @@ export default function WildlifeHubPage() {
 
           <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5">
             <p className="text-sm leading-relaxed text-white/70">
-              More species pages arrive as official footage confirms them. For
-              the full evidence-labelled catalogue, see{" "}
+              For every sighting with its source, see{" "}
               <Link href="/gta-6-world/animals-wildlife" className="font-bold text-white underline">
                 Animals &amp; Wildlife
               </Link>{" "}

@@ -18,7 +18,7 @@ const VGC_CAST = { label: "VGC: GTA 6 full cast from Rockstar’s credits", href
 const OUTPUT_LAG = { label: "Output Lag: GTA 6 characters guide", href: "https://outputlag.com/guides/gta-6-characters/" };
 const CLUTCHBASE = { label: "Clutchbase: GTA 6 characters", href: "https://clutchbase.app/gta6/guides/gta-6-characters" };
 const ROCKSTAR_BIOS = { label: "Rockstar Games: Only in Leonida", href: "https://www.rockstargames.com/VI/only-in-leonida" };
-const ROCKSTAR_PEOPLE_ART = "https://www.rockstargames.com/VI/people";
+const ROCKSTAR_PEOPLE_ART = "https://www.rockstargames.com/VI/only-in-leonida";
 const ROCKSTAR_SCREENSHOTS = "https://www.rockstargames.com/VI/media/screenshots";
 
 export type CharacterGuide = {
