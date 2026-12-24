@@ -304,7 +304,7 @@ test("the Golden Bill fact-check answers the location claim and preserves later 
   const revised = correctPublishedArticle(original);
   assert.equal(revised.title, "Is the $100K Golden Bill in GTA 6 Real?");
   assert.match(revised.content, /Both publications refer to the same check/);
-  assert.match(revised.content, /\]\(\/guides/make-money-fast\)/);
+  assert.match(revised.content, /\]\(\/guides\/make-money-fast\)/);
   const newer = { ...original, updated_at: "2026-12-01T00:00:00Z" };
   assert.equal(correctPublishedArticle(newer), newer);
 });
