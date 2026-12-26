@@ -40,6 +40,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
 
 /** Mission name to guide slug, for published walkthroughs only. */
 export const WALKTHROUGHS: Record<string, string> = {
+  "Prologue": "gta-6-prologue-walkthrough",
   "Fresh Evidence": "gta-6-fresh-evidence-mission-guide",
 };
 
