@@ -48,12 +48,12 @@ const noindex = (html) =>
     },
   );
   await check(
-    "mission example cannot claim official-media verification",
+    "missions page lists the real story, not the old concepts",
     async () => {
-      const { html, text } = await page("/missions/welcome-to-leonida");
-      assert.ok(noindex(html));
-      assert.match(text, /Fan concept/);
-      assert.doesNotMatch(text, /Observed in Official Media/);
+      const { html, text } = await page("/missions");
+      assert.ok(!noindex(html));
+      assert.match(text, /93 story missions/);
+      assert.doesNotMatch(text, /Fan concept/i);
     },
   );
   await check(

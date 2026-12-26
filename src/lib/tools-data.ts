@@ -156,10 +156,10 @@ export const ALL_TOOLS: ToolItem[] = (
     },
     {
       id: "tool-missions",
-      status: "postlaunch",
-      name: "Mission Database & Finder",
+      status: "reference",
+      name: "GTA 6 Missions List",
       category: "Databases & Compare",
-      desc: "Walkthroughs, objectives, branch choices, cash rewards, and unlock trees for confirmed Lucia & Jason story and heist contracts.",
+      desc: "All 93 story missions in order, by chapter, with links to our walkthroughs.",
       href: "/missions",
       badge: "Tool 04",
       icon: Flag,

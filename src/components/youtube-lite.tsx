@@ -7,6 +7,8 @@ import { Play } from "lucide-react";
 interface YouTubeLiteProps {
   videoId: string;
   title: string;
+  /** Count plays in Google Analytics (our own walkthroughs). */
+  track?: boolean;
 }
 
 /**
@@ -14,9 +16,16 @@ interface YouTubeLiteProps {
  * Only loads the actual YouTube iframe on user click.
  * Saves ~500 KB of third-party JS on initial page load.
  */
-export function YouTubeLite({ videoId, title }: YouTubeLiteProps) {
+export function YouTubeLite({ videoId, title, track }: YouTubeLiteProps) {
   const [activated, setActivated] = useState(false);
   const thumb = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+  const play = () => {
+    setActivated(true);
+    if (!track) return;
+    const { gtag } = window as { gtag?: (...args: unknown[]) => void };
+    gtag?.("event", "walkthrough_play", { video_id: videoId, video_title: title });
+  };
 
   if (activated) {
     return (
@@ -36,8 +45,8 @@ export function YouTubeLite({ videoId, title }: YouTubeLiteProps) {
 
   return (
     <button
-      className="group relative aspect-video w-full cursor-pointer overflow-hidden bg-black"
-      onClick={() => setActivated(true)}
+      className="group relative block aspect-video w-full cursor-pointer overflow-hidden bg-black"
+      onClick={play}
       aria-label={`Play ${title}`}
     >
       {/* Thumbnail */}

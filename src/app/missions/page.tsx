@@ -1,175 +1,116 @@
-import { asConcept } from "@/lib/world-evidence";
-import { ConceptNotice } from "@/components/concept-notice";
-import { SiteShell } from "@/components/shells";
-import { pageOpenGraph } from "@/lib/page-metadata";
-// ISR: cache this public content page for 1 hour. Content changes
-// infrequently via the CMS; per-request SSR was causing multi-second loads.
-export const revalidate = 3600;
-
-import { ThemeImage } from "@/components/theme-image";
-import { MissionsClient } from "./missions-client";
-import { Flag } from "lucide-react";
 import type { Metadata } from "next";
-import { canonicalMissions, type CanonicalMission } from "@/lib/canonical-data";
-import { getMissions, type MissionRecord } from "@/lib/services/missions";
+import Link from "next/link";
+import { SiteShell } from "@/components/shells";
+import { absoluteUrl, pageOpenGraph } from "@/lib/page-metadata";
+import { serializeJsonLd } from "@/lib/utils";
+import { STORY_CHAPTERS, STORY_MISSIONS } from "@/lib/story-missions";
 
 export const metadata: Metadata = {
+  title: "GTA 6 Missions List: All 93 in Order",
+  description:
+    "All 93 GTA 6 story missions in order, by chapter, with no plot details. See how many missions each chapter has and open the walkthroughs.",
   alternates: { canonical: "/missions" },
   openGraph: pageOpenGraph("/missions"),
-  title: "GTA 6 Fan Mission Concepts & Planning",
-  description:
-    "Fictional mission-planning examples. Names, objectives, rewards, difficulty and unlocks are not verified GTA VI walkthrough data.",
-  robots: { index: false, follow: true },
 };
 
-type DbMission = MissionRecord & {
-  slug?: string;
-  mission_type?: string;
-  difficulty?: string;
-  duration?: string;
-  district?: string;
-  cash_reward_display?: string;
-  other_rewards?: string[];
-  requirements?: string[];
-  confidence?: string;
-};
+const SOURCES = [
+  ["All Things How", "https://allthings.how/gta-6-chapter-1-missions-list/"],
+  ["KeenGamer", "https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"],
+  ["GameBoost", "https://gameboost.com/blog/gta-6-mission-list"],
+  ["TalkEsport", "https://www.talkesport.com/gta-6/all-gta-6-chapters-missions-list/"],
+] as const;
+const BEEBOM = "https://beebom.com/gta-6-chapter-1-walkthrough/";
 
-/** Map a DB mission row onto the CanonicalMission shape the client renders. */
-function dbToCanonical(
-  m: DbMission,
-  match?: CanonicalMission,
-): CanonicalMission {
-  const objectives = (m.objectives || "")
-    .split("\n")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  // A community-researched source can never support an "Observed in Official
-  // Media" or "Credible Report" badge: force the honest "Community Identified"
-  // tier (RUMORED) whenever the resolved source is community research.
-  const resolvedConfidence = (m.confidence as CanonicalMission["confidence"]) || match?.confidence || "RUMORED";
-  const resolvedSource = match?.source || "Unknown";
-  const confidence =
-    resolvedSource === "Community research" &&
-    (resolvedConfidence === "CONFIRMED" || resolvedConfidence === "REPORTED")
-      ? "RUMORED"
-      : resolvedConfidence;
-  return {
-    id: m.id,
-    slug: m.slug || match?.slug || m.id,
-    title: m.name,
-    type: (m.mission_type as CanonicalMission["type"]) || match?.type || "Main Story",
-    character: (m.protagonist as CanonicalMission["character"]) || match?.character || "Both",
-    difficulty: (m.difficulty as CanonicalMission["difficulty"]) || match?.difficulty || "Medium",
-    duration: m.duration || match?.duration || "Unknown",
-    district: m.district || match?.district || "Unknown",
-    cashReward: match?.cashReward ?? null,
-    cashRewardDisplay:
-      m.cash_reward_display || match?.cashRewardDisplay || "TBD",
-    otherRewards: m.other_rewards || match?.otherRewards || [],
-    requirements: m.requirements || match?.requirements || [],
-    objectives: objectives.length > 0 ? objectives : match?.objectives || [],
-    choices: match?.choices || [],
-    outcomes: match?.outcomes || [],
-    unlocks: match?.unlocks || [],
-    relatedMissions: match?.relatedMissions || [],
-    confidence,
-    source: resolvedSource,
-    description: m.description || match?.description || "",
-    guideTips: match?.guideTips || [],
-    img: match?.img || "",
-  };
-}
-
-export default async function MissionsPage() {
-  // Live Supabase data first; canonical static entries fill anything not yet in the DB.
-  let missions: CanonicalMission[] = canonicalMissions;
-  try {
-    // Timeout after 5s - don't let Supabase hang the page
-    const timeout = new Promise<null>((_, reject) =>
-      setTimeout(() => reject(new Error("timeout")), 5000),
-    );
-    const dbMissions = (await Promise.race([getMissions(), timeout])) as
-      DbMission[] | null;
-    if (dbMissions && dbMissions.length > 0) {
-      const dbIds = new Set(dbMissions.map((m) => m.id.toLowerCase()));
-      const dbNames = new Set(dbMissions.map((m) => m.name.toLowerCase()));
-      const dbMapped = dbMissions.map((m) =>
-        dbToCanonical(
-          m,
-          canonicalMissions.find(
-            (c) =>
-              c.id.toLowerCase() === m.id.toLowerCase() ||
-              c.title.toLowerCase() === m.name.toLowerCase(),
-          ),
-        ),
-      );
-      const remaining = canonicalMissions.filter(
-        (c) =>
-          !dbIds.has(c.id.toLowerCase()) && !dbNames.has(c.title.toLowerCase()),
-      );
-      missions = [...dbMapped, ...remaining];
-    }
-  } catch {
-    // Supabase unreachable — canonical data still renders
-  }
-
+export default function MissionsPage() {
   return (
     <SiteShell>
-      <div className="container-site pt-6">
-        <ConceptNotice subject="mission scenarios" />
-      </div>
-      {/* HERO */}
-      <section className="container-site pt-6">
-        <div className="card-surface relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
-          <ThemeImage
-            dark="/img/taish-coastal-skyline.jpg"
-            light="/img/boat.jpg"
-            alt="Leonida Missions"
-            className="absolute right-0 top-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-          <div className="relative px-6 py-12 sm:px-10 max-w-xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-accent mb-3">
-              <Flag className="h-3 w-3" /> Fan Concepts — Not Confirmed Missions
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-white">
-              LEONIDA <span className="text-primary">MISSION CONCEPTS</span>
-            </h1>
-            <p className="mt-4 text-sm leading-relaxed text-white/80">
-              Fictional mission-planning examples — names, objectives,
-              rewards and unlocks are not verified GTA VI missions. Browse
-              the concepts and compare ideas; the real mission list arrives
-              at launch.
-            </p>
-          </div>
-        </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: "Missions", item: absoluteUrl("/missions") },
+            ],
+          }),
+        }}
+      />
+      <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
+        <nav aria-label="Breadcrumb" className="flex gap-1.5 text-xs text-muted-foreground">
+          <Link href="/" className="hover:text-foreground">Home</Link>
+          <span aria-hidden="true">›</span>
+          <span className="text-foreground">Missions</span>
+        </nav>
 
-        {/* Global Live Stats Counter */}
-        <div className="card-surface -mt-6 relative mx-4 sm:mx-6 grid grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border sm:grid-cols-3 rounded-2xl shadow-xl border border-border">
-          {[
-            [String(missions.length), "Fan Concepts Listed"],
-            ["Lucia & Jason", "Dual Protagonists"],
-            ["Pre-Release", "Expected List"],
-          ].map(([v, l]) => (
-            <div
-              key={l}
-              className="flex flex-col items-center gap-1 px-4 py-5 text-center"
-            >
-              <span className="font-display text-xl sm:text-2xl font-black text-accent">
-                {v}
-              </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                {l}
-              </span>
-            </div>
+        <h1 className="mt-6 font-display text-4xl font-black leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+          GTA 6 Missions List: All Story Missions in Order
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed">
+          GTA 6 has <strong>{STORY_MISSIONS.length} story missions in {STORY_CHAPTERS.length} chapters</strong>.
+          They’re listed below by name only, with no plot details. Three names that give away the story are hidden.
+        </p>
+
+        <nav aria-label="Chapters" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {STORY_CHAPTERS.map((chapter) => (
+            <a key={chapter.number} href={`#chapter-${chapter.number}`}
+              className="rounded-xl border border-border bg-card px-4 py-3 text-sm hover:border-accent">
+              <span className="block font-bold">Chapter {chapter.number}</span>
+              <span className="text-muted-foreground">{chapter.missions.length} missions</span>
+            </a>
           ))}
-        </div>
-      </section>
+        </nav>
 
-      {/* INTERACTIVE MISSIONS FINDER */}
-      <section className="container-site py-7">
-        <MissionsClient initialMissions={missions.map(asConcept)} />
-      </section>
+        {STORY_CHAPTERS.map((chapter) => (
+          <section key={chapter.number} id={`chapter-${chapter.number}`} className="mt-10 scroll-mt-24">
+            <h2 className="font-display text-2xl font-bold">Chapter {chapter.number}: {chapter.title}</h2>
+            {chapter.number === 1 && (
+              <p className="mt-2 leading-relaxed">
+                Finish your optional jobs before you start Tourist Trap. It’s the chapter’s point of no return
+                (<a className="underline" href={BEEBOM}>Beebom</a>), and you lose the cash you’re carrying.
+              </p>
+            )}
+            <ol className="mt-4 grid gap-x-8 sm:grid-cols-2">
+              {STORY_MISSIONS.filter((mission) => mission.chapter === chapter.number).map((mission) => (
+                <li key={mission.number} className="flex gap-3 border-b border-border py-2.5">
+                  <span className="w-6 shrink-0 text-right tabular-nums text-muted-foreground">{mission.number}</span>
+                  {mission.href ? (
+                    <Link href={mission.href} className="font-semibold text-accent underline">{mission.label} walkthrough</Link>
+                  ) : (
+                    <span className={mission.hidden ? "italic text-muted-foreground" : undefined}>{mission.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+
+        <section className="mt-12 space-y-6 leading-relaxed">
+          <h2 className="font-display text-2xl font-bold">GTA 6 missions FAQ</h2>
+          <div>
+            <h3 className="font-bold">Why do some lists say 91 missions?</h3>
+            <p className="mt-1">They leave out two Chapter 2 missions, Thrillbillies and Twist Wrist, Smash, Grab. The game’s own Story Recap counts 93.</p>
+          </div>
+          <div>
+            <h3 className="font-bold">Where can I see my finished missions?</h3>
+            <p className="mt-1">Pause the game, open Progress, then choose Story Recap. Each chapter has its own tab.</p>
+          </div>
+          <div>
+            <h3 className="font-bold">Do you have to play them in this order?</h3>
+            <p className="mt-1">You play the chapters in order. Inside a chapter, some missions open at the same time, so your order can differ a little.</p>
+          </div>
+        </section>
+
+        <p className="mt-10 text-sm text-muted-foreground">
+          Checked 26 December 2026 against{" "}
+          {SOURCES.map(([name, href], index) => (
+            <span key={href}>{index > 0 && (index === SOURCES.length - 1 ? " and " : ", ")}<a className="underline" href={href}>{name}</a></span>
+          ))}
+          . This list comes from published guides, not our own playthrough. Spotted a mistake?{" "}
+          <Link className="underline" href="/corrections">Tell us</Link>.
+        </p>
+      </div>
     </SiteShell>
   );
 }

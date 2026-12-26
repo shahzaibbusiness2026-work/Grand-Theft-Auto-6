@@ -13,7 +13,7 @@ export const PUBLIC_TOOL_COPY: Record<string, string> = {
   "/compare/weapons":
     "Compare 2–4 weapon records and their sources. Unknown damage, recoil, velocity and pricing are not filled with estimates.",
   "/missions":
-    "Fan mission concepts with fictional objectives and rewards; verified GTA VI walkthroughs are not available here.",
+    "All 93 GTA 6 story missions in order, by chapter, with links to our walkthroughs. No plot details.",
   "/properties":
     "Compare fictional property scenarios. Prices, ownership, garages and income are not verified GTA VI mechanics.",
   "/locations":
