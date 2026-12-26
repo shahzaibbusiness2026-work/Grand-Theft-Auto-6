@@ -1317,3 +1317,7 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
 :is(h1, h2, h3, h4, h5, h6):is(.tracking-tight, .tracking-tighter) {
   letter-spacing: 0;
 }
+
+/* Tailwind's reset hides list markers, so walkthrough steps lost their numbers. */
+.article-body ol { list-style: decimal; }
+.article-body ul { list-style: disc; }
