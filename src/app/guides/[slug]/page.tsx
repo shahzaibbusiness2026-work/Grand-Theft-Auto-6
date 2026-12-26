@@ -1,7 +1,10 @@
 import { searchTitle } from "@/lib/search-title";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
+import { MissionNav } from "@/components/mission-nav";
 import { ReadNext } from "@/components/read-next";
+import { YouTubeLite } from "@/components/youtube-lite";
+import { guideVideo, videoSchema } from "@/lib/guide-videos";
 import { PUBLICATION, editorSchema } from "@/lib/site-identity";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -132,6 +135,7 @@ export default async function GuideDetailPage({
     .filter((g) => g.slug !== guide.slug)
     .slice(0, 4);
   const ready = hasGuideBody(guide);
+  const video = ready ? guideVideo(slug) : undefined;
   const body = articleBodyMarkdown(guide.content || "", guide.title);
   const headings = extractHeadings(body);
   const sections = headings.filter((heading) => heading.level === 2);
@@ -203,6 +207,12 @@ export default async function GuideDetailPage({
           }}
         />
       )}
+      {video && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(videoSchema(video)) }}
+        />
+      )}
       <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 md:px-8">
         <nav
           className="flex items-center gap-1.5 text-xs text-muted-foreground"
@@ -241,7 +251,21 @@ export default async function GuideDetailPage({
           <PlayerBookmarkButton title={guide.title} path={`/guides/${guide.slug}`} kind="guide" />
         </div>
 
-        {guide.image && (
+        {video && (
+          <div className="mt-6">
+            <div className="overflow-hidden rounded-2xl border border-border">
+              <YouTubeLite videoId={video.videoId} title={video.title} track />
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Our own gameplay.{" "}
+              <a className="font-semibold text-accent underline" href={`https://www.youtube.com/watch?v=${video.videoId}`}>
+                Watch on YouTube
+              </a>
+            </p>
+          </div>
+        )}
+
+        {!video && guide.image && (
           <div className="mt-6 aspect-video overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-[#0c1222] to-[#1a2340]">
             <img
               src={guide.image}
@@ -311,6 +335,7 @@ export default async function GuideDetailPage({
           )}
         </div>
 
+        <MissionNav slug={slug} />
         <ReadNext path={`/guides/${guide.slug}`} />
 
         <div className="mt-8 flex justify-start">

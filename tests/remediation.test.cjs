@@ -964,3 +964,24 @@ test("every character guide has SEO-length metadata, a profile, real links and e
   }
   assert.deepEqual(characterProfiles.jason.info.find((row) => row.label === "Age"), { label: "Age", value: "30" });
 });
+
+test("the missions list has 93 real missions and hides the three spoilers", () => {
+  const { STORY_CHAPTERS, STORY_MISSIONS, WALKTHROUGHS, missionPosition } = require("../src/lib/story-missions.ts");
+  assert.deepEqual(STORY_CHAPTERS.map((c) => c.missions.length), [22, 13, 26, 25, 7]);
+  assert.equal(STORY_MISSIONS.filter((m) => m.hidden).length, 3);
+  assert.equal(new Set(STORY_CHAPTERS.flatMap((c) => c.missions)).size, 93);
+  const names = STORY_CHAPTERS.flatMap((c) => c.missions);
+  for (const name of Object.keys(WALKTHROUGHS)) assert.ok(names.includes(name), name);
+  assert.equal(missionPosition("gta-6-fresh-evidence-mission-guide").mission.number, 15);
+  assert.equal(missionPosition("constructor"), null);
+});
+
+test("every guide video has a real YouTube id, date and length", () => {
+  const { GUIDE_VIDEOS, guideVideo } = require("../src/lib/guide-videos.ts");
+  assert.equal(guideVideo("constructor"), undefined);
+  for (const [slug, video] of Object.entries(GUIDE_VIDEOS)) {
+    assert.match(video.videoId, /^[\w-]{11}$/, slug);
+    assert.ok(Number.isFinite(Date.parse(video.uploadDate)), slug);
+    assert.match(video.duration, /^PT(\d+H)?(\d+M)?(\d+S)?$/, slug);
+  }
+});

@@ -62,7 +62,7 @@ export default function SiteMapPage() {
           href: "/characters",
           desc: "Lucia, Jason & the Leonida cast",
         },
-        { label: "Missions", href: "/missions", desc: "Mission guides" },
+        { label: "Missions", href: "/missions", desc: "All story missions in order" },
         {
           label: "Properties & Real Estate",
           href: "/properties",

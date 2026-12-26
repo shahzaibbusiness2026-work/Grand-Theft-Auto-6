@@ -4,11 +4,11 @@ import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { getPublicArticles } from "@/lib/services/articles";
 import { getPublicGuideSummaries } from "@/lib/services/guides";
 import {
-  canonicalMissions,
   canonicalLocations,
   canonicalProperties,
   canonicalCollectibles,
 } from "@/lib/canonical-data";
+import { STORY_MISSIONS } from "@/lib/story-missions";
 import { getPublicCharacters } from "@/lib/services/characters";
 import { TOOL_SEARCH_ITEMS, type SearchItem } from "@/lib/search-types";
 
@@ -78,14 +78,13 @@ export async function GET() {
     });
 
     // Missions
-    canonicalMissions.forEach((m) => {
+    STORY_MISSIONS.filter((m) => !m.hidden).forEach((m) => {
       items.push({
-        id: `mis-${m.id}`,
-        title: m.title,
-        subtitle: "Speculative mission concept",
+        id: `mis-${m.chapter}-${m.number}`,
+        title: m.label,
+        subtitle: `Chapter ${m.chapter}, mission ${m.number}`,
         category: "Mission",
-        href: `/missions/${m.slug}`,
-        img: m.img,
+        href: m.href ?? `/missions#chapter-${m.chapter}`,
       });
     });
 
