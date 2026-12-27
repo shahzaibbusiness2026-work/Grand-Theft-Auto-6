@@ -154,10 +154,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     WORLD_CATEGORIES.filter((category) => category.retail)
       .map((category) => [`/gta-6-world/${category.slug}`, category.retail?.reviewedOn]),
   );
+  // Static routes have no per-page edit record; the December 2026 page-merge
+  // pass touched them last. Entries with a real recorded date keep it.
+  const staticLastModified = new Date("2026-12-27T00:00:00Z");
   const result: MetadataRoute.Sitemap = paths.map((path) => ({
     url: base + path,
-    lastModified: realDate(reviewedWorldPages.get(path)),
+    lastModified: realDate(reviewedWorldPages.get(path)) || staticLastModified,
   }));
   result.push(...articleEntries, ...guideEntries, ...characterEntries, ...detailEntries);
+  for (const entry of result)
+    if (!entry.lastModified) entry.lastModified = staticLastModified;
   return Array.from(new Map(result.map((e) => [e.url, e])).values());
 }

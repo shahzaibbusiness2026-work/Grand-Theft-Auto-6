@@ -105,6 +105,14 @@ export default function Page() {
           Links to external sites are governed by their policies.
         </p>
         <p>
+          We use Google Analytics 4 to measure visits and page views. Its
+          tag loads on public pages and sends usage data, such as pages
+          viewed, approximate location and device information, to Google,
+          which may set cookies or similar technologies. You can limit this
+          in your browser settings or with Google&apos;s analytics opt-out
+          tools.
+        </p>
+        <p>
           Plausible analytics and Google AdSense are optional integrations
           enabled by site configuration. They load on public pages only after
           you allow optional services in this browser. When allowed, requests
