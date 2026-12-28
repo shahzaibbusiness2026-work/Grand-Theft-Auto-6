@@ -4,6 +4,7 @@ import { authorIdentity } from "@/lib/editorial-authors";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
 import { SafeImage } from "@/components/safe-image";
+import { RecommendedGear } from "@/components/recommended-gear";
 import { ReadNext } from "@/components/read-next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -377,6 +378,8 @@ export default async function ArticleDetailPage({ params }: Props) {
           </div>
 
         </div>
+
+        <RecommendedGear path={`/news/${article.slug}`} />
 
         <ReadNext path={`/news/${article.slug}`} />
 

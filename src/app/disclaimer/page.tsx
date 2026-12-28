@@ -23,7 +23,7 @@ export default function DisclaimerPage() {
             Disclaimer
           </h1>
           <p className="text-xs text-muted-foreground">
-            Last Updated: November 23, 2026
+            Last Updated: December 28, 2026
           </p>
         </div>
 
@@ -128,8 +128,18 @@ export default function DisclaimerPage() {
             </p>
           </section>
 
+          <section id="affiliate-links" className="scroll-mt-24 space-y-3">
+            <h2 className="font-display text-xl font-bold text-foreground">9. Shopping and Affiliate Links</h2>
+            <p>
+              Some pages list gear with links to Amazon. Where the page says we
+              earn from qualifying purchases, we may receive a commission if
+              you buy through a link, at no extra cost to you. Check the price
+              and compatibility on the retailer’s page before buying.
+            </p>
+          </section>
+
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">9. Contact</h2>
+            <h2 className="font-display text-xl font-bold text-foreground">10. Contact</h2>
             <p>
               If you have any questions about this disclaimer, please reach out
               through our{" "}

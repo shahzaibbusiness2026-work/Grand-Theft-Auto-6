@@ -1,6 +1,7 @@
 import { searchTitle } from "@/lib/search-title";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
+import { RecommendedGear } from "@/components/recommended-gear";
 import { ReadNext } from "@/components/read-next";
 import { PUBLICATION, editorSchema } from "@/lib/site-identity";
 import Link from "next/link";
@@ -310,6 +311,8 @@ export default async function GuideDetailPage({
             </div>
           )}
         </div>
+
+        {ready && <RecommendedGear path={`/guides/${guide.slug}`} />}
 
         <ReadNext path={`/guides/${guide.slug}`} />
 
