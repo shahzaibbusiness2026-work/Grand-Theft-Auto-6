@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
-import { isRetiredNews } from "@/lib/retired-news";
 import { getSeoSettings } from "@/lib/services/seo";
+import { getPublishedArticleSummaries } from "@/lib/services/articles";
 import { getPublicGuideSummaries } from "@/lib/services/guides";
-import { createPublicClient } from "@/lib/supabase/public";
 import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { canonicalOrigin } from "@/lib/site-identity";
-import { articlePublicationDates, hasArticleBody } from "@/lib/editorial-quality";
-import { correctPublishedArticle } from "@/lib/published-editorial-corrections";
+import { articlePublicationDates } from "@/lib/editorial-quality";
 import { searchIndexable } from "@/lib/catalog-evidence";
 import { characterEvidence, CHARACTER_REVIEWED_AT } from "@/lib/character-evidence";
 import { WORLD_CATEGORIES } from "@/lib/gta-world";
@@ -82,27 +80,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   // Detail URLs use their own recorded update dates. Unrelated article edits
   // do not establish when static pages were substantively changed.
-  const articleEntries: MetadataRoute.Sitemap = [];
-  try {
-    const { data, error } = await createPublicClient()
-      .from("articles")
-      .select("slug,title,excerpt,content,published_at,updated_at")
-      .eq("status", "published");
-    if (error) throw error;
-    for (const a of (data || []).map(correctPublishedArticle))
-      if (a.slug && !isRetiredNews(a.slug) && hasArticleBody(a)) {
-        const { published, modified } = articlePublicationDates(a.published_at, a.updated_at);
-        const lm = realDate(modified) || realDate(published);
-        articleEntries.push({
-          url: base + "/news/" + a.slug,
-          lastModified: lm,
-        });
-      }
-  } catch (err) {
-    // Never invent URLs during an outage. Failing here keeps the last good
-    // sitemap; saving a partial one would drop every article for an hour.
-    if (process.env.NEXT_PHASE !== "phase-production-build") throw err;
-  }
+  // Throws in an outage: keeping the last good sitemap beats saving a partial one.
+  const articleEntries: MetadataRoute.Sitemap = (await getPublishedArticleSummaries())
+    .filter((a) => a.slug)
+    .map((a) => {
+      const { published, modified } = articlePublicationDates(a.published_at, a.updated_at);
+      return {
+        url: base + "/news/" + a.slug,
+        lastModified: realDate(modified) || realDate(published),
+      };
+    });
   const [guides, vehicles, weapons] = await Promise.all([
     getPublicGuideSummaries(),
     getEvidenceCatalog("vehicles"),

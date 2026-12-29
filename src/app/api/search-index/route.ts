@@ -52,7 +52,7 @@ export async function GET() {
     });
 
     // Published articles — CMS content that was previously unsearchable
-    const articles = await getPublicArticles();
+    const articles = await getPublicArticles().catch(() => []);
     articles.forEach((a, i) => {
       items.push({
         id: `art-${a.slug || i}`,

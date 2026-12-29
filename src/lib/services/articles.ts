@@ -11,6 +11,7 @@ import {
 import { cache } from "react";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { queuePublishedIndexNow } from "./indexnow";
+import { listUnavailable, versionedSummaries, type ContentVersion } from "./versioned-content";
 import { PUBLISHED_ARTICLES_TAG } from "@/lib/article-cache";
 import { correctPublishedArticle } from "@/lib/published-editorial-corrections";
 import { isRetiredNews } from "@/lib/retired-news";
@@ -120,38 +121,42 @@ function rowToAdminArticle(row: DatabaseArticleRow): AdminArticle {
   };
 }
 
+type ArticleSummaryRow = Omit<DatabaseArticleRow, "content">;
+
+const articleSummaries = versionedSummaries("articles", PUBLISHED_ARTICLES_TAG, (rows: DatabaseArticleRow[]) =>
+  rows
+    .filter((row) => !isRetiredNews(row.slug))
+    .map(correctPublishedArticle)
+    .filter(hasArticleBody)
+    .map(({ content, ...row }): ArticleSummaryRow => ({ ...row, read_time: readingTime(content || row.excerpt || "") })),
+);
+
 /**
- * Fetch published articles for the public frontend.
- *
- * Fallback semantics: static content is used ONLY when the database is
- * unreachable. An empty result is returned as an empty list — the CMS owns
- * what is published, so "admin unpublished everything" must not resurrect
- * hardcoded articles.
+ * Published articles without their text, newest first. Throws when the database
+ * cannot be read, so a cached page keeps its last good copy; dynamic callers
+ * should catch.
  */
-export const getPublicArticles = cache(async (): Promise<Article[]> => {
+export const getPublishedArticleSummaries = cache(async (): Promise<ArticleSummaryRow[]> => {
   try {
-    const supabase = createPublicClient(PUBLISHED_ARTICLES_TAG);
-    const { data, error } = await supabase
+    const { data, error } = await createPublicClient(PUBLISHED_ARTICLES_TAG)
       .from("articles")
-      .select("*")
+      .select("id,updated_at")
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .order("id", { ascending: true });
-
-    if (!error && data) {
-      return (data as DatabaseArticleRow[])
-        .filter((row) => !isRetiredNews(row.slug))
-        .map(correctPublishedArticle)
-        .filter(hasArticleBody)
-        .map(rowToArticle);
-    }
-    console.error("getPublicArticles: database error", error?.message);
-  } catch {
-    // Connection failure — fall back to bundled content
+    if (error || !data) throw new Error(`Could not list articles: ${error?.message ?? "no data"}`);
+    return await articleSummaries(
+      (data as { id: string; updated_at: string | null }[]).map((row): ContentVersion => [row.id, row.updated_at]),
+    );
+  } catch (err) {
+    return listUnavailable(err);
   }
-
-  return [];
 });
+
+/** Published articles for public lists. An empty list means nothing is published. */
+export const getPublicArticles = cache(async (): Promise<Article[]> =>
+  (await getPublishedArticleSummaries()).map((row) => ({ ...rowToArticle(row), read: row.read_time || "" })),
+);
 
 /**
  * Fetch one published article (full row) by slug for the public detail page.

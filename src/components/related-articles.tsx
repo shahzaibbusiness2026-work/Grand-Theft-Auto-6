@@ -25,7 +25,7 @@ export async function RelatedArticles({
   viewAllHref = "/news",
   viewAllLabel = "All news",
 }: RelatedArticlesProps) {
-  const all = await getPublicArticles();
+  const all = await getPublicArticles().catch(() => []);
   const norm = (s?: string | null) => (s || "").toLowerCase().trim();
   const matched = all.filter((a) => norm(a.category) === norm(category));
   const rest = all.filter((a) => !matched.includes(a));

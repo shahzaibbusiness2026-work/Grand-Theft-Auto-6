@@ -1,7 +1,7 @@
 "use server";
 
 import { cache } from "react";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -23,8 +23,9 @@ const DEFAULT_SEO = INITIAL_ADMIN_SEO;
  */
 export const getSeoSettings = cache(async (): Promise<AdminSeoSettings> => {
   try {
-    const supabase = createPublicClient();
-    const { data, error } = await supabase.from("seo_settings").select("*");
+    // Read by every page's layout; cached, and cleared on save.
+    const supabase = createPublicClient("seo-settings", 900);
+    const { data, error } = await supabase.from("seo_settings").select("key,value");
 
     if (!error && data && data.length > 0) {
       const map = data.reduce((acc: Record<string, string>, row: DatabaseSeoRow) => {
@@ -126,6 +127,7 @@ export async function saveSeoSettings(seo: Partial<AdminSeoSettings>) {
       if (fallbackWriteError) throw fallbackWriteError;
     }
 
+    revalidateTag("seo-settings");
     revalidatePath("/admin/seo");
     revalidatePath("/");
 
