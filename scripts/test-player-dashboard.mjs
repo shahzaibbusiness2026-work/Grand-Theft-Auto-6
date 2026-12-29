@@ -927,7 +927,7 @@ test("transactional mail keeps the verified mailbox and always identifies Taish 
 function settingsAdapter(upsert, revalidatePath = () => {}) {
   return loader({
     react: { cache: fn => fn },
-    "next/cache": { revalidatePath },
+    "next/cache": { revalidatePath, revalidateTag: () => {} },
     "@/lib/admin-store": { INITIAL_ADMIN_SETTINGS: {} },
     "@/lib/constants": { SITE_CONFIG: {} },
     "@/lib/auth/assert-admin": { assertAdmin: async () => ({ authorized: true }) },
