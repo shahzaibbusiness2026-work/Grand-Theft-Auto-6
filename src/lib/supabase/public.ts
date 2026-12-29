@@ -1,4 +1,5 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { databaseUnavailable, snapshotResponse } from "./content-snapshot";
 
 /**
  * Cookie-free Supabase client for public data fetching.
@@ -27,17 +28,29 @@ export function createPublicClient(cacheTag?: string, revalidateSeconds = 300) {
         detectSessionInUrl: false,
       },
       global: {
-        fetch: (url, init) =>
-          fetch(url, {
-            ...init,
-            ...(cacheTag
-              ? {
-                  cache: "force-cache" as const,
-                  next: { revalidate: revalidateSeconds, tags: [cacheTag] },
-                }
-              : {}),
-            signal: init?.signal || AbortSignal.timeout(6000),
-          }),
+        fetch: async (url, init) => {
+          const request = () =>
+            fetch(url, {
+              ...init,
+              ...(cacheTag
+                ? {
+                    cache: "force-cache" as const,
+                    next: { revalidate: revalidateSeconds, tags: [cacheTag] },
+                  }
+                : {}),
+              signal: init?.signal || AbortSignal.timeout(6000),
+            });
+          const target = url instanceof Request ? url.url : String(url);
+          try {
+            const response = await request();
+            if (!databaseUnavailable(response.status)) return response;
+            return (await snapshotResponse(target, init)) ?? response;
+          } catch (error) {
+            const saved = await snapshotResponse(target, init);
+            if (saved) return saved;
+            throw error;
+          }
+        },
       },
     },
   );
