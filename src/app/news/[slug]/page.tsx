@@ -152,7 +152,7 @@ export default async function ArticleDetailPage({ params }: Props) {
     ),
   };
 
-  const all = await getPublicArticles();
+  const all = await getPublicArticles().catch(() => []);
   const related = relatedArticles(article, all);
   const resources = articleResources(article.title, article.category);
 

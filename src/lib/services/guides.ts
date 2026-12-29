@@ -1,7 +1,8 @@
 "use server";
 
 import mergedPages from "@/lib/merged-pages.json";
-import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { listUnavailable, versionedSummaries, type ContentVersion } from "./versioned-content";
 import { queuePublishedIndexNow } from "./indexnow";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { RETIRED_GUIDE_SLUGS } from "@/lib/retired-guides";
@@ -39,62 +40,40 @@ function publicGuide(record: GuideRecord): GuideRecord {
   return guide.image ? { ...guide, image: publicImageSource(guide.image) } : guide;
 }
 
-// Listings need titles, dates and images, not the article text. All published
-// guides together are about 2 MB, which overran the 6 s fetch limit: the
-// sitemap then dropped every guide for an hour, and /guides shipped the full
-// text of each guide to the browser (audit, 24 Dec 2026).
-async function fetchGuideBatch(ids: string[], attempt = 0): Promise<GuideRecord[]> {
-  const { data, error } = await createPublicClient()
-    .from("guides")
-    .select("*")
-    .in("id", ids)
-    .eq("status", "published");
-  if (!error && data) return data as GuideRecord[];
-  if (attempt < 1) return fetchGuideBatch(ids, attempt + 1);
-  throw new Error(`Could not load guides: ${error?.message ?? "no data"}`);
-}
-
-async function loadGuideSummaries(): Promise<GuideRecord[]> {
-  const { data, error } = await createPublicClient()
-    .from("guides")
-    .select("id")
-    .eq("status", "published")
-    .order("views", { ascending: false });
-  if (error || !data) throw new Error(`Could not list guides: ${error?.message ?? "no data"}`);
-  const ids = (data as { id: string }[]).map((row) => row.id);
-  const batches: string[][] = [];
-  for (let start = 0; start < ids.length; start += 10) batches.push(ids.slice(start, start + 10));
-  const byId = new Map((await Promise.all(batches.map((batch) => fetchGuideBatch(batch)))).flat().map((g) => [g.id, g]));
-  return ids
-    .map((id) => byId.get(id))
-    .filter((g): g is GuideRecord => !!g && (!g.slug || !RETIRED_GUIDE_SLUGS.has(g.slug)))
+const guideSummaries = versionedSummaries("guides", "guides", (rows: GuideRecord[]) =>
+  rows
+    .filter((g) => !g.slug || !RETIRED_GUIDE_SLUGS.has(g.slug))
     // Editorial corrections and the completeness check read the text, so they
     // run here, before it is dropped.
     .map(publicGuide)
     .filter(hasGuideBody)
-    .map(({ content, ...g }) => ({ ...g, read_time: readingTime(content || "") }));
-}
+    .map(({ content, ...g }): GuideRecord => ({ ...g, read_time: readingTime(content || "") })),
+);
 
-const cachedGuideSummaries = unstable_cache(loadGuideSummaries, ["public-guide-summaries"], {
-  revalidate: 300,
-  tags: ["guides"],
-});
+async function guideVersions(): Promise<ContentVersion[]> {
+  const { data, error } = await createPublicClient("guides")
+    .from("guides")
+    .select("id,updated_at")
+    .eq("status", "published")
+    .order("views", { ascending: false })
+    .order("id", { ascending: true });
+  if (error || !data) throw new Error(`Could not list guides: ${error?.message ?? "no data"}`);
+  return (data as { id: string; updated_at: string | null }[]).map((row) => [row.id, row.updated_at]);
+}
 
 /**
  * Published guides without their text, for listings and links.
  *
  * Throws when the database is unavailable, so a statically cached page keeps
  * its last good copy instead of saving an empty list. Dynamic callers should
- * catch. A build has no earlier copy to keep, so it falls back to an empty list.
+ * catch.
  */
 export async function getPublicGuideSummaries(): Promise<GuideRecord[]> {
   try {
     // Guides merged into another page redirect, so nothing should list them.
-    return (await cachedGuideSummaries()).filter((guide) => !Object.hasOwn(mergedPages, `/guides/${guide.slug}`));
+    return (await guideSummaries(await guideVersions())).filter((guide) => !Object.hasOwn(mergedPages, `/guides/${guide.slug}`));
   } catch (err) {
-    console.error(err instanceof Error ? err.message : "getPublicGuideSummaries failed");
-    if (process.env.NEXT_PHASE === "phase-production-build") return [];
-    throw err;
+    return listUnavailable(err);
   }
 }
 

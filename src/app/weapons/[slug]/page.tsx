@@ -3,7 +3,7 @@ import { canonicalCatalogSlug, matchingCatalogEntries } from "@/lib/catalog-url-
 import { notFound, permanentRedirect } from "next/navigation";
 import { SiteShell } from "@/components/shells";
 import { WeaponDetail } from "@/components/weapon-detail";
-import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
+import { assertCatalogReadable, getEvidenceCatalog } from "@/lib/services/evidence-catalog";
 import { catalogEntryPath, indexReady } from "@/lib/catalog-detail-availability";
 export const revalidate = 3600;
 // An explicit runtime path list enables ISR for newly published CMS slugs.
@@ -12,12 +12,14 @@ export function generateStaticParams() {
 }
 async function resolve(slug: string) {
   const canonicalSlug = canonicalCatalogSlug("weapons", slug);
-  return (await getEvidenceCatalog("weapons")).find(
+  const entry = (await getEvidenceCatalog("weapons")).find(
     (e) =>
       e.slug === canonicalSlug ||
       e.id === slug ||
       e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug,
   );
+  if (!entry) await assertCatalogReadable("weapons");
+  return entry;
 }
 export async function generateMetadata({
   params,

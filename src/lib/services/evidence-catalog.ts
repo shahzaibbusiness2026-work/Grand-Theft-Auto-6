@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { getMergedVehicles, getMergedWeapons } from "./catalog";
+import { createPublicClient } from "@/lib/supabase/public";
 import { isPublicCatalogEntry } from "@/lib/catalog-detail-availability";
 import {
   publicCatalogEntry,
@@ -30,3 +31,13 @@ export const getEvidenceCatalog = cache(
       .map(({ entry }) => entry);
   },
 );
+
+/**
+ * Call before answering 404. The catalog falls back to the bundled entries when
+ * the database is down, so an entry that exists only in the database would look
+ * deleted, and that 404 would be cached. Throwing keeps the last good page.
+ */
+export async function assertCatalogReadable(kind: CatalogKind) {
+  const { error } = await createPublicClient().from(kind).select("id").limit(1);
+  if (error) throw new Error(`Catalog data unavailable: ${error.message}`);
+}

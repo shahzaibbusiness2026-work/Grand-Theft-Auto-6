@@ -1,7 +1,7 @@
 "use server";
 
 import { cache } from "react";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPublicClient } from "@/lib/supabase/public";
 import { assertAdmin } from "@/lib/auth/assert-admin";
@@ -79,8 +79,9 @@ const DEFAULT_SETTINGS: ComprehensiveSiteSettings = {
 export const getSiteSettings = cache(
   async (): Promise<ComprehensiveSiteSettings> => {
     try {
-      const supabase = createPublicClient();
-      const { data, error } = await supabase.from("site_settings").select("*");
+      // Read by every page's layout; cached, and cleared on save.
+      const supabase = createPublicClient("site-settings", 900);
+      const { data, error } = await supabase.from("site_settings").select("key,value");
 
       if (!error && data && data.length > 0) {
         const settingsMap = data.reduce(
@@ -186,6 +187,7 @@ export async function saveSiteSettings(
     );
     if (error) throw new Error(error.message);
 
+    revalidateTag("site-settings");
     revalidatePath("/");
     revalidatePath("/admin/settings");
     revalidatePath("/about");

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getPublicArticles } from "@/lib/services/articles";
 export default async function PlayerNewsPage() {
-  const articles = await getPublicArticles();
+  const articles = await getPublicArticles().catch(() => []);
   return (
     <section className="player-panel">
       <h1 className="text-2xl font-bold">News and updates</h1>
