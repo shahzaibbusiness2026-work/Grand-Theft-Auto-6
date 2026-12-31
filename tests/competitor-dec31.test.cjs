@@ -64,3 +64,15 @@ test("suggested pairs have different scores when the class allows it", () => {
   const list = [pick("a", { Damage: "5.5/10" }), pick("b", { Damage: "5.5/10" }), pick("c", { Damage: "4.0/10" })];
   assert.deepEqual(suggestedPairs("weapons", list, () => true)[0].map((e) => e.id), ["a", "c"]);
 });
+
+const { matchingCatalogEntries, readCatalogState } = require("../src/lib/catalog-url-state.ts");
+
+test("catalogs open with pictured entries, and A-Z is still one choice away", () => {
+  const list = [
+    { id: "a", slug: "a", name: "Alpha", category: "Van", img: "", claims: [] },
+    { id: "b", slug: "b", name: "Bravo", category: "Van", img: "/b.jpg", claims: [] },
+  ];
+  const names = (query) => matchingCatalogEntries(list, readCatalogState(new URLSearchParams(query), list, 24)).map((e) => e.name);
+  assert.deepEqual(names(""), ["Bravo", "Alpha"]);
+  assert.deepEqual(names("sort=az"), ["Alpha", "Bravo"]);
+});

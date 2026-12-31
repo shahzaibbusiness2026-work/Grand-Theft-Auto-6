@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#FF2E9A] to-violet-500 text-white shadow-md hover:brightness-110",
+          "bg-primary text-white",
         solid:
           "bg-accent text-accent-foreground shadow-sm hover:brightness-105",
         outline:

@@ -592,8 +592,8 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
 /* Character cards sit on a dark gradient overlay in BOTH themes — pin the
    theme-aware accent role text (e.g. "Protagonist") to its dark-theme color
    so it stays legible in light mode. */
-.light .dark-overlay-text .text-accent {
-  color: #f3a398 !important;
+.dark-overlay-text :is(.text-accent, .text-violet-400, .text-purple-400, .text-violet-500) {
+  color: #ffc2df !important;
 }
 
 .light select option {
@@ -1316,4 +1316,59 @@ body[data-player-reduced-motion="true"] *, body[data-player-reduced-motion="true
 .font-display:is(.tracking-tight, .tracking-tighter),
 :is(h1, h2, h3, h4, h5, h6):is(.tracking-tight, .tracking-tighter) {
   letter-spacing: 0;
+}
+
+
+/* ==========================================================================
+   PUBLIC SITE DESIGN RULES (31 Dec 2026 design audit)
+   One pink does the work. Filled controls use --fill, which keeps white text
+   readable in both themes; bright pink is for text on dark surfaces only.
+   ========================================================================== */
+:root {
+  --fill: 327 87% 41%; /* #C40E6E: white text on it is 5.8:1 */
+  --fill-hover: 327 87% 34%;
+}
+.bg-primary,
+.btn-primary {
+  background-color: hsl(var(--fill));
+}
+.btn-primary {
+  background: hsl(var(--fill));
+  box-shadow: none;
+}
+.btn-primary:hover,
+:is(a, button).bg-primary:hover {
+  background: hsl(var(--fill-hover));
+}
+
+/* Photos and permanently dark panels keep the dark theme's pink, so pink text
+   never sinks into the picture when the visitor uses the light theme. */
+.on-dark {
+  --primary: 327 100% 74%;
+  --accent: 327 100% 74%;
+  --muted-foreground: 218 27% 82%;
+}
+.light .on-dark :is(.text-pink-400, .text-cyan-400, .text-gold-light) {
+  color: #ff7bbd !important;
+}
+
+/* Headings read as sentences; capitals and code type are not decoration. */
+.site :is(h1, h2, h3, h4) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.site .font-mono:not(code, kbd, pre) {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+/* Nothing a visitor has to read is smaller than 12px. */
+.site :is(.text-\[9px\], .text-\[10px\], .text-\[11px\]) {
+  font-size: 0.75rem;
+}
+
+.light .site .text-gold {
+  color: hsl(var(--primary));
+}
+.site [aria-current="page"][class*=":bg-primary"] {
+  background-color: hsl(var(--fill));
 }

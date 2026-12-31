@@ -24,7 +24,6 @@ import {
   getPublicCharacters,
   getDashboardStats,
 } from "@/lib/services/queries";
-import { roleColor } from "@/lib/data";
 
 import { cn, toIsoDate } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -247,14 +246,11 @@ export default async function HomePage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                       <div className="absolute bottom-2.5 left-3 right-3 dark-overlay-text">
-                        <h3 className="font-display text-sm font-bold uppercase tracking-wide text-white drop-shadow">
+                        <h3 className="font-display text-lg font-bold text-white drop-shadow">
                           {c.name}
                         </h3>
                         <p
-                          className={cn(
-                            "text-xs font-bold drop-shadow",
-                            roleColor[c.role],
-                          )}
+                          className="text-xs font-medium text-white/85 drop-shadow"
                         >
                           {c.role}
                         </p>
@@ -323,7 +319,7 @@ export default async function HomePage() {
                           </h4>
                           <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                             <time dateTime={toIsoDate(a.date)}>{a.date}</time>
-                            <span className="text-border" aria-hidden="true">
+                            <span className="text-muted-foreground" aria-hidden="true">
                               •
                             </span>
                             <Clock className="h-3 w-3" aria-hidden="true" />{" "}
@@ -371,7 +367,7 @@ export default async function HomePage() {
                           </h4>
                           <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                             <time dateTime={toIsoDate(a.date)}>{a.date}</time>
-                            <span className="text-border" aria-hidden="true">
+                            <span className="text-muted-foreground" aria-hidden="true">
                               •
                             </span>
                             <Clock className="h-3 w-3" aria-hidden="true" />{" "}

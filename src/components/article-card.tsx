@@ -39,7 +39,7 @@ export function ArticleCard({
       <div className="p-4">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <time dateTime={toIsoDate(article.date)}>{article.date}</time>
-          <span className="text-border" aria-hidden="true">
+          <span className="text-muted-foreground" aria-hidden="true">
             •
           </span>
           <span className="flex items-center gap-1">

@@ -265,7 +265,7 @@ Estimated Goal Date: ${calculations.completionDateStr} (playing ${hoursPerDay}h/
             {/* Progress Bar */}
             <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-muted/80 border border-border">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#C40E6E] to-[#FF2E9A] transition-all duration-500"
+                className="h-full rounded-full bg-primary transition-all duration-500"
                 style={{ width: `${calculations.progressPct}%` }}
               />
             </div>

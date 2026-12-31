@@ -92,8 +92,8 @@ export default async function RegionPage({
             </Link>{" "}
             / {page.name}
           </p>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#34D399]">
-            Rockstar confirmed region
+          <p className="mt-4 text-sm font-semibold text-white/80">
+            Region confirmed by Rockstar
           </p>
           <h1 className="mt-2 text-4xl font-black tracking-tight md:text-5xl">
             {page.title}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles, Wrench } from "lucide-react";
+import { ArrowRight, Wrench } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { ALL_TOOLS, TOOL_STATUS_META } from "@/lib/tools-data";
+import { ALL_TOOLS } from "@/lib/tools-data";
 
 const CATEGORIES = [
   "All Tools",
@@ -65,18 +65,13 @@ export default function ToolsPage() {
       />
       <div className="container-site py-8">
         {/* Header Hero */}
-        <div className="card-carbon p-8 md:p-12 mb-10 border-primary/30 relative overflow-hidden bg-gradient-to-br from-card via-card to-primary/10 dark:from-slate-900 dark:via-slate-950">
+        <div className="mb-10">
           <div className="relative z-10 max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-primary">
-              <Sparkles className="h-3 w-3" /> Complete Utility Suite
-            </div>
             <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground">
-              TAISH GAMING <span className="text-primary">TOOLBOX</span>
+              GTA 6 tools and calculators
             </h1>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Explore all {ALL_TOOLS.length} tools, calculators and trackers for Grand Theft Auto VI,
-              from satellite map navigation and comparison duels to financial simulators and loadout builders.
-              Every tool is free — no accounts, no subscriptions, no paywalls. The maps and comparisons are built from Rockstar&apos;s official material and clearly labelled trailer evidence, and anything that is not yet confirmed is marked as provisional rather than presented as fact. Use the categories below to find what you need: maps and exploration, vehicle and weapon comparisons, money and economy calculators, or the trackers that follow the game now that it is out.
+            <p className="text-base text-muted-foreground leading-relaxed">
+              {ALL_TOOLS.length} free tools for GTA 6: an interactive map of Leonida, vehicle and weapon comparisons, money calculators and checklists. No account needed. Tools marked “Example numbers” let you plan with your own figures, because the game&apos;s exact values are not confirmed.
             </p>
           </div>
         </div>
@@ -88,11 +83,11 @@ export default function ToolsPage() {
             return (
               <section key={cat} className="space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-2">
-                  <h2 className="font-display text-lg font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-primary" /> {cat}
+                  <h2 className="font-display text-2xl font-bold text-foreground">
+                    {cat}
                   </h2>
-                  <span className="text-xs font-mono text-muted-foreground">
-                    {catTools.length} Utilities
+                  <span className="text-sm text-muted-foreground">
+                    {catTools.length} {catTools.length === 1 ? "tool" : "tools"}
                   </span>
                 </div>
 
@@ -103,34 +98,29 @@ export default function ToolsPage() {
                       <Link
                         key={t.id}
                         href={t.href}
-                        className="card-carbon p-6 flex flex-col justify-between border border-border hover:border-primary/60 transition-all duration-200 group bg-card hover:bg-card hover:shadow-[0_0_20px_rgba(244,63,94,0.15)]"
+                        className="card-carbon p-6 flex flex-col justify-between border border-border hover:border-primary/60 transition-all duration-200 group bg-card hover:bg-card "
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="p-2.5 rounded-xl bg-muted text-primary group-hover:bg-primary group-hover:text-foreground transition-colors">
+                            <span className="p-2.5 rounded-xl bg-muted text-primary group-hover:bg-primary group-hover:text-white transition-colors">
                               <IconComponent className="h-5 w-5" />
                             </span>
-                            <span className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-background text-muted-foreground border border-border font-mono">
-                                {t.badge}
-                              </span>
-                              <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${TOOL_STATUS_META[t.status].badgeClass}`}>
-                                {TOOL_STATUS_META[t.status].label}
-                              </span>
-                            </span>
+                            {t.status === "simulator" && t.href !== "/map" && (
+                              <span className="text-xs font-medium text-muted-foreground">Example numbers</span>
+                            )}
                           </div>
 
                           <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">
                             {t.name}
                           </h3>
 
-                          <p className="text-xs text-muted-foreground leading-relaxed">
+                          <p className="text-sm text-muted-foreground leading-relaxed">
                             {t.desc}
                           </p>
                         </div>
 
-                        <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-accent group-hover:text-foreground transition-colors">
-                          <span>Launch Tool</span>
+                        <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-sm font-semibold text-accent group-hover:text-foreground transition-colors">
+                          <span>Open</span>
                           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </div>
                       </Link>
@@ -150,18 +140,18 @@ export default function ToolsPage() {
             </span>
             <div>
               <h3 className="font-display text-base font-bold text-foreground uppercase tracking-wider">
-                Need a Custom Leonida Tool?
+                Missing a tool?
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Our suite is updated as new information becomes available; figures are estimates unless stated otherwise.
+                Tell us what would help you in GTA 6 and we will look at building it.
               </p>
             </div>
           </div>
           <Link
             href="/contact"
-            className="btn-secondary text-xs px-5 py-2.5 min-h-[44px] font-bold uppercase tracking-wider whitespace-nowrap"
+            className="btn-secondary text-sm px-5 py-2.5 min-h-[44px] font-semibold whitespace-nowrap"
           >
-            Submit Feedback
+            Send an idea
           </Link>
         </div>
       </div>

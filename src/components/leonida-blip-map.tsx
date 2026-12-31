@@ -224,7 +224,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       )}
 
       {/* Search */}
-      <div className="absolute left-1/2 top-3 z-40 w-[min(26rem,calc(100%-7rem))] -translate-x-1/2">
+      <div className="absolute right-3 top-3 z-30 w-[calc(100%-8.75rem)] sm:left-1/2 sm:right-auto sm:w-[min(26rem,calc(100%-19rem))] sm:-translate-x-1/2">
         <div className="relative">
           <Search size={16} aria-hidden className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-slate-400" />
           <input

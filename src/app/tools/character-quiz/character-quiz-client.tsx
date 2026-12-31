@@ -295,7 +295,7 @@ export function CharacterQuizClient() {
         </div>
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/80 border border-border">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-gold transition-all duration-500"
+            className="h-full rounded-full bg-primary transition-all duration-500"
             style={{ width: `${progressPct}%` }}
           />
         </div>

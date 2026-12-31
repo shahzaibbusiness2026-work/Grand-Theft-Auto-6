@@ -148,7 +148,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                   className={cn(
                     "rounded-lg px-2.5 py-2.5 text-xs font-semibold transition-all",
                     selectedDiff === d
-                      ? "bg-gradient-to-r from-[#FF2E9A] to-violet-500 text-white font-bold shadow-sm"
+                      ? "bg-primary text-white font-bold shadow-sm"
                       : "bg-muted/40 text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -210,14 +210,14 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                     <span className="rounded-full bg-amber-500/90 px-2.5 py-0.5 text-xs font-black uppercase text-black border border-amber-300 backdrop-blur">
                       Fan concept
                     </span>
-                    <span className="rounded-full bg-black/75 px-2.5 py-0.5 text-xs font-black uppercase text-accent border border-accent/30 backdrop-blur">
+                    <span className="rounded-full bg-black/75 px-2.5 py-0.5 text-xs font-semibold text-white border border-white/30 backdrop-blur">
                       {m.type}
                     </span>
                     <ConfidenceBadge level={m.confidence} size="sm" />
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-gold-light bg-black/80 px-2 py-0.5 rounded border border-border backdrop-blur">
+                    <span className="text-xs font-semibold text-white bg-black/80 px-2 py-0.5 rounded border border-border backdrop-blur">
                       {m.cashRewardDisplay === "TBD" ? "TBD" : `${m.cashRewardDisplay} (est.)`}
                     </span>
                     <span className="text-xs font-semibold text-white/80 bg-black/80 px-2 py-0.5 rounded border border-border backdrop-blur">
@@ -229,7 +229,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                 {/* Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-600 dark:text-[#00F0FF] uppercase mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground uppercase mb-1">
                       <Users className="h-3 w-3" />
                       <span>{m.character} &bull; {m.district}</span>
                     </div>

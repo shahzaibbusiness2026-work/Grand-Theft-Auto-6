@@ -119,7 +119,7 @@ function Panel({
       className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none ${className ?? ""}`}
     >      <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
-          <Icon className="h-5 w-5 shrink-0 text-[#FF2E9A]" aria-hidden />
+          <Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden />
           {title}
         </h2>
         {action}
@@ -139,7 +139,7 @@ function InitialsCard({ name }: { name: string }) {
     <div
       role="img"
       aria-label={`${name}: no official artwork yet`}
-      className="grid aspect-[3/4] w-full place-content-center justify-items-center gap-3 rounded-2xl bg-[radial-gradient(circle_at_50%_35%,#ff2e9a,#5b21b6_55%,#10102a)] text-white shadow-2xl ring-2 ring-[#FF2E9A]/50"
+      className="grid aspect-[3/4] w-full place-content-center justify-items-center gap-3 rounded-2xl bg-[linear-gradient(160deg,#232c44,#0d1322)] text-white shadow-2xl ring-2 ring-[#FF2E9A]/50"
     >
       <span className="font-display text-6xl font-black tracking-tight">{initials(name)}</span>
       <span className="px-4 text-center text-xs font-semibold uppercase tracking-wide text-white/75">No official artwork yet</span>
@@ -223,7 +223,7 @@ export function CharacterProfileClient({
                 &larr; All characters
               </Link>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#FF2E9A] px-2.5 py-1 text-xs font-black uppercase tracking-wider text-white">
+                <span className="rounded-md bg-primary px-2.5 py-1 text-xs font-black uppercase tracking-wider text-white">
                   GTA VI
                 </span>
                 <span className="rounded-md bg-violet-600 px-2.5 py-1 text-xs font-black uppercase tracking-wider text-white">
@@ -232,7 +232,7 @@ export function CharacterProfileClient({
               </div>
               <h1 className="mt-3 font-display text-5xl font-black uppercase leading-none tracking-tight sm:text-6xl lg:text-7xl">
                 {firstName}{" "}
-                <span className="bg-gradient-to-r from-[#FF2E9A] to-violet-500 bg-clip-text text-transparent">
+                <span className="text-primary">
                   {lastName}
                 </span>
               </h1>
@@ -259,7 +259,7 @@ export function CharacterProfileClient({
               onClick={() => setTab(id)}
               className={
                 tab === id
-                  ? "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF2E9A] to-violet-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg"
+                  ? "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg"
                   : "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:shadow-none dark:hover:border-white/25 dark:hover:text-white"
               }
             >
@@ -280,7 +280,7 @@ export function CharacterProfileClient({
                     return (
                       <div key={row.label} className="flex gap-3 py-3 first:pt-0 last:pb-0">
                         <span className="flex w-28 shrink-0 items-start gap-1.5 pt-0.5 text-[13px] font-bold text-slate-500 dark:text-slate-400">
-                          <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF2E9A]" aria-hidden />
+                          <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
                           {row.label}
                         </span>
                         <dd className="text-[15px] font-medium leading-snug text-slate-800 dark:text-slate-200">
@@ -311,7 +311,7 @@ export function CharacterProfileClient({
                           key={trait}
                           className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF2E9A]/25 bg-[#FF2E9A]/5 px-3 py-2 text-sm font-bold text-slate-800 dark:border-[#FF2E9A]/30 dark:bg-[#FF2E9A]/10 dark:text-slate-100"
                         >
-                          <Icon className="h-4 w-4 text-[#FF2E9A]" aria-hidden />
+                          <Icon className="h-4 w-4 text-primary" aria-hidden />
                           {trait}
                         </span>
                       );
@@ -324,7 +324,7 @@ export function CharacterProfileClient({
                   action={
                     <Link
                       href="/characters"
-                      className="inline-flex items-center gap-1 text-sm font-bold text-[#FF2E9A] hover:underline"
+                      className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline"
                     >
                       View All <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
@@ -372,7 +372,7 @@ export function CharacterProfileClient({
                   </p>
                   <Link
                     href={facts.trailer.breakdownHref}
-                    className="mt-1 inline-block text-[13px] font-bold text-[#FF2E9A] hover:underline"
+                    className="mt-1 inline-block text-[13px] font-bold text-primary hover:underline"
                   >
                     Read the breakdown &rarr;
                   </Link>
@@ -383,7 +383,7 @@ export function CharacterProfileClient({
                   action={
                     <button
                       onClick={() => setTab("gallery")}
-                      className="text-sm font-bold text-[#FF2E9A] hover:underline"
+                      className="text-sm font-bold text-primary hover:underline"
                     >
                       View all &rarr;
                     </button>
@@ -403,7 +403,7 @@ export function CharacterProfileClient({
                     return (
                       <div key={row.label}>
                         <dt className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                          <Icon className="h-3.5 w-3.5 text-[#FF2E9A]" aria-hidden />
+                          <Icon className="h-3.5 w-3.5 text-primary" aria-hidden />
                           {row.label}
                         </dt>
                         <dd className="mt-1 text-[15px] font-semibold leading-snug text-slate-800 dark:text-slate-200">
@@ -425,7 +425,7 @@ export function CharacterProfileClient({
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Rockstar’s gallery includes character portraits and selected scenes from GTA VI.
               </p>
-              <a href="https://www.rockstargames.com/VI/media/screenshots" className="mt-4 inline-flex text-sm font-bold text-[#FF2E9A] underline">
+              <a href="https://www.rockstargames.com/VI/media/screenshots" className="mt-4 inline-flex text-sm font-bold text-primary underline">
                 Open Rockstar’s screenshot gallery
               </a>
             </div>
@@ -455,7 +455,7 @@ export function CharacterProfileClient({
                       </div>
                       <Link
                         href={t.breakdownHref}
-                        className="shrink-0 text-sm font-bold text-[#FF2E9A] hover:underline"
+                        className="shrink-0 text-sm font-bold text-primary hover:underline"
                       >
                         Breakdown &rarr;
                       </Link>
@@ -494,7 +494,7 @@ export function CharacterProfileClient({
                 ))}
                 <Link
                   href="/characters"
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 p-4 text-sm font-bold text-slate-500 transition hover:border-[#FF2E9A]/50 hover:text-[#FF2E9A] dark:border-white/20 dark:text-slate-400"
+                  className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 p-4 text-sm font-bold text-slate-500 transition hover:border-[#FF2E9A]/50 hover:text-primary dark:border-white/20 dark:text-slate-400"
                 >
                   View all characters <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
@@ -515,7 +515,7 @@ export function CharacterProfileClient({
                     {otherLinks.map((link) => (
                       <li key={link.href}>
                         <Link
-                          className="font-semibold text-slate-800 underline decoration-slate-300 underline-offset-2 hover:text-[#FF2E9A] dark:text-slate-200 dark:decoration-slate-600"
+                          className="font-semibold text-slate-800 underline decoration-slate-300 underline-offset-2 hover:text-primary dark:text-slate-200 dark:decoration-slate-600"
                           href={link.href}
                         >
                           {link.label}

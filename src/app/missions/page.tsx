@@ -127,19 +127,18 @@ export default async function MissionsPage() {
             alt="Leonida Missions"
             className="absolute right-0 top-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-          <div className="relative px-6 py-12 sm:px-10 max-w-xl">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/10" />
+          <div className="on-dark relative px-6 py-12 sm:px-10 max-w-xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-accent mb-3">
               <Flag className="h-3 w-3" /> Fan Concepts — Not Confirmed Missions
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-white">
-              LEONIDA <span className="text-primary">MISSION CONCEPTS</span>
+              Leonida mission concepts
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-white/80">
               Fictional mission-planning examples — names, objectives,
               rewards and unlocks are not verified GTA VI missions. Browse
-              the concepts and compare ideas; the real mission list arrives
-              at launch.
+              the concepts and compare ideas.
             </p>
           </div>
         </div>
@@ -149,7 +148,7 @@ export default async function MissionsPage() {
           {[
             [String(missions.length), "Fan Concepts Listed"],
             ["Lucia & Jason", "Dual Protagonists"],
-            ["Pre-Release", "Expected List"],
+            ["Fan-made", "Not from the game"],
           ].map(([v, l]) => (
             <div
               key={l}

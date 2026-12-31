@@ -72,35 +72,21 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
       {/* 1. HERO BANNER — Clean Split Layout (No Text Overlap, Natural Portrait Proportions) */}
 
       <section className="container-site pt-6">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-card via-card to-primary/5 dark:from-[#0B1020] dark:via-[#141C2E] dark:to-[#0B1020] p-6 sm:p-10 shadow-2xl">
-          {/* Ambient Lighting */}
-          <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-pink-500/15 blur-3xl" />
-          <div className="pointer-events-none absolute right-0 top-1/2 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-10">
 
           <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
             {/* Left Content (Text, Eyebrow, Search, Description) */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-pink-950/40 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-pink-400 backdrop-blur-md">
-                <Sparkles className="w-3.5 h-3.5" />
-                GTA 6 FULL CAST
-              </div>
 
               <h1 className="font-display text-4xl sm:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
                 GTA 6 Characters: Meet the People of <span className="text-primary">Leonida</span>
               </h1>
 
               <p className="max-w-xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-                Profiles based on Rockstar&apos;s official character
-                information, trailers and clearly labelled analysis. Lucia
-                Caminos and Jason Duval lead the story — a couple pulled back
-                into crime in Vice City and the Leonida Keys — and the pages
-                below cover the people around them: fixers, smugglers,
-                hustlers and law enforcement. Each profile starts from what
-                Rockstar has actually published — official bios, trailer
-                footage and the Leonida introductions — and anything beyond
-                that is labelled as analysis or speculation, never presented
-                as fact. Use the filters to browse by role, or search for a
-                name.
+                Lucia Caminos and Jason Duval lead the story. Meet them and the
+                fixers, smugglers, hustlers and police around them. Each profile
+                starts from what Rockstar has published, and anything beyond that
+                is marked as analysis.
               </p>
 
               <div className="pt-2 max-w-lg">
@@ -131,7 +117,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
               {/* Lucia Spotlight */}
               <Link
                 href="/characters/lucia"
-                className="group relative w-36 sm:w-44 aspect-[3/4] rounded-2xl overflow-hidden border border-pink-500/40 bg-black/60 shadow-xl hover:shadow-[0_0_25px_rgba(236,72,153,0.35)] transition-all hover:scale-105 text-left"
+                className="group relative w-36 sm:w-44 aspect-[3/4] rounded-2xl overflow-hidden border border-pink-500/40 bg-black/60 shadow-xl  transition-all hover:scale-105 text-left"
                 title="View Lucia Caminos Profile"
               >
                 <SafeImage
@@ -144,7 +130,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 inset-x-2 text-center">
-                  <span className="text-xs font-mono font-black uppercase tracking-wider text-pink-400 block">
+                  <span className="block text-xs font-semibold text-white/80">
                     Lead Protagonist
                   </span>
                   <strong className="text-xs sm:text-sm font-black text-white block truncate drop-shadow">
@@ -156,7 +142,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
               {/* Jason Spotlight */}
               <Link
                 href="/characters/jason"
-                className="group relative w-36 sm:w-44 aspect-[3/4] rounded-2xl overflow-hidden border border-cyan-500/40 bg-black/60 shadow-xl hover:shadow-[0_0_25px_rgba(6,182,212,0.35)] transition-all hover:scale-105 text-left"
+                className="group relative w-36 sm:w-44 aspect-[3/4] rounded-2xl overflow-hidden border border-pink-500/40 bg-black/60 shadow-xl  transition-all hover:scale-105 text-left"
                 title="View Jason Duval Profile"
               >
                 <SafeImage
@@ -169,7 +155,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 inset-x-2 text-center">
-                  <span className="text-xs font-mono font-black uppercase tracking-wider text-cyan-400 block">
+                  <span className="block text-xs font-semibold text-white/80">
                     Co-Protagonist
                   </span>
                   <strong className="text-xs sm:text-sm font-black text-white block truncate drop-shadow">
@@ -190,7 +176,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
               className={cn(
                 "shrink-0 rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-all",
                 pill === p
-                  ? "border-transparent bg-gradient-to-r from-pink-700 to-purple-700 text-white font-bold shadow-md shadow-pink-500/25"
+                  ? "border-transparent bg-primary text-white font-bold"
                   : "border-border bg-card text-muted-foreground hover:text-foreground hover:border-border",
               )}
             >
@@ -207,7 +193,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
           viewAllHref="#all-characters"
           viewAllLabel="View All Characters"
         />
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {characterList
             .filter((c) => c.featured)
             .map((c, i) => (
@@ -234,18 +220,18 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
 
                     {/* Top Badge */}
                     <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-pink-500 text-foreground shadow-md shadow-pink-500/40">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white">
                         <Star className="h-3 w-3 fill-current" />
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-black/70 border border-border text-white backdrop-blur-md">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-black/70 border border-border text-white backdrop-blur-md">
                         {c.role}
                       </span>
                     </div>
 
                     {/* Hover CTA prompt */}
                     <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <span className="inline-flex items-center justify-center w-full gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 px-3 py-2 text-xs font-bold text-white shadow-lg shadow-pink-500/30">
-                        <span>View Dossier</span>
+                      <span className="inline-flex items-center justify-center w-full gap-1.5 rounded-xl bg-primary px-3 py-2 text-xs font-bold text-white shadow-lg shadow-pink-500/30">
+                        <span>View profile</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -258,22 +244,15 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
                     <h3 className="font-display text-base font-bold text-foreground group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors">
                       {c.name}
                     </h3>
-                    {c.alias && (
-                      <span className="flex items-center gap-1.5">
-                        <span
-                          title="Editorial nickname, not an official Rockstar alias"
-                          className="text-xs font-mono text-cyan-700 dark:text-cyan-400 bg-cyan-500/10 dark:bg-cyan-950/40 border border-cyan-500/30 px-2 py-0.5 rounded"
-                        >
-                          &ldquo;{c.alias}&rdquo;
-                        </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground border border-border rounded-full px-1.5 py-0.5">
-                          Editorial label
-                        </span>
-                      </span>
-                    )}
+                    
                   </div>
 
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-2">
+                  {c.alias && (
+                    <p className="mt-0.5 text-xs text-muted-foreground" title="Our nickname, not an official Rockstar alias">
+                      We call {c.id === "lucia" ? "her" : "him"} “{c.alias}”
+                    </p>
+                  )}
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
                     {c.desc}
                   </p>
 
@@ -296,16 +275,9 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
             <h2 className="font-display text-xl font-extrabold uppercase tracking-wider text-foreground">
               All Characters
             </h2>
-            <p className="mt-1 text-xs font-mono text-pink-700 dark:text-pink-300">
-              {filtered.length} Characters Found • Click any card for full
-              dossier
+            <p className="mt-1 text-sm text-muted-foreground">
+              {filtered.length} characters. Choose one to open the full profile.
             </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-[13px] text-muted-foreground">Filter:</span>
-            <span className="text-xs font-mono font-bold text-muted-foreground bg-muted/40 border border-border px-3 py-1.5 rounded-lg">
-              {pill}
-            </span>
           </div>
         </div>
 
@@ -330,34 +302,30 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
                   {/* Role badge tag */}
-                  <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-xs font-mono font-black uppercase tracking-wider bg-black/70 border border-border text-white backdrop-blur-md">
-                    {c.role}
-                  </span>
+                  
 
                   {/* Hover overlay indicator */}
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-xs font-bold text-white bg-pink-600 px-2.5 py-1 rounded-lg shadow-lg">
-                      Dossier &rarr;
+                    <span className="text-xs font-bold text-white bg-primary px-2.5 py-1 rounded-lg shadow-lg">
+                      View profile
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="relative grid aspect-[3/4] w-full place-content-center justify-items-center gap-2 bg-[radial-gradient(circle_at_50%_35%,#ff2e9a,#5b21b6_55%,#10102a)] text-white">
+                <div className="relative grid aspect-[3/4] w-full place-content-center justify-items-center gap-2 bg-[linear-gradient(160deg,#232c44,#0d1322)] text-white">
                   <span className="font-display text-4xl font-black">
                     {c.name.replace(/[“”"()]/g, "").split(/[\s,&]+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
                   </span>
                   <span className="px-2 text-center text-[10px] font-semibold uppercase tracking-wide text-white/75">No official art yet</span>
-                  <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-xs font-mono font-black uppercase tracking-wider bg-black/70 border border-border text-white">
-                    {c.role}
-                  </span>
+                  
                 </div>
               )}
 
               <div className="p-3 bg-card/95">
-                <h3 className="truncate font-display text-[13px] font-bold text-foreground group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors">
+                <h3 className="truncate font-display text-base font-bold text-foreground group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors">
                   {c.name}
                 </h3>
-                <p className="mt-0.5 text-xs font-mono text-pink-700 dark:text-pink-300 truncate">
+                <p className="mt-0.5 text-xs text-muted-foreground truncate">
                   {c.role}
                 </p>
               </div>
@@ -378,7 +346,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
               className="object-cover"
               loading="lazy"
             />
-            <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/40 transition-transform hover:scale-110">
+            <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-pink-500/40 transition-transform hover:scale-110">
               <Play className="h-5 w-5 fill-current" />
             </span>
           </div>
@@ -395,7 +363,7 @@ export function CharactersClient({ initialCharacters }: CharactersClientProps) {
             </p>
             <Button
               href="/news"
-              className="mt-6 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold"
+              className="mt-6 bg-primary text-white font-bold"
             >
               Explore Character Stories <ArrowRight className="h-4 w-4" />
             </Button>

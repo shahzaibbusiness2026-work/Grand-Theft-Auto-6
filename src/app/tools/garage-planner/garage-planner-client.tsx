@@ -253,7 +253,7 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
                         "h-full rounded-full transition-all duration-500",
                         g.over
                           ? "bg-gradient-to-r from-red-500 to-red-400"
-                          : "bg-gradient-to-r from-[#C40E6E] to-[#FF2E9A]"
+                          : "bg-primary"
                       )}
                       style={{ width: `${g.pct}%` }}
                     />

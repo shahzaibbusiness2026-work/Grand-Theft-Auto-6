@@ -8,7 +8,6 @@ import {
   Zap,
   Car,
   MapPin,
-  Sparkles,
   ArrowRight,
   Crown,
   Handshake,
@@ -72,18 +71,14 @@ export function ProtagonistsShowcase({
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-pink-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-pink-400">
-            <Sparkles className="h-3 w-3" /> Modern Bonnie & Clyde
-          </div>
           <h2
             id="protagonists-heading"
             className="mt-3 font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-foreground"
           >
-            Meet the <span className="bg-gradient-to-r from-[#FF2E9A] to-violet-500 bg-clip-text text-transparent">Protagonists</span>
+            Meet Jason and Lucia
           </h2>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Two criminals bound by fate, trust, and ambition in the unforgiving
-            underworld of Leonida.
+            The two leads you play as in GTA 6.
           </p>
         </div>
 
@@ -105,7 +100,7 @@ export function ProtagonistsShowcase({
             className={cn(
               "min-h-[44px] rounded-lg px-4 py-2.5 text-xs font-bold transition-all",
               activeTab === "lucia"
-                ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-sm"
+                ? "bg-primary text-white shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -131,7 +126,7 @@ export function ProtagonistsShowcase({
         {(activeTab === "both" || activeTab === "lucia") && (
           <div
             className={cn(
-              "group relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-white dark:bg-slate-900 border-2 border-pink-400/80 shadow-[0_0_35px_rgba(244,114,182,0.45),0_15px_35px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1",
+              "group relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-white dark:bg-slate-900 border border-border shadow-lg transition-all duration-300 hover:-translate-y-1",
               activeTab === "lucia" && "lg:col-span-2 max-w-4xl mx-auto w-full",
             )}
           >
@@ -200,8 +195,8 @@ export function ProtagonistsShowcase({
                 <div className="space-y-4">
                   {/* Top Dossier Header */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-black uppercase tracking-[0.25em] text-pink-600">
-                      CHARACTER PROFILE
+                    <span className="text-sm font-semibold text-primary">
+                      Character profile
                     </span>
                     <span className="flex items-center gap-1.5">
                       <span className="rounded-full bg-[#334155] text-white text-xs font-semibold px-3.5 py-1 shadow-sm">
@@ -227,7 +222,7 @@ export function ProtagonistsShowcase({
                   {lucia?.quote ? (
                     <>
                       {/* Quote Box */}
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                         From official trailers
                       </p>
                       <div className="rounded-2xl bg-pink-50/70 dark:bg-pink-500/10 border border-pink-200/90 dark:border-pink-500/30 p-3.5 sm:p-4 flex items-start gap-3 shadow-sm">
@@ -310,7 +305,7 @@ export function ProtagonistsShowcase({
                   </div>
                   <Link
                     href="/characters/lucia"
-                    className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-md shadow-pink-500/30 transition-all hover:scale-105 active:scale-95"
+                    className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-primary shadow-md shadow-pink-500/30 transition-all hover:scale-105 active:scale-95"
                   >
                     <span>View Dossier</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -325,7 +320,7 @@ export function ProtagonistsShowcase({
         {(activeTab === "both" || activeTab === "jason") && (
           <div
             className={cn(
-              "group relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-white dark:bg-slate-900 border-2 border-cyan-400/80 shadow-[0_0_35px_rgba(56,189,248,0.45),0_15px_35px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1",
+              "group relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-white dark:bg-slate-900 border border-border shadow-lg transition-all duration-300 hover:-translate-y-1",
               activeTab === "jason" && "lg:col-span-2 max-w-4xl mx-auto w-full",
             )}
           >
@@ -393,8 +388,8 @@ export function ProtagonistsShowcase({
                 <div className="space-y-4">
                   {/* Top Dossier Header */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-black uppercase tracking-[0.25em] text-blue-600">
-                      CHARACTER PROFILE
+                    <span className="text-sm font-semibold text-primary">
+                      Character profile
                     </span>
                     <span className="flex items-center gap-1.5">
                       <span className="rounded-full bg-[#334155] text-white text-xs font-semibold px-3.5 py-1 shadow-sm">
@@ -420,7 +415,7 @@ export function ProtagonistsShowcase({
                   {jason?.quote ? (
                     <>
                       {/* Quote Box */}
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                         From official trailers
                       </p>
                       <div className="rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 border border-sky-200/90 dark:border-sky-500/30 p-3.5 sm:p-4 flex items-start gap-3 shadow-sm">

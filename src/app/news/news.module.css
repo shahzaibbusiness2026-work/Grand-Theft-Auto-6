@@ -26,7 +26,7 @@
 
 .heroImage {
   object-fit: cover;
-  object-position: 68% 28%;
+  object-position: 50% 14%;
 }
 
 .heroInner {
@@ -41,10 +41,8 @@
 }
 
 .heroLabel {
-  font-size: 0.75rem;
-  font-weight: 750;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .heroTitle {
@@ -110,7 +108,7 @@
   }
 
   .heroImage {
-    object-position: center 38%;
+    object-position: 50% 12%;
   }
 
   .heroInner {

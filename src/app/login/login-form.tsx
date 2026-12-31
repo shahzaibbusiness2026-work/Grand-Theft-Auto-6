@@ -159,7 +159,7 @@ function RecoveryCodePanel({
         can use it to reset your password if you cannot receive an email reset link.
         Store it somewhere safe, like your password manager.
       </p>
-      <Button onClick={onContinue} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
+      <Button onClick={onContinue} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
         I have saved my code — continue to dashboard <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Button>
     </div>
@@ -413,7 +413,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
           </p>
           <p className="mt-1.5 flex items-center justify-center gap-2 text-[13px] font-bold tracking-[0.5em]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF2E9A]" aria-hidden="true" />
-            <span className="bg-gradient-to-r from-pink-700 to-violet-700 bg-clip-text text-transparent">
+            <span className="text-primary">
               GAMING
             </span>
           </p>
@@ -435,7 +435,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
             onClick={() => setTab("signin")}
             className={`flex-1 rounded-lg py-3 text-sm font-bold transition-all ${
               isSignin
-                ? "auth-primary bg-gradient-to-r from-pink-700 to-violet-700 text-white shadow"
+                ? "auth-primary bg-primary text-white shadow"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -449,7 +449,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
             onClick={() => setTab("signup")}
             className={`flex-1 rounded-lg py-3 text-sm font-bold transition-all ${
               !isSignin
-                ? "auth-primary bg-gradient-to-r from-pink-700 to-violet-700 text-white shadow"
+                ? "auth-primary bg-primary text-white shadow"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -585,7 +585,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
                   {loginError}
                 </p>
               )}
-              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
+              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
                 {loginLoading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Saving…
@@ -643,7 +643,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
                 </p>
               )}
 
-              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
+              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
                 {loginLoading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Signing in…
@@ -773,7 +773,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
               </p>
             )}
 
-            <Button type="submit" disabled={signupLoading} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
+            <Button type="submit" disabled={signupLoading} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
               {signupLoading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Creating account…

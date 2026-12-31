@@ -222,6 +222,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <article className="container-site pt-8">
+        <div className="mx-auto max-w-[860px]">
         {/* Breadcrumbs */}
         <nav
           aria-label="Breadcrumb"
@@ -230,27 +231,27 @@ export default async function ArticleDetailPage({ params }: Props) {
           <Link href="/" className="hover:text-accent transition-colors">
             Home
           </Link>
-          <span className="text-border">/</span>
+          <span className="text-muted-foreground">/</span>
           <Link href="/news" className="hover:text-accent transition-colors">
             News
           </Link>
-          <span className="text-border">/</span>
+          <span className="text-muted-foreground">/</span>
           <span className="text-foreground line-clamp-1">{article.title}</span>
         </nav>
 
         {/* Hero */}
         <header className="card-surface mt-4 overflow-hidden bg-gradient-to-br from-card via-card/85 to-primary/5">
-          <div className="relative min-h-56 sm:min-h-72">
+          <div className="on-dark relative min-h-72 sm:min-h-[26rem]">
             <SafeImage
               src={cover}
               alt={article.title}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 900px"
-              className="object-cover"
+              className="object-cover object-[50%_10%]"
             />
             <div className="absolute inset-0 image-hero-shade" aria-hidden="true" />
-            <div className="relative px-6 pb-6 pt-32 sm:px-10 sm:pb-10 sm:pt-40">
+            <div className="relative px-6 pb-6 pt-40 sm:px-10 sm:pb-10 sm:pt-60">
               <span className="inline-block rounded-full bg-black/60 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white border border-white/40">
                 {article.category}
               </span>
@@ -275,17 +276,17 @@ export default async function ArticleDetailPage({ params }: Props) {
             <span>• {byline.role}</span>
             {published && (
               <>
-                <span className="text-border">•</span>
+                <span className="text-muted-foreground">•</span>
                 <span>Published{" "}<time dateTime={published}>{formatArticleDate(published, showBylineTimes)}</time></span>
               </>
             )}
             {modified && (
               <>
-                <span className="text-border">•</span>
+                <span className="text-muted-foreground">•</span>
                 <span>Updated{" "}<time dateTime={modified}>{formatArticleDate(modified, showBylineTimes)}</time></span>
               </>
             )}
-            <span className="text-border">•</span>
+            <span className="text-muted-foreground">•</span>
             <span className="flex items-center gap-1">
               <Clock className="h-3 w-3" aria-hidden="true" />{" "}
               {readingTime(bodyMarkdown)}
@@ -296,7 +297,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         {/* Body */}
         <div className="mt-8">
           <div className="min-w-0">
-            <div className="card-surface mb-5 border-l-4 border-primary p-5">
+            <div className="card-surface mb-5 p-5">
               <p className="font-semibold leading-relaxed">{article.excerpt}</p>
               <p className="mt-3 text-sm text-muted-foreground">
                 Read the sources and uncertainty notes below.{" "}
@@ -321,7 +322,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
                     <ListOrdered className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="text-sm font-bold uppercase tracking-[0.14em] text-foreground">
+                  <span className="text-base font-bold text-foreground">
                     Table of Contents
                   </span>
                 </summary>
@@ -335,7 +336,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                         href={`#${item.id}`}
                         className="group flex items-baseline gap-2.5 py-2.5 text-sm text-muted-foreground transition-colors hover:text-primary"
                       >
-                        <span className="shrink-0 font-bold tabular-nums text-foreground/60 group-hover:text-primary">
+                        <span className="shrink-0 font-bold tabular-nums text-muted-foreground group-hover:text-primary">
                           {i + 1}.
                         </span>
                         <span className="leading-snug group-hover:underline group-hover:underline-offset-4">
@@ -348,7 +349,7 @@ export default async function ArticleDetailPage({ params }: Props) {
               </details>
             )}
             <div className="card-surface p-6 sm:p-10">
-              <div className="mt-6 space-y-5 overflow-x-auto break-words text-base leading-[1.75] text-foreground/90 prose-headings:font-bold prose-headings:text-foreground prose-h2:text-2xl prose-h2:mt-8 prose-h3:text-xl prose-h3:mt-6 prose-p:my-4 prose-strong:text-foreground prose-ul:my-4 prose-ul:list-disc prose-ul:pl-6 prose-ol:my-4 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1 prose-a:text-accent prose-a:underline hover:prose-a:text-foreground prose-blockquote:border-l-4 prose-blockquote:border-accent/40 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-muted-foreground">
+              <div className="mt-6 space-y-5 overflow-x-auto break-words text-[1.0625rem] leading-[1.75] text-foreground/90 prose-headings:font-bold prose-headings:text-foreground prose-h2:text-2xl prose-h2:mt-8 prose-h3:text-xl prose-h3:mt-6 prose-p:my-4 prose-strong:text-foreground prose-ul:my-4 prose-ul:list-disc prose-ul:pl-6 prose-ol:my-4 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1 prose-a:text-accent prose-a:underline hover:prose-a:text-foreground prose-blockquote:border-l-4 prose-blockquote:border-accent/40 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-muted-foreground">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={markdownComponents}
@@ -399,6 +400,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             text="Subscribe to our newsletter and get the latest GTA 6 news & exclusive articles straight to your inbox."
           />
         </section>
+        </div>
       </article>
     </SiteShell>
   );

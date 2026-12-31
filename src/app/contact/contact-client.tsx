@@ -82,10 +82,8 @@ export function ContactClient() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
           <div className="pointer-events-none absolute right-1/4 bottom-0 h-48 w-48 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative px-6 py-12 sm:px-10">
-            <p className="section-eyebrow text-accent">Contact Us</p>
             <h1 className="mt-3 max-w-md font-display text-4xl font-extrabold leading-tight">
-              We&apos;d Love to <br /> Hear from{" "}
-              <span className="text-primary">You!</span>
+              Contact Taish Gaming
             </h1>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
               Have questions, feedback, or need help? Send us a message and
@@ -137,11 +135,10 @@ export function ContactClient() {
           <div className="card-surface p-8 flex flex-col items-center justify-center text-center space-y-3">
             <CheckCircle className="w-12 h-12 text-emerald-500 animate-bounce" />
             <h2 className="font-display text-xl font-bold">
-              Message Transmitted!
+              Message sent
             </h2>
             <p className="text-sm text-muted-foreground max-w-sm">
-              Thank you for contacting the Taish Gaming team. Our dispatch team
-              will review your inquiry shortly.
+              Thank you for contacting the Taish Gaming team. We will read it and reply by email if it needs an answer.
             </p>
             <Button
               onClick={() => setSubmitted(false)}

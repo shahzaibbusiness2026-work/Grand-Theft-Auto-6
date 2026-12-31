@@ -317,7 +317,7 @@ export function CharacterDetailModal({
 
                 <button
                   onClick={onClose}
-                  className="min-h-[44px] px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white transition-all shadow-md shadow-pink-500/20"
+                  className="min-h-[44px] px-4 py-1.5 rounded-xl text-xs font-bold bg-primary text-white transition-all shadow-md shadow-pink-500/20"
                 >
                   Close Dossier
                 </button>
