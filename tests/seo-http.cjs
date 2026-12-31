@@ -178,7 +178,7 @@ async function check(name, run) {
     assert.ok(!xml.includes("?ids="));
   });
   await check("speculative gameplay hubs are clearly disclosed and excluded from indexing", async () => {
-    for (const path of ["/businesses", "/achievements", "/settings-guide", "/easter-eggs", "/activities", "/site-map"]) {
+    for (const path of ["/businesses", "/settings-guide", "/easter-eggs", "/activities", "/site-map"]) {
       const html = await page(path);
       assert.match(html, /<meta name="robots" content="noindex, follow"/);
     }

@@ -8,7 +8,7 @@ import { pageOpenGraph } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
     openGraph: pageOpenGraph("/tools/character-quiz"),
-  title: "Which GTA 6 Character Are You?",
+  title: "Which GTA 6 Character Are You? Take the Quiz",
   description: "Take the GTA 6 personality quiz and find out which character matches you — Lucia, Jason, Brian, Cal, Boobie or Raul — and get your Leonida result.",
 
   alternates: { canonical: "/tools/character-quiz" },

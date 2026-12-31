@@ -10,7 +10,7 @@ import { ToolStatusBanner } from "@/components/tool-status-banner";
 import { pageOpenGraph } from "@/lib/page-metadata";
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/tools/map-distance-calculator"),
-  title: "GTA 6 Map Distance Calculator",
+  title: "GTA 6 Map Distance & Travel Time Calculator",
   description: PUBLIC_TOOL_COPY["/tools/map-distance-calculator"],
 
   alternates: { canonical: "/tools/map-distance-calculator" },

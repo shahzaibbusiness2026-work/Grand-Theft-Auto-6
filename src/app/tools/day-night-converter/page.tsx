@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 import { ToolStatusBanner } from "@/components/tool-status-banner";
 import { pageOpenGraph } from "@/lib/page-metadata";
-const title = "GTA 6 Time to Real Time Converter";
+const title = "GTA 6 Time to Real Time: Day & Night Converter";
 
 export const metadata: Metadata = {
   openGraph: { ...pageOpenGraph("/tools/day-night-converter"), title },
@@ -99,7 +99,7 @@ export default function DayNightConverterPage() {
             GTA 6 <span className="text-primary">Game Time to Real Time Converter</span>
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Enter the current game time and the hour you want to reach. The calculator estimates how many real minutes you would wait. You can also enter a real-time wait and see where the game clock would end up. Set your own clock rate or try the example below. The GTA VI clock rate and day-night schedule are unverified.
+            Use this to plan around the GTA 6 day and night cycle. Enter the current game time and the hour you want to reach. The calculator estimates how many real minutes you would wait. You can also enter a real-time wait and see where the game clock would end up. Set your own clock rate or try the example below. The GTA VI clock rate and day-night schedule are unverified.
           </p>
         </div>
 

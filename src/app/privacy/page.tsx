@@ -108,9 +108,10 @@ export default function Page() {
           We use Google Analytics 4 to measure visits and page views. Its
           tag loads on public pages and sends usage data, such as pages
           viewed, approximate location and device information, to Google,
-          which may set cookies or similar technologies. You can limit this
-          in your browser settings or with Google&apos;s analytics opt-out
-          tools.
+          which may set cookies. In the European Economic Area, the UK and
+          Switzerland, its cookies stay off unless you accept them. Elsewhere
+          they are on until you decline. With cookies off, the tag still
+          sends limited, cookieless signals. You can change your choice below.
         </p>
         <p>
           Plausible analytics and Google AdSense are optional integrations
