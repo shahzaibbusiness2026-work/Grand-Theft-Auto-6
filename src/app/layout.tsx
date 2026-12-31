@@ -1,4 +1,5 @@
-import { OptionalIntegrations } from "@/components/optional-integrations";
+import { CookieBanner, OptionalIntegrations } from "@/components/optional-integrations";
+import { googleTagScript } from "@/lib/consent";
 import { WebVitals } from "@/components/web-vitals";
 import type { Metadata } from "next";
 import { Barlow_Condensed } from "next/font/google";
@@ -140,18 +141,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
-        {/* Google tag (GA4) — loads on every page */}
+        {/* Google tag (GA4). Its cookies follow the visitor's choice; see lib/consent. */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
+          {googleTagScript(GA_MEASUREMENT_ID)}
         </Script>
       </head>
       <body
@@ -165,6 +161,7 @@ export default function RootLayout({
             adSenseId={process.env.NEXT_PUBLIC_ADSENSE_ID}
           />
           <PlayerSyncProvider>{children}</PlayerSyncProvider>
+          <CookieBanner />
           <SpeedInsights />
         </ThemeProvider>
       </body>
