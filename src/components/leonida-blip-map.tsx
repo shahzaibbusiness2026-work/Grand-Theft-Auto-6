@@ -15,10 +15,11 @@ import type { PointerEvent } from "react";
 import { applyCommunityOverrides } from "@/lib/community-map";
 import type { AdminMapMarker } from "@/lib/admin-store";
 import { BLIP_GROUPS, mapBlips, visibleBlips, type Blip } from "@/lib/map-blips";
-import { keepMapVisible, mapFit, MAP_NATIVE_ZOOM, zoomAt } from "@/lib/map-explorer";
+import { keepMapVisible, mapFit, MAP_MAX_ZOOM, zoomAt } from "@/lib/map-explorer";
 import type { MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
 import { FALLBACK_SUBCATEGORY, LOCATION_SUBCATEGORIES } from "@/lib/map-icons";
-import { CommunityMapTiles } from "./community-map-tiles";
+import { LeonidaVectorMap, type MapPin } from "./leonida-vector-map";
+import { MapStyleSwitch, useMapStyle } from "./map-style-switch";
 
 const BLIP = 26;
 const iconFor = (subcategory: string) =>
@@ -42,6 +43,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
   const [camera, setCamera] = useState<MapCamera>();
   const [fullscreen, setFullscreen] = useState(false);
+  const [mapStyle, setMapStyle] = useMapStyle();
   const shell = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, MapPoint>());
@@ -54,6 +56,10 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
     const list = visibleBlips(active, view, size, BLIP + 2);
     return selected && !list.some((b) => b.id === selected.id) ? [...list, selected] : list;
   }, [active, view, size, selected]);
+  const pins = useMemo(
+    () => shown.map(({ id, name, x, y }): MapPin => ({ id, name, x, y, box: [-BLIP / 2, -BLIP / 2, BLIP / 2, BLIP / 2] })),
+    [shown],
+  );
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
     if (!term) return [];
@@ -175,7 +181,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             className="pointer-events-none absolute left-0 top-0 origin-top-left"
             style={{ width: 1400, height: 1400, transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.zoom})` }}
           >
-            <CommunityMapTiles zoom={view.zoom} pan={view} viewport={size} mode="standard" />
+            <LeonidaVectorMap zoom={view.zoom} pan={view} viewport={size} base={mapStyle} pins={pins} pinNames={view.zoom >= 9} />
           </div>
         )}
         {shown.map((blip) => {
@@ -310,16 +316,18 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
         )}
       </div>
 
+      <MapStyleSwitch value={mapStyle} onChange={setMapStyle} className="absolute bottom-10 left-3 z-30 md:bottom-9 md:left-1/2 md:-translate-x-1/2" />
+
       {/* Zoom */}
-      <div className="absolute bottom-8 right-3 z-40 grid gap-1 rounded-xl border border-white/15 bg-[#0b1620]/90 p-1.5 text-white">
-        <button type="button" aria-label="Zoom in" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" disabled={view.zoom >= MAP_NATIVE_ZOOM} onClick={() => zoomBy(1.4)}><Plus size={19} /></button>
+      <div className="absolute bottom-10 right-3 z-40 grid md:bottom-9 gap-1 rounded-xl border border-white/15 bg-[#0b1620]/90 p-1.5 text-white">
+        <button type="button" aria-label="Zoom in" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" disabled={view.zoom >= MAP_MAX_ZOOM} onClick={() => zoomBy(1.4)}><Plus size={19} /></button>
         <button type="button" aria-label="Zoom out" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" disabled={view.zoom <= fit.zoom} onClick={() => zoomBy(0.7)}><Minus size={19} /></button>
         <button type="button" aria-label="Reset view" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15" onClick={() => { setCamera(undefined); select(undefined); }}><RotateCcw size={17} /></button>
         <button type="button" aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15" onClick={toggleFullscreen}>{fullscreen ? <Minimize size={17} /> : <Maximize size={17} />}</button>
       </div>
 
-      <p className="pointer-events-auto absolute bottom-1.5 right-3 z-30 text-[10px] text-white/80 [text-shadow:0_1px_2px_#000]">
-        Map © Rockstar Games · Locations: <a href="https://map.gtadb.org/" className="underline">GTADB</a> (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>)
+      <p className="pointer-events-auto absolute bottom-0 right-0 z-30 max-w-full rounded-tl-lg bg-[#0b1620]/80 px-2 py-1 text-right text-[11px] leading-tight text-white">
+        Map by Taish Gaming, based on Rockstar’s game map. Data: <a href="https://map.gtadb.org/" className="underline">GTADB</a> (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>)
       </p>
     </div>
   );

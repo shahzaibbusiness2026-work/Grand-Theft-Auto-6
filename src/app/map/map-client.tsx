@@ -34,15 +34,15 @@ export function MapClient({ view, initialPlace, markers = [], embedded = false }
         <h1>GTA 6 Interactive Map: Leonida & Vice City</h1>
         {viceCity ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Zoom into Vice City’s streets, beaches and landmarks in a flat 2D view. The streets come from Rockstar’s official map and the pins from the GTADB landmark database. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
+            Zoom into Vice City’s streets, beaches and landmarks in a flat 2D view. We drew the streets ourselves from Rockstar’s game map, so they stay sharp however far you zoom. Pins come from the GTADB database. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
           </p>
         ) : view === "full" ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Every gun store, mod shop, safehouse, bank, shop and garage in Leonida, on Rockstar’s official map. The legend adds landmarks, nature and the rest of the {named.length.toLocaleString("en-US")} named places, or search for one by name.
+            Every gun store, mod shop, safehouse, bank, shop and garage in Leonida, on a map we drew ourselves. It stays sharp however far you zoom, and Satellite gives you a ground view we painted. The legend adds landmarks, nature and the rest of the {named.length.toLocaleString("en-US")} named places, or search for one by name.
           </p>
         ) : view === "explore" ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Explore Leonida’s roads, towns and islands on a map rendered from Rockstar’s official GTA VI map. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
+            Explore Leonida’s roads, towns and islands on a map we drew ourselves from Rockstar’s game map. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.
           </p>
         ) : (
           <p className="max-w-3xl text-sm text-muted-foreground">

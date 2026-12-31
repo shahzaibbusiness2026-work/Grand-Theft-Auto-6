@@ -6,8 +6,8 @@ from pathlib import Path
 from PIL import Image, ImageColor
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = json.loads((ROOT / "src/lib/community-map-assets.json").read_text())
-OUTPUT = (ROOT / "public" / CONFIG["directory"].lstrip("/")).resolve()
+CONFIG = json.loads((ROOT / "scripts/leonida-map/source-tiles.json").read_text())
+OUTPUT = (ROOT / ".map-source" / CONFIG["directory"].lstrip("/")).resolve()
 TILE_SIZE = CONFIG["tileSize"]
 OCEAN = ImageColor.getrgb(CONFIG["oceanColor"])
 
@@ -54,8 +54,8 @@ def update_manifest() -> None:
 
 
 if __name__ == "__main__":
-    if not OUTPUT.is_relative_to((ROOT / "public/maps").resolve()):
-        raise SystemExit("The artwork directory must be inside this repository's public/maps.")
+    if not OUTPUT.is_relative_to((ROOT / ".map-source").resolve()):
+        raise SystemExit("The artwork directory must be inside .map-source.")
     for tile_path in (OUTPUT / "tiles").glob("*/*.jpg"):
         if not tile_path.resolve().is_relative_to(OUTPUT):
             raise SystemExit("Unexpected tile path outside the artwork directory.")

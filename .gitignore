@@ -34,3 +34,4 @@ Thumbs.db
 # Local verification, exported reports and browser artifacts
 /tmp/
 /output/
+.map-source/

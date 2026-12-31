@@ -41,13 +41,13 @@ import {
   Flame,
   ChevronDown,
   Moon,
+  Map as MapIcon,
   Satellite,
 } from "lucide-react";
 import {
   locationSubcategoryForTypes,
   DEFAULT_HIDDEN_SUBCATEGORIES,
 } from "@/lib/map-icons";
-import type { MapBaseStyle } from "./community-map-tiles";
 import { cn } from "@/lib/utils";
 import {
   getStoredUserState,
@@ -64,7 +64,7 @@ import {
   COMMUNITY_MAP_SPACE,
   nextUnvisited,
 } from "@/lib/community-map";
-import { CommunityMapTiles } from "./community-map-tiles";
+import { LeonidaVectorMap, type MapBaseStyle } from "./leonida-vector-map";
 import { getMapMarkers } from "@/lib/services/map";
 import { parseCanvasPosition } from "@/lib/map-position";
 import { MAP_OVERVIEW } from "@/lib/map-explorer";
@@ -298,8 +298,9 @@ const DISTRICTS = [
 /** Map base styles. Shared by the floating switcher (panel closed) and the
     in-panel switcher (panel open) so the two never drift apart. */
 const MAP_STYLE_OPTIONS = [
-  { id: "community", label: "Map", icon: Satellite },
-  { id: "streets", label: "Streets", icon: Moon },
+  { id: "community", label: "Map", icon: MapIcon },
+  { id: "satellite", label: "Satellite", icon: Satellite },
+  { id: "streets", label: "Night", icon: Moon },
 ] as const;
 
 /** A generic CMS verification flag is not a field-specific evidence review. */
@@ -465,7 +466,7 @@ export function SatelliteInteractiveMap({
   // zoom even though the tile files are sharp. 24 lands just past
   // native (~262px, 1.02×) with no visible upscale. The HUD shows
   // zoom × 100, so the new max reads 2400%.
-  const MAX_ZOOM = 24;
+  const MAX_ZOOM = 64;
   const MIN_ZOOM = 0.2;
 
   // Taish Tilt (3D view): a fixed 55° tilt of the map plane, pure CSS —
@@ -667,7 +668,7 @@ export function SatelliteInteractiveMap({
     if (edition !== "community") return;
     const params = new URLSearchParams(location.search);
     const style = params.get("style");
-    if (style === "streets" || style === "community")
+    if (style === "streets" || style === "community" || style === "satellite")
       setMapStyle(style);
   }, [edition]);
   const chooseMapStyle = useCallback((style: MapBaseStyle) => {
@@ -2150,7 +2151,7 @@ export function SatelliteInteractiveMap({
         {edition === "community" && (
           <img
             src={MAP_OVERVIEW}
-            alt="Map of Leonida rendered from Rockstar’s official GTA VI map"
+            alt="Map of Leonida, the state in GTA 6, drawn by Taish Gaming"
             width={1536}
             height={1536}
             fetchPriority="high"
@@ -3057,7 +3058,7 @@ export function SatelliteInteractiveMap({
             >
             {/* The Real Satellite Map Image */}
             {edition === "community" ? (
-              <CommunityMapTiles
+              <LeonidaVectorMap
                 zoom={zoom}
                 pan={pan}
                 viewport={viewportSize}

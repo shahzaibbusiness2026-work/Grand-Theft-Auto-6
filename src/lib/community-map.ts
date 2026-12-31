@@ -30,7 +30,7 @@ export function applyCommunityOverrides(markers: AdminMapMarker[] = []) {
   });
 }
 export const COMMUNITY_MAP_CREDIT =
-  "Map © Rockstar Games. Locations: GTADB landmark data (CC BY 4.0).";
+  "Map drawn by Taish Gaming from Rockstar’s game map. Shapes and locations: GTADB (CC BY 4.0).";
 export function communityCategory(types: string[]) {
   const tokens = types.map((t) =>
     t.toLowerCase().replace(/^(#|\/\/)+/, "").trim(),

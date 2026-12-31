@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: MAP_OVERVIEW,
-        alt: "GTA 6 map of Leonida rendered from Rockstar’s official map",
+        alt: "GTA 6 map of Leonida drawn by Taish Gaming",
       },
     ],
   },

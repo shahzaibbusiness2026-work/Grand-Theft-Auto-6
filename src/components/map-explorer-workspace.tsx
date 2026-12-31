@@ -12,13 +12,14 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import {
-  explorerPins, findExplorerPlace, keepMapVisible, mapFit, MAP_CANVAS, MAP_NATIVE_ZOOM, MAP_OVERVIEW,
+  explorerPins, findExplorerPlace, keepMapVisible, mapFit, MAP_CANVAS, MAP_MAX_ZOOM, MAP_OVERVIEW,
   searchExplorerPlaces, zoomAt,
 } from "@/lib/map-explorer";
 import type { ExplorerMode, ExplorerPlace, MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
 import { explorerLocationSymbol, normalizeMapType } from "@/lib/map-icons";
 import { ROCKSTAR_LEONIDA_MAP_URL } from "@/lib/regions";
-import { CommunityMapTiles } from "./community-map-tiles";
+import { LeonidaVectorMap, type MapPin } from "./leonida-vector-map";
+import { MapStyleSwitch, useMapStyle } from "./map-style-switch";
 import styles from "./map-explorer.module.css";
 
 type Place = ExplorerPlace;
@@ -92,6 +93,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
+  const [mapStyle, setMapStyle] = useMapStyle();
   const resultsList = useRef<HTMLDivElement>(null);
   const measuredSize = useRef(size);
   const pointers = useRef(new Map<number, MapPoint>());
@@ -102,6 +104,11 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
   const visibleResults = place ? [place, ...results.filter(({ id }) => id !== place.id)] : results;
   const pins = explorerPins(query.trim() || view.zoom > fit.zoom * (viceCity ? 1.45 : 2)
     ? results : featured, view, size, place);
+  // Symbol above the point, and its name below when it shows one.
+  const covered = pins.map(({ id, name, x, y }): MapPin => {
+    const labelled = place?.id === id || (viceCity && !id.startsWith("gtadb-"));
+    return { id, name, x, y, box: labelled ? [-54, -46, 54, 34] : [-22, -46, 22, 2] };
+  });
 
   useEffect(() => {
     const element = canvas.current;
@@ -275,7 +282,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
               className="pointer-events-none absolute left-0 top-0 origin-top-left"
               style={{ width: MAP_CANVAS, height: MAP_CANVAS, transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.zoom})` }}
             >
-              <CommunityMapTiles zoom={view.zoom} pan={view} viewport={size} mode="standard" />
+              <LeonidaVectorMap zoom={view.zoom} pan={view} viewport={size} base={mapStyle} pins={covered} />
               {pins.map((pin) => {
                 const symbol = explorerLocationSymbol(pin.name, pin.types);
                 const Icon = symbol.icon;
@@ -306,8 +313,8 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
               })}
             </div>
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- matches the tiled view's local overview
-            <img src={MAP_OVERVIEW} alt="Map of Leonida rendered from Rockstar’s official GTA VI map" fetchPriority="high"
+            // eslint-disable-next-line @next/next/no-img-element -- same picture the map opens with
+            <img src={MAP_OVERVIEW} alt="Map of Leonida, the state in GTA 6, drawn by Taish Gaming" fetchPriority="high"
               className="pointer-events-none absolute inset-0 h-full w-full object-contain p-3" />
           )}
         </div>
@@ -317,12 +324,13 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
           </span>
         )}
         <div className="absolute right-3 top-3 flex gap-1 rounded-xl border border-white/20 bg-[#10282e] p-1.5 text-white lg:grid">
-          <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" aria-label="Zoom in" onClick={() => zoomBy(1.33)} disabled={view.zoom >= MAP_NATIVE_ZOOM}><Plus size={20} /></button>
+          <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" aria-label="Zoom in" onClick={() => zoomBy(1.33)} disabled={view.zoom >= MAP_MAX_ZOOM}><Plus size={20} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" aria-label="Zoom out" onClick={() => zoomBy(0.75)} disabled={view.zoom <= fit.zoom}><Minus size={20} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15" aria-label="Reset map view" onClick={() => selectPlace()}><RotateCcw size={18} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15" aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={toggleFullscreen}>{fullscreen ? <Minimize size={18} /> : <Maximize size={18} />}</button>
         </div>
         <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end gap-2 text-xs font-medium text-white">
+          <MapStyleSwitch value={mapStyle} onChange={setMapStyle} />
           {place && <p className="rounded-md bg-[#10282e] px-2 py-1 text-[#b7e4e3]">{place.name}</p>}
         </div>
       </div>

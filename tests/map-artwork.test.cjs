@@ -12,18 +12,34 @@ require.extensions[".ts"] = (module, filename) => module._compile(
 
 const root = path.resolve(__dirname, "..");
 
-test("the official-map tiles stay inside the configured artwork bounds and credit Rockstar", () => {
-  assert.ok(!fs.existsSync(path.join(root, "public/maps/gtadb-yanis17")));
-  const atlas = path.join(root, "public/maps/gtadb-official-day");
-  const source = require(path.join(atlas, "source.json"));
-  const config = require(path.join(root, "src/lib/community-map-assets.json"));
-  assert.equal(source.cleanArtworkVersion, config.artworkVersion);
-  assert.match(source.mapCopyright, /Rockstar Games/);
-  for (const level of Object.keys(config.upstreamRanges)) {
-    const side = 4 * 2 ** Number(level);
-    const maxX = Math.ceil(config.artworkRight * side) - 1;
-    const files = fs.readdirSync(path.join(atlas, "tiles", level));
-    assert.ok(files.length && files.every((file) => Number(file.split(",")[2].split(".")[0]) <= maxX));
+test("our own map ships every tile it lists and credits where its shapes come from", () => {
+  const tileset = require(path.join(root, "src/lib/leonida-map-tiles.json"));
+  const folder = path.join(root, "public", tileset.directory);
+  const source = require(path.join(folder, "source.json"));
+  assert.match(source.basedOn, /GTADB.*CC BY 4\.0/);
+  assert.match(source.gameMapCopyright, /Rockstar Games/);
+  assert.ok(fs.existsSync(path.join(folder, "LICENSE-DATA.txt")));
+  const layers = new Set(["deep", "shal", "land", "sand", "green", "gdk", "glt", "bld", "roof", "road", "run", "hwy"]);
+  for (const [level, names] of Object.entries(tileset.levels)) {
+    assert.deepEqual(fs.readdirSync(path.join(folder, level)).map((file) => file.replace(".json", "")).sort(), [...names].sort());
+    for (const name of names.slice(0, 12)) {
+      const tile = JSON.parse(fs.readFileSync(path.join(folder, level, `${name}.json`), "utf8"));
+      for (const [layer, shape] of Object.entries(tile)) {
+        assert.ok(layers.has(layer), layer);
+        assert.match(shape, /^M[-\d]/);
+      }
+    }
+  }
+  assert.ok(!fs.existsSync(path.join(root, "public/maps/gtadb-official-day")), "picture tiles blur when stretched");
+});
+
+test("map labels sit on the map and use only names from the landmark data", () => {
+  const labels = require(path.join(root, "src/lib/leonida-map-labels.json"));
+  const areas = new Set(require(path.join(root, "src/lib/community-map-data.json")).flatMap((row) => row.area.split(",").map((part) => part.trim())));
+  assert.ok(labels.length > 100);
+  for (const [name, x, y, rank] of labels) {
+    assert.ok(areas.has(name), name);
+    assert.ok(x > 0 && x < 1400 && y > 0 && y < 1400 && rank >= 0 && rank <= 3, name);
   }
 });
 
@@ -67,7 +83,7 @@ test("Jason's safehouse is searchable with a single pin and a reviewed preview",
 });
 
 test("old map links stay on-site and zoom retains its anchor", () => {
-  const { mapView, mapFit, zoomAt, MAP_NATIVE_ZOOM } = require("../src/lib/map-explorer.ts");
+  const { mapView, mapFit, zoomAt, MAP_MAX_ZOOM } = require("../src/lib/map-explorer.ts");
   assert.equal(mapView({}), "full");
   assert.equal(mapView({ view: "community" }), "planner");
   assert.equal(mapView({ view: "search" }), "explore");
@@ -78,7 +94,7 @@ test("old map links stay on-site and zoom retains its anchor", () => {
   const camera = mapFit({ width: 390, height: 520 });
   const anchor = { x: 170, y: 230 };
   const zoomed = zoomAt(camera, 99, anchor, camera.zoom);
-  assert.equal(zoomed.zoom, MAP_NATIVE_ZOOM);
+  assert.equal(zoomed.zoom, MAP_MAX_ZOOM);
   assert.ok(Math.abs((anchor.x - zoomed.x) / zoomed.zoom - (anchor.x - camera.x) / camera.zoom) < 1e-6);
 });
 

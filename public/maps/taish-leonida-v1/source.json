@@ -1,0 +1,9 @@
+{
+  "name": "Taish Gaming map of Leonida",
+  "drawnBy": "Taish Gaming",
+  "basedOn": "Shapes traced from the GTADB \"day\" tiles of Rockstar Games' official GTA VI map (https://map.gtadb.org/, CC BY 4.0)",
+  "gameMapCopyright": "Rockstar Games",
+  "changes": "Tiles converted to vector shapes, simplified for each zoom level and recoloured. Satellite style, relief and labels added by Taish Gaming.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "builtAt": "2027-01-01"
+}
