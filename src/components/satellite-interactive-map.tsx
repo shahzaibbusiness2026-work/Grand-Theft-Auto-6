@@ -1731,7 +1731,7 @@ export function SatelliteInteractiveMap({
         className={`dark-panel ${mapStyles.darkSurface} flex flex-wrap items-center justify-between gap-3 border-b border-border bg-[#070b14] px-4 py-3 sm:px-6 rounded-t-3xl`}
       >
         <div className="hidden sm:flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-[#FF2E9A] to-violet-500 text-white shadow-[0_0_15px_rgba(255,46,154,0.4)]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-[0_0_15px_rgba(255,46,154,0.4)]">
             <Radio className="h-5 w-5 animate-pulse" />
           </div>
           <div>
@@ -2285,7 +2285,7 @@ export function SatelliteInteractiveMap({
                   </div>
                   <div className="h-2 rounded-full bg-black/40 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#FF2E9A] to-violet-500 transition-all duration-500"
+                      className="h-full rounded-full bg-primary transition-all duration-500"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -2601,7 +2601,7 @@ export function SatelliteInteractiveMap({
                       "All matching pins are marked, or there are no matching pins.",
                     );
                 }}
-                className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF2E9A] to-violet-500 py-2 text-xs font-black text-white shadow-md hover:brightness-105 transition-all"
+                className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-primary py-2 text-xs font-black text-white shadow-md hover:brightness-105 transition-all"
               >
                 <Navigation className="h-3.5 w-3.5" />
                 <span>Next unvisited</span>
@@ -2791,7 +2791,7 @@ export function SatelliteInteractiveMap({
 
               <button
                 onClick={() => focusOnPOI(selectedPOI)}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF2E9A] to-violet-500 py-2 text-xs font-black text-white shadow-md hover:brightness-105 transition-all"
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-primary py-2 text-xs font-black text-white shadow-md hover:brightness-105 transition-all"
               >
                 <Navigation className="h-3.5 w-3.5" />
                 <span>Center pin</span>

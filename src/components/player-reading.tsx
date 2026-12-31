@@ -27,7 +27,7 @@ export async function PlayerReading({
       >
         ← Back to {kind === "article" ? "news" : "guides"}
       </Link>
-      <h1 className="my-5 text-3xl font-bold leading-tight">{record.title}</h1>
+      <h1 className="my-5">{record.title}</h1>
       <PlayerBookmarkButton title={record.title} path={path} kind={kind} />
       <div className="player-reading mt-5 space-y-4 text-slate-200">
         <ReactMarkdown
@@ -39,10 +39,10 @@ export async function PlayerReading({
               </Link>
             ),
             h2: ({ children }) => (
-              <h2 className="mt-8 text-2xl font-bold">{children}</h2>
+              <h2 className="mt-8">{children}</h2>
             ),
             h3: ({ children }) => (
-              <h3 className="mt-6 text-xl font-bold">{children}</h3>
+              <h3 className="mt-6">{children}</h3>
             ),
             p: ({ children }) => <p className="leading-7">{children}</p>,
             ul: ({ children }) => (

@@ -116,8 +116,8 @@ ${lines.join("\n")}`;
   return (
     <div className="space-y-10">
       {/* Heist Presets Bar */}
-      <div className="card-surface p-4 rounded-2xl border border-border flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-2 flex items-center gap-1">
+      <div className="card-surface p-4 rounded-xl border border-border flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-muted-foreground mr-2 flex items-center gap-1">
           <HandCoins className="h-3.5 w-3.5 text-gold-light" /> Heist Presets:
         </span>
         {HEIST_PRESETS.map((p) => (
@@ -149,10 +149,9 @@ ${lines.join("\n")}`;
       {/* Main Grid */}
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* INPUTS COLUMN (5 cols) */}
-        <div className="lg:col-span-5 card-surface p-6 rounded-3xl border border-border shadow-xl space-y-5">
+        <div className="lg:col-span-5 card-surface p-6 rounded-xl border border-border space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-border">
-            <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-              <HandCoins className="h-4 w-4 text-accent" /> Heist Details
+            <h2 className="text-foreground flex items-center gap-2">Heist Details
             </h2>
             <button
               onClick={handleReset}
@@ -166,7 +165,7 @@ ${lines.join("\n")}`;
           <div>
             <label className="block text-xs font-bold text-muted-foreground mb-1.5 flex justify-between">
               <span>Total Heist Take ($, est.)</span>
-              <span className="font-mono text-emerald-400 font-bold">${take.toLocaleString()}</span>
+              <span className="tabular-nums text-emerald-400 font-bold">${take.toLocaleString()}</span>
             </label>
             <input
               type="number"
@@ -174,7 +173,7 @@ ${lines.join("\n")}`;
               step={50000}
               value={take}
               onChange={(e) => setTake(Math.max(0, Number(e.target.value)))}
-              className="w-full rounded-xl border border-border bg-muted/70 p-3 text-sm font-mono text-foreground focus:border-accent focus:outline-none"
+              className="w-full rounded-xl border border-border bg-muted/70 p-3 text-sm tabular-nums text-foreground focus:border-accent focus:outline-none"
             />
           </div>
 
@@ -195,7 +194,7 @@ ${lines.join("\n")}`;
 
             <div className="space-y-4">
               {members.map((m) => (
-                <div key={m.id} className="rounded-2xl border border-border bg-muted/60 p-4 space-y-3">
+                <div key={m.id} className="rounded-xl border border-border bg-muted/60 p-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
@@ -225,7 +224,7 @@ ${lines.join("\n")}`;
                         step={1}
                         value={m.cut}
                         onChange={(e) => setCut(m.id, Number(e.target.value))}
-                        className="w-20 rounded-lg border border-border bg-muted/70 p-2 text-sm font-mono font-bold text-foreground text-right focus:border-accent focus:outline-none"
+                        className="w-20 rounded-lg border border-border bg-muted/70 p-2 text-sm tabular-nums font-bold text-foreground text-right focus:border-accent focus:outline-none"
                       />
                     </div>
                     <input
@@ -258,7 +257,7 @@ ${lines.join("\n")}`;
         <div className="lg:col-span-7 space-y-6">
           {/* Validation banner */}
           {!isBalanced && (
-            <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 flex items-start gap-3">
+            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 flex items-start gap-3">
               <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
               <div className="text-sm">
                 <p className="font-bold text-foreground">
@@ -272,24 +271,24 @@ ${lines.join("\n")}`;
           )}
 
           {/* Results Card */}
-          <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl">
+          <div className="card-surface p-6 rounded-xl border border-border">
             <div className="flex items-center justify-between gap-4 pb-4 border-b border-border">
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">Total Take (est.)</span>
-                <div className="font-display text-3xl sm:text-4xl font-black text-foreground mt-0.5">
+                <span className="text-xs font-bold text-muted-foreground">Total Take (est.)</span>
+                <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-0.5">
                   ${take.toLocaleString()}
                 </div>
               </div>
               <div className="text-right">
                 <span
                   className={cn(
-                    "font-mono text-2xl font-black",
+                    "tabular-nums text-2xl font-bold",
                     isBalanced ? "text-emerald-400" : "text-amber-400"
                   )}
                 >
                   {totalCut}%
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Cuts Total</span>
+                <span className="block text-xs font-bold text-muted-foreground">Cuts Total</span>
               </div>
             </div>
 
@@ -299,9 +298,9 @@ ${lines.join("\n")}`;
                 <div
                   key={r.id}
                   className={cn(
-                    "rounded-2xl border p-4 transition-all",
+                    "rounded-xl border p-4 transition-all",
                     r.isHighest
-                      ? "border-gold/40 bg-gold/10 shadow-lg"
+                      ? "border-gold/40 bg-gold/10"
                       : "border-border bg-muted/60"
                   )}
                 >
@@ -310,12 +309,12 @@ ${lines.join("\n")}`;
                       {r.name || `Player ${r.id}`}
                     </span>
                     {r.isHighest && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-gold/20 border border-gold/40 px-2 py-0.5 text-xs font-black text-gold-light uppercase tracking-wider shrink-0">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gold/20 border border-gold/40 px-2 py-0.5 text-xs font-bold text-gold-light shrink-0">
                         <Trophy className="h-3 w-3" /> Top Cut
                       </span>
                     )}
                   </div>
-                  <div className="font-mono text-2xl font-black text-foreground mt-1">
+                  <div className="tabular-nums text-2xl font-bold text-foreground mt-1">
                     ${Math.round(r.payout).toLocaleString()}
                   </div>
                   <span className="text-xs font-bold text-muted-foreground">
@@ -341,8 +340,8 @@ ${lines.join("\n")}`;
           </div>
 
           {/* Disclaimer */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-2">
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground flex items-center gap-2 mb-2">
               <Info className="h-4 w-4 text-gold-light" /> Good To Know
             </h3>
             <p className="text-xs leading-relaxed text-muted-foreground">

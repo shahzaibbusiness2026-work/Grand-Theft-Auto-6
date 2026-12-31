@@ -413,9 +413,9 @@ export function PlayerSyncProvider({
           role="dialog"
           aria-modal="false"
           aria-labelledby="sync-resolution-title"
-        className="player-sync-dialog fixed bottom-4 left-4 right-4 z-[10020] mx-auto max-w-2xl rounded-2xl border border-amber-400/50 bg-[#111827] p-5 text-slate-100 shadow-2xl"
+        className="player-sync-dialog fixed bottom-4 left-4 right-4 z-[10020] mx-auto max-w-2xl rounded-xl border border-amber-400/50 bg-[#111827] p-5 text-slate-100"
         >
-          <h2 id="sync-resolution-title" className="font-bold">
+          <h2 id="sync-resolution-title" >
             {status === "migration"
               ? "Choose how to bring your browser data into your account"
               : "Your workspace changed on another device"}

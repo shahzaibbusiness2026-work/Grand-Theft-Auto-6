@@ -2,7 +2,7 @@ import { pageOpenGraph } from "@/lib/page-metadata";
 ﻿import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { MoneyCalculatorClient } from "./money-calculator-client";
-import { DollarSign, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -82,12 +82,7 @@ export default function MoneyCalculatorPage() {
 
         {/* Page Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-3">
-            <DollarSign className="h-3 w-3" /> Financial Planning Utility
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            GTA 6 <span className="text-primary">Money Calculator</span>
-          </h1>
+<h1 className="text-foreground">GTA 6 Money Calculator</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Enter your current cash and what you want to save for. Use your recent
             payouts to estimate how many jobs or hours you have left. The worked
@@ -98,8 +93,8 @@ export default function MoneyCalculatorPage() {
         <MoneyCalculatorClient />
 
         <section className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
-            <h2 className="font-display text-base font-bold text-foreground">
+          <div className="card-surface p-6 rounded-xl border border-border space-y-3">
+            <h2 className="text-foreground">
               Worked example with the $1,500 Safe Word reward
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -129,8 +124,8 @@ export default function MoneyCalculatorPage() {
               </li>
             </ul>
           </div>
-          <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
-            <h2 className="font-display text-base font-bold text-foreground">
+          <div className="card-surface p-6 rounded-xl border border-border space-y-3">
+            <h2 className="text-foreground">
               Assumptions &amp; limits
             </h2>
             <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">

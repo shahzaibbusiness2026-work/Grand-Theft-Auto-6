@@ -89,10 +89,10 @@ export default async function WildlifePage({ params }: Props) {
           </nav>
 
           <header className="max-w-3xl">
-            <p className="text-xs font-black uppercase tracking-[0.22em] text-emerald-300">
+            <p className="text-xs font-bold text-emerald-300">
               GTA VI Wildlife
             </p>
-            <h1 className="mt-2 font-display text-3xl font-black leading-tight sm:text-4xl">
+            <h1 className="mt-2">
               {page.title}
             </h1>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -117,7 +117,7 @@ export default async function WildlifePage({ params }: Props) {
             </div>
           )}
 
-          <figure className="mt-6 overflow-hidden rounded-2xl border border-white/10">
+          <figure className="mt-6 overflow-hidden rounded-xl border border-white/10">
             <SafeImage
               src={page.hero}
               alt={page.heroAlt}
@@ -133,7 +133,7 @@ export default async function WildlifePage({ params }: Props) {
           )}
 
           <section className="mt-10 max-w-3xl">
-            <h2 className="text-xl font-black leading-tight">What the footage shows</h2>
+            <h2>What the footage shows</h2>
             <div className="mt-5 space-y-6">
               {page.footage.map((frame) => (
                 <figure
@@ -156,7 +156,7 @@ export default async function WildlifePage({ params }: Props) {
           </section>
 
           <section className="mt-10 max-w-3xl">
-            <h2 className="text-xl font-black leading-tight">What Rockstar confirmed</h2>
+            <h2>What Rockstar confirmed</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-white/75">
               {page.confirmed.map((item) => (
                 <li key={item}>{item}</li>
@@ -165,7 +165,7 @@ export default async function WildlifePage({ params }: Props) {
           </section>
 
           <section className="mt-10 max-w-3xl rounded-xl border border-white/10 bg-white/5 p-5">
-            <h2 className="text-xl font-black leading-tight">Not confirmed</h2>
+            <h2>Not confirmed</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-white/70">
               {page.notConfirmed.map((item) => (
                 <li key={item}>{item}</li>
@@ -174,7 +174,7 @@ export default async function WildlifePage({ params }: Props) {
           </section>
 
           <section className="mt-10 max-w-3xl">
-            <h2 className="text-xl font-black leading-tight">Related</h2>
+            <h2>Related</h2>
             <ul className="mt-4 space-y-2">
               {page.related.map((link) => (
                 <li key={link.href}>

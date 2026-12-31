@@ -34,7 +34,7 @@ export class SectionErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="card-surface flex flex-col items-center justify-center gap-3 rounded-2xl border border-border p-8 text-center">
+        <div className="card-surface flex flex-col items-center justify-center gap-3 rounded-xl border border-border p-8 text-center">
           <AlertTriangle className="h-8 w-8 text-gold" aria-hidden="true" />
           <p className="font-semibold text-foreground">
             {this.props.fallbackTitle || "Something went wrong loading this section."}

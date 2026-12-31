@@ -64,12 +64,10 @@ export default function WildlifeHubPage() {
           </nav>
 
           <header className="max-w-3xl">
-            <p className="text-xs font-black uppercase tracking-[0.22em] text-emerald-300">
+            <p className="text-xs font-bold text-emerald-300">
               GTA VI Wildlife
             </p>
-            <h1 className="mt-2 font-display text-3xl font-black leading-tight sm:text-4xl">
-              GTA 6 Animals and Wildlife
-            </h1>
+            <h1 className="mt-2">GTA 6 Animals and Wildlife</h1>
             <p className="mt-3 text-base leading-relaxed text-white/75">
               GTA 6 has more than 170 animal species, according to{" "}
               <a href={GAME_INFORMER} className="font-bold text-white underline">Game Informer</a>.
@@ -79,7 +77,7 @@ export default function WildlifeHubPage() {
           </header>
 
           <section aria-labelledby="animal-locations" className="mt-8 max-w-4xl">
-            <h2 id="animal-locations" className="text-xl font-bold">Where to find animals in GTA 6</h2>
+            <h2 id="animal-locations" >Where to find animals in GTA 6</h2>
             <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
               <table role="table" className="w-full text-left text-sm">
                 <thead className="bg-white/5 text-white/70">
@@ -104,7 +102,7 @@ export default function WildlifeHubPage() {
           </section>
 
           <section aria-labelledby="hunting" className="mt-8 max-w-3xl">
-            <h2 id="hunting" className="text-xl font-bold">How hunting works</h2>
+            <h2 id="hunting" >How hunting works</h2>
             <p className="mt-3 text-base leading-relaxed text-white/75">
               Hunting opens up through Bret Vogel. His requests then show as purple
               markers on your map, and a request for one animal only counts that
@@ -119,7 +117,7 @@ export default function WildlifeHubPage() {
           </section>
 
           <section aria-labelledby="species" className="mt-8 max-w-3xl">
-            <h2 id="species" className="text-xl font-bold">Which animals are in GTA 6?</h2>
+            <h2 id="species" >Which animals are in GTA 6?</h2>
             <p className="mt-3 text-base leading-relaxed text-white/75">
               Game Informer’s count includes more than 60 birds and more than 30 land
               mammals. Some animals are tracked as Rare, Discoverable or Legendary.
@@ -132,7 +130,7 @@ export default function WildlifeHubPage() {
             </ul>
           </section>
 
-          <h2 className="mt-10 text-xl font-bold">Animals seen in Rockstar’s trailers</h2>
+          <h2 className="mt-10">Animals seen in Rockstar’s trailers</h2>
 
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             {WILDLIFE_PAGES.map((page) => (
@@ -150,7 +148,7 @@ export default function WildlifeHubPage() {
                 />
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-bold leading-snug text-white group-hover:underline">
+                    <h3 className="text-white group-hover:underline">
                       {page.name}
                     </h3>
                     <span

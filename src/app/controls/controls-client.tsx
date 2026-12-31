@@ -5,8 +5,6 @@ import {
   Bike,
   Car,
   ChevronDown,
-  CircleHelp,
-  Gamepad2,
   Footprints,
   LayoutGrid,
   Plane,
@@ -153,7 +151,7 @@ const FAQS = [
 
 function ButtonPill({ label }: { label: string }) {
   return (
-    <span className="inline-flex min-h-7 items-center justify-center px-1 py-1 font-mono text-[13px] font-bold leading-tight text-slate-800 dark:rounded-full dark:border dark:border-white/10 dark:bg-white/5 dark:px-2.5 dark:font-semibold dark:text-slate-200">
+    <span className="inline-flex min-h-7 items-center justify-center px-1 py-1 tabular-nums text-[13px] font-bold leading-tight text-slate-800 dark:rounded-full dark:border dark:border-white/10 dark:bg-white/5 dark:px-2.5 dark:font-semibold dark:text-slate-200">
       {label}
     </span>
   );
@@ -162,15 +160,13 @@ function ButtonPill({ label }: { label: string }) {
 function SectionCard({ section }: { section: Section }) {
   const Icon = section.icon;
   return (
-    <section id={section.id} className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none">
-      <span aria-hidden className="absolute inset-y-0 left-0 hidden w-1 bg-gradient-to-b from-[#FF2E9A] to-violet-500 dark:block" />
+    <section id={section.id} className="relative scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none">
+      <span aria-hidden className="absolute inset-y-0 left-0 hidden w-1 bg-primary dark:block" />
       <div className="p-5 pl-6">
-        <h2 id={`${section.id}-title`} className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
-          <Icon className="h-5 w-5 shrink-0 text-[#FF2E9A]" aria-hidden />
-          <span className="leading-tight">{section.title}</span>
+        <h2 id={`${section.id}-title`} className="flex items-center gap-2 text-slate-900 dark:text-slate-100"><span className="leading-tight">{section.title}</span>
         </h2>
         <table aria-labelledby={`${section.id}-title`} className="mt-3 w-full table-fixed">
-          <thead className="border-b border-slate-100 text-xs font-extrabold tracking-wider text-slate-500 dark:border-white/5 dark:text-slate-400">
+          <thead className="border-b border-slate-100 text-xs font-bold text-slate-500 dark:border-white/5 dark:text-slate-400">
             <tr>
               <th scope="col" className="w-2/5 py-2 pr-2 text-left">Action</th>
               <th scope="col" className="py-2 text-center">PS5</th>
@@ -202,11 +198,9 @@ export function ControlsClient() {
   return (
     <>
       <div className="mt-10">
-        <h2 className="flex items-center gap-2 font-bold text-3xl text-slate-900 dark:text-slate-100">
-          <Gamepad2 className="h-7 w-7 text-[#FF2E9A]" aria-hidden />
-          Controls Breakdown
+        <h2 className="flex items-center gap-2 text-slate-900 dark:text-slate-100">Controls Breakdown
         </h2>
-        <div className="mt-2 h-[3px] w-10 rounded-full bg-gradient-to-r from-[#FF2E9A] to-violet-500" aria-hidden />
+        <div className="mt-2 h-[3px] w-10 rounded-full bg-primary" aria-hidden />
         <p className="mt-2 text-base text-slate-600 dark:text-slate-400">
           Select the activity you’re doing. These are the Default PS5 and Xbox inputs shown in the game’s control scheme screens.
         </p>
@@ -224,7 +218,7 @@ export function ControlsClient() {
               aria-pressed={active}
               className={
                 active
-                  ? "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF2E9A] to-violet-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-pink-500/25"
+                  ? "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white"
                   : "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:shadow-none dark:hover:border-white/25 dark:hover:text-white"
               }
             >
@@ -241,10 +235,8 @@ export function ControlsClient() {
         ))}
       </div>
 
-      <section className="mt-8 rounded-2xl border border-violet-100 bg-violet-50/70 p-5 shadow-sm dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none sm:p-6">
-        <h2 className="flex items-center gap-2 font-bold text-2xl text-slate-900 dark:text-slate-100">
-          <CircleHelp className="h-6 w-6 text-[#FF2E9A]" aria-hidden />
-          FAQs
+      <section className="mt-8 rounded-xl border border-violet-100 bg-violet-50/70 p-5 shadow-sm dark:border-white/10 dark:bg-[#10102a]/90 dark:shadow-none sm:p-6">
+        <h2 className="flex items-center gap-2 text-slate-900 dark:text-slate-100">FAQs
         </h2>
         <div className="mt-2">
           {FAQS.map((faq, index) => (

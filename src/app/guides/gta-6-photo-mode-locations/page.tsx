@@ -86,7 +86,7 @@ export default function PhotoModeGuide() {
           <span aria-current="page">Photo Mode</span>
         </nav>
         <header className="mt-6">
-          <h1 className="font-display text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+          <h1>
             {title}
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">

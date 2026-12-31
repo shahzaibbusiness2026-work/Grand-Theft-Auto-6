@@ -65,11 +65,10 @@ export function CharacterDetailModal({
       aria-labelledby="modal-character-name"
     >
       <div
-        className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-[0_25px_70px_rgba(0,0,0,0.45)] my-auto"
+        className="relative w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-card text-card-foreground my-auto shadow-[0_25px_70px_rgba(0,0,0,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Ambient Top Glow */}
-        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-64 w-96 rounded-full bg-gradient-to-r from-pink-500/25 via-purple-500/20 to-cyan-500/20 blur-3xl" />
 
         {/* Close Button */}
         <button
@@ -90,14 +89,14 @@ export function CharacterDetailModal({
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 420px"
-                className="object-cover object-top transition-transform duration-700 hover:scale-105"
+                className="object-cover object-top transition-transform duration-700"
               />
               {/* Subtle Atmospheric Gradient Overlay (dark vignette in light theme, panel blend in dark) */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/40 pointer-events-none dark:bg-gradient-to-t dark:from-card dark:via-transparent dark:to-transparent dark:md:bg-gradient-to-r dark:md:from-transparent dark:md:to-card/90" />
 
               {/* Badges Overlay */}
               <div className="absolute top-4 left-4 flex flex-col gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-pink-500/40 bg-pink-950/60 px-3 py-1 text-xs font-black uppercase tracking-wider text-pink-400 backdrop-blur-md shadow-lg">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-pink-500/40 bg-pink-950/60 px-3 py-1 text-xs font-bold text-pink-400 backdrop-blur-md shadow-lg">
                   <Sparkles className="w-3 h-3" />
                   {character.role}
                 </span>
@@ -105,7 +104,7 @@ export function CharacterDetailModal({
                 {character.status && (
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider backdrop-blur-md shadow-sm",
+                      "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold backdrop-blur-md shadow-sm",
                       character.status === "Active"
                         ? "border-emerald-500/40 bg-emerald-950/60 text-emerald-400"
                         : "border-gold/40 bg-amber-950/60 text-gold-light",
@@ -132,11 +131,11 @@ export function CharacterDetailModal({
               {/* Header Info */}
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-black uppercase tracking-[0.25em] text-pink-600 dark:text-pink-400">
+                  <span className="text-xs tabular-nums font-bold text-pink-600 dark:text-pink-400">
                     OFFICIAL CHARACTER DOSSIER
                   </span>
                   {character.alias && (
-                    <span className="font-mono text-xs font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 dark:bg-cyan-950/40 border border-cyan-500/30 px-2.5 py-0.5 rounded-lg">
+                    <span className="tabular-nums text-xs font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 dark:bg-cyan-950/40 border border-cyan-500/30 px-2.5 py-0.5 rounded-lg">
                       {character.alias}
                     </span>
                   )}
@@ -144,7 +143,7 @@ export function CharacterDetailModal({
 
                 <h2
                   id="modal-character-name"
-                  className="mt-1 font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-foreground"
+                  className="mt-1 text-foreground"
                 >
                   {character.name}
                 </h2>
@@ -156,7 +155,7 @@ export function CharacterDetailModal({
 
               {/* Quote Block */}
               {character.quote && (
-                <blockquote className="flex items-start gap-3 rounded-2xl border border-pink-500/25 bg-pink-500/10 dark:bg-pink-950/15 p-4 text-xs sm:text-sm italic text-pink-700 dark:text-pink-200/90 shadow-sm">
+                <blockquote className="flex items-start gap-3 rounded-xl border border-pink-500/25 bg-pink-500/10 dark:bg-pink-950/15 p-4 text-xs sm:text-sm italic text-pink-700 dark:text-pink-200/90 shadow-sm">
                   <Quote className="h-5 w-5 shrink-0 text-pink-400 mt-0.5" />
                   <span>&ldquo;{character.quote}&rdquo;</span>
                 </blockquote>
@@ -165,7 +164,7 @@ export function CharacterDetailModal({
               {/* Biography Section */}
               {character.bio && character.bio.length > 0 && (
                 <div className="space-y-2.5">
-                  <h3 className="text-xs font-mono font-extrabold uppercase tracking-wider text-muted-foreground">
+                  <h3 className="tabular-nums text-muted-foreground">
                     Background & Narrative Role
                   </h3>
                   {character.bio.map((paragraph, idx) => (
@@ -185,7 +184,7 @@ export function CharacterDetailModal({
                   <div className="rounded-xl border border-border bg-muted/40 p-3 flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-mono uppercase text-muted-foreground block">
+                      <span className="text-xs tabular-nums text-muted-foreground block">
                         Territory / Origin
                       </span>
                       <strong className="text-xs font-semibold text-foreground">
@@ -199,7 +198,7 @@ export function CharacterDetailModal({
                   <div className="rounded-xl border border-border bg-muted/40 p-3 flex items-start gap-2.5">
                     <Car className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-mono uppercase text-muted-foreground block">
+                      <span className="text-xs tabular-nums text-muted-foreground block">
                         Signature Ride
                       </span>
                       <strong className="text-xs font-semibold text-foreground">
@@ -213,7 +212,7 @@ export function CharacterDetailModal({
                   <div className="rounded-xl border border-border bg-muted/40 p-3 flex items-start gap-2.5">
                     <Zap className="w-4 h-4 text-gold-light shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-mono uppercase text-muted-foreground block">
+                      <span className="text-xs tabular-nums text-muted-foreground block">
                         Special Perk / Ability
                       </span>
                       <strong className="text-xs font-semibold text-foreground">
@@ -227,7 +226,7 @@ export function CharacterDetailModal({
                   <div className="rounded-xl border border-border bg-muted/40 p-3 flex items-start gap-2.5">
                     <Shield className="w-4 h-4 text-pink-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-mono uppercase text-muted-foreground block">
+                      <span className="text-xs tabular-nums text-muted-foreground block">
                         Specialty
                       </span>
                       <strong className="text-xs font-semibold text-foreground">
@@ -241,7 +240,7 @@ export function CharacterDetailModal({
                   <div className="rounded-xl border border-border bg-muted/40 p-3 flex items-start gap-2.5 sm:col-span-2">
                     <Radio className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-mono uppercase text-muted-foreground block">
+                      <span className="text-xs tabular-nums text-muted-foreground block">
                         Known Affiliation
                       </span>
                       <strong className="text-xs font-semibold text-foreground">
@@ -255,7 +254,7 @@ export function CharacterDetailModal({
                   <div className="rounded-xl border border-border bg-muted/40 p-3 sm:col-span-2 space-y-1.5">
                     <div className="flex items-center gap-2">
                       <Crosshair className="w-4 h-4 text-rose-400 shrink-0" />
-                      <span className="text-xs font-mono uppercase text-muted-foreground">
+                      <span className="text-xs tabular-nums text-muted-foreground">
                         Weapon Loadout
                       </span>
                     </div>
@@ -263,7 +262,7 @@ export function CharacterDetailModal({
                       {character.weapons.map((w) => (
                         <span
                           key={w}
-                          className="px-2 py-0.5 rounded-md bg-muted/70 border border-border text-xs font-mono text-foreground"
+                          className="px-2 py-0.5 rounded-md bg-muted/70 border border-border text-xs tabular-nums text-foreground"
                         >
                           {w}
                         </span>
@@ -279,7 +278,7 @@ export function CharacterDetailModal({
                   {character.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs font-mono text-muted-foreground bg-muted/40 border border-border px-2.5 py-0.5 rounded-full"
+                      className="text-xs tabular-nums text-muted-foreground bg-muted/40 border border-border px-2.5 py-0.5 rounded-full"
                     >
                       #{tag}
                     </span>
@@ -317,7 +316,7 @@ export function CharacterDetailModal({
 
                 <button
                   onClick={onClose}
-                  className="min-h-[44px] px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white transition-all shadow-md shadow-pink-500/20"
+                  className="min-h-[44px] px-4 py-1.5 rounded-xl text-xs font-bold bg-primary text-white transition-all shadow-md shadow-pink-500/20"
                 >
                   Close Dossier
                 </button>

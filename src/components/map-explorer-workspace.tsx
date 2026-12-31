@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowUp, Maximize, Minimize, Minus, Plus, RotateCcw, Search } from "lucide-react";
+import {
+  ArrowUp,
+  Maximize,
+  Minimize,
+  Minus,
+  Plus,
+  RotateCcw,
+  Search,
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import {
@@ -241,7 +249,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
   return (
     <div
       ref={shell}
-      className={`flex flex-col overflow-auto border border-border bg-background lg:flex-row ${expanded ? "fixed inset-0 z-[100]" : fullscreen ? "h-full w-full" : "rounded-2xl"}`}
+      className={`flex flex-col overflow-auto border border-border bg-background lg:flex-row ${expanded ? "fixed inset-0 z-[100]" : fullscreen ? "h-full w-full" : "rounded-xl"}`}
     >
       <div className={`relative min-w-0 grow overflow-hidden bg-[#2c66a5] ${fullscreen ? "min-h-[58dvh] lg:min-h-0" : "h-[50dvh] min-h-[360px] lg:h-[72dvh] lg:min-h-[560px]"}`}>
         <div
@@ -308,7 +316,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
             <ArrowUp size={15} aria-hidden /> N
           </span>
         )}
-        <div className="absolute right-3 top-3 flex gap-1 rounded-xl border border-white/20 bg-[#10282e] p-1.5 text-white shadow-lg lg:grid">
+        <div className="absolute right-3 top-3 flex gap-1 rounded-xl border border-white/20 bg-[#10282e] p-1.5 text-white lg:grid">
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" aria-label="Zoom in" onClick={() => zoomBy(1.33)} disabled={view.zoom >= MAP_NATIVE_ZOOM}><Plus size={20} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" aria-label="Zoom out" onClick={() => zoomBy(0.75)} disabled={view.zoom <= fit.zoom}><Minus size={20} /></button>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/15" aria-label="Reset map view" onClick={() => selectPlace()}><RotateCcw size={18} /></button>

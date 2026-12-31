@@ -5,13 +5,11 @@ import { usePathname, useSearchParams } from "next/navigation";
 import Link from "@/components/player-tool-link";
 import { trackPublicEvent } from "@/lib/public-events";
 import {
-  ArrowRight,
   Check,
   ChevronDown,
   Heart,
   Plus,
   Search,
-  ShieldCheck,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -158,6 +156,7 @@ export function EvidenceCatalog({
   const [pickerOpen, setPickerOpen] = useState(false);
   const picker = useRef<HTMLDialogElement>(null);
   const label = kind === "vehicles" ? "vehicle" : "weapon";
+  const cardStat = kind === "vehicles" ? "Speed rating" : "Damage";
   const pageSize = compare ? COMPARE_PAGE_SIZE : CATALOG_PAGE_SIZE;
   const writeState = (patch: Partial<PublicCatalogState>, push = true) => {
     trackPublicEvent("catalog_filter_used", {
@@ -371,7 +370,8 @@ export function EvidenceCatalog({
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
               >
-                <option value="name">Name A–Z</option>
+                <option value="name">With photos first</option>
+                <option value="az">Name A–Z</option>
                 <option value="reverse">Name Z–A</option>
                 <option value="recent">Recently viewed first</option>
               </select>
@@ -419,6 +419,7 @@ export function EvidenceCatalog({
                       <CatalogArtwork
                         kind={kind}
                         entry={e}
+                        showLabel={false}
                         sizes="(max-width:359px) 100vw, (max-width:767px) 50vw, 30vw"
                       />
                     </button>
@@ -432,12 +433,13 @@ export function EvidenceCatalog({
                       <CatalogArtwork
                         kind={kind}
                         entry={e}
+                        showLabel={false}
                         sizes="(max-width:359px) 100vw, (max-width:767px) 50vw, 30vw"
                       />
                     </Link>
                   ) : (
                     <div className={styles.cardImage}>
-                      <CatalogArtwork kind={kind} entry={e} sizes="(max-width:767px) 50vw, 30vw" />
+                      <CatalogArtwork kind={kind} entry={e} showLabel={false} sizes="(max-width:767px) 50vw, 30vw" />
                     </div>
                   ))}
                 <div className={styles.cardBody}>
@@ -463,10 +465,11 @@ export function EvidenceCatalog({
                       </Link>
                     ) : e.name}
                   </h2>
-                  <p className={styles.cardEvidence}>
-                    <span className={styles.dot} />
-                    Appearance evidence reviewed
-                  </p>
+                  {typeof e.summary?.stats[cardStat] === "number" && (
+                    <p className={styles.cardStat}>
+                      {kind === "vehicles" ? "Speed" : "Damage"} <strong>{e.summary.stats[cardStat].toFixed(1)}</strong> / 10
+                    </p>
+                  )}
                   {!compare && !hasDetail && e.claims.length > 0 && (
                     <details className="text-sm">
                       <summary className="cursor-pointer text-primary underline">Evidence for {e.name}</summary>
@@ -576,20 +579,6 @@ export function EvidenceCatalog({
       <Suspense fallback={null}>
         <CatalogUrlSync onSync={syncFromParams} />
       </Suspense>
-      {!compare && (
-      <div className={styles.notice}>
-        <ShieldCheck size={17} aria-hidden="true" />
-        <p>
-          <span className={styles.desktopNotice}>
-            Each entry has a reviewed image and a source for its GTA VI appearance.{" "}
-          </span>
-          <span className={styles.mobileNotice}>
-            Reviewed images and GTA VI appearance sources.{" "}
-          </span>
-          <Link href="/editorial-policy">Our source policy</Link>
-        </p>
-      </div>
-      )}
       {compare ? (
         <>
           <section className={view.stage} aria-label="Your picks">
@@ -709,7 +698,6 @@ export function EvidenceCatalog({
                 onClick={closePicker}
               >
                 View comparison
-                <ArrowRight size={15} aria-hidden="true" />
               </button>
             </div>
           </dialog>
@@ -717,6 +705,9 @@ export function EvidenceCatalog({
       ) : (
         <>
           {browser}
+          <p className={styles.sourceNote}>
+            Every {label} here is backed by a source showing it in GTA 6. Read <Link href="/editorial-policy">how we check</Link>.
+          </p>
           {comparison.length > 0 && (
             <section className={styles.tray} aria-label="Comparison shortlist">
               <div>
@@ -750,7 +741,6 @@ export function EvidenceCatalog({
                   href={`/compare/${kind}?ids=${encodeURIComponent(selected.join(","))}`}
                 >
                   Compare picks
-                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </section>

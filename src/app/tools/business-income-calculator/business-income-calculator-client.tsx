@@ -56,7 +56,7 @@ export function BusinessIncomeCalculatorClient() {
   const selected = BUSINESSES[businessIdx];
   const upgrade = UPGRADES[upgradeIdx];
 
-  // Passive income scales with playtime — an 8-hour session earns the full daily estimate
+  // Passive income scales with playtime: an 8-hour session earns the full daily estimate
   const calculations = useMemo(() => {
     const timeScale = hoursPerDay / 8;
     const effectiveDaily = selected.daily * upgrade.multiplier * timeScale;
@@ -109,10 +109,9 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
     <div className="space-y-10">
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* INPUTS COLUMN (5 cols) */}
-        <div className="lg:col-span-5 card-surface p-6 rounded-3xl border border-border shadow-xl space-y-5">
+        <div className="lg:col-span-5 card-surface p-6 rounded-xl border border-border space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-border">
-            <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-              <Briefcase className="h-4 w-4 text-primary" /> Investment Setup
+            <h2 className="text-foreground flex items-center gap-2">Investment Setup
             </h2>
             <button
               onClick={handleReset}
@@ -158,7 +157,7 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
                   )}
                 >
                   <span className={cn(
-                    "block text-xs font-black uppercase",
+                    "block text-xs font-bold",
                     upgradeIdx === i ? "text-foreground" : "text-muted-foreground"
                   )}>
                     {u.name}
@@ -166,7 +165,7 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
                   <span className="block text-[10px] font-semibold text-muted-foreground mt-0.5">
                     {u.benefit}
                   </span>
-                  <span className="block text-[10px] font-mono font-bold text-[#FF2E9A] mt-0.5">
+                  <span className="block text-[10px] tabular-nums font-bold text-primary mt-0.5">
                     {money(u.cost)}
                   </span>
                 </button>
@@ -178,7 +177,7 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
           <div>
             <label className="block text-xs font-bold text-muted-foreground mb-1.5 flex justify-between">
               <span>Hours Played Per Day</span>
-              <span className="font-mono text-[#FF2E9A] font-bold">{hoursPerDay} hrs/day</span>
+              <span className="tabular-nums text-primary font-bold">{hoursPerDay} hrs/day</span>
             </label>
             <input
               type="range"
@@ -189,51 +188,51 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
               onChange={(e) => setHoursPerDay(Number(e.target.value))}
               className="w-full accent-[#FF2E9A] py-3"
             />
-            <div className="flex justify-between text-xs text-muted-foreground mt-1 font-mono">
+            <div className="flex justify-between text-xs text-muted-foreground mt-1 tabular-nums">
               <span>0.5h</span>
               <span>2h</span>
               <span>4h</span>
               <span>8h (full day)</span>
             </div>
             <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
-              Passive income scales with playtime — an 8-hour session earns the full daily estimate.
+              Passive income scales with playtime: an 8-hour session earns the full daily estimate.
             </p>
           </div>
 
           {/* Selected summary */}
-          <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-xs leading-relaxed text-muted-foreground">
+          <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-xs leading-relaxed text-muted-foreground">
             <span className="font-bold text-foreground">{selected.name}</span> — purchase{" "}
-            <span className="font-mono font-bold text-[#FF2E9A]">{money(selected.purchase)}</span>, base{" "}
-            <span className="font-mono font-bold text-foreground">{money(selected.daily)}/day</span>{" "}
+            <span className="tabular-nums font-bold text-primary">{money(selected.purchase)}</span>, base{" "}
+            <span className="tabular-nums font-bold text-foreground">{money(selected.daily)}/day</span>{" "}
             (est.) + <span className="font-bold text-foreground">{upgrade.name}</span> upgrades{" "}
-            <span className="font-mono font-bold text-foreground">{money(upgrade.cost)}</span>.
+            <span className="tabular-nums font-bold text-foreground">{money(upgrade.cost)}</span>.
           </div>
         </div>
 
         {/* OUTPUTS / STATS (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Hero: total investment + break-even progress */}
-          <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl">
+          <div className="card-surface p-6 rounded-xl border border-border">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">Total Investment (est.)</span>
-                <div className="font-display text-3xl sm:text-4xl font-black text-foreground mt-0.5">
+                <span className="text-xs font-bold text-muted-foreground">Total Investment (est.)</span>
+                <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-0.5">
                   {money(calculations.totalInvestment)}
                 </div>
               </div>
               <div className="text-right">
-                <span className="font-mono text-2xl font-black text-[#FF2E9A]">
+                <span className="tabular-nums text-2xl font-bold text-primary">
                   ~{calculations.breakEvenDays.toFixed(1)}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Days to Break-Even</span>
+                <span className="block text-xs font-bold text-muted-foreground">Days to Break-Even</span>
               </div>
             </div>
 
             {/* Break-even progress (30 days) */}
             <div className="mt-4">
-              <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <div className="flex justify-between text-[11px] font-bold text-muted-foreground mb-1.5">
                 <span>30-Day Break-Even Progress</span>
-                <span className="font-mono text-foreground">{calculations.breakEvenProgress.toFixed(0)}%</span>
+                <span className="tabular-nums text-foreground">{calculations.breakEvenProgress.toFixed(0)}%</span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted border border-border">
                 <div
@@ -250,40 +249,40 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
 
             {/* 5 Output Metrics */}
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <DollarSign className="h-4 w-4 text-[#FF2E9A] mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">{money(calculations.effectiveDaily)}</span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Daily Income (est.)</span>
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                <DollarSign className="h-4 w-4 text-primary mx-auto mb-1" />
+                <span className="tabular-nums text-lg font-bold text-foreground">{money(calculations.effectiveDaily)}</span>
+                <span className="block text-xs font-bold text-muted-foreground">Daily Income (est.)</span>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <Calendar className="h-4 w-4 text-primary mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">{money(calculations.weekly)}</span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Weekly Income (est.)</span>
+                <span className="tabular-nums text-lg font-bold text-foreground">{money(calculations.weekly)}</span>
+                <span className="block text-xs font-bold text-muted-foreground">Weekly Income (est.)</span>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <Briefcase className="h-4 w-4 text-[#FF2E9A] mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">{money(calculations.totalInvestment)}</span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Total Investment</span>
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                <Briefcase className="h-4 w-4 text-primary mx-auto mb-1" />
+                <span className="tabular-nums text-lg font-bold text-foreground">{money(calculations.totalInvestment)}</span>
+                <span className="block text-xs font-bold text-muted-foreground">Total Investment</span>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <TrendingUp className="h-4 w-4 text-primary mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">~{calculations.breakEvenDays.toFixed(1)}d</span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Break-Even</span>
+                <span className="tabular-nums text-lg font-bold text-foreground">~{calculations.breakEvenDays.toFixed(1)}d</span>
+                <span className="block text-xs font-bold text-muted-foreground">Break-Even</span>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <TrendingUp className="h-4 w-4 text-[#FF2E9A] mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">{calculations.roi30.toFixed(1)}%</span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">ROI After 30 Days</span>
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                <TrendingUp className="h-4 w-4 text-primary mx-auto mb-1" />
+                <span className="tabular-nums text-lg font-bold text-foreground">{calculations.roi30.toFixed(1)}%</span>
+                <span className="block text-xs font-bold text-muted-foreground">ROI After 30 Days</span>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center flex flex-col items-center justify-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center flex flex-col items-center justify-center">
                 <Calendar className="h-4 w-4 text-primary mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">{hoursPerDay}h</span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Daily Playtime</span>
+                <span className="tabular-nums text-lg font-bold text-foreground">{hoursPerDay}h</span>
+                <span className="block text-xs font-bold text-muted-foreground">Daily Playtime</span>
               </div>
             </div>
 
@@ -306,9 +305,9 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
           </div>
 
           {/* Best ROI comparison */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-1 flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-[#FF2E9A]" /> Best ROI at Your Settings
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-1 flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-primary" /> Best ROI at Your Settings
             </h3>
             <p className="text-xs text-muted-foreground mb-4">
               All businesses ranked by 30-day ROI with {upgrade.name} upgrades at {hoursPerDay}h/day.
@@ -321,7 +320,7 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
                   <div
                     key={c.name}
                     className={cn(
-                      "rounded-2xl border p-3.5 flex items-center justify-between gap-3",
+                      "rounded-xl border p-3.5 flex items-center justify-between gap-3",
                       isBest
                         ? "border-[#FF2E9A] bg-[#FF2E9A]/10"
                         : "border-border bg-muted/60"
@@ -329,14 +328,14 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
                   >
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-display text-sm font-bold text-foreground">{c.name}</h4>
+                        <h4 className="text-foreground">{c.name}</h4>
                         {isBest && (
-                          <span className="rounded-full bg-[#FF2E9A]/20 border border-[#FF2E9A]/50 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#FF2E9A]">
+                          <span className="rounded-full bg-[#FF2E9A]/20 border border-[#FF2E9A]/50 px-2 py-0.5 text-[10px] font-bold text-primary">
                             Best ROI
                           </span>
                         )}
                         {isSelected && !isBest && (
-                          <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+                          <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
                             Selected
                           </span>
                         )}
@@ -346,8 +345,8 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="font-mono font-bold text-sm text-foreground">{c.roi30.toFixed(1)}%</span>
-                      <span className="block text-[10px] uppercase font-black text-muted-foreground">30-Day ROI</span>
+                      <span className="tabular-nums font-bold text-sm text-foreground">{c.roi30.toFixed(1)}%</span>
+                      <span className="block text-[10px] font-bold text-muted-foreground">30-Day ROI</span>
                     </div>
                   </div>
                 );
@@ -356,9 +355,9 @@ Note: all figures are estimates based on GTA Online patterns; actual GTA 6 econo
           </div>
 
           {/* Disclaimer */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-2 flex items-center gap-2">
-              <DollarSign className="h-4 w-4 text-[#FF2E9A]" /> Estimate Disclaimer
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-2 flex items-center gap-2">
+              <DollarSign className="h-4 w-4 text-primary" /> Estimate Disclaimer
             </h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
               All purchase prices, daily incomes, and upgrade effects are <strong>estimates</strong> based on

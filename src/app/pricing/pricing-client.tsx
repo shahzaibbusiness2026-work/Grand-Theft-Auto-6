@@ -19,11 +19,11 @@ const FREE_FEATURES = [
 export function PricingClient() {
   return (
     <div className="space-y-10">
-      <div className="rounded-2xl border border-primary/40 bg-primary/10 p-6 sm:p-8 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-primary">
+      <div className="rounded-xl border border-primary/40 bg-primary/10 p-6 sm:p-8 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
           <Crown className="h-3.5 w-3.5 text-gold-light" /> Free Forever
         </div>
-        <h2 className="mt-4 font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-foreground">
+        <h2 className="mt-4 text-foreground">
           No Paid Plans. Everything Is Free.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
@@ -35,8 +35,8 @@ export function PricingClient() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-        <h3 className="font-display text-lg font-bold text-foreground">What&apos;s included — free</h3>
+      <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+        <h3 className="text-foreground">What you get for free</h3>
         <ul className="mt-4 space-y-2.5">
           {FREE_FEATURES.map((feat) => (
             <li key={feat} className="flex items-start gap-2.5 text-sm text-foreground/85">
@@ -47,7 +47,7 @@ export function PricingClient() {
         </ul>
         <Link
           href="/tools"
-          className="btn-primary mt-6 inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider"
+          className="btn-primary mt-6 inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold"
         >
           Explore All Free Tools
         </Link>

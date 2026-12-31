@@ -28,7 +28,7 @@ export function PlayerShareSummary() {
       .replaceAll('"', "&quot;");
   return (
     <section className="player-panel">
-      <h2 className="text-lg font-bold">Share a workspace summary</h2>
+      <h2>Share a workspace summary</h2>
       <p className="my-2 text-sm text-slate-400">
         Preview exactly what goes into the downloaded card. Notes, private pins
         and account email are excluded.

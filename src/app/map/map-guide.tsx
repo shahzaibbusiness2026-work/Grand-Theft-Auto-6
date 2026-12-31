@@ -13,7 +13,7 @@ const REGIONS = [
 export function MapGuide() {
   return (
     <section aria-labelledby="map-guide" className="container-site max-w-4xl pb-12">
-      <h2 id="map-guide" className="font-display text-2xl font-bold">Where each region is on the GTA 6 map</h2>
+      <h2 id="map-guide" >Where each region is on the GTA 6 map</h2>
       <div className="mt-4 overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-left text-sm">
           <thead className="bg-card text-muted-foreground">
@@ -35,7 +35,7 @@ export function MapGuide() {
         </table>
       </div>
 
-      <h2 className="mt-10 font-display text-2xl font-bold">How to find gun stores, mod shops and safehouses</h2>
+      <h2 className="mt-10">How to find gun stores, mod shops and safehouses</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">
         Open the legend and leave on only the icons you need, such as Ammu-Nation or mod shops. Zoom in
         until nearby icons separate, then tap one for its name. If you know the name already, use{" "}
@@ -48,7 +48,7 @@ export function MapGuide() {
         an active mission.
       </p>
 
-      <h2 className="mt-10 font-display text-2xl font-bold">Where to download the official GTA 6 map</h2>
+      <h2 className="mt-10">Where to download the official GTA 6 map</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">
         Rockstar offers a free printable map of Leonida. Open its{" "}
         <a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" className="text-accent underline" target="_blank" rel="noopener noreferrer">artwork and wallpapers page</a>{" "}
@@ -56,7 +56,7 @@ export function MapGuide() {
         or collectibles.
       </p>
 
-      <h2 className="mt-10 font-display text-2xl font-bold">How big is the GTA 6 map?</h2>
+      <h2 className="mt-10">How big is the GTA 6 map?</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">
         Rockstar says Leonida is about twice the size of GTA 5’s map (
         <a href="https://www.videogameschronicle.com/news/grand-theft-auto-6s-map-is-three-times-bigger-than-red-dead-redemption-2/" className="text-accent underline" target="_blank" rel="noopener noreferrer">VGC</a>

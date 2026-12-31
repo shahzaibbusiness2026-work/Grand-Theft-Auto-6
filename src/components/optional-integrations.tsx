@@ -110,7 +110,7 @@ export function CookieBanner() {
   return (
     <section
       aria-label="Cookie choice"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card"
     >
       <div className="container-site flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-foreground">
@@ -144,7 +144,7 @@ export function PrivacyControls() {
       className="rounded-xl border border-border bg-card p-5 space-y-4"
       aria-labelledby="privacy-controls-title"
     >
-      <h2 id="privacy-controls-title" className="text-2xl font-bold">
+      <h2 id="privacy-controls-title" >
         Optional service choices
       </h2>
       <p>

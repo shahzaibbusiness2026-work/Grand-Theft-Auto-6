@@ -16,12 +16,10 @@ export default function DisclaimerPage() {
     <SiteShell>
       <div className="container-site py-12 sm:py-16 max-w-4xl space-y-10">
         <div className="space-y-3">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-primary">
+          <p className="tabular-nums text-xs font-bold text-primary">
             Legal &amp; Compliance
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-black text-foreground tracking-tight">
-            Disclaimer
-          </h1>
+          <h1 className="text-foreground">Disclaimer</h1>
           <p className="text-xs text-muted-foreground">
             Last Updated: November 23, 2026
           </p>
@@ -29,7 +27,7 @@ export default function DisclaimerPage() {
 
         <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">1. Unofficial Fan Site</h2>
+            <h2 className="text-foreground">1. Unofficial Fan Site</h2>
             <p>
               Taish Gaming is an unofficial fan site. It is not affiliated with,
               endorsed by, sponsored by, or connected to Rockstar Games or
@@ -51,7 +49,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">2. Post-Launch Information</h2>
+            <h2 className="text-foreground">2. Post-Launch Information</h2>
             <p>
               Grand Theft Auto VI launched on November 19, 2026. This site
               includes historical pre-release reporting alongside current
@@ -64,7 +62,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">3. No Guarantees</h2>
+            <h2 className="text-foreground">3. No Guarantees</h2>
             <p>
               All content on this site is provided for general information and
               entertainment purposes only, on an as-is basis. We make no
@@ -75,7 +73,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">4. Tools and Calculators</h2>
+            <h2 className="text-foreground">4. Tools and Calculators</h2>
             <p>
               The tools and calculators on this site are fan-made planning
               helpers. They do not generate in-game money, RP, items, or
@@ -87,7 +85,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">5. Advertising</h2>
+            <h2 className="text-foreground">5. Advertising</h2>
             <p>
               This site may display third-party advertisements. Advertisements
               are not endorsements: advertisers are solely responsible for the
@@ -97,7 +95,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">6. What We Do Not Publish</h2>
+            <h2 className="text-foreground">6. What We Do Not Publish</h2>
             <p>
               We do not publish cheats, money or RP generators, mod menus,
               exploits, or fake giveaways, and we do not present fan-made
@@ -108,7 +106,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">7. Corrections &amp; Takedowns</h2>
+            <h2 className="text-foreground">7. Corrections &amp; Takedowns</h2>
             <p>
               Information about a live game changes fast and mistakes happen.
               When an error is pointed out to us, we correct it. Rights
@@ -119,7 +117,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">8. External Links</h2>
+            <h2 className="text-foreground">8. External Links</h2>
             <p>
               This site may link to third-party websites. We are not
               responsible for the content, accuracy, or privacy practices of
@@ -129,7 +127,7 @@ export default function DisclaimerPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">9. Contact</h2>
+            <h2 className="text-foreground">9. Contact</h2>
             <p>
               If you have any questions about this disclaimer, please reach out
               through our{" "}

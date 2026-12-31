@@ -131,11 +131,11 @@ function RecoveryCodePanel({
   }
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-gold/40 bg-gold/10 p-4 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Your recovery code — save it now
+      <div className="rounded-xl border border-gold/40 bg-gold/10 p-4 text-center">
+        <p className="text-xs font-semibold text-muted-foreground">
+          Save your recovery code now
         </p>
-        <p className="mt-2 font-mono text-xl font-bold tracking-[0.2em] text-foreground">
+        <p className="mt-2 tabular-nums text-xl font-bold text-foreground">
           {code}
         </p>
         <button
@@ -159,8 +159,8 @@ function RecoveryCodePanel({
         can use it to reset your password if you cannot receive an email reset link.
         Store it somewhere safe, like your password manager.
       </p>
-      <Button onClick={onContinue} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
-        I have saved my code — continue to dashboard <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      <Button onClick={onContinue} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
+        I have saved my code
       </Button>
     </div>
   );
@@ -403,17 +403,17 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
 
   return (
     <div className="auth-card w-full min-w-0 max-w-[480px]">
-      <div className="rounded-3xl border border-border bg-card p-5 shadow-2xl sm:p-8">
+      <div className="rounded-xl border border-border bg-card p-5 sm:p-8">
         {/* Brand — same colors as the navbar logo: TAISH in foreground,
             GAMING in the pink-to-violet gradient (white here because the
             card is always dark glass, so the light-theme navy would vanish). */}
         <div className="mb-7 text-center">
-          <p className="font-display text-2xl font-black leading-none tracking-tight text-foreground">
+          <p className="font-display text-2xl font-bold leading-none text-foreground">
             TAISH
           </p>
-          <p className="mt-1.5 flex items-center justify-center gap-2 text-[13px] font-bold tracking-[0.5em]">
+          <p className="mt-1.5 flex items-center justify-center gap-2 text-[13px] font-bold">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF2E9A]" aria-hidden="true" />
-            <span className="bg-gradient-to-r from-pink-700 to-violet-700 bg-clip-text text-transparent">
+            <span className="text-primary">
               GAMING
             </span>
           </p>
@@ -435,7 +435,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
             onClick={() => setTab("signin")}
             className={`flex-1 rounded-lg py-3 text-sm font-bold transition-all ${
               isSignin
-                ? "auth-primary bg-gradient-to-r from-pink-700 to-violet-700 text-white shadow"
+                ? "auth-primary bg-primary text-white shadow"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -449,7 +449,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
             onClick={() => setTab("signup")}
             className={`flex-1 rounded-lg py-3 text-sm font-bold transition-all ${
               !isSignin
-                ? "auth-primary bg-gradient-to-r from-pink-700 to-violet-700 text-white shadow"
+                ? "auth-primary bg-primary text-white shadow"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -460,7 +460,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
         {/* State header — gold icon box, like the reference design */}
         {!showingRecovery && (
           <div className="mb-6 flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-gold/50 bg-gold/10 text-gold">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/50 bg-gold/10 text-gold">
               {isSignin ? (
                 <LogIn className="h-6 w-6" aria-hidden="true" />
               ) : (
@@ -468,7 +468,7 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
               )}
             </div>
             <div>
-              <h1 className="font-display text-2xl font-black tracking-tight text-foreground">
+              <h1 className="text-foreground">
                 {isSignin ? "Welcome back" : "Create your account"}
               </h1>
               <p className="text-sm text-muted-foreground">
@@ -585,14 +585,14 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
                   {loginError}
                 </p>
               )}
-              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
+              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
                 {loginLoading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Saving…
                   </>
                 ) : (
                   <>
-                    Set password <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    Set password
                   </>
                 )}
               </Button>
@@ -643,14 +643,14 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
                 </p>
               )}
 
-              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
+              <Button type="submit" disabled={loginLoading} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
                 {loginLoading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Signing in…
                   </>
                 ) : (
                   <>
-                    Login <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    Login
                   </>
                 )}
               </Button>
@@ -773,14 +773,14 @@ export function LoginCards({ oauthStatus }: { oauthStatus?: string }) {
               </p>
             )}
 
-            <Button type="submit" disabled={signupLoading} className="auth-primary w-full bg-gradient-to-r from-pink-700 to-violet-700 font-bold text-white hover:brightness-110">
+            <Button type="submit" disabled={signupLoading} className="auth-primary w-full bg-primary font-bold text-white hover:brightness-110">
               {signupLoading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Creating account…
                 </>
               ) : (
                 <>
-                  Create account <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Create account
                 </>
               )}
             </Button>

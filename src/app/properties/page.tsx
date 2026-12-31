@@ -3,7 +3,6 @@ import { asConcept } from "@/lib/world-evidence";
 import { ConceptNotice } from "@/components/concept-notice";
 import { SiteShell } from "@/components/shells";
 import { PropertiesClient } from "./properties-client";
-import { Building2 } from "lucide-react";
 import type { Metadata } from "next";
 import {
   canonicalProperties,
@@ -92,12 +91,7 @@ export default async function PropertiesPage() {
         <ConceptNotice subject="property scenarios" />
         {/* Header Hero */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-gold-light mb-3">
-            <Building2 className="h-3 w-3" /> Leonida Real Estate Exchange
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            PROPERTIES & <span className="text-primary">BUSINESSES</span>
-          </h1>
+<h1 className="text-foreground">Properties & businesses</h1>
           <p className="mt-3 text-sm text-muted-foreground max-w-2xl">
             Browse and compare fictional safehouse and business scenarios. All
             prices, income and garage values below are example inputs, not

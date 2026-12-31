@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, KeyRound, ArrowRight, Loader2, Copy, Check } from "lucide-react";
+import { Mail, KeyRound, Loader2, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff } from "lucide-react";
@@ -126,7 +126,7 @@ export function ForgotForm() {
   if (newCode) {
     return (
       <div className="space-y-4">
-        <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-center">
+        <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-center">
           <p className="text-sm font-bold text-emerald-300">
             Password updated successfully.
           </p>
@@ -135,11 +135,11 @@ export function ForgotForm() {
             it is shown only once.
           </p>
         </div>
-        <div className="rounded-2xl border border-gold/40 bg-gold/10 p-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-xl border border-gold/40 bg-gold/10 p-4 text-center">
+          <p className="text-xs font-semibold text-slate-400">
             Your new recovery code
           </p>
-          <p className="mt-2 font-mono text-xl font-bold tracking-[0.2em] text-white">
+          <p className="mt-2 tabular-nums text-xl font-bold text-white">
             {newCode}
           </p>
           <button
@@ -167,9 +167,9 @@ export function ForgotForm() {
         </div>
         <a
           href="/login"
-          className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF2E9A] to-violet-500 py-2.5 text-sm font-bold text-white hover:brightness-110"
+          className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary py-2.5 text-sm font-bold text-white hover:brightness-110"
         >
-          Back to login <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Back to login
         </a>
       </div>
     );
@@ -212,7 +212,7 @@ export function ForgotForm() {
             required
             autoComplete="off"
             disabled={loading}
-            className={`pl-10 font-mono tracking-[0.15em] ${DARK_INPUT}`}
+            className={`pl-10 tabular-nums  ${DARK_INPUT}`}
           />
         </div>
         <p className="mt-1 text-xs text-slate-400">
@@ -242,14 +242,14 @@ export function ForgotForm() {
         </p>
       )}
 
-      <Button type="submit" disabled={loading} className="w-full bg-gradient-to-r from-[#FF2E9A] to-violet-500 font-bold text-white hover:brightness-110">
+      <Button type="submit" disabled={loading} className="w-full bg-primary font-bold text-white hover:brightness-110">
         {loading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Resetting…
           </>
         ) : (
           <>
-            Reset password <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Reset password
           </>
         )}
       </Button>

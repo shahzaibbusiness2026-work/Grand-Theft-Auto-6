@@ -55,7 +55,7 @@ function CastTable({ rows, caption }: { rows: CastRow[]; caption: string }) {
     <div className="overflow-x-auto rounded-xl border border-border">
       <table className="w-full min-w-[640px] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="bg-card text-xs uppercase tracking-wide text-muted-foreground">
+        <thead className="bg-card text-xs text-muted-foreground">
           <tr>
             <th scope="col" className="px-4 py-3">Character</th>
             <th scope="col" className="px-4 py-3">Who they are</th>
@@ -98,18 +98,18 @@ export function CastGuide() {
           }),
         }}
       />
-      <h2 id="cast-list-heading" className="font-display text-3xl font-bold">GTA 6 characters list</h2>
+      <h2 id="cast-list-heading" >GTA 6 characters list</h2>
       <p className="max-w-3xl leading-relaxed">
         <strong>GTA 6 has two playable characters, Jason Duval and Lucia Caminos</strong>, and a large supporting cast across the Leonida Keys and Vice City. The actors come from Rockstar’s launch credits, as listed by{" "}
         <a href={VGC_CAST} className="text-primary underline">VGC</a>. The mission where you first meet each character comes from{" "}
         <a href={OUTPUT_LAG} className="text-primary underline">Output Lag’s character guide</a>. The tables below avoid story spoilers up to Chapter 3.
       </p>
 
-      <h3 className="font-display text-2xl font-bold">The Keys crew and Lucia’s circle</h3>
+      <h3>The Keys crew and Lucia’s circle</h3>
       <p className="max-w-3xl text-muted-foreground">Chapter 1 is mostly Jason’s work for Brian in the Keys. Lucia’s friends join the story when she gets out of prison in Chapter 2.</p>
       <CastTable rows={KEYS_AND_EARLY} caption="GTA 6 characters in the Leonida Keys and Chapters 1 and 2" />
 
-      <h3 className="font-display text-2xl font-bold">Vice City: Boobie Ike, Only Raw and Raul’s crew</h3>
+      <h3>Vice City: Boobie Ike, Only Raw and Raul’s crew</h3>
       <p className="max-w-3xl text-muted-foreground">From Chapter 3 the story moves to Vice City, where the music business and Raul’s heist crew take over.</p>
       <CastTable rows={VICE_CITY} caption="GTA 6 characters in Vice City from Chapter 3" />
 
@@ -131,11 +131,11 @@ export function CastGuide() {
         <Link href="/news/gta-6-radio-stations-podcasts-revealed" className="text-primary underline">radio stations guide</Link> for the DJs.
       </p>
 
-      <h2 className="font-display text-2xl font-bold">GTA 6 characters FAQ</h2>
+      <h2>GTA 6 characters FAQ</h2>
       <div className="space-y-4">
         {FAQ.map(([question, answer]) => (
           <div key={question}>
-            <h3 className="font-bold">{question}</h3>
+            <h3>{question}</h3>
             <p className="text-muted-foreground">{answer}</p>
           </div>
         ))}

@@ -25,9 +25,7 @@ export default function Page() {
   return (
     <SiteShell>
       <article className="container-site max-w-3xl py-12 space-y-6 leading-relaxed">
-        <h1 className="font-display text-4xl font-bold">
-          Corrections & Source Submissions
-        </h1>
+        <h1>Corrections & Source Submissions</h1>
         <p>
           Use our{" "}
           <Link href="/contact" className="underline">

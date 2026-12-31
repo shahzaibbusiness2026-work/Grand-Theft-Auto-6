@@ -32,12 +32,10 @@ export default function EasterEggsPage() {
     <SiteShell>
       <div className="container-site py-8">
         <div className="max-w-3xl mb-8">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">
+          <p className="text-xs font-bold text-primary">
             Hidden Details
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground mt-2">
-            Easter Eggs
-          </h1>
+          <h1 className="text-foreground mt-2">Easter Eggs</h1>
           <p className="text-foreground/70 mt-3">
             This fan catalog is not currently making verified easter egg claims.
             Earlier entries have been withdrawn pending source-level review.
@@ -53,9 +51,9 @@ export default function EasterEggsPage() {
               className="rounded-xl border border-white/10 bg-black/20 p-5"
             >
               <div className="flex items-start justify-between gap-3">
-                <h2 className="font-bold text-lg leading-snug">{egg.title}</h2>
+                <h2>{egg.title}</h2>
                 <span
-                  className={`shrink-0 text-xs font-black px-2 py-1 rounded-full border ${STATUS_STYLE[egg.status]}`}
+                  className={`shrink-0 text-xs font-bold px-2 py-1 rounded-full border ${STATUS_STYLE[egg.status]}`}
                 >
                   {egg.status}
                 </span>

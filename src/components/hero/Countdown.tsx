@@ -98,7 +98,7 @@ export function Countdown({
       <section
         className={cn("mx-auto w-full max-w-3xl space-y-4 text-center text-white", className)}
       >
-        <p className="font-display text-4xl font-black tracking-tight sm:text-5xl">
+        <p className="font-display text-4xl font-bold sm:text-5xl">
           GTA VI IS <span className="text-primary">OUT NOW</span>
         </p>
         <p className="text-sm text-white/85">
@@ -132,11 +132,11 @@ export function Countdown({
           <div
             key={label}
             className={cn(
-              "rounded-2xl border border-white/25 bg-black/65 px-2 py-4 sm:py-5",
+              "rounded-xl border border-white/25 bg-black/65 px-2 py-4 sm:py-5",
               label === "Seconds" && "hidden sm:block",
             )}
           >
-            <span className="block font-display text-3xl sm:text-5xl font-black tabular-nums">
+            <span className="block font-display text-3xl sm:text-5xl font-bold tabular-nums">
               {value}
             </span>
             <span className="mt-2 block text-xs sm:text-sm text-white/90">

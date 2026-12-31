@@ -2,7 +2,7 @@ import { CookieBanner, OptionalIntegrations } from "@/components/optional-integr
 import { googleTagScript } from "@/lib/consent";
 import { WebVitals } from "@/components/web-vitals";
 import type { Metadata } from "next";
-import { Barlow_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import { publicImageSource } from "@/lib/public-image-source";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -14,12 +14,19 @@ import "./globals.css";
 import { PlayerSyncProvider } from "@/components/player-sync-provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-// Headings and display numbers: Barlow Condensed (the face the catalog detail
-// pages were designed with). Body text keeps the system sans stack.
-const fontDisplay = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+// Two self-hosted variable fonts, cut down to what the site uses (69 KB in all).
+// Headings: Archivo at 112% width. Reading text: Hanken Grotesk. Both SIL OFL,
+// licences in ./fonts.
+const fontDisplay = localFont({
+  src: "./fonts/taish-display.woff2",
+  weight: "500 800",
   variable: "--font-display",
+  display: "swap",
+});
+const fontText = localFont({
+  src: "./fonts/taish-text.woff2",
+  weight: "400 700",
+  variable: "--font-text",
   display: "swap",
 });
 
@@ -152,7 +159,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${fontDisplay.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
+        className={`${fontDisplay.variable} ${fontText.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >
         <ThemeProvider>
           <WebVitals />

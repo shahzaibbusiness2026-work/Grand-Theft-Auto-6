@@ -123,7 +123,7 @@ export function HeroSearch() {
               setOpen(false);
             }
           }}
-          className="hero-search-input h-14 w-full rounded-full border border-white/20 bg-black/55 pl-14 pr-6 text-base text-white shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl placeholder:text-white/55 focus:border-[#FF2E9A] focus:outline-none focus:ring-2 focus:ring-[#FF2E9A]/40 sm:h-16 sm:text-lg"
+          className="hero-search-input h-14 w-full rounded-full border border-white/20 bg-black/55 pl-14 pr-6 text-base text-white backdrop-blur-xl placeholder:text-white/55 focus:border-[#FF2E9A] focus:outline-none focus:ring-2 focus:ring-[#FF2E9A]/40 sm:h-16 sm:text-lg"
         />
       </form>
 
@@ -131,7 +131,7 @@ export function HeroSearch() {
         <ul
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[19rem] overflow-y-auto rounded-2xl border border-white/15 bg-[#0d1220] p-1.5 shadow-2xl backdrop-blur-xl"
+          className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[19rem] overflow-y-auto rounded-xl border border-white/15 bg-[#0d1220] p-1.5 backdrop-blur-xl"
         >
           {!items ? (
             <li className="px-4 py-3 text-sm text-white/60">Loading…</li>
@@ -160,7 +160,7 @@ export function HeroSearch() {
                   <span className="block truncate font-semibold text-white">{item.title}</span>
                   {item.subtitle && <span className="block truncate text-xs text-white/60">{item.subtitle}</span>}
                 </span>
-                <span className="shrink-0 rounded-full border border-[#FF2E9A]/40 bg-[#FF2E9A]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#FF8CC6]">
+                <span className="shrink-0 rounded-full border border-[#FF2E9A]/40 bg-[#FF2E9A]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF8CC6]">
                   {item.category}
                 </span>
               </li>

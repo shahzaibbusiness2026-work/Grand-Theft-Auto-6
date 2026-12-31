@@ -15,12 +15,10 @@ export default function DMCAPage() {
     <SiteShell>
       <div className="container-site py-12 sm:py-16 max-w-4xl space-y-10">
         <div className="space-y-3">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-primary">
+          <p className="tabular-nums text-xs font-bold text-primary">
             Legal & Compliance
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-black text-foreground tracking-tight">
-            DMCA & Copyright Policy
-          </h1>
+          <h1 className="text-foreground">DMCA & Copyright Policy</h1>
           <p className="text-xs text-muted-foreground">
             Last Updated: October 18, 2026
           </p>
@@ -28,7 +26,7 @@ export default function DMCAPage() {
 
         <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">1. Our Commitment</h2>
+            <h2 className="text-foreground">1. Our Commitment</h2>
             <p>
               Taish Gaming respects the intellectual property rights of others and complies with the Digital Millennium Copyright Act (DMCA) and applicable international copyright laws. We respond promptly to valid takedown notices and take repeat infringement seriously.
             </p>
@@ -38,7 +36,7 @@ export default function DMCAPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">2. Filing a Takedown Notice</h2>
+            <h2 className="text-foreground">2. Filing a Takedown Notice</h2>
             <p>
               If you believe that content on Taish Gaming infringes your copyright, you may submit a takedown notice. Under the DMCA, your notice must include:
             </p>
@@ -56,7 +54,7 @@ export default function DMCAPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">3. Counter-Notice Procedure</h2>
+            <h2 className="text-foreground">3. Counter-Notice Procedure</h2>
             <p>
               If your content was removed due to a takedown notice and you believe the removal was a mistake or misidentification, you may file a counter-notice including:
             </p>
@@ -69,14 +67,14 @@ export default function DMCAPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">4. Repeat Infringers</h2>
+            <h2 className="text-foreground">4. Repeat Infringers</h2>
             <p>
               In accordance with the DMCA, we maintain a policy of terminating accounts and access for users who are determined to be repeat infringers of copyrighted material.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">5. Fair Use</h2>
+            <h2 className="text-foreground">5. Fair Use</h2>
             <p>
               Content on Taish Gaming — including game references, database entries, commentary, and analysis — is published for informational, educational, and commentary purposes. All original commentary, database curation, software code, and UI design are the property of Taish Gaming.
             </p>
@@ -86,7 +84,7 @@ export default function DMCAPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">6. Contact</h2>
+            <h2 className="text-foreground">6. Contact</h2>
             <p>
               For all copyright-related inquiries, please use our <a href="/contact" className="underline font-semibold hover:text-foreground">contact page</a> with the subject line &quot;DMCA&quot; or &quot;Copyright&quot;. We aim to respond to valid notices within 48 hours.
             </p>

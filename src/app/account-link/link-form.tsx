@@ -50,7 +50,7 @@ export function AccountLinkForm({
         }
       }}
     >
-      <h1 className="text-2xl font-bold">
+      <h1>
         {purpose === "reset" ? "Reset your password" : "Verify your email"}
       </h1>
       {error && (
@@ -66,7 +66,7 @@ export function AccountLinkForm({
               : "Your email is verified. Return to your dashboard to continue."}
           </p>
           {code && (
-            <p className="select-all rounded-lg border border-gold/40 p-4 font-mono text-xl">
+            <p className="select-all rounded-lg border border-gold/40 p-4 tabular-nums text-xl">
               {code}
             </p>
           )}

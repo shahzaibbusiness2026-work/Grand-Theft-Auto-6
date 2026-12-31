@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import {
-  Mail,
-  MapPin,
   Send,
   ChevronDown,
   Bug,
@@ -19,21 +17,6 @@ import { NewsletterBar } from "@/components/newsletter-bar";
 import { faqs } from "@/lib/data";
 import { submitContactMessage } from "@/lib/services/contact";
 import { cn } from "@/lib/utils";
-
-const contactCards = [
-  // No public mailbox or Discord/forum exists yet, so the cards point at
-  // the working form below instead of addresses that would bounce.
-  {
-    icon: Mail,
-    title: "Message Us",
-    lines: ["Use the form below", "Messages are submitted to the site inbox"],
-  },
-  {
-    icon: MapPin,
-    title: "Community Hub",
-    lines: ["Leonida & Vice City Fans", "Guides, tools and news in one place"],
-  },
-];
 
 const faqIcons = [Bug, Star, ShieldCheck, Clock, Megaphone];
 
@@ -78,18 +61,11 @@ export function ContactClient() {
     <>
       {/* HERO */}
       <section className="container-site pt-6">
-        <div className="card-surface relative overflow-hidden bg-gradient-to-br from-card via-card/80 to-primary/5">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute right-1/4 bottom-0 h-48 w-48 rounded-full bg-accent/10 blur-3xl" />
+        <div className="card-surface relative overflow-hidden">
           <div className="relative px-6 py-12 sm:px-10">
-            <p className="section-eyebrow text-accent">Contact Us</p>
-            <h1 className="mt-3 max-w-md font-display text-4xl font-extrabold leading-tight">
-              We&apos;d Love to <br /> Hear from{" "}
-              <span className="text-primary">You!</span>
-            </h1>
+            <h1 className="mt-3 max-w-md">Contact Taish Gaming</h1>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              Have questions, feedback, or need help? Send us a message and
-              we&apos;ll get back to you as soon as possible.
+              Found a mistake, own a picture we use, or have an idea for the site? Write to us here.
             </p>
           </div>
         </div>
@@ -98,62 +74,37 @@ export function ContactClient() {
       {/* CARDS + FORM */}
       <section className="container-site grid gap-6 py-7 lg:grid-cols-[320px_1fr]">
         <div className="space-y-4">
-          {contactCards.map((c) => (
-            <div
-              key={c.title}
-              className="card-surface flex items-start gap-4 p-4"
-            >
-              <span className="icon-tile border border-accent/40 bg-accent/10 text-accent">
-                <c.icon className="h-4 w-4" />
-              </span>
-              <div>
-                <h2 className="font-display text-sm font-bold">{c.title}</h2>
-                {c.lines.map((l) => (
-                  <p
-                    key={l}
-                    className="mt-0.5 text-[13px] text-muted-foreground"
-                  >
-                    {l}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ))}
           <div className="card-surface space-y-2 p-4">
-            <h2 className="font-display text-sm font-bold">What to write about</h2>
+            <h2>What to write about</h2>
             <ul className="space-y-1.5 text-[13px] text-muted-foreground">
-              <li>• A correction — something on a page is wrong or outdated.</li>
-              <li>• An image takedown — you own an image we show and want it removed.</li>
-              <li>• A bug — a page, tool, or map feature is not working.</li>
-              <li>• A tip — news, a trailer detail, or a guide idea for the site.</li>
+              <li>A correction: something on a page is wrong or out of date.</li>
+              <li>A picture you own and want removed. We handle these first.</li>
+              <li>A page, tool or part of the map that does not work.</li>
+              <li>A news tip or an idea for a guide.</li>
             </ul>
-            <p className="text-[13px] text-muted-foreground">
-              Rights-holder takedown requests are handled first.
-            </p>
           </div>
         </div>
 
         {submitted ? (
           <div className="card-surface p-8 flex flex-col items-center justify-center text-center space-y-3">
-            <CheckCircle className="w-12 h-12 text-emerald-500 animate-bounce" />
-            <h2 className="font-display text-xl font-bold">
-              Message Transmitted!
+            <CheckCircle className="w-12 h-12 text-emerald-500" />
+            <h2>
+              Message sent
             </h2>
             <p className="text-sm text-muted-foreground max-w-sm">
-              Thank you for contacting the Taish Gaming team. Our dispatch team
-              will review your inquiry shortly.
+              Thank you for contacting the Taish Gaming team. We will read it and reply by email if it needs an answer.
             </p>
             <Button
               onClick={() => setSubmitted(false)}
               variant="outline"
               className="mt-4"
             >
-              Send Another Inquiry
+              Send another message
             </Button>
           </div>
         ) : (
           <form className="card-surface p-6" onSubmit={handleSubmit}>
-            <h2 className="font-display text-lg font-bold">Send Us a Message</h2>
+            <h2>Your message</h2>
 
             {error && (
               <p className="mt-3 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm font-semibold text-rose-400">
@@ -166,11 +117,11 @@ export function ContactClient() {
                   htmlFor="contact-name"
                   className="mb-1.5 block text-xs font-semibold text-foreground"
                 >
-                  Your Name
+                  Your name
                 </label>
                 <Input
                   id="contact-name"
-                  placeholder="Your Name"
+                  placeholder="Your name"
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -181,11 +132,11 @@ export function ContactClient() {
                   htmlFor="contact-email"
                   className="mb-1.5 block text-xs font-semibold text-foreground"
                 >
-                  Your Email
+                  Your email
                 </label>
                 <Input
                   id="contact-email"
-                  placeholder="Your Email"
+                  placeholder="Your email"
                   type="email"
                   required
                   value={form.email}
@@ -193,7 +144,7 @@ export function ContactClient() {
                 />
               </div>
             </div>
-            <div>
+            <div className="mt-4">
               <label
                 htmlFor="contact-subject"
                 className="mb-1.5 block text-xs font-semibold text-foreground"
@@ -208,7 +159,7 @@ export function ContactClient() {
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
               />
             </div>
-            <div>
+            <div className="mt-4">
               <label
                 htmlFor="contact-message"
                 className="mb-1.5 block text-xs font-semibold text-foreground"
@@ -234,8 +185,8 @@ export function ContactClient() {
 
       {/* FAQ */}
       <section className="container-site pb-8">
-        <h2 className="mb-6 font-display text-xl font-extrabold">
-          Frequently Asked Questions
+        <h2 className="mb-6">
+          Common questions
         </h2>
         <div className="space-y-3">
           {faqs.map((f, i) => (

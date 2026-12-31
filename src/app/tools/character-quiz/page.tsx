@@ -1,7 +1,7 @@
 import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { CharacterQuizClient } from "./character-quiz-client";
-import { UserCheck, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/page-metadata";
@@ -47,17 +47,12 @@ export default function CharacterQuizPage() {
 
         {/* Page Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-violet-400 mb-3">
-            <UserCheck className="h-3 w-3" /> Personality Quiz
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            GTA 6 <span className="text-primary">CHARACTER QUIZ</span>
-          </h1>
+<h1 className="text-foreground">GTA 6 character quiz</h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Answer 8 quick questions about how you&apos;d survive Vice City and discover which GTA 6 character matches your personality — Lucia, Jason, Brian, Cal, Boobie, or Raul. Each question asks how you would handle a situation in Vice City, and your answers point to the character whose approach matches yours. The result is for fun — a fan-made personality quiz, not an official characterization or game feature.
+            Eight questions about what you would do in Vice City. Your answers match you with Lucia, Jason, Brian, Cal, Boobie or Raul. It takes about two minutes.
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
-            How it works: each question drops you into a Vice City situation — a Friday night, a job gone sideways, a choice between loyalty and a payday — and your answers are matched to the character whose approach fits best. The six possible results are Lucia, Jason, Brian, Cal, Boobie and Raul, and each result explains why that character&apos;s way of handling Leonida matches yours. The quiz takes about two minutes, and your answers stay on your device — nothing is uploaded or stored.
+            We made this quiz for fun. It is not from the game or from Rockstar. Your answers stay on your device.
           </p>
         </div>
 

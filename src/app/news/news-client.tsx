@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle, Mail } from "lucide-react";
+import { CheckCircle, Mail } from "lucide-react";
 import { subscribeNewsletter } from "@/lib/services/newsletter";
 
 /* Dark magenta newsletter card for the news sidebar (mockup). Same
@@ -31,13 +31,12 @@ export function NewsSidebarNewsletter() {
 
   return (
     <div className="rounded-xl border border-white/10 bg-[#2b1837] p-5 text-white">
-      <h3 className="flex items-start gap-3 font-display text-xl font-extrabold leading-tight">
+      <h3 className="flex items-start gap-3">
         <Mail className="mt-0.5 h-6 w-6 shrink-0 text-pink-300" aria-hidden="true" />
-        Get the Latest Gaming News
+        GTA 6 news by email
       </h3>
       <p className="mt-2 text-[13px] leading-relaxed text-white/80">
-        Subscribe to Taish Gaming and never miss a GTA 6 update, leak, or
-        major announcement.
+        New guides and news from Taish Gaming. Unsubscribe any time.
       </p>
       {status === "success" ? (
         <p className="mt-4 flex items-start gap-2 rounded-xl bg-white/10 px-3 py-3 text-sm font-semibold">
@@ -72,12 +71,11 @@ export function NewsSidebarNewsletter() {
             disabled={loading}
             className="mt-2.5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#c70062] text-sm font-bold text-white transition-colors hover:bg-[#a90053] disabled:opacity-60"
           >
-            {loading ? "..." : "Subscribe"}{" "}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {loading ? "..." : "Subscribe"}
           </button>
           {status === "error" && (
             <p className="mt-2 text-xs font-semibold text-rose-200">
-              Something went wrong — please try again.
+              That did not work. Please try again.
             </p>
           )}
         </form>

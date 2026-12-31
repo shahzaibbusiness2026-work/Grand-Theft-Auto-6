@@ -145,8 +145,12 @@ export function matchingCatalogEntries(
       return bStat - aStat || a.name.localeCompare(b.name);
     });
   }
+  // By default entries with a real picture lead, so the page opens on the game
+  // and not on a wall of placeholder icons.
+  const photosFirst = state.sort !== "az" && state.sort !== "reverse";
   return filtered.sort(
     (a, b) =>
+      (photosFirst ? Number(!!b.img) - Number(!!a.img) : 0) ||
       (state.sort === "reverse" ? -1 : 1) * a.name.localeCompare(b.name) ||
       a.slug.localeCompare(b.slug),
   );
@@ -170,7 +174,7 @@ export function readCatalogState(
     q: (params.get("q") || "").trim().slice(0, 120),
     category: entries.some((e) => e.category === category) ? category : "",
     tab,
-    sort: params.get("sort") === "reverse" ? "reverse" : "name",
+    sort: ["reverse", "az"].includes(params.get("sort") ?? "") ? (params.get("sort") as string) : "name",
   };
   const page = Math.min(
     pageNumber(params.get("page")),
@@ -217,7 +221,7 @@ export function catalogStateUrl(url: URL, state: PublicCatalogState): URL {
     if (
       !value ||
       (key === "tab" && value === "all") ||
-      (key === "sort" && value !== "reverse") ||
+      (key === "sort" && value !== "reverse" && value !== "az") ||
       (key === "page" && value === 1) ||
       (key === "from" && Number(value) >= state.page)
     )

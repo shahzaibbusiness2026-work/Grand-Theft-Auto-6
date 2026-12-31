@@ -21,7 +21,6 @@ import {
   LayoutGrid,
   List,
   Search,
-  Trophy,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -108,19 +107,17 @@ export function VehiclesDbClient({ vehicles, top }: { vehicles?: DbVehicleCard[]
       {/* HERO */}
       <section className="w-full px-4 pt-6 sm:px-6 md:px-8 lg:px-10">
         <div className="card-surface relative overflow-hidden bg-gradient-to-br from-card via-card/85 to-primary/5">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute left-1/3 bottom-0 h-48 w-48 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h1 className="font-display text-3xl font-extrabold uppercase tracking-wide">Vehicle Database</h1>
+              <h1>Vehicle Database</h1>
               <p className="mt-2 text-sm text-muted-foreground">Browse all confirmed and discovered vehicles in GTA 6.</p>
             </div>
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
               {heroStats.map((s) => (
                 <div key={s.label} className="card-surface flex flex-col items-center gap-1 px-3 py-3">
                   <s.icon className={cn("h-4 w-4", s.color)} />
-                  <span className="font-display text-lg font-extrabold">{s.value}</span>
-                  <span className="text-xs uppercase tracking-wider text-muted-foreground">/ {s.value}</span>
+                  <span className="font-display text-lg font-bold">{s.value}</span>
+                  <span className="text-xs text-muted-foreground">/ {s.value}</span>
                 </div>
               ))}
             </div>
@@ -132,7 +129,7 @@ export function VehiclesDbClient({ vehicles, top }: { vehicles?: DbVehicleCard[]
         {/* FILTER SIDEBAR */}
         <aside className="card-surface h-fit p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-sm font-extrabold uppercase tracking-wider">Filter Vehicles</h2>
+            <h2>Filter Vehicles</h2>
             <button className="text-xs font-semibold text-accent">Clear All</button>
           </div>
           <div className="relative mt-4">
@@ -229,7 +226,7 @@ export function VehiclesDbClient({ vehicles, top }: { vehicles?: DbVehicleCard[]
                     alt={`${v.name} - GTA 6 Vehicle`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-transform duration-500"
                   />
                   {i === 0 && <Badge className="absolute left-2 top-2 border-primary/50 bg-primary/20 text-primary backdrop-blur">Featured</Badge>}
                   <span className="absolute right-2 top-2 flex gap-1.5 text-foreground">
@@ -238,9 +235,9 @@ export function VehiclesDbClient({ vehicles, top }: { vehicles?: DbVehicleCard[]
                   </span>
                 </div>
                 <div className="p-4">
-                  <h3 className="font-display text-sm font-bold">{v.name}</h3>
+                  <h3>{v.name}</h3>
                   <p className="mt-0.5 text-xs text-muted-foreground">{v.klass}</p>
-                  <p className="mt-2 font-display text-sm font-extrabold text-accent">{v.price}</p>
+                  <p className="mt-2 font-display text-sm font-bold text-accent">{v.price}</p>
                   <div className="mt-3 grid grid-cols-4 gap-1 border-t border-border pt-3 text-center">
                     {v.stats.map((s, j) => (
                       <div key={j}>
@@ -249,7 +246,7 @@ export function VehiclesDbClient({ vehicles, top }: { vehicles?: DbVehicleCard[]
                           return <S className={cn("mx-auto h-3.5 w-3.5", s > 80 ? "text-neon-orange" : "text-muted-foreground")} />;
                         })()}
                         <p className="mt-1 text-xs font-bold">{s}</p>
-                        <p className="text-xs uppercase tracking-wide text-muted-foreground">{statIcons[j].label}</p>
+                        <p className="text-xs text-muted-foreground">{statIcons[j].label}</p>
                       </div>
                     ))}
                   </div>
@@ -279,8 +276,7 @@ export function VehiclesDbClient({ vehicles, top }: { vehicles?: DbVehicleCard[]
           {/* TOP VEHICLES */}
           <div className="card-surface p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider">
-                <Trophy className="h-4 w-4 text-accent" /> Top Vehicles
+              <h2 className="flex items-center gap-2">Top Vehicles
               </h2>
               <div className="flex flex-wrap gap-3 text-xs font-semibold text-muted-foreground">
                 {["Top Speed", "Best Handling", "Most Expensive", "Most Popular"].map((t, i) => (
@@ -301,14 +297,14 @@ export function VehiclesDbClient({ vehicles, top }: { vehicles?: DbVehicleCard[]
                       sizes="192px"
                       className="object-cover"
                     />
-                    <span className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent font-display text-xs font-extrabold text-foreground">
+                    <span className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent font-display text-xs font-bold text-foreground">
                       {v.rank}
                     </span>
                   </div>
                   <div className="p-3">
-                    <h3 className="font-display text-[13px] font-bold">{v.name}</h3>
-                    <p className="text-xs uppercase tracking-wider text-muted-foreground">Top Speed</p>
-                    <p className="mt-0.5 font-display text-sm font-extrabold text-accent">{v.stat}</p>
+                    <h3>{v.name}</h3>
+                    <p className="text-xs text-muted-foreground">Top Speed</p>
+                    <p className="mt-0.5 font-display text-sm font-bold text-accent">{v.stat}</p>
                   </div>
                 </Link>
               ))}

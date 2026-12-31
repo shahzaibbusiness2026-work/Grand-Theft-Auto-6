@@ -26,9 +26,7 @@ export default function Page() {
     <SiteShell>
       <article className="container-site max-w-3xl py-12 space-y-6 leading-relaxed">
         <span id="editorial-team" aria-hidden="true" />
-        <h1 id="shah-zaib" className="font-display text-4xl font-bold">
-          Shah Zaib, founder and editor
-        </h1>
+        <h1 id="shah-zaib" >Shah Zaib, founder and editor</h1>
         <p>
           Taish Gaming is an independent, one-person fan publication about Grand
           Theft Auto VI, based in Pakistan. Shah Zaib founded it and is responsible
@@ -37,7 +35,7 @@ export default function Page() {
           live. Articles once credited to the &ldquo;Taish Gaming Editorial
           Team&rdquo; are his work as well.
         </p>
-        <h2 className="text-2xl font-bold">How he works</h2>
+        <h2>How he works</h2>
         <p>
           He checks each article against its sources before publishing: Rockstar
           announcements and patch notes first, then documented gameplay from

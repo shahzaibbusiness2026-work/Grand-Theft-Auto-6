@@ -46,11 +46,11 @@ export default async function NewsletterConfirmPage({
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-6 py-20 text-center">
       {state.icon}
-      <h1 className="mt-6 text-2xl font-bold">{state.title}</h1>
+      <h1 className="mt-6">{state.title}</h1>
       <p className="mt-3 text-muted-foreground">{state.body}</p>
       <Link
         href="/"
-        className="mt-8 inline-flex items-center rounded-xl bg-[#FF2E9A] px-6 py-3 text-sm font-bold uppercase tracking-wider text-black transition hover:brightness-110"
+        className="mt-8 inline-flex items-center rounded-xl bg-[#FF2E9A] px-6 py-3 text-sm font-bold text-black transition hover:brightness-110"
       >
         Back to Leonida
       </Link>

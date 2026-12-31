@@ -85,7 +85,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-text)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         "neon-magenta": "0 0 24px rgba(201, 168, 106, 0.35)",

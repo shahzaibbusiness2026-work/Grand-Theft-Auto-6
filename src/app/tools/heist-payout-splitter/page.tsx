@@ -1,7 +1,7 @@
 import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { HeistPayoutSplitterClient } from "./heist-payout-splitter-client";
-import { Users, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -52,12 +52,7 @@ export default function HeistPayoutSplitterPage() {
 
         {/* Page Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-emerald-400 mb-3">
-            <Users className="h-3 w-3" /> Crew Payout Utility
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            GTA 6 <span className="text-primary">HEIST PAYOUT SPLITTER</span>
-          </h1>
+<h1 className="text-foreground">GTA 6 heist payout splitter</h1>
           <p className="mt-3 text-sm text-muted-foreground">{description} Start from a heist preset or enter your own total, add crew members and set the cut for each member — the cuts must add up to 100% before the split is calculated. Copy the result to share it with your crew. The totals and percentages are yours; no GTA VI heist payout or rule is confirmed here.</p>
         </div>
 

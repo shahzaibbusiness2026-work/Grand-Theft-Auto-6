@@ -152,10 +152,9 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
       {/* Main Grid */}
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* ADD VEHICLE COLUMN (5 cols) */}
-        <div className="lg:col-span-5 card-surface p-6 rounded-3xl border border-border shadow-xl space-y-5">
+        <div className="lg:col-span-5 card-surface p-6 rounded-xl border border-border space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-border">
-            <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-              <Car className="h-4 w-4 text-accent" /> Add Vehicle
+            <h2 className="text-foreground flex items-center gap-2">Add Vehicle
             </h2>
             <button
               onClick={handleClear}
@@ -185,12 +184,12 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
           {(() => {
             const preview = vehicleById(selectedVehicleId);
             return preview ? (
-              <div className="rounded-2xl border border-border bg-muted/60 p-4 flex items-center justify-between gap-3">
+              <div className="rounded-xl border border-border bg-muted/60 p-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="font-display text-sm font-bold text-foreground">{preview.name}</p>
                   <p className="text-xs text-muted-foreground">{preview.vehicleClass}</p>
                 </div>
-                <span className="font-mono text-sm font-black text-gold-light">
+                <span className="tabular-nums text-sm font-bold text-gold-light">
                   ${preview.price.toLocaleString()}
                 </span>
               </div>
@@ -210,17 +209,17 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
         {/* OUTPUTS COLUMN (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Total value banner */}
-          <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl">
+          <div className="card-surface p-6 rounded-xl border border-border">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">Total Collection Value (est.)</span>
-                <div className="font-display text-3xl sm:text-4xl font-black text-foreground mt-0.5">
+                <span className="text-xs font-bold text-muted-foreground">Total Collection Value (est.)</span>
+                <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-0.5">
                   ${totalValue.toLocaleString()}
                 </div>
               </div>
               <div className="text-right">
-                <span className="font-mono text-2xl font-black text-gold-light">{collection.length}</span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="tabular-nums text-2xl font-bold text-gold-light">{collection.length}</span>
+                <span className="block text-xs font-bold text-muted-foreground">
                   Vehicle{collection.length === 1 ? "" : "s"}
                 </span>
               </div>
@@ -228,8 +227,8 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
           </div>
 
           {/* Garage capacity */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-4 flex items-center gap-2">
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-4 flex items-center gap-2">
               <Warehouse className="h-4 w-4 text-accent" /> Garage Capacity
             </h3>
             <div className="space-y-4">
@@ -239,7 +238,7 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
                     <span className="font-bold text-foreground">{g.name}</span>
                     <span
                       className={cn(
-                        "font-mono font-bold",
+                        "tabular-nums font-bold",
                         g.over ? "text-red-400" : "text-muted-foreground"
                       )}
                     >
@@ -253,7 +252,7 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
                         "h-full rounded-full transition-all duration-500",
                         g.over
                           ? "bg-gradient-to-r from-red-500 to-red-400"
-                          : "bg-gradient-to-r from-[#C40E6E] to-[#FF2E9A]"
+                          : "bg-primary"
                       )}
                       style={{ width: `${g.pct}%` }}
                     />
@@ -269,12 +268,12 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
           </div>
 
           {/* Collection list */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-4 flex items-center gap-2">
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-4 flex items-center gap-2">
               <Car className="h-4 w-4 text-accent" /> Your Collection
             </h3>
             {collection.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-border bg-muted/40 p-8 text-center">
+              <div className="rounded-xl border border-dashed border-border bg-muted/40 p-8 text-center">
                 <Car className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
                 <p className="text-sm font-bold text-foreground">No vehicles yet</p>
                 <p className="text-xs text-muted-foreground mt-1">
@@ -289,7 +288,7 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
                   return (
                     <div
                       key={v.uid}
-                      className="rounded-2xl border border-border bg-muted/60 p-4 space-y-3"
+                      className="rounded-xl border border-border bg-muted/60 p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0">
@@ -298,7 +297,7 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
                           </p>
                           <p className="text-xs text-muted-foreground">
                             {def.vehicleClass} ·{" "}
-                            <span className="font-mono font-bold text-gold-light">
+                            <span className="tabular-nums font-bold text-gold-light">
                               ${def.price.toLocaleString()}
                             </span>
                           </p>
@@ -351,8 +350,8 @@ ${vehicleLines.length > 0 ? vehicleLines.join("\n") : "No vehicles yet."}`;
           </div>
 
           {/* Disclaimer */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-2">
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground flex items-center gap-2 mb-2">
               <Info className="h-4 w-4 text-gold-light" /> Good To Know
             </h3>
             <p className="text-xs leading-relaxed text-muted-foreground">

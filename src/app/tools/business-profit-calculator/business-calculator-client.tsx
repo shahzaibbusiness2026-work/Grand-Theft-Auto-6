@@ -1,16 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import {
-  Building2,
-  TrendingUp,
-  Copy,
-  Check,
-  Sparkles,
-  Clock,
-  Layers,
-  Info,
-} from "lucide-react";
+import { TrendingUp, Copy, Check, Sparkles, Clock, Layers, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { businessScenario } from "@/lib/calculators";
@@ -91,9 +82,9 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
   return (
     <div className="space-y-8">
       {/* Mode Switcher */}
-      <div className="card-surface p-4 rounded-2xl border border-border flex flex-wrap items-center justify-between gap-4">
+      <div className="card-surface p-4 rounded-xl border border-border flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-2 flex items-center gap-1">
+          <span className="text-xs font-bold text-muted-foreground mr-2 flex items-center gap-1">
             <Sparkles className="h-3.5 w-3.5 text-amber-800 dark:text-gold-light" />{" "}
             Presets:
           </span>
@@ -149,13 +140,12 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
           {/* Inputs */}
           <div
             className={cn(
-              "card-surface p-6 rounded-3xl border border-border shadow-xl space-y-4",
+              "card-surface p-6 rounded-xl border border-border space-y-4",
               !compareMode && "lg:col-span-5",
             )}
           >
             <div className="flex items-center justify-between pb-3 border-b border-border">
-              <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-accent" /> {bizA.name}
+              <h2 className="text-foreground flex items-center gap-2">{bizA.name}
               </h2>
             </div>
 
@@ -166,7 +156,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                 className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
               >
                 <span>Property Purchase Price ($)</span>
-                <span className="font-mono text-cyan-700 dark:text-[#00F0FF] font-bold">
+                <span className="tabular-nums text-cyan-700 dark:text-[#00F0FF] font-bold">
                   ${bizA.purchasePrice.toLocaleString()}
                 </span>
               </label>
@@ -178,7 +168,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                 onChange={(e) =>
                   setBizA({ ...bizA, purchasePrice: Number(e.target.value) })
                 }
-                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-accent focus:outline-none"
+                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -189,7 +179,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                 className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
               >
                 <span>Renovation & Security Upgrades ($)</span>
-                <span className="font-mono text-amber-800 dark:text-gold-light font-bold">
+                <span className="tabular-nums text-amber-800 dark:text-gold-light font-bold">
                   ${bizA.upgradeCost.toLocaleString()}
                 </span>
               </label>
@@ -201,7 +191,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                 onChange={(e) =>
                   setBizA({ ...bizA, upgradeCost: Number(e.target.value) })
                 }
-                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-accent focus:outline-none"
+                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -212,7 +202,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                 className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
               >
                 <span>Gross Revenue / Hour ($)</span>
-                <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
+                <span className="tabular-nums text-emerald-700 dark:text-emerald-400 font-bold">
                   ${bizA.grossRevenuePerHour.toLocaleString()}
                 </span>
               </label>
@@ -227,7 +217,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                     grossRevenuePerHour: Number(e.target.value),
                   })
                 }
-                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-accent focus:outline-none"
+                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -238,7 +228,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                 className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
               >
                 <span>Staff Wages & Supplies / Hour ($)</span>
-                <span className="font-mono text-rose-700 dark:text-rose-400 font-bold">
+                <span className="tabular-nums text-rose-700 dark:text-rose-400 font-bold">
                   ${bizA.operatingCostPerHour.toLocaleString()}
                 </span>
               </label>
@@ -253,7 +243,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                     operatingCostPerHour: Number(e.target.value),
                   })
                 }
-                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-accent focus:outline-none"
+                className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-accent focus:outline-none"
               />
             </div>
 
@@ -283,43 +273,43 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
           {/* Results Display */}
           <div
             className={cn(
-              "card-surface p-6 rounded-3xl border border-border shadow-2xl space-y-6 bg-gradient-to-br from-card to-primary/5 dark:from-[#070b15] dark:to-[#040810]",
+              "card-surface p-6 rounded-xl border border-border space-y-6 bg-gradient-to-br from-card to-primary/5 dark:from-[#070b15] dark:to-[#040810]",
               !compareMode && "lg:col-span-7",
             )}
           >
             <div>
-              <span className="text-xs uppercase font-bold text-muted-foreground">
+              <span className="text-xs font-bold text-muted-foreground">
                 Total Upfront Capital Required
               </span>
-              <div className="font-display text-3xl font-black text-foreground mt-1">
+              <div className="font-display text-3xl font-bold text-foreground mt-1">
                 ${metricsA.totalInvestment.toLocaleString()}
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Net Profit / Hr
                 </span>
-                <span className="font-mono text-lg font-black text-emerald-700 dark:text-emerald-400">
+                <span className="tabular-nums text-lg font-bold text-emerald-700 dark:text-emerald-400">
                   {metricsA.netProfitPerHour < 0 ? "−" : "+"}$
                   {Math.abs(metricsA.netProfitPerHour).toLocaleString()}
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Daily Cash Take
                 </span>
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   {metricsA.netProfitPerDay < 0 ? "−" : "+"}$
                   {Math.abs(metricsA.netProfitPerDay).toLocaleString()}
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Weekly Payout
                 </span>
-                <span className="font-mono text-lg font-black text-purple-700 dark:text-purple-300">
+                <span className="tabular-nums text-lg font-bold text-purple-700 dark:text-purple-300">
                   {metricsA.netProfitPerWeek < 0 ? "−" : "+"}$
                   {Math.abs(metricsA.netProfitPerWeek).toLocaleString()}
                 </span>
@@ -327,23 +317,23 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="rounded-2xl border border-gold/30 bg-gold/10 p-3.5 text-center">
+              <div className="rounded-xl border border-gold/30 bg-gold/10 p-3.5 text-center">
                 <Clock className="h-4 w-4 text-amber-800 dark:text-gold-light mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-amber-800 dark:text-amber-300">
+                <span className="tabular-nums text-lg font-bold text-amber-800 dark:text-amber-300">
                   {metricsA.breakEvenHours}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Break-Even ({metricsA.breakEvenDays} days)
                 </span>
               </div>
-              <div className="rounded-2xl border border-cyan-500 dark:border-[#00F0FF]/30 bg-cyan-500 dark:bg-[#00F0FF]/10 p-3.5 text-center">
+              <div className="rounded-xl border border-cyan-500 dark:border-[#00F0FF]/30 bg-cyan-500 dark:bg-[#00F0FF]/10 p-3.5 text-center">
                 <TrendingUp className="h-4 w-4 text-cyan-700 dark:text-[#00F0FF] mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-cyan-700 dark:text-[#00F0FF]">
+                <span className="tabular-nums text-lg font-bold text-cyan-700 dark:text-[#00F0FF]">
                   {metricsA.annualRoiPct === null
                     ? "Not defined"
                     : metricsA.annualRoiPct + "%"}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Annual Return Rate
                 </span>
               </div>
@@ -369,10 +359,9 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
         {compareMode && (
           <div className="space-y-6">
             {/* Inputs B */}
-            <div className="card-surface p-6 rounded-3xl border border-border shadow-xl space-y-4">
+            <div className="card-surface p-6 rounded-xl border border-border space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
-                <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-                  <Building2 className="h-4 w-4 text-cyan-700 dark:text-[#00F0FF]" />{" "}
+                <h2 className="text-foreground flex items-center gap-2">{" "}
                   {bizB.name}
                 </h2>
               </div>
@@ -383,7 +372,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                   className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
                 >
                   <span>Purchase Price ($)</span>
-                  <span className="font-mono text-cyan-700 dark:text-[#00F0FF] font-bold">
+                  <span className="tabular-nums text-cyan-700 dark:text-[#00F0FF] font-bold">
                     ${bizB.purchasePrice.toLocaleString()}
                   </span>
                 </label>
@@ -395,7 +384,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                   onChange={(e) =>
                     setBizB({ ...bizB, purchasePrice: Number(e.target.value) })
                   }
-                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
                 />
               </div>
 
@@ -405,7 +394,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                   className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
                 >
                   <span>Upgrades ($)</span>
-                  <span className="font-mono text-amber-800 dark:text-gold-light font-bold">
+                  <span className="tabular-nums text-amber-800 dark:text-gold-light font-bold">
                     ${bizB.upgradeCost.toLocaleString()}
                   </span>
                 </label>
@@ -417,7 +406,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                   onChange={(e) =>
                     setBizB({ ...bizB, upgradeCost: Number(e.target.value) })
                   }
-                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
                 />
               </div>
 
@@ -427,7 +416,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                   className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
                 >
                   <span>Gross Revenue / Hr ($)</span>
-                  <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
+                  <span className="tabular-nums text-emerald-700 dark:text-emerald-400 font-bold">
                     ${bizB.grossRevenuePerHour.toLocaleString()}
                   </span>
                 </label>
@@ -442,7 +431,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                       grossRevenuePerHour: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
                 />
               </div>
 
@@ -452,7 +441,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                   className="block text-xs font-bold text-muted-foreground mb-1 flex justify-between"
                 >
                   <span>Operating Cost / Hr ($)</span>
-                  <span className="font-mono text-rose-700 dark:text-rose-400 font-bold">
+                  <span className="tabular-nums text-rose-700 dark:text-rose-400 font-bold">
                     ${bizB.operatingCostPerHour.toLocaleString()}
                   </span>
                 </label>
@@ -467,7 +456,7 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
                       operatingCostPerHour: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs font-mono text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-muted/70 p-2.5 text-xs tabular-nums text-foreground focus:border-cyan-500 dark:border-[#00F0FF] focus:outline-none"
                 />
               </div>
 
@@ -494,40 +483,40 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
             </div>
 
             {/* Results Display B */}
-            <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl space-y-6 bg-gradient-to-br from-card to-primary/5 dark:from-[#070b15] dark:to-[#040810]">
+            <div className="card-surface p-6 rounded-xl border border-border space-y-6 bg-gradient-to-br from-card to-primary/5 dark:from-[#070b15] dark:to-[#040810]">
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">
+                <span className="text-xs font-bold text-muted-foreground">
                   Total Upfront Capital Required
                 </span>
-                <div className="font-display text-3xl font-black text-foreground mt-1">
+                <div className="font-display text-3xl font-bold text-foreground mt-1">
                   ${metricsB.totalInvestment.toLocaleString()}
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                  <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                  <span className="block text-xs font-bold text-muted-foreground">
                     Net Profit / Hr
                   </span>
-                  <span className="font-mono text-lg font-black text-emerald-700 dark:text-emerald-400">
+                  <span className="tabular-nums text-lg font-bold text-emerald-700 dark:text-emerald-400">
                     {metricsB.netProfitPerHour < 0 ? "−" : "+"}$
                     {Math.abs(metricsB.netProfitPerHour).toLocaleString()}
                   </span>
                 </div>
-                <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                  <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                  <span className="block text-xs font-bold text-muted-foreground">
                     Daily Cash Take
                   </span>
-                  <span className="font-mono text-lg font-black text-foreground">
+                  <span className="tabular-nums text-lg font-bold text-foreground">
                     {metricsB.netProfitPerDay < 0 ? "−" : "+"}$
                     {Math.abs(metricsB.netProfitPerDay).toLocaleString()}
                   </span>
                 </div>
-                <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
-                  <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
+                  <span className="block text-xs font-bold text-muted-foreground">
                     Weekly Payout
                   </span>
-                  <span className="font-mono text-lg font-black text-purple-700 dark:text-purple-300">
+                  <span className="tabular-nums text-lg font-bold text-purple-700 dark:text-purple-300">
                     {metricsB.netProfitPerWeek < 0 ? "−" : "+"}$
                     {Math.abs(metricsB.netProfitPerWeek).toLocaleString()}
                   </span>
@@ -535,23 +524,23 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="rounded-2xl border border-gold/30 bg-gold/10 p-3.5 text-center">
+                <div className="rounded-xl border border-gold/30 bg-gold/10 p-3.5 text-center">
                   <Clock className="h-4 w-4 text-amber-800 dark:text-gold-light mx-auto mb-1" />
-                  <span className="font-mono text-lg font-black text-amber-800 dark:text-amber-300">
+                  <span className="tabular-nums text-lg font-bold text-amber-800 dark:text-amber-300">
                     {metricsB.breakEvenHours}
                   </span>
-                  <span className="block text-xs uppercase font-bold text-muted-foreground">
+                  <span className="block text-xs font-bold text-muted-foreground">
                     Break-Even ({metricsB.breakEvenDays} days)
                   </span>
                 </div>
-                <div className="rounded-2xl border border-cyan-500 dark:border-[#00F0FF]/30 bg-cyan-500 dark:bg-[#00F0FF]/10 p-3.5 text-center">
+                <div className="rounded-xl border border-cyan-500 dark:border-[#00F0FF]/30 bg-cyan-500 dark:bg-[#00F0FF]/10 p-3.5 text-center">
                   <TrendingUp className="h-4 w-4 text-cyan-700 dark:text-[#00F0FF] mx-auto mb-1" />
-                  <span className="font-mono text-lg font-black text-cyan-700 dark:text-[#00F0FF]">
+                  <span className="tabular-nums text-lg font-bold text-cyan-700 dark:text-[#00F0FF]">
                     {metricsB.annualRoiPct === null
                       ? "Not defined"
                       : metricsB.annualRoiPct + "%"}
                   </span>
-                  <span className="block text-xs uppercase font-bold text-muted-foreground">
+                  <span className="block text-xs font-bold text-muted-foreground">
                     Annual Return Rate
                   </span>
                 </div>
@@ -562,8 +551,8 @@ Estimated Annualized ROI: ${metricsA.annualRoiPct === null ? "Not defined" : met
       </div>
 
       {/* VERIFIED ASSET NOTE */}
-      <div className="card-surface p-6 rounded-3xl border border-border text-xs text-muted-foreground space-y-2">
-        <h3 className="font-display text-sm font-bold text-foreground flex items-center gap-1.5">
+      <div className="card-surface p-6 rounded-xl border border-border text-xs text-muted-foreground space-y-2">
+        <h3 className="text-foreground flex items-center gap-1.5">
           <Info className="h-4 w-4 text-cyan-700 dark:text-[#00F0FF]" />{" "}
           Scenario assumptions
         </h3>

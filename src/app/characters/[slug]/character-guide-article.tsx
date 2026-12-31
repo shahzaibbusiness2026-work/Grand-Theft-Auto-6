@@ -12,7 +12,7 @@ export function CharacterGuideArticle({ slug }: { slug: string }) {
   if (!guide) return null;
   const links = GUIDE_LINKS[slug] ?? [];
   return (
-    <article className="bg-[#f7f5ff] pb-14 text-slate-800 dark:bg-[#07071a] dark:text-slate-200">
+    <article className="pb-14 text-slate-800 dark:text-slate-200">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -35,7 +35,7 @@ export function CharacterGuideArticle({ slug }: { slug: string }) {
         )}
         {guide.sections.slice(1).map((section) => (
           <section key={section.heading} className="space-y-3">
-            <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">{section.heading}</h2>
+            <h2 className="text-slate-900 dark:text-white">{section.heading}</h2>
             {section.body.map((paragraph) => (
               <p key={paragraph} className="leading-relaxed">{paragraph}</p>
             ))}
@@ -43,7 +43,7 @@ export function CharacterGuideArticle({ slug }: { slug: string }) {
         ))}
 
         <section className="space-y-3">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-slate-900 dark:text-white">
             {guide.name} missions
           </h2>
           <p>You first meet {guide.name} in <strong>{guide.firstMet}</strong> ({guide.chapter}). Missions they appear in include:</p>
@@ -54,7 +54,7 @@ export function CharacterGuideArticle({ slug }: { slug: string }) {
 
         {guide.actor && (
           <section className="space-y-3">
-            <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-slate-900 dark:text-white">
               Who voices {guide.name} in GTA 6?
             </h2>
             <p>{guide.name} {/ and /.test(guide.name) || guide.name.includes(",") ? "are" : "is"} played by <strong>{guide.actor}</strong>, according to Rockstar’s launch credits.</p>
@@ -62,17 +62,17 @@ export function CharacterGuideArticle({ slug }: { slug: string }) {
         )}
 
         <section className="space-y-4">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">{guide.name} FAQ</h2>
+          <h2 className="text-slate-900 dark:text-white">{guide.name} FAQ</h2>
           {guide.faq.map(([question, answer]) => (
             <div key={question}>
-              <h3 className="font-bold text-slate-900 dark:text-white">{question}</h3>
+              <h3 className="text-slate-900 dark:text-white">{question}</h3>
               <p className="text-slate-600 dark:text-slate-400">{answer}</p>
             </div>
           ))}
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Read next</h2>
+          <h2 className="text-slate-900 dark:text-white">Read next</h2>
           <ul className="list-disc space-y-1 pl-6">
             {guide.related.map((rel) => (
               <li key={rel.slug}>
@@ -89,7 +89,7 @@ export function CharacterGuideArticle({ slug }: { slug: string }) {
         </section>
 
         <section className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-          <h2 className="font-bold text-slate-900 dark:text-white">Sources</h2>
+          <h2 className="text-slate-900 dark:text-white">Sources</h2>
           <ul className="list-disc space-y-1 pl-6">
             {guide.sources.map((source) => (
               <li key={source.href}><a href={source.href} className="underline" target="_blank" rel="noreferrer">{source.label}</a></li>

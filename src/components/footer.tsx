@@ -176,8 +176,7 @@ export async function Footer({ variant }: { variant?: "news" }) {
               </span>
             </Link>
             <p className={styles.bannerBlurb}>
-              An independent fan platform tracking GTA VI. Coverage grounded
-              in evidence.
+              GTA 6 guides, maps and stats, made by a fan.
             </p>
           </div>
         </div>
@@ -187,9 +186,6 @@ export async function Footer({ variant }: { variant?: "news" }) {
           {GROUPS.map((group) => (
             <section key={group.title} className={styles.bodyCol}>
               <h3 className={styles.bodyColTitle}>
-                <span className={styles.colBar} aria-hidden="true">
-                  |
-                </span>{" "}
                 {group.title}
               </h3>
               <ul className={styles.linkList}>
@@ -208,9 +204,6 @@ export async function Footer({ variant }: { variant?: "news" }) {
           {socials.length > 0 && (
             <section className={styles.bodyCol}>
               <h3 className={styles.bodyColTitle}>
-                <span className={styles.colBar} aria-hidden="true">
-                  |
-                </span>{" "}
                 Follow Taish Gaming
               </h3>
               <nav

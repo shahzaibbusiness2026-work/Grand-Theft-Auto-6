@@ -15,7 +15,7 @@ export function WorldMediaFigure({
   const media = getWorldMedia(path);
   if (!media) return null;
   return (
-    <figure className="overflow-hidden rounded-2xl border border-border bg-card">
+    <figure className="overflow-hidden rounded-xl border border-border bg-card">
       <SafeImage
         src={media.src}
         alt={media.alt}

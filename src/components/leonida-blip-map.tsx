@@ -1,6 +1,15 @@
 "use client";
 
-import { Layers, Maximize, Minimize, Minus, Plus, RotateCcw, Search, X } from "lucide-react";
+import {
+  Layers,
+  Maximize,
+  Minimize,
+  Minus,
+  Plus,
+  RotateCcw,
+  Search,
+  X,
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { applyCommunityOverrides } from "@/lib/community-map";
@@ -144,7 +153,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const selectedScreen = selected && { x: view.x + selected.x * view.zoom, y: view.y + selected.y * view.zoom };
 
   return (
-    <div ref={shell} className={`relative overflow-hidden bg-[#2f90b0] ${fullscreen ? "h-full w-full" : "h-[78dvh] min-h-[520px] rounded-2xl border border-border"}`}>
+    <div ref={shell} className={`relative overflow-hidden bg-[#2f90b0] ${fullscreen ? "h-full w-full" : "h-[78dvh] min-h-[520px] rounded-xl border border-border"}`}>
       <div
         ref={canvas}
         role="region"
@@ -179,7 +188,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
               title={`${blip.name} · ${blip.subcategoryLabel}`}
               aria-label={`${blip.name}, ${blip.subcategoryLabel}`}
               aria-pressed={isSelected}
-              className={`absolute grid place-items-center rounded-full border-2 border-white shadow-[0_1px_6px_rgba(0,0,0,0.55)] transition-transform hover:z-20 hover:scale-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${isSelected ? "z-30 scale-125" : "z-10"}`}
+              className={`absolute grid place-items-center rounded-full border-2 border-white  transition-transform hover:z-20  focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${isSelected ? "z-30 scale-125" : "z-10"}`}
               style={{
                 left: view.x + blip.x * view.zoom - BLIP / 2,
                 top: view.y + blip.y * view.zoom - BLIP / 2,
@@ -200,7 +209,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       {selected && selectedScreen && (
         <section
           aria-label={selected.name}
-          className="absolute z-40 w-64 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white shadow-2xl backdrop-blur"
+          className="absolute z-40 w-64 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white backdrop-blur"
           style={{ left: Math.min(Math.max(selectedScreen.x, 140), size.width - 140), top: Math.min(selectedScreen.y + 20, size.height - 120) }}
         >
           <div className="flex items-start justify-between gap-2">
@@ -224,7 +233,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       )}
 
       {/* Search */}
-      <div className="absolute left-1/2 top-3 z-40 w-[min(26rem,calc(100%-7rem))] -translate-x-1/2">
+      <div className="absolute right-3 top-3 z-30 w-[calc(100%-8.75rem)] sm:left-1/2 sm:right-auto sm:w-[min(26rem,calc(100%-19rem))] sm:-translate-x-1/2">
         <div className="relative">
           <Search size={16} aria-hidden className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-slate-400" />
           <input
@@ -234,11 +243,11 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             onKeyDown={(event) => { if (event.key === "Enter" && results[0]) { select(results[0], true); setQuery(""); } }}
             placeholder="Search gun stores, banks, places…"
             aria-label="Search the map"
-            className="w-full rounded-xl border border-white/15 bg-[#0b1620]/90 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-white/50 shadow-xl backdrop-blur"
+            className="w-full rounded-xl border border-white/15 bg-[#0b1620]/90 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-white/50 backdrop-blur"
           />
         </div>
         {results.length > 0 && (
-          <ul className="mt-1 max-h-72 overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 py-1 text-sm text-white shadow-2xl">
+          <ul className="mt-1 max-h-72 overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 py-1 text-sm text-white">
             {results.map((blip) => (
               <li key={blip.id}>
                 <button type="button" className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-white/10" onClick={() => { select(blip, true); setQuery(""); }}>
@@ -257,9 +266,9 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       {/* Legend */}
       <div className="absolute left-3 top-3 z-40">
         {legendOpen ? (
-          <div className="w-60 max-h-[calc(78dvh-1.5rem)] overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white shadow-2xl backdrop-blur">
+          <div className="w-60 max-h-[calc(78dvh-1.5rem)] overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white backdrop-blur">
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-xs font-black uppercase tracking-wider">Legend</p>
+              <p className="text-xs font-bold">Legend</p>
               <button type="button" aria-label="Hide legend" className="grid h-7 w-7 place-items-center rounded-md hover:bg-white/10" onClick={() => setLegendOpen(false)}>
                 <X size={15} />
               </button>
@@ -295,14 +304,14 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             </ul>
           </div>
         ) : (
-          <button type="button" onClick={() => setLegendOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b1620]/90 px-3 py-2.5 text-sm font-semibold text-white shadow-xl">
+          <button type="button" onClick={() => setLegendOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b1620]/90 px-3 py-2.5 text-sm font-semibold text-white">
             <Layers size={16} aria-hidden /> Legend
           </button>
         )}
       </div>
 
       {/* Zoom */}
-      <div className="absolute bottom-8 right-3 z-40 grid gap-1 rounded-xl border border-white/15 bg-[#0b1620]/90 p-1.5 text-white shadow-xl">
+      <div className="absolute bottom-8 right-3 z-40 grid gap-1 rounded-xl border border-white/15 bg-[#0b1620]/90 p-1.5 text-white">
         <button type="button" aria-label="Zoom in" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" disabled={view.zoom >= MAP_NATIVE_ZOOM} onClick={() => zoomBy(1.4)}><Plus size={19} /></button>
         <button type="button" aria-label="Zoom out" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15 disabled:opacity-40" disabled={view.zoom <= fit.zoom} onClick={() => zoomBy(0.7)}><Minus size={19} /></button>
         <button type="button" aria-label="Reset view" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/15" onClick={() => { setCamera(undefined); select(undefined); }}><RotateCcw size={17} /></button>

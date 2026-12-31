@@ -69,7 +69,7 @@ export function ConfidenceBadge({
     <span
       title={source ? `Source: ${source}` : `Confidence Level: ${config.label}`}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border font-black uppercase tracking-wider",
+        "inline-flex items-center gap-1.5 rounded-full border font-bold",
         config.border,
         config.bg,
         config.text,

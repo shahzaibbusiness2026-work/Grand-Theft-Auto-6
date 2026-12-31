@@ -31,9 +31,7 @@ export function MapClient({ view, initialPlace, markers = [], embedded = false }
           <span aria-hidden="true"> / </span>
           <span>GTA 6 map</span>
         </nav>
-        <h1 className="font-display text-2xl sm:text-4xl font-black">
-          GTA 6 Interactive Map: Leonida & Vice City
-        </h1>
+        <h1>GTA 6 Interactive Map: Leonida & Vice City</h1>
         {viceCity ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
             Zoom into Vice City’s streets, beaches and landmarks in a flat 2D view. The streets come from Rockstar’s official map and the pins from the GTADB landmark database. <a href={ROCKSTAR_LEONIDA_MAP_URL} className="font-semibold text-primary underline">Get Rockstar’s official printable map</a>.

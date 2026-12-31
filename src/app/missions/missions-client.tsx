@@ -2,10 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
-import {
-  Search,
-  Users,
-} from "lucide-react";
+import { Search, Users } from "lucide-react";
 import { canonicalMissions as missionsFallback, CanonicalMission } from "@/lib/canonical-data";
 import { cn } from "@/lib/utils";
 import { ConfidenceBadge } from "@/components/confidence-badge";
@@ -47,7 +44,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
   return (
     <div className="space-y-8">
       {/* Controls Container */}
-      <div className="card-surface p-5 rounded-3xl border border-border shadow-xl space-y-4">
+      <div className="card-surface p-5 rounded-xl border border-border space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Search */}
           <div className="relative flex-1 max-w-md">
@@ -97,7 +94,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-border">
           {/* Type */}
           <div>
-            <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Mission Type:</span>
+            <span className="block text-xs font-bold text-muted-foreground mb-1.5">Mission Type:</span>
             <div className="flex flex-wrap gap-1">
               {TYPES.map((t) => (
                 <button
@@ -118,7 +115,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
 
           {/* Character */}
           <div>
-            <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Operative:</span>
+            <span className="block text-xs font-bold text-muted-foreground mb-1.5">Operative:</span>
             <div className="flex flex-wrap gap-1">
               {CHARACTERS.map((c) => (
                 <button
@@ -139,7 +136,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
 
           {/* Difficulty */}
           <div>
-            <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Threat Level:</span>
+            <span className="block text-xs font-bold text-muted-foreground mb-1.5">Threat Level:</span>
             <div className="flex flex-wrap gap-1">
               {DIFFICULTIES.map((d) => (
                 <button
@@ -148,7 +145,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                   className={cn(
                     "rounded-lg px-2.5 py-2.5 text-xs font-semibold transition-all",
                     selectedDiff === d
-                      ? "bg-gradient-to-r from-[#FF2E9A] to-violet-500 text-white font-bold shadow-sm"
+                      ? "bg-primary text-white font-bold shadow-sm"
                       : "bg-muted/40 text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -163,13 +160,13 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
       {/* Grid of Missions */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            Showing <span className="text-foreground font-mono">{filteredMissions.length}</span> Listed Missions & Contracts
+          <p className="text-xs font-bold text-muted-foreground">
+            Showing <span className="text-foreground tabular-nums">{filteredMissions.length}</span> Listed Missions & Contracts
           </p>
         </div>
 
         {filteredMissions.length === 0 ? (
-          <div className="card-surface p-12 text-center rounded-3xl border border-border">
+          <div className="card-surface p-12 text-center rounded-xl border border-border">
             <p className="font-display text-lg font-bold text-foreground">No missions found matching your filters</p>
             <p className="text-xs text-muted-foreground mt-1">Try resetting your search query or selecting &ldquo;All Types&rdquo;.</p>
             <button
@@ -179,7 +176,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                 setSelectedChar("All Characters");
                 setSelectedDiff("All Difficulties");
               }}
-              className="mt-4 rounded-xl bg-accent px-4 py-3 text-xs font-bold text-white shadow-md"
+              className="mt-4 rounded-xl bg-accent px-4 py-3 text-xs font-bold text-white"
             >
               Reset Filters
             </button>
@@ -189,7 +186,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
             {filteredMissions.map((m) => (
               <div
                 key={m.id}
-                className="group card-surface relative rounded-3xl border border-border overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-2xl"
+                className="group card-surface relative rounded-xl border border-border overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-accent/60"
               >
                 {/* Image Banner */}
                 <div className="relative h-44 overflow-hidden bg-black/60">
@@ -199,7 +196,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                       alt={`${m.title} - GTA 6 Mission (${m.type})`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500"
                       loading="lazy"
                     />
                   ) : null}
@@ -207,17 +204,17 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
 
                   {/* Badges */}
                   <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-amber-500/90 px-2.5 py-0.5 text-xs font-black uppercase text-black border border-amber-300 backdrop-blur">
+                    <span className="rounded-full bg-amber-500/90 px-2.5 py-0.5 text-xs font-bold text-black border border-amber-300 backdrop-blur">
                       Fan concept
                     </span>
-                    <span className="rounded-full bg-black/75 px-2.5 py-0.5 text-xs font-black uppercase text-accent border border-accent/30 backdrop-blur">
+                    <span className="rounded-full bg-black/75 px-2.5 py-0.5 text-xs font-semibold text-white border border-white/30 backdrop-blur">
                       {m.type}
                     </span>
                     <ConfidenceBadge level={m.confidence} size="sm" />
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-gold-light bg-black/80 px-2 py-0.5 rounded border border-border backdrop-blur">
+                    <span className="text-xs font-semibold text-white bg-black/80 px-2 py-0.5 rounded border border-border backdrop-blur">
                       {m.cashRewardDisplay === "TBD" ? "TBD" : `${m.cashRewardDisplay} (est.)`}
                     </span>
                     <span className="text-xs font-semibold text-white/80 bg-black/80 px-2 py-0.5 rounded border border-border backdrop-blur">
@@ -229,11 +226,11 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                 {/* Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-600 dark:text-[#00F0FF] uppercase mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground mb-1">
                       <Users className="h-3 w-3" />
                       <span>{m.character} &bull; {m.district}</span>
                     </div>
-                    <h3 className="font-display text-base font-black text-foreground group-hover:text-accent transition-colors leading-snug">
+                    <h3 className="text-foreground group-hover:text-accent transition-colors">
                       {m.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-2">
@@ -242,15 +239,15 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                   </div>
 
                   {/* Objectives summary */}
-                  <div className="rounded-2xl border-border bg-muted/60 p-3 space-y-1 text-xs">
-                    <span className="text-xs uppercase font-bold text-muted-foreground block mb-1">Key Objective:</span>
+                  <div className="rounded-xl border-border bg-muted/60 p-3 space-y-1 text-xs">
+                    <span className="text-xs font-bold text-muted-foreground block mb-1">Key Objective:</span>
                     <p className="text-xs text-foreground truncate">{m.objectives[0]}</p>
                   </div>
 
                   {/* Card Footer */}
                   <div className="pt-2 border-t border-border flex items-center justify-between">
                     <span className={cn(
-                      "text-xs font-black uppercase px-2 py-0.5 rounded border",
+                      "text-xs font-bold px-2 py-0.5 rounded border",
                       m.difficulty === "Easy" && "border-emerald-500/40 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10",
                       m.difficulty === "Medium" && "border-gold/40 text-gold-dark dark:text-gold-light bg-gold/10",
                       (m.difficulty === "Hard" || m.difficulty === "Extreme") && "border-rose-500/40 text-rose-600 dark:text-rose-400 bg-rose-500/10"
@@ -259,7 +256,7 @@ export function MissionsClient({ initialMissions }: { initialMissions?: Canonica
                     </span>
 
                     <span className="inline-flex items-center gap-1 py-2 text-xs font-bold text-muted-foreground">
-                      <span>Fan concept — no walkthrough yet</span>
+                      <span>Fan concept</span>
                     </span>
                   </div>
                 </div>

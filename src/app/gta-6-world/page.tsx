@@ -88,37 +88,21 @@ export default function GTAWorldHubPage() {
             aria-hidden="true"
           />
           <div className="container-site relative flex min-h-[252px] flex-col justify-center py-10">
-            <h1 className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-              <span className="text-white">GTA VI</span>{" "}
-              <span className="bg-gradient-to-r from-[#FF2E9A] via-[#F13AAE] to-[#FF8A3D] bg-clip-text text-transparent">
-                WORLD
-              </span>
-            </h1>
-            <p className="mt-3 text-xs font-bold uppercase tracking-[0.28em] text-white/85 sm:text-sm">
-              Explore the living world of GTA 6
+            <h1>The world of GTA 6</h1>
+            <p className="mt-3 max-w-xl text-base text-white/85">
+              Wildlife, radio, food, hotels, gangs and what there is to do across Leonida.
             </p>
           </div>
         </div>
 
         <div className="container-site py-8">
-          <p className="mb-6 text-sm leading-relaxed text-white/80 sm:hidden">
-            Explore wildlife, music and city life. Each guide links to its
-            source and explains what players can verify from it.
-          </p>
-          <p className="mb-8 hidden max-w-3xl text-sm leading-relaxed text-white/70 sm:block">
-            Explore Leonida, from its wetlands and airwaves to its hotels,
-            gangs, and hidden secrets. Every guide inside labels its evidence:
-            what Rockstar confirmed, what is visible in official footage, and
-            what is still unconfirmed. Taish Gaming provides the illustrations.
-            Links to the official trailers and screenshots appear below.
-          </p>
           <WorldHubSections />
           <details
             id="image-sources"
             className="rounded-xl border border-white/20 bg-white/5 p-4"
           >
             <summary className="min-h-11 cursor-pointer text-sm font-bold">
-              Evidence sources and illustration credits
+              Picture credits
             </summary>
             <ul className="mt-3 grid gap-3 text-xs text-white/80 sm:grid-cols-2">
               {WORLD_SECTIONS.flatMap((section) => section.cards).map(
@@ -146,11 +130,11 @@ export default function GTAWorldHubPage() {
               href="/img/world-evidence/sources.json"
               className="mt-4 inline-flex min-h-11 items-center text-xs underline"
             >
-              Download the archived evidence source record
+              Download the full source list
             </a>
           </details>
           <p className="mt-8 text-sm leading-relaxed text-white/70">
-            Continue exploring with the{" "}
+            See also the{" "}
             <Link href="/regions" className="underline text-white">
               Leonida destination guides
             </Link>{" "}

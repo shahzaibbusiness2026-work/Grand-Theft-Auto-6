@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Car,
-  Crosshair,
-  ChevronRight,
-  Layers2,
-} from "lucide-react";
+import { Car, Crosshair, ChevronRight, Layers2 } from "lucide-react";
 import { SafeImage } from "@/components/safe-image";
 import type { CatalogKind } from "@/lib/catalog-evidence";
 import styles from "./catalog-ui.module.css";
@@ -15,16 +9,13 @@ export function CatalogPageHeader({
   kind,
   compare = false,
   count,
-  categories,
 }: {
   kind: CatalogKind;
   compare?: boolean;
   count: number;
-  categories: number;
 }) {
   const vehicles = kind === "vehicles";
   const label = vehicles ? "Vehicles" : "Weapons";
-  const Icon = vehicles ? Car : Crosshair;
   return (
     <header className={styles.hero}>
       <SafeImage
@@ -51,22 +42,15 @@ export function CatalogPageHeader({
             <span aria-current="page">{label}</span>
           )}
         </nav>
-        <p className={styles.eyebrow}>
-          <Icon size={15} aria-hidden="true" />
-          {compare ? "Compare evidence" : "Field-specific evidence"}
-        </p>
         <h1 className={styles.title}>
-          GTA 6{" "}
-          <span className={styles.titleAccent}>
-            {compare ? `${vehicles ? "Vehicle" : "Weapon"} Comparison` : `${label} Database`}
-          </span>
+          GTA 6 {label.toLowerCase()} database
         </h1>
         <p className={styles.heroDescription}>
           {compare
-            ? `Compare up to four GTA 6 ${kind} side by side, with a reviewed image and source links for each pick.`
+            ? `Compare up to four GTA 6 ${kind} side by side.`
             : vehicles
-              ? "Browse GTA 6 cars, motorcycles, boats and aircraft with sourced stats, prices and locations. Reviewed images appear where we have matched one to the exact model."
-              : "Browse GTA 6 weapons with sourced stats, prices and locations. Reviewed images appear where we have matched one to the exact weapon."}
+              ? `Speed, handling, prices and locations for ${count} GTA 6 cars, bikes, boats and aircraft.`
+              : `Damage, accuracy, prices and where to buy ${count} GTA 6 weapons.`}
         </p>
         <div className={styles.heroActions}>
           <Link
@@ -81,7 +65,6 @@ export function CatalogPageHeader({
             ) : (
               <>
                 Browse {kind}
-                <ArrowRight size={16} aria-hidden="true" />
               </>
             )}
           </Link>
@@ -90,17 +73,7 @@ export function CatalogPageHeader({
             href={(compare ? "/" : "/compare/") + kind}
           >
             {compare ? `Browse all ${kind}` : `Compare ${kind}`}
-            <ArrowRight size={15} aria-hidden="true" />
           </Link>
-        </div>
-        <div className={styles.heroStats}>
-          <span>
-            <strong>{count}</strong> catalog entries
-          </span>
-          <span>
-            <strong>{categories}</strong> categories
-          </span>
-          <span>Field-specific source reviews</span>
         </div>
         </div>
       </div>

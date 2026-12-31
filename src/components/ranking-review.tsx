@@ -8,8 +8,8 @@ export function RankingReview({
   return (
     <SiteShell>
       <section className="container-site max-w-3xl py-12 space-y-6">
-        <h1 className="text-4xl font-display font-bold">{title}</h1>
-        <h2 className="text-2xl font-bold">
+        <h1>{title}</h1>
+        <h2>
           Performance evidence is awaiting review
         </h2>
         <p>

@@ -57,7 +57,6 @@ export default async function CatalogPage({ searchParams }: PageProps) {
       <CatalogPageHeader
         kind="weapons"
         count={entries.length}
-        categories={new Set(entries.map((e) => e.category)).size}
       />
       <section className={styles.area} aria-label="Weapons catalog">
         <CatalogSwitcher kind="weapons" />

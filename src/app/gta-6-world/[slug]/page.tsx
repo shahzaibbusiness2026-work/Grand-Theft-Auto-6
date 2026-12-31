@@ -235,12 +235,12 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
 
           <header className="max-w-3xl">
             <p
-              className="text-xs font-black uppercase tracking-[0.22em]"
+              className="text-xs font-bold"
               style={{ color: accent }}
             >
               GTA VI World
             </p>
-            <h1 className="mt-2 font-display text-3xl font-black leading-tight sm:text-4xl">
+            <h1 className="mt-2">
               {category.title}
             </h1>
             {retail && (
@@ -255,7 +255,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
             <>
               {intro}
               <section aria-labelledby="retail-locations" className="mt-8">
-                <h2 id="retail-locations" className="text-xl font-bold text-white">
+                <h2 id="retail-locations" className="text-white">
                   {retail.title}
                 </h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -275,7 +275,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
               />
             </div>
           ) : (
-            <figure className="mt-6 overflow-hidden rounded-2xl border border-white/10">
+            <figure className="mt-6 overflow-hidden rounded-xl border border-white/10">
               <SafeImage
                 src={category.image}
                 alt={category.imageAlt}
@@ -305,7 +305,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
               className="mt-8"
             >
               {retail && (
-                <h2 id="promotional-sightings" className="mb-4 text-xl font-bold text-white">
+                <h2 id="promotional-sightings" className="mb-4 text-white">
                   Pre-release sightings
                 </h2>
               )}
@@ -325,7 +325,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
             aria-label="What is not confirmed yet"
             className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5"
           >
-            <h2 className="text-sm font-black uppercase tracking-wider text-white">
+            <h2 className="text-white">
               What is NOT confirmed yet
             </h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
@@ -336,7 +336,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
           </section>
 
           <section aria-label="Related pages" className="mt-8">
-            <h2 className="text-sm font-black uppercase tracking-wider text-white">
+            <h2 className="text-white">
               Explore more
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">

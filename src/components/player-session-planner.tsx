@@ -19,10 +19,10 @@ export function NextSessionCard() {
   );
   return (
     <section className="player-panel border-pink-500/30 bg-gradient-to-br from-pink-500/5 to-card">
-      <p className="text-xs font-bold uppercase tracking-widest text-gold-light">
+      <p className="text-xs font-bold text-gold-light">
         Your next session
       </p>
-      <h2 className="my-3 text-2xl font-bold">
+      <h2 className="my-3">
         {plan ? plan.title : "Turn your saved ideas into a plan"}
       </h2>
       <p className="max-w-2xl text-sm text-slate-300">
@@ -171,7 +171,7 @@ export function SessionPlanner({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Plan my next session</h1>
+        <h1>Plan my next session</h1>
         <p className="mt-2 text-sm text-slate-400">
           A personal plan from your own goals, private pins and reviewed
           checklist records. Your time budget is a choice, not a prediction of
@@ -185,14 +185,14 @@ export function SessionPlanner({
       )}
       {plan && (
         <section className="player-panel border-pink-500/30">
-          <p className="text-xs uppercase text-gold-light">
+          <p className="text-xs text-gold-light">
             {plan.finishedAt
               ? "Session summary"
               : plan.startedAt
                 ? "Session in progress"
                 : "Your session plan"}
           </p>
-          <h2 className="my-3 text-xl font-bold">{plan.title}</h2>
+          <h2 className="my-3">{plan.title}</h2>
           <p className="text-sm text-slate-400">
             {plan.plannedMinutes} minutes planned
             {plan.startedAt ? ` · ${elapsed} minutes elapsed` : ""}
@@ -349,7 +349,7 @@ export function SessionPlanner({
           }
         }}
       >
-        <h2 className="text-lg font-bold">Build a new plan</h2>
+        <h2>Build a new plan</h2>
         <label className="player-label">
           Session name
           <input
@@ -451,7 +451,7 @@ export function SessionPlanner({
       </form>
       {!!state.sessionPlans.length && (
         <section className="player-panel">
-          <h2 className="mb-3 text-lg font-bold">Your sessions</h2>
+          <h2 className="mb-3">Your sessions</h2>
           <div className="space-y-2">
             {state.sessionPlans.map((item) => (
               <button

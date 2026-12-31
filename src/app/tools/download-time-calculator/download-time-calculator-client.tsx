@@ -36,11 +36,11 @@ export function DownloadTimeCalculatorClient() {
     }, [speedMbps, sizeGb, efficiency]);
 
   const inputClass =
-    "w-full rounded-xl border border-border bg-muted/70 p-3 text-sm font-mono text-foreground focus:border-accent focus:outline-none";
+    "w-full rounded-xl border border-border bg-muted/70 p-3 text-sm tabular-nums text-foreground focus:border-accent focus:outline-none";
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-      <div className="card-surface rounded-2xl p-5">
+      <div className="card-surface rounded-xl p-5">
         <div>
           <label
             htmlFor="dl-speed"
@@ -74,7 +74,7 @@ export function DownloadTimeCalculatorClient() {
             ))}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Use your sustained speed, not the advertised peak — run a speed
+            Use your sustained speed, not the advertised peak. Run a speed
             test during the evening if you want the honest number.
           </p>
         </div>
@@ -126,8 +126,8 @@ export function DownloadTimeCalculatorClient() {
         </div>
       </div>
 
-      <div className="card-surface rounded-2xl p-5">
-        <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
+      <div className="card-surface rounded-xl p-5">
+        <p className="text-xs font-bold text-muted-foreground">
           Results
         </p>
         <dl className="mt-4 space-y-4">
@@ -135,7 +135,7 @@ export function DownloadTimeCalculatorClient() {
             <dt className="text-sm text-muted-foreground">
               Ideal time (100% of your speed)
             </dt>
-            <dd className="mt-1 font-display text-3xl font-black">
+            <dd className="mt-1 font-display text-3xl font-bold">
               {formatDuration(idealSeconds)}
             </dd>
           </div>
@@ -143,7 +143,7 @@ export function DownloadTimeCalculatorClient() {
             <dt className="text-sm text-muted-foreground">
               Realistic time (at {efficiency}% efficiency)
             </dt>
-            <dd className="mt-1 font-display text-3xl font-black text-primary">
+            <dd className="mt-1 font-display text-3xl font-bold text-primary">
               {formatDuration(realisticSeconds)}
             </dd>
           </div>

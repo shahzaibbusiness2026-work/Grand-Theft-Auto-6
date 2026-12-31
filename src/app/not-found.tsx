@@ -1,15 +1,20 @@
 import Link from "next/link";
-import { Home, Map as MapIcon, Car, Newspaper, Headphones, Search, ArrowUpRight } from "lucide-react";
+import {
+  Home,
+  Map as MapIcon,
+  Car,
+  Newspaper,
+} from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ThemeImage } from "@/components/theme-image";
 
 const links = [
-  { icon: Home, title: "Go Home", desc: "Return to the homepage", href: "/" },
-  { icon: MapIcon, title: "Explore Map", desc: "Browse the world of GTA 6", href: "/map" },
-  { icon: Car, title: "All Vehicles", desc: "Check out all vehicles", href: "/vehicles" },
-  { icon: Newspaper, title: "Latest News", desc: "Stay updated with latest articles", href: "/news" },
+  { icon: Home, title: "Home", desc: "Start again from the front page", href: "/" },
+  { icon: MapIcon, title: "Map", desc: "Named places across Leonida", href: "/map" },
+  { icon: Car, title: "Vehicles", desc: "Speeds, prices and locations", href: "/vehicles" },
+  { icon: Newspaper, title: "News", desc: "What changed in the game", href: "/news" },
 ];
 
 export default function NotFound() {
@@ -24,40 +29,28 @@ export default function NotFound() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
-        <div className="container-site relative flex flex-col items-center pt-16 text-center">
-          <p
-            className="font-display text-[110px] font-extrabold leading-none tracking-widest text-transparent sm:text-[160px]"
-            style={{ WebkitTextStroke: "3px #FF2E9A", textShadow: "0 0 40px rgba(255,46,154,.5)" }}
-            aria-hidden="true"
-          >
-            404
-          </p>
-          <h1 id="not-found-title" className="mt-2 font-display text-3xl font-extrabold text-white">
-            Page Not Found
-          </h1>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
-            Looks like you&apos;ve taken a wrong turn in Vice City.
-            <br />
-            The page you&apos;re looking for doesn&apos;t exist or has been moved.
+        <div className="container-site relative flex flex-col items-center pt-20 text-center">
+          <h1 id="not-found-title" className="text-white">We can&apos;t find that page</h1>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85">
+            The link may be old, or the page has moved. Search for it, or start from one of these.
           </p>
 
-          <form action="/news" method="GET" className="mt-8 flex w-full max-w-lg gap-2" role="search" aria-label="Search Leonida">
+          <form action="/news" method="GET" className="mt-8 flex w-full max-w-lg gap-2" role="search" aria-label="Search the site">
             <label htmlFor="search-404" className="sr-only">
-              Search Leonida
+              Search the site
             </label>
             <Input
               id="search-404"
               name="q"
-              placeholder="Search vehicles, weapons, missions..."
+              placeholder="Car, gun, place or guide"
               className="h-12"
             />
             <Button size="lg" type="submit" className="shrink-0">
-              Search <Search className="h-4 w-4" aria-hidden="true" />
+              Search
             </Button>
           </form>
 
-          <h2 className="mt-14 font-display text-lg font-bold text-white">Helpful Links</h2>
-          <div className="mt-6 grid w-full grid-cols-1 gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid w-full grid-cols-1 gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-4">
             {links.map((l) => (
               <Link
                 key={l.title}
@@ -75,19 +68,16 @@ export default function NotFound() {
 
           <div className="card-surface mb-16 mt-8 flex w-full flex-col items-center justify-between gap-5 p-6 md:flex-row">
             <div className="flex items-center gap-4">
-              <span className="icon-tile h-14 w-14 rounded-full border border-primary/50 bg-primary/10 text-primary">
-                <Headphones className="h-6 w-6" aria-hidden="true" />
-              </span>
               <div className="text-left">
-                <h3 className="font-display text-base font-bold">Still Need Help?</h3>
+                <h3>Still can&apos;t find it?</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Can&apos;t find what you&apos;re looking for? Our community and guides can help.
+                  Tell us which link was broken and we will fix it.
                 </p>
               </div>
             </div>
             <Link href="/contact">
               <Button variant="outline" className="shrink-0">
-                Contact Support <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Write to us
               </Button>
             </Link>
           </div>

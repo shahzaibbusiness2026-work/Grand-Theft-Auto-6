@@ -126,13 +126,13 @@ export function LoadoutClient({ entries }: { entries: EvidenceEntry[] }) {
       {editingId && <button type="button" className="player-button" onClick={() => { setEditingId(null); setName(`${name.slice(0, 110)} copy`); setMessage("Edit this copy and save it as a new plan."); }}>Create a copy</button>}
       <p role="status">{message}</p>
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">Saved plans ({saved.length})</h2>
+        <h2>Saved plans ({saved.length})</h2>
         {saved.map((item) => (
           <article
             className="rounded-xl border border-border p-4 space-y-3"
             key={item.id}
           >
-            <h3 className="font-bold">{item.name}</h3>
+            <h3>{item.name}</h3>
             <p className="text-sm text-muted-foreground">{item.notes}</p>
             <div className="flex gap-5">
               <button

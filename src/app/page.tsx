@@ -24,7 +24,6 @@ import {
   getPublicCharacters,
   getDashboardStats,
 } from "@/lib/services/queries";
-import { roleColor } from "@/lib/data";
 
 import { cn, toIsoDate } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -159,7 +158,7 @@ export default async function HomePage() {
 
       {!showSection("hero") && (
         <div className="container-site pt-8">
-          <h1 className="font-display text-2xl font-black leading-tight text-foreground sm:text-4xl">
+          <h1 className="text-foreground">
             {settings.heroHeading?.trim() || "GTA 6 Map, Vehicles, Weapons and Guides"}
           </h1>
         </div>
@@ -191,7 +190,7 @@ export default async function HomePage() {
               <figure key={trailer.id} className="card-surface overflow-hidden">
                 <YouTubeLite videoId={trailer.id} title={`GTA 6 ${trailer.title}`} />
                 <figcaption className="px-5 py-4">
-                  <h3 className="font-display text-sm font-bold uppercase tracking-wide text-foreground">
+                  <h3 className="text-foreground">
                     {trailer.title}
                   </h3>
                   <p className="text-[13px] text-muted-foreground">{trailer.caption}</p>
@@ -235,7 +234,7 @@ export default async function HomePage() {
                   <Link
                     key={c.id}
                     href={`/characters/${c.id}`}
-                    className="group card-surface w-44 shrink-0 overflow-hidden sm:w-52 transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm"
+                    className="group card-surface w-44 shrink-0 overflow-hidden sm:w-52 transition-transform duration-300 hover:shadow-sm"
                   >
                     <div className="relative h-48 overflow-hidden sm:h-56">
                       <SafeImage
@@ -243,18 +242,15 @@ export default async function HomePage() {
                         alt={c.name}
                         fill
                         sizes="(max-width: 640px) 176px, 208px"
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover object-top transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                       <div className="absolute bottom-2.5 left-3 right-3 dark-overlay-text">
-                        <h3 className="font-display text-sm font-bold uppercase tracking-wide text-white drop-shadow">
+                        <h3 className="text-white drop-shadow">
                           {c.name}
                         </h3>
                         <p
-                          className={cn(
-                            "text-xs font-bold drop-shadow",
-                            roleColor[c.role],
-                          )}
+                          className="text-xs font-medium text-white/85 drop-shadow"
                         >
                           {c.role}
                         </p>
@@ -288,7 +284,7 @@ export default async function HomePage() {
                 {/* News half */}
                 <div className="card-surface p-5">
                   <div className="mb-4 flex items-center justify-between">
-                    <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-accent">
+                    <h3 className="text-accent">
                       Latest News
                     </h3>
                     <Link
@@ -311,19 +307,19 @@ export default async function HomePage() {
                             alt={a.title}
                             fill
                             sizes="112px"
-                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                            className="object-cover transition-transform duration-500"
                           />
                         </div>
                         <div className="min-w-0">
                           <Badge variant="solid" className="mb-1.5">
                             {a.tag}
                           </Badge>
-                          <h4 className="line-clamp-2 font-display text-sm font-bold leading-snug group-hover:text-accent">
+                          <h4 className="line-clamp-2 group-hover:text-accent">
                             {a.title}
                           </h4>
                           <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                             <time dateTime={toIsoDate(a.date)}>{a.date}</time>
-                            <span className="text-border" aria-hidden="true">
+                            <span className="text-muted-foreground" aria-hidden="true">
                               •
                             </span>
                             <Clock className="h-3 w-3" aria-hidden="true" />{" "}
@@ -338,7 +334,7 @@ export default async function HomePage() {
                 {/* Blog half */}
                 <div className="card-surface p-5">
                   <div className="mb-4 flex items-center justify-between">
-                    <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-primary">
+                    <h3 className="text-primary">
                       More Articles
                     </h3>
                     <Link
@@ -361,17 +357,17 @@ export default async function HomePage() {
                             alt={a.title}
                             fill
                             sizes="112px"
-                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                            className="object-cover transition-transform duration-500"
                           />
                         </div>
                         <div className="min-w-0">
                           <Badge className="mb-1.5">{a.tag}</Badge>
-                          <h4 className="line-clamp-2 font-display text-sm font-bold leading-snug group-hover:text-primary">
+                          <h4 className="line-clamp-2 group-hover:text-primary">
                             {a.title}
                           </h4>
                           <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                             <time dateTime={toIsoDate(a.date)}>{a.date}</time>
-                            <span className="text-border" aria-hidden="true">
+                            <span className="text-muted-foreground" aria-hidden="true">
                               •
                             </span>
                             <Clock className="h-3 w-3" aria-hidden="true" />{" "}
@@ -389,7 +385,7 @@ export default async function HomePage() {
 
       </div>
       <section className="container-site py-6 sm:py-8" aria-labelledby="starter-guides-heading">
-        <h2 id="starter-guides-heading" className="font-display text-2xl font-bold">
+        <h2 id="starter-guides-heading" >
           GTA 6 Guides and Locations
         </h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -397,7 +393,7 @@ export default async function HomePage() {
             <Link
               key={p.href}
               href={p.href}
-              className="group card-surface block overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-sm"
+              className="group card-surface block overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-sm"
             >
               <div className="relative h-40 overflow-hidden">
                 <SafeImage
@@ -405,7 +401,7 @@ export default async function HomePage() {
                   alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover transition-transform duration-500"
                   loading="lazy"
                 />
                 <Badge variant="solid" className="absolute left-2 top-2 z-10">
@@ -413,7 +409,7 @@ export default async function HomePage() {
                 </Badge>
               </div>
               <div className="p-4">
-                <h3 className="font-display text-sm font-bold leading-snug group-hover:text-primary">
+                <h3 className="group-hover:text-primary">
                   {p.title}
                 </h3>
                 <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">

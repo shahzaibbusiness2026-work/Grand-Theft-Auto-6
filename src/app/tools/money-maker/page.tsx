@@ -2,7 +2,7 @@ import { pageOpenGraph } from "@/lib/page-metadata";
 ﻿import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { MoneyMakerClient } from "./money-maker-client";
-import { DollarSign, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -73,12 +73,7 @@ export default function MoneyMakerPage() {
 
         {/* Header Hero */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-emerald-400 mb-3">
-            <DollarSign className="h-3 w-3" /> Illustrative arithmetic
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            MONEY-MAKING <span className="text-primary">METHOD FINDER</span>
-          </h1>
+<h1 className="text-foreground">Money-making method finder</h1>
           <p className="mt-3 text-sm text-muted-foreground max-w-2xl">
             Compare two editable scenarios using payout, costs and total run
             time. The examples do not represent confirmed GTA VI activities. Build two earning scenarios side by side — payout, costs and total run time for each — and compare the results to see which one earns more per hour. The scenarios are fan-made examples with editable inputs; no verified GTA VI money-making method or payout ranking exists.

@@ -18,7 +18,7 @@ export default async function Page({
   return (
     <SiteShell>
       <section className="container-site max-w-xl py-12 space-y-6">
-        <h1 className="text-3xl font-bold">Newsletter unsubscribe</h1>
+        <h1>Newsletter unsubscribe</h1>
         {p.status === "removed" ? (
           <p role="status">
             This subscription has been removed, or was already absent. A later

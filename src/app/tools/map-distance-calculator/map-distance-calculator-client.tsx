@@ -12,7 +12,6 @@ import {
   Copy,
   Check,
   Info,
-  ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -238,7 +237,7 @@ export function MapDistanceCalculatorClient() {
     icon: React.ReactNode,
   ) => (
     <div>
-      <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5 flex items-center gap-1.5">
+      <label className="block text-xs font-bold text-muted-foreground mb-1.5 flex items-center gap-1.5">
         {icon} {label}
       </label>
       <div className="relative">
@@ -310,9 +309,8 @@ export function MapDistanceCalculatorClient() {
       {/* Main Grid */}
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* INPUTS COLUMN */}
-        <div className="lg:col-span-5 card-surface p-6 rounded-3xl border border-border shadow-xl space-y-5">
-          <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2 pb-3 border-b border-border">
-            <Route className="h-4 w-4 text-primary" /> Route Planner
+        <div className="lg:col-span-5 card-surface p-6 rounded-xl border border-border space-y-5">
+          <h2 className="text-foreground flex items-center gap-2 pb-3 border-b border-border">Route Planner
           </h2>
 
           {renderSelect(
@@ -350,13 +348,13 @@ export function MapDistanceCalculatorClient() {
         {/* OUTPUTS COLUMN */}
         <div className="lg:col-span-7 space-y-6">
           {/* Hero Result Card */}
-          <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl">
+          <div className="card-surface p-6 rounded-xl border border-border">
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">
+                <span className="text-xs font-bold text-muted-foreground">
                   Simulated Straight-Line Distance
                 </span>
-                <div className="font-display text-3xl sm:text-4xl font-black text-foreground mt-0.5">
+                <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-0.5">
                   ~{results.km.toFixed(1)}{" "}
                   <span className="text-lg font-bold text-muted-foreground">
                     km
@@ -364,7 +362,7 @@ export function MapDistanceCalculatorClient() {
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-xs uppercase font-bold text-muted-foreground block">
+                <span className="text-xs font-bold text-muted-foreground block">
                   Route
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -381,53 +379,53 @@ export function MapDistanceCalculatorClient() {
             <div
               className={`mt-6 grid gap-3 ${results.showBoat ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2"}`}
             >
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <Car className="h-4 w-4 text-primary mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground block">
+                <span className="tabular-nums text-lg font-bold text-foreground block">
                   {formatTime(results.driveHours)}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Drive ({DRIVE_KMH} km/h avg)
                 </span>
               </div>
 
               {results.boatHours !== null && (
-                <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+                <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                   <Ship className="h-4 w-4 text-primary mx-auto mb-1" />
-                  <span className="font-mono text-lg font-black text-foreground block">
+                  <span className="tabular-nums text-lg font-bold text-foreground block">
                     {formatTime(results.boatHours)}
                   </span>
-                  <span className="block text-xs uppercase font-bold text-muted-foreground">
+                  <span className="block text-xs font-bold text-muted-foreground">
                     Boat ({BOAT_KMH} km/h avg)
                   </span>
                 </div>
               )}
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <Timer
                   className="h-4 w-4 mx-auto mb-1"
                   style={{ color: "#FF2E9A" }}
                 />
-                <span className="font-mono text-lg font-black text-foreground block">
+                <span className="tabular-nums text-lg font-bold text-foreground block">
                   {formatTime(
                     Math.min(results.driveHours, results.boatHours ?? Infinity),
                   )}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Lower modeled time
                 </span>
               </div>
             </div>
 
             {/* Vehicle Recommendation */}
-            <div className="mt-4 rounded-2xl border border-primary/30 bg-primary/5 p-4 flex gap-3">
+            <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4 flex gap-3">
               {from.water && to.water ? (
                 <Ship className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               ) : (
                 <Car className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               )}
               <div>
-                <h3 className="text-sm font-black uppercase tracking-wide text-foreground">
+                <h3 className="text-foreground">
                   Actual route:{" "}
                   <span className="text-primary">
                     {results.recommendation.label}
@@ -460,17 +458,16 @@ export function MapDistanceCalculatorClient() {
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-foreground transition-colors"
               >
                 <span>Browse All Tools</span>
-                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
 
           {/* Mini Map Visual */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-4 flex items-center gap-2">
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-4 flex items-center gap-2">
               <MapPin className="h-4 w-4 text-primary" /> Fan Map Overview
             </h3>
-            <div className="relative w-full aspect-square rounded-2xl border border-border bg-muted/40 overflow-hidden">
+            <div className="relative w-full aspect-square rounded-xl border border-border bg-muted/40 overflow-hidden">
               {/* faint grid */}
               <div
                 className="absolute inset-0 opacity-40"
@@ -510,8 +507,8 @@ export function MapDistanceCalculatorClient() {
       </div>
 
       {/* Disclaimer */}
-      <div className="card-surface p-6 rounded-3xl border border-border">
-        <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-2">
+      <div className="card-surface p-6 rounded-xl border border-border">
+        <h3 className="text-foreground flex items-center gap-2 mb-2">
           <Info className="h-4 w-4 text-primary" /> Disclaimer
         </h3>
         <p className="text-xs leading-relaxed text-muted-foreground">

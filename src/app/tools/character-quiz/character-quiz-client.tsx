@@ -1,15 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  RotateCcw,
-  Copy,
-  Check,
-  Sparkles,
-  PartyPopper,
-} from "lucide-react";
+import { ArrowLeft, RotateCcw, Copy, Check, Sparkles, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -225,18 +217,18 @@ export function CharacterQuizClient() {
     const char = CHARACTERS[result];
     return (
       <div className="max-w-2xl mx-auto">
-        <div className="card-surface p-6 sm:p-8 rounded-3xl border border-border shadow-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-gold-light mb-4">
+        <div className="card-surface p-6 sm:p-8 rounded-xl border border-border text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-bold text-gold-light mb-4">
             <PartyPopper className="h-3 w-3" /> Your Result
           </div>
-          <div className="mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-gold/40 shadow-xl">
+          <div className="mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-gold/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={char.image} alt={char.name} className="w-full h-full object-cover" />
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-black uppercase text-foreground mt-4">
+          <h2 className="text-foreground mt-4">
             {char.name}
           </h2>
-          <p className="text-sm font-bold uppercase tracking-widest text-gold-light mt-1">{char.tagline}</p>
+          <p className="text-sm font-bold text-gold-light mt-1">{char.tagline}</p>
           <p className="text-sm text-muted-foreground leading-relaxed mt-4 max-w-lg mx-auto">
             {char.description}
           </p>
@@ -256,8 +248,8 @@ export function CharacterQuizClient() {
         </div>
 
         {/* All characters strip */}
-        <div className="card-surface p-6 rounded-3xl border border-border mt-6">
-          <h3 className="font-display text-sm font-bold uppercase tracking-wider text-foreground mb-3 flex items-center gap-2">
+        <div className="card-surface p-6 rounded-xl border border-border mt-6">
+          <h3 className="text-foreground mb-3 flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-gold-light" /> The Full Cast
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -265,7 +257,7 @@ export function CharacterQuizClient() {
               <div
                 key={id}
                 className={cn(
-                  "rounded-2xl border p-3 text-center",
+                  "rounded-xl border p-3 text-center",
                   id === result
                     ? "border-gold/40 bg-gold/10"
                     : "border-border bg-muted/60"
@@ -286,24 +278,24 @@ export function CharacterQuizClient() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Progress */}
-      <div className="card-surface p-4 sm:p-5 rounded-2xl border border-border">
+      <div className="card-surface p-4 sm:p-5 rounded-xl border border-border">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <span className="text-xs font-bold text-muted-foreground">
             Question {step + 1} of {QUESTIONS.length}
           </span>
-          <span className="text-xs font-mono font-bold text-gold-light">{answeredCount}/{QUESTIONS.length} answered</span>
+          <span className="text-xs tabular-nums font-bold text-gold-light">{answeredCount}/{QUESTIONS.length} answered</span>
         </div>
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/80 border border-border">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-gold transition-all duration-500"
+            className="h-full rounded-full bg-primary transition-all duration-500"
             style={{ width: `${progressPct}%` }}
           />
         </div>
       </div>
 
       {/* Question card */}
-      <div className="card-surface p-6 sm:p-8 rounded-3xl border border-border shadow-xl">
-        <h2 className="font-display text-xl sm:text-2xl font-black text-foreground leading-snug">
+      <div className="card-surface p-6 sm:p-8 rounded-xl border border-border">
+        <h2 className="text-foreground">
           {q.question}
         </h2>
         <div className="mt-6 space-y-3">
@@ -312,7 +304,7 @@ export function CharacterQuizClient() {
               key={opt.label}
               onClick={() => handleAnswer(opt.char)}
               className={cn(
-                "w-full min-h-[44px] rounded-2xl border border-border bg-muted/60 p-4 text-left text-sm font-semibold text-foreground",
+                "w-full min-h-[44px] rounded-xl border border-border bg-muted/60 p-4 text-left text-sm font-semibold text-foreground",
                 "hover:border-violet-500/50 hover:bg-violet-500/10 active:scale-[0.99] transition-all"
               )}
             >
@@ -336,7 +328,7 @@ export function CharacterQuizClient() {
             <ArrowLeft className="h-3.5 w-3.5" /> Back
           </button>
           <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-            Tap an answer to continue <ArrowRight className="h-3.5 w-3.5" />
+            Tap an answer to continue
           </span>
         </div>
       </div>

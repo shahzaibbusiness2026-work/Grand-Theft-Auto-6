@@ -5,7 +5,6 @@ import {
   Crosshair,
   Sword,
   Target,
-  Lock,
   Heart,
   Bookmark,
   Search,
@@ -13,7 +12,6 @@ import {
   List,
   ChevronLeft,
   ChevronRight,
-  Flame,
 } from "lucide-react";
 import { PremiumCard } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
@@ -80,11 +78,9 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
       {/* HERO */}
       <section className="w-full px-4 pt-6 sm:px-6 md:px-8 lg:px-10">
         <div className="card-surface relative overflow-hidden bg-gradient-to-br from-card via-card/85 to-primary/5">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute left-1/3 bottom-0 h-48 w-48 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h1 className="font-display text-3xl font-extrabold uppercase tracking-wide">Weapon Database</h1>
+              <h1>Weapon Database</h1>
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
                 All weapons in GTA 6. Stats, locations, prices and everything you need to know.
               </p>
@@ -98,8 +94,8 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
                 <div key={s.label} className="card-surface flex items-center gap-3 px-4 py-3">
                   <s.icon className={cn("h-5 w-5", s.color)} />
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-muted-foreground">{s.label}</p>
-                    <p className="font-display text-lg font-extrabold">{s.value}</p>
+                    <p className="text-xs text-muted-foreground">{s.label}</p>
+                    <p className="font-display text-lg font-bold">{s.value}</p>
                   </div>
                 </div>
               ))}
@@ -112,7 +108,7 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
         {/* FILTERS */}
         <aside className="card-surface h-fit p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-sm font-extrabold uppercase tracking-wider">Filter Weapons</h2>
+            <h2>Filter Weapons</h2>
             <button className="text-xs font-semibold text-accent">Clear All</button>
           </div>
           <div className="relative mt-4">
@@ -202,7 +198,7 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
               <article key={w.name} className="group card-surface overflow-hidden">
                 <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-neon-purple/15 to-black/30">
                   <img loading="lazy" src="/img/rifle.svg" alt={w.name} className="h-full w-full object-cover mix-blend-lighten" style={{ filter: `hue-rotate(${i * 35}deg) brightness(1.35)` }} />
-                  <Badge variant={rarityVariant[w.rarity] ?? "gray"} className="absolute left-2 top-2 uppercase">
+                  <Badge variant={rarityVariant[w.rarity] ?? "gray"} className="absolute left-2 top-2">
                     {w.rarity}
                   </Badge>
                   <span className="absolute right-2 top-2 flex gap-1.5 text-foreground">
@@ -211,14 +207,14 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
                   </span>
                 </div>
                 <div className="p-4">
-                  <h3 className="font-display text-sm font-bold">{w.name}</h3>
+                  <h3>{w.name}</h3>
                   <p className="mt-0.5 text-xs text-muted-foreground">{w.klass}</p>
-                  <p className="mt-2 font-display text-sm font-extrabold text-accent">{w.price}</p>
+                  <p className="mt-2 font-display text-sm font-bold text-accent">{w.price}</p>
                   <div className="mt-3 grid grid-cols-4 gap-1 border-t border-border pt-3 text-center">
                     {w.stats.map((s, j) => (
                       <div key={j}>
                         <p className="text-xs font-bold">{s}</p>
-                        <p className="text-xs uppercase tracking-wide text-muted-foreground">{statLabels[j]}</p>
+                        <p className="text-xs text-muted-foreground">{statLabels[j]}</p>
                       </div>
                     ))}
                   </div>
@@ -243,7 +239,7 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
 
           {/* CATEGORIES */}
           <div className="card-surface p-6">
-            <h2 className="font-display text-sm font-extrabold uppercase tracking-wider">Weapon Categories</h2>
+            <h2>Weapon Categories</h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {weaponCategories.map((c, i) => (
                 <a key={c.label} href="/database/weapons" className="card-surface flex flex-col items-center gap-2 p-3 text-center transition-colors hover:border-accent/60">
@@ -261,22 +257,21 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
         <aside className="space-y-6">
           <div className="card-surface p-5">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 font-display text-sm font-extrabold uppercase tracking-wider">
-                <Flame className="h-4 w-4 text-accent" /> Top Weapons
+              <h2 className="flex items-center gap-2">Top Weapons
               </h2>
               <a href="/database/weapons" className="text-xs font-semibold text-accent">View All</a>
             </div>
             <ul className="mt-4 space-y-3">
               {topList.map((w) => (
                 <li key={w.rank} className="flex items-center gap-3">
-                  <span className={cn("flex h-6 w-6 items-center justify-center rounded-md font-display text-xs font-extrabold", w.rank === 1 ? "bg-accent text-foreground" : w.rank === 2 ? "bg-neon-purple text-foreground" : w.rank === 3 ? "bg-neon-orange text-foreground" : "bg-muted text-muted-foreground")}>
+                  <span className={cn("flex h-6 w-6 items-center justify-center rounded-md font-display text-xs font-bold", w.rank === 1 ? "bg-accent text-foreground" : w.rank === 2 ? "bg-neon-purple text-foreground" : w.rank === 3 ? "bg-neon-orange text-foreground" : "bg-muted text-muted-foreground")}>
                     {w.rank}
                   </span>
                   <div className="flex-1">
                     <p className="text-[13px] font-bold">{w.name}</p>
                     <p className="text-xs text-muted-foreground">{w.klass}</p>
                   </div>
-                  <span className="font-display text-[13px] font-extrabold">{w.score}</span>
+                  <span className="font-display text-[13px] font-bold">{w.score}</span>
                 </li>
               ))}
             </ul>
@@ -284,7 +279,7 @@ export function WeaponsDbClient({ weapons, top }: { weapons?: DbWeaponCard[]; to
           <PremiumCard />
           <div className="card-surface p-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-extrabold uppercase tracking-wider">Recently Added</h2>
+              <h2>Recently Added</h2>
               <a href="/database/weapons" className="text-xs font-semibold text-accent">View All</a>
             </div>
             <ul className="mt-4 space-y-3">

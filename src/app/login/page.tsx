@@ -57,9 +57,9 @@ export default async function LoginPage({
       />
       <div className="absolute inset-0 bg-black/45" />
       <div className="relative z-10 mx-auto grid min-h-screen max-w-6xl items-center gap-10 px-4 py-8 sm:px-8 lg:grid-cols-2 lg:py-12">
-        <aside className="dark-panel hidden max-w-lg rounded-3xl bg-black/55 p-8 text-white backdrop-blur-sm lg:block">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-pink-300">Taish Gaming · Player workspace</p>
-          <h2 className="mt-5 font-display text-5xl font-black leading-tight text-white">Your plans.<br />Your discoveries.<br />Your Leonida.</h2>
+        <aside className="dark-panel hidden max-w-lg rounded-xl bg-black/55 p-8 text-white backdrop-blur-sm lg:block">
+          <p className="text-xs font-bold text-pink-300">Taish Gaming · Player workspace</p>
+          <h2 className="mt-5 text-white">Your plans.<br />Your discoveries.<br />Your Leonida.</h2>
           <p className="mt-5 leading-relaxed text-slate-200">Save what catches your eye and pick up where you left off.</p>
           <ul className="mt-7 space-y-4 text-sm text-slate-200">
             <li>Keep a personal garage and vehicle wishlist.</li>
