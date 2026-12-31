@@ -1,5 +1,5 @@
 "use client";
-import { indexReady } from "@/lib/catalog-detail-availability";
+import { catalogEntryPath, indexReady } from "@/lib/catalog-detail-availability";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "@/components/player-tool-link";
@@ -9,7 +9,6 @@ import {
   Check,
   ChevronDown,
   Heart,
-  Layers2,
   Plus,
   Search,
   ShieldCheck,
@@ -26,7 +25,9 @@ import {
 } from "@/lib/user-store";
 import { selectionFromParams, selectionUrl } from "@/lib/catalog-selection";
 import type { CatalogKind, EvidenceEntry } from "@/lib/catalog-evidence";
+import { suggestedPairs } from "@/lib/comparison-scores";
 import styles from "./catalog-ui.module.css";
+import view from "./comparison.module.css";
 import {
   CATALOG_PAGE_SIZE,
   CATALOG_TABS,
@@ -156,9 +157,6 @@ export function EvidenceCatalog({
   const [detailsAttempt, setDetailsAttempt] = useState(0);
   const [pickerOpen, setPickerOpen] = useState(false);
   const picker = useRef<HTMLDialogElement>(null);
-  // Slots shown in the comparison workspace. Two by default; picking more
-  // vehicles than there are slots grows them automatically, up to four.
-  const [slotCount, setSlotCount] = useState(Math.max(2, initialSelection.length));
   const label = kind === "vehicles" ? "vehicle" : "weapon";
   const pageSize = compare ? COMPARE_PAGE_SIZE : CATALOG_PAGE_SIZE;
   const writeState = (patch: Partial<PublicCatalogState>, push = true) => {
@@ -194,11 +192,7 @@ export function EvidenceCatalog({
         q: next.q === previous.q.trim() ? previous.q : next.q,
         sort: previous.sort === "recent" && next.sort === "name" ? previous.sort : next.sort,
       }));
-      const initialSelected = selectionFromParams(params, kind, entries);
-      setSelected(initialSelected);
-      // Slots follow the selection: never fewer than two, never more than
-      // four, and never fewer than the picks the URL already carries.
-      setSlotCount(Math.max(2, Math.min(4, initialSelected.length)));
+      setSelected(selectionFromParams(params, kind, entries));
     },
     [entries, kind, pageSize],
   );
@@ -238,8 +232,6 @@ export function EvidenceCatalog({
   };
   const select = (ids: string[]) => {
     setSelected(ids);
-    // Picking past the visible slots grows them so no pick is hidden.
-    setSlotCount((c) => Math.max(c, Math.min(4, ids.length)));
     window.history.replaceState(
       window.history.state,
       "",
@@ -584,6 +576,7 @@ export function EvidenceCatalog({
       <Suspense fallback={null}>
         <CatalogUrlSync onSync={syncFromParams} />
       </Suspense>
+      {!compare && (
       <div className={styles.notice}>
         <ShieldCheck size={17} aria-hidden="true" />
         <p>
@@ -596,137 +589,96 @@ export function EvidenceCatalog({
           <Link href="/editorial-policy">Our source policy</Link>
         </p>
       </div>
+      )}
       {compare ? (
         <>
-          <section
-            className={styles.workspace}
-            aria-labelledby="selection-heading"
-          >
-            <div className={styles.workspaceHeading}>
-              <div>
-                <h2 id="selection-heading">
-                  Your comparison{" "}
-                  <span className="font-normal text-muted-foreground">
-                    {selected.length}/4
-                  </span>
-                </h2>
-                <p>
-                  Select up to four {kind}. Add, remove, or replace any pick.
-                </p>
-              </div>
-              <button
-                className={styles.secondary}
-                onClick={openPicker}
-                type="button"
+          <section className={view.stage} aria-label="Your picks">
+            <div className={view.wrap}>
+              <div
+                className={view.columns}
+                data-empty={!comparison.length}
+                style={{ "--picks": Math.max(2, comparison.length) } as React.CSSProperties}
               >
-                <Plus size={16} aria-hidden="true" />
-                Choose {kind}
-              </button>
-            </div>
-            <div
-              className={[
-                styles.slots,
-                slotCount === 2
-                  ? styles.slotsTwo
-                  : slotCount === 3
-                    ? styles.slotsThree
-                    : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              {Array.from({ length: slotCount }, (_, i) => {
-                const entry = comparison[i];
-                return entry ? (
-                  <article className={styles.slot} key={entry.id}>
-                    {catalogArtwork(kind, entry) && (
-                      <div className={styles.slotImage}>
-                        <CatalogArtwork
-                          kind={kind}
-                          entry={entry}
-                          sizes="(max-width:767px) 45vw, 23vw"
-                        />
-                      </div>
-                    )}
+                {comparison.map((entry) => (
+                  <article className={view.pick} key={entry.id}>
+                    <div className={view.photo} data-kind={kind}>
+                      <CatalogArtwork
+                        kind={kind}
+                        entry={entry}
+                        showLabel={false}
+                        backdrop={false}
+                        priority={!!catalogArtwork(kind, entry)}
+                        sizes="(max-width:767px) 50vw, 540px"
+                      />
+                    </div>
                     <button
-                      className={styles.removeSlot}
+                      className={view.remove}
                       type="button"
                       onClick={() => toggle(entry.id)}
                       aria-label={`Remove ${entry.name} from comparison`}
                     >
-                      <X size={16} aria-hidden="true" />
+                      <X size={18} aria-hidden="true" />
                     </button>
-                    <div className={styles.slotText}>
-                      <h3>{entry.name}</h3>
-                      <p>{entry.category}</p>
-                    </div>
+                    <h2>
+                      <Link href={catalogEntryPath(kind, entry)}>{entry.name}</Link>
+                    </h2>
+                    <p>{entry.category}</p>
                   </article>
-                ) : (
-                  <button
-                    key={"slot-" + i}
-                    type="button"
-                    className={styles.addSlot}
-                    onClick={openPicker}
-                    aria-label={`Add ${label} to slot ${i + 1}`}
-                  >
-                    <Plus aria-hidden="true" />
-                    <span>
-                      Add {label} {i + 1}
-                    </span>
+                ))}
+                {Array.from({ length: Math.max(0, 2 - comparison.length) }, (_, i) => (
+                  <button key={i} type="button" className={view.slot} onClick={openPicker}>
+                    <Plus size={26} aria-hidden="true" />
+                    {comparison.length + i === 0 ? `Choose a ${label}` : `Choose another`}
                   </button>
-                );
-              })}
-            </div>
-          </section>
-          {comparison.length ? (
-            <>
-              {missingDetails && (
-                <div className={styles.empty} role="status">
-                  {detailsFailed ? (
-                    <>
-                      <p>The details for your latest pick did not load.</p>
-                      <button
-                        className={styles.secondary}
-                        type="button"
-                        onClick={() => setDetailsAttempt((n) => n + 1)}
-                      >
-                        Try again
-                      </button>
-                    </>
-                  ) : (
-                    <p>Loading details…</p>
+                ))}
+              </div>
+              {comparison.length > 0 && (
+                <div className={view.stageTools}>
+                  {comparison.length > 1 && comparison.length < 4 && (
+                    <button type="button" className={view.add} onClick={openPicker}>
+                      <Plus size={18} aria-hidden="true" />
+                      Add another {label}
+                    </button>
                   )}
+                  <button type="button" className={view.clear} onClick={() => select([])}>
+                    Start over
+                  </button>
                 </div>
               )}
-              {compared.length > 0 && (
-                <EvidenceComparison
-                  kind={kind}
-                  entries={compared}
-                  onRemove={toggle}
-                  onReset={() => {
-                    select([]);
-                    setSlotCount(2);
-                  }}
-                />
-              )}
-            </>
-          ) : (
-            <div className={styles.empty}>
-              <Layers2 size={32} aria-hidden="true" />
-              <h3>Start with your first {label}</h3>
-              <p>
-                Your selections appear above. Every comparison field remains
-                available below.
-              </p>
-              <button
-                className={styles.primary}
-                type="button"
-                onClick={openPicker}
-              >
-                Choose {kind}
-                <ArrowRight size={16} aria-hidden="true" />
-              </button>
             </div>
+          </section>
+          {missingDetails && (
+            <p className={view.wait} role="status">
+              {detailsFailed ? (
+                <>
+                  The details for your latest pick did not load.
+                  <button type="button" onClick={() => setDetailsAttempt((n) => n + 1)}>Try again</button>
+                </>
+              ) : (
+                "Loading details…"
+              )}
+            </p>
+          )}
+          {compared.length > 0 && <EvidenceComparison kind={kind} entries={compared} />}
+          {!comparison.length && (
+            <section className={`${view.block} ${view.results}`} aria-labelledby="pairs-heading">
+              <h2 id="pairs-heading" className={view.heading}>Or start with one of these</h2>
+              <div className={view.pairs}>
+                {suggestedPairs(kind, entries, (e) => !!catalogArtwork(kind, e)).map((pair) => (
+                  <button key={pair[0].id} type="button" onClick={() => { select(pair.map((e) => e.id)); window.scrollTo({ top: 0 }); }}>
+                    <span className={view.pairPhotos} data-kind={kind}>
+                      {pair.map((e) => (
+                        <span key={e.id}>
+                          <CatalogArtwork kind={kind} entry={e} showLabel={false} backdrop={false} sizes="(max-width:767px) 50vw, 270px" />
+                        </span>
+                      ))}
+                    </span>
+                    <span className={view.pairName}>{pair[0].name} or {pair[1].name}</span>
+                    <span className={view.pairClass}>{pair[0].category}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
           )}
           <dialog
             className={styles.dialog}
