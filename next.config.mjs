@@ -67,6 +67,9 @@ const nextConfig = {
       { source: "/maps/gtadb-yanis17/:path*", destination: "/maps/gtadb-official-day/:path*", permanent: true },
       { source: "/vehicle-list", destination: "/vehicles", permanent: true },
       { source: "/home", destination: "/", permanent: true },
+      { source: "/gta-6", destination: "/", permanent: true },
+      // Held made-up example trophies; the real list has its own guide.
+      { source: "/achievements", destination: "/guides/gta-6-trophy-list", permanent: true },
       { source: "/weapon", destination: "/weapons", permanent: true },
       { source: "/vehicle", destination: "/vehicles", permanent: true },
       { source: "/maps", destination: "/map", permanent: true },

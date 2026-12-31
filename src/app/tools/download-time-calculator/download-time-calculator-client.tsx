@@ -162,7 +162,7 @@ export function DownloadTimeCalculatorClient() {
         </dl>
         <p className="mt-5 rounded-xl border border-border bg-muted/50 p-4 text-sm leading-relaxed">
           {fitsWindow
-            ? "That fits comfortably — at that speed the download finishes in under 9 days."
+            ? "Use a wired connection if you can, and leave the console on or in rest mode until it finishes."
             : "That is longer than 9 days. Use a wired connection if you can, and avoid pausing the download."}
         </p>
         <p className="mt-3 text-xs text-muted-foreground">
