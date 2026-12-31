@@ -1,12 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import {
+  Car,
+  Crosshair,
   Layers,
   Maximize,
   Minimize,
   Minus,
   Plus,
   RotateCcw,
+  Star,
   Search,
   X,
 } from "lucide-react";
@@ -14,23 +18,27 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { applyCommunityOverrides } from "@/lib/community-map";
 import type { AdminMapMarker } from "@/lib/admin-store";
-import { BLIP_GROUPS, mapBlips, visibleBlips, type Blip } from "@/lib/map-blips";
+import { ITEM_GROUPS, itemBlips, storeStock, type ItemBlip } from "@/lib/map-items";
+import { BLIP_GROUPS as PLACE_GROUPS, mapBlips, visibleBlips, type Blip } from "@/lib/map-blips";
 import { keepMapVisible, mapFit, MAP_MAX_ZOOM, zoomAt } from "@/lib/map-explorer";
 import type { MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
-import { FALLBACK_SUBCATEGORY, LOCATION_SUBCATEGORIES } from "@/lib/map-icons";
+import { FALLBACK_SUBCATEGORY, PLACE_KINDS } from "@/lib/map-icons";
 import { LeonidaVectorMap, type MapPin } from "./leonida-vector-map";
 import { MapStyleSwitch, useMapStyle } from "./map-style-switch";
 
 const BLIP = 26;
+const BLIP_GROUPS = [...Object.values(ITEM_GROUPS), ...PLACE_GROUPS];
+const ITEM_ICONS = { "item-vehicle": Car, "item-weapon": Crosshair, "item-collectible": Star } as const;
 const iconFor = (subcategory: string) =>
-  LOCATION_SUBCATEGORIES.find((sub) => sub.id === subcategory)?.icon ??
+  ITEM_ICONS[subcategory as keyof typeof ITEM_ICONS] ??
+  PLACE_KINDS.find((sub) => sub.id === subcategory)?.icon ??
   FALLBACK_SUBCATEGORY.icon;
-const darkText = (color: string) => ["#f5c542", "#f1f5f9", "#4fd1e8", "#30c56a", "#c4b5fd", "#94a3b8", "#9aa7b3", "#84cc16", "#fda4af"].includes(color);
+const darkText = (color: string) => ["#ffd60a", "#f5c542", "#f1f5f9", "#4fd1e8", "#30c56a", "#c4b5fd", "#94a3b8", "#9aa7b3", "#84cc16", "#fda4af"].includes(color);
 const center = ({ width, height }: MapSize) => ({ x: width / 2, y: height / 2 });
 
 /** Full-screen GTA-style map: coloured blips for every in-game service, legend and search on the map. */
 export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: AdminMapMarker[]; initialPlace?: string }) {
-  const blips = useMemo(() => mapBlips(applyCommunityOverrides(markers)), [markers]);
+  const blips = useMemo<(Blip | ItemBlip)[]>(() => [...itemBlips(), ...mapBlips(applyCommunityOverrides(markers))], [markers]);
   const counts = useMemo(() => {
     const result: Record<string, number> = {};
     for (const blip of blips) result[blip.group.id] = (result[blip.group.id] ?? 0) + 1;
@@ -39,7 +47,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const [enabled, setEnabled] = useState(() => new Set(BLIP_GROUPS.filter((g) => g.defaultOn).map((g) => g.id)));
   const [legendOpen, setLegendOpen] = useState(true);
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<Blip | undefined>(() => blips.find((b) => b.id === initialPlace));
+  const [selected, setSelected] = useState<Blip | ItemBlip | undefined>(() => blips.find((b) => b.id === initialPlace));
   const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
   const [camera, setCamera] = useState<MapCamera>();
   const [fullscreen, setFullscreen] = useState(false);
@@ -67,8 +75,9 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   }, [blips, query]);
 
   function focus(blip: Blip): MapCamera {
-    const zoom = Math.max(fit.zoom, 6);
-    const { x, y } = center(size);
+    const zoom = Math.max(fit.zoom, "item" in blip ? 26 : 12);
+    const { x, y: middle } = center(size);
+    const y = size.width < 640 ? middle * 0.62 : middle;
     return keepMapVisible({ x: x - blip.x * zoom, y: y - blip.y * zoom, zoom }, size);
   }
 
@@ -76,8 +85,9 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
     setSelected(blip);
     if (blip && move) setCamera(focus(blip));
     const url = new URL(window.location.href);
-    if (blip) url.searchParams.set("place", blip.id);
-    else url.searchParams.delete("place");
+    url.searchParams.delete("place");
+    url.searchParams.delete("item");
+    if (blip) url.searchParams.set("item", blip.id);
     window.history.replaceState(null, "", url);
   }
 
@@ -156,6 +166,8 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
     return next;
   });
 
+  const phone = size.width < 640;
+  const stock = selected ? storeStock(selected.id) : [];
   const selectedScreen = selected && { x: view.x + selected.x * view.zoom, y: view.y + selected.y * view.zoom };
 
   return (
@@ -194,7 +206,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
               title={`${blip.name} · ${blip.subcategoryLabel}`}
               aria-label={`${blip.name}, ${blip.subcategoryLabel}`}
               aria-pressed={isSelected}
-              className={`absolute grid place-items-center rounded-full border-2 border-white  transition-transform hover:z-20  focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${isSelected ? "z-30 scale-125" : "z-10"}`}
+              className={`absolute grid place-items-center rounded-full border-2 border-white transition-transform hover:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${"item" in blip && !blip.item.exact ? "border-dashed" : ""} ${isSelected ? "z-30 scale-125" : "z-10"}`}
               style={{
                 left: view.x + blip.x * view.zoom - BLIP / 2,
                 top: view.y + blip.y * view.zoom - BLIP / 2,
@@ -215,13 +227,35 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       {selected && selectedScreen && (
         <section
           aria-label={selected.name}
-          className="absolute z-40 w-64 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white backdrop-blur"
-          style={{ left: Math.min(Math.max(selectedScreen.x, 140), size.width - 140), top: Math.min(selectedScreen.y + 20, size.height - 120) }}
+          className={`absolute z-50 overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white ${phone ? "bottom-3 left-3 right-3 max-h-[46%]" : "max-h-80 w-72 -translate-x-1/2"}`}
+          style={phone ? undefined : { left: Math.min(Math.max(selectedScreen.x, 156), size.width - 156), top: Math.min(selectedScreen.y + 20, size.height - (stock.length || "item" in selected ? 330 : 120)) }}
         >
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-bold leading-tight">{selected.name}</p>
               <p className="mt-0.5 text-xs text-white/70">{selected.subcategoryLabel}{selected.area ? ` · ${selected.area}` : ""}</p>
+              {"item" in selected && (
+                <>
+                  <p className="mt-2 text-[13px] leading-snug">{selected.item.note}</p>
+                  {!selected.item.exact && <p className="mt-1 text-xs text-white/70">The pin marks {selected.item.at}. The source gives no exact spot.</p>}
+                  <Link href={selected.item.href} className="mt-2 inline-block text-[13px] font-semibold text-[#ff8fce] underline">
+                    {selected.item.kind === "collectible" ? "Open the guide" : `Open the ${selected.item.kind} page`}
+                  </Link>
+                </>
+              )}
+              {stock.length > 0 && (
+                <div className="mt-2">
+                  <p className="text-xs font-semibold text-white/70">Weapons sold here</p>
+                  <ul className="mt-1 max-h-36 overflow-y-auto text-[13px]">
+                    {stock.map(([name, href, price]) => (
+                      <li key={href} className="flex justify-between gap-2 py-0.5">
+                        <Link href={href} className="underline decoration-white/40 underline-offset-2">{name}</Link>
+                        <span className="text-white/70">{price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {selected.nameUnconfirmed && <p className="mt-0.5 text-[11px] text-white/50">Name not yet confirmed in-game</p>}
             </div>
             <button type="button" aria-label="Close" className="grid h-7 w-7 place-items-center rounded-md hover:bg-white/10" onClick={() => select(undefined)}>
@@ -247,7 +281,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => { if (event.key === "Enter" && results[0]) { select(results[0], true); setQuery(""); } }}
-            placeholder="Search gun stores, banks, places…"
+            placeholder="Search cars, weapons, cards, places…"
             aria-label="Search the map"
             className="w-full rounded-xl border border-white/15 bg-[#0b1620]/90 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-white/50 backdrop-blur"
           />
@@ -284,7 +318,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
               <button type="button" onClick={() => setEnabled(new Set())}>Hide all</button>
             </div>
             <p className="mb-2 text-xs text-white/70">
-              {active.length.toLocaleString("en-US")} of {blips.length.toLocaleString("en-US")} named places on. Zoom in to separate them.
+              {active.length.toLocaleString("en-US")} of {blips.length.toLocaleString("en-US")} pins on. Zoom in to separate them. A dashed edge means the spot is approximate.
             </p>
             <ul className="space-y-0.5">
               {BLIP_GROUPS.filter((group) => counts[group.id]).map((group) => {

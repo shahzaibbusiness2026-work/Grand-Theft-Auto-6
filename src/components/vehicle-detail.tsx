@@ -18,6 +18,7 @@ import {
   similarEntries,
   standing,
 } from "@/lib/catalog-summary";
+import { mapItemHref } from "@/lib/map-items";
 import styles from "./catalog-detail.module.css";
 import { SafeImage } from "./safe-image";
 import imageSizes from "@/lib/vehicle-image-sizes.json";
@@ -91,6 +92,7 @@ export function VehicleDetail({
   const money = moneyFields[0];
   const moneyParts = money ? splitPrice(short(money.c.value)) : null;
 
+  const onMap = mapItemHref(`/vehicles/${entry.slug}`);
   const where =
     (claim(entry, "Acquisition method") && { label: "How to get it", c: claim(entry, "Acquisition method")! }) ||
     (claim(entry, "Observed location") && { label: "Where to find it", c: claim(entry, "Observed location")! }) ||
@@ -228,6 +230,7 @@ export function VehicleDetail({
               </>
             )}
             {spot && <p className={styles.where}>{spot.value}</p>}
+            {onMap && <p><Link href={onMap} className="font-semibold text-primary underline">See it on the map</Link></p>}
             {specs.length > 0 && (
               <dl className={styles.specs}>
                 {specs.map((s) => (

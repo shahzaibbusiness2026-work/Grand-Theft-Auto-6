@@ -5,16 +5,16 @@ import type { MapBaseStyle } from "./leonida-vector-map";
 
 const KEY = "taish-map-style";
 const STYLES = [
-  { id: "community", label: "Map" },
-  { id: "satellite", label: "Satellite" },
+  { id: "satellite", label: "Realistic" },
+  { id: "community", label: "Simple" },
 ] as const;
 
 /** The chosen look, remembered on this device. */
 export function useMapStyle() {
-  const [style, setStyle] = useState<MapBaseStyle>("community");
+  const [style, setStyle] = useState<MapBaseStyle>("satellite");
   useEffect(() => {
     try {
-      if (localStorage.getItem(KEY) === "satellite") setStyle("satellite");
+      if (localStorage.getItem(KEY) === "community") setStyle("community");
     } catch {
       // Storage is off: the map opens in its normal look.
     }

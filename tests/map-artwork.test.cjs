@@ -19,7 +19,7 @@ test("our own map ships every tile it lists and credits where its shapes come fr
   assert.match(source.basedOn, /GTADB.*CC BY 4\.0/);
   assert.match(source.gameMapCopyright, /Rockstar Games/);
   assert.ok(fs.existsSync(path.join(folder, "LICENSE-DATA.txt")));
-  const layers = new Set(["deep", "shal", "land", "sand", "green", "gdk", "glt", "bld", "roof", "road", "run", "hwy"]);
+  const layers = new Set(["deep", "shal", "land", "sand", "green", "gdk", "glt", "bld", "roof", "rail", "road", "run", "hwy"]);
   for (const [level, names] of Object.entries(tileset.levels)) {
     assert.deepEqual(fs.readdirSync(path.join(folder, level)).map((file) => file.replace(".json", "")).sort(), [...names].sort());
     for (const name of names.slice(0, 12)) {
@@ -31,6 +31,30 @@ test("our own map ships every tile it lists and credits where its shapes come fr
     }
   }
   assert.ok(!fs.existsSync(path.join(root, "public/maps/gtadb-official-day")), "picture tiles blur when stretched");
+});
+
+test("the realistic view ships every file it asks for", () => {
+  const levels = require(path.join(root, "src/lib/leonida-satellite-levels.json"));
+  const folder = path.join(root, "public/maps/taish-leonida-v1/satellite");
+  for (const [level, names] of Object.entries(levels)) {
+    const files = fs.readdirSync(path.join(folder, level)).map((file) => file.replace(/\.\w+$/, "")).sort();
+    assert.deepEqual(files, [...names].sort());
+  }
+  for (const name of ["base", "macro", "trees", "forest", "scrub", "field", "sand", "town", "road", "roof", "tile", "sea"])
+    assert.ok(fs.existsSync(path.join(folder, `${name}.webp`)), name);
+});
+
+test("vehicles, weapons and collectibles on the map match the site's current pages", async () => {
+  const { buildMapItems } = await import("../scripts/leonida-map/link-items.mjs");
+  const { items, stores } = buildMapItems();
+  assert.deepEqual(require(path.join(root, "src/lib/map-items.json")), JSON.parse(JSON.stringify({ items, stores })), "run: node scripts/leonida-map/link-items.mjs");
+  assert.ok(items.length > 90 && items.every((item) => item.note && item.href && item.at));
+  const { itemBlips, mapItemHref } = require("../src/lib/map-items.ts");
+  const blips = itemBlips();
+  assert.equal(new Set(blips.map((blip) => blip.id)).size, blips.length);
+  assert.match(mapItemHref(items.find((item) => item.kind === "vehicle").href), /^\/map\?item=item-\d+-/);
+  const { mapView } = require("../src/lib/map-explorer.ts");
+  assert.equal(mapView({ item: blips[0].id }), "full");
 });
 
 test("map labels sit on the map and use only names from the landmark data", () => {

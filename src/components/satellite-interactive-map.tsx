@@ -298,8 +298,8 @@ const DISTRICTS = [
 /** Map base styles. Shared by the floating switcher (panel closed) and the
     in-panel switcher (panel open) so the two never drift apart. */
 const MAP_STYLE_OPTIONS = [
-  { id: "community", label: "Map", icon: MapIcon },
-  { id: "satellite", label: "Satellite", icon: Satellite },
+  { id: "satellite", label: "Realistic", icon: Satellite },
+  { id: "community", label: "Simple", icon: MapIcon },
   { id: "streets", label: "Night", icon: Moon },
 ] as const;
 
@@ -663,7 +663,7 @@ export function SatelliteInteractiveMap({
   }, [allPOIs]);
 
   // Preserve the planner style in its shareable URL.
-  const [mapStyle, setMapStyle] = useState<MapBaseStyle>("community");
+  const [mapStyle, setMapStyle] = useState<MapBaseStyle>("satellite");
   useEffect(() => {
     if (edition !== "community") return;
     const params = new URLSearchParams(location.search);
@@ -674,7 +674,7 @@ export function SatelliteInteractiveMap({
   const chooseMapStyle = useCallback((style: MapBaseStyle) => {
     setMapStyle(style);
     const url = new URL(location.href);
-    if (style === "community") url.searchParams.delete("style");
+    if (style === "satellite") url.searchParams.delete("style");
     else url.searchParams.set("style", style);
     history.replaceState(null, "", url.toString());
   }, []);
@@ -1914,7 +1914,7 @@ export function SatelliteInteractiveMap({
                 const url = new URL("/map", location.origin);
                 if (edition === "legacy")
                   url.searchParams.set("edition", "legacy");
-                if (mapStyle !== "community")
+                if (mapStyle !== "satellite")
                   url.searchParams.set("style", mapStyle);
                 if (searchQuery.trim())
                   url.searchParams.set("q", searchQuery.trim());
@@ -2834,7 +2834,7 @@ export function SatelliteInteractiveMap({
                 disabled={selectedPOI.personal}
                 onClick={async () => {
                   if (typeof window !== "undefined") {
-                    const shareUrl = `${window.location.origin}/map?poi=${encodeURIComponent(selectedPOI.id)}${edition === "legacy" ? "&edition=legacy" : ""}${mapStyle !== "community" ? `&style=${mapStyle}` : ""}`;
+                    const shareUrl = `${window.location.origin}/map?poi=${encodeURIComponent(selectedPOI.id)}${edition === "legacy" ? "&edition=legacy" : ""}${mapStyle !== "satellite" ? `&style=${mapStyle}` : ""}`;
                     try {
                       await navigator.clipboard.writeText(shareUrl);
                       setCopiedShare(true);

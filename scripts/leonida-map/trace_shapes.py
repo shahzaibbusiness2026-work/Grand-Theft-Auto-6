@@ -1,6 +1,6 @@
 import sys,json,os
 import numpy as np,cv2,contourpy
-from tiles import mos
+from mos import mos
 P=[('water',(47,143,175)),('water',(40,131,160)),('water',(60,153,184)),('water',(80,169,194)),('water',(111,176,195)),('water',(75,160,187)),
 ('green',(106,149,130)),('green',(96,141,113)),('green',(111,154,135)),('green',(87,131,106)),('green',(124,163,149)),('green',(74,114,88)),('green',(120,145,107)),('green',(80,136,111)),('green',(140,175,162)),('green',(145,155,115)),
 ('urban',(157,164,172)),('urban',(161,165,174)),('urban',(150,155,160)),('urban',(140,145,152)),('urban',(166,166,172)),
@@ -23,12 +23,28 @@ def nearest(cl,valid):
 K3=np.ones((3,3),'uint8'); E9=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))
 def classes(im):
     D,lum=dists(im); D2=dists(cv2.medianBlur(im,3))[0]; cl=D2.argmin(0).astype('uint8')
-    # thin light trails over grass: brighter than the ground around them
-    gn=cv2.blur((cl==1).astype('float32'),(21,21)); th=lum-cv2.morphologyEx(lum,cv2.MORPH_OPEN,E9)
-    t7=cv2.GaussianBlur(th,(0,0),.7); trail=(gn>.55)&(t7>6.5)&(t7>.5*cv2.dilate(t7,np.ones((7,7),'uint8')))&(cl!=0)
-    c,lb,st,_=cv2.connectedComponentsWithStats((trail|(cl==6)).astype('uint8'),connectivity=8)
-    trail&=(np.maximum(st[:,2],st[:,3])>28)[lb]
-    cl[trail]=6
+    # only wide strips are runways; the same colour in a thin line is a road next to sand or grass
+    wide=cv2.dilate(cv2.morphologyEx((cl==8).astype('uint8'),cv2.MORPH_OPEN,np.ones((13,13),'uint8')),np.ones((5,5),'uint8')); cl[(cl==8)&(wide==0)]=6
+    # thin light lines over grass and sand, found as ridges so hill shading does not count
+    gn=cv2.blur(((cl==1)|(cl==3)).astype('float32'),(21,21)); lab=cv2.cvtColor(im,cv2.COLOR_RGB2LAB).astype('float32')
+    def ridge(sg):
+        g=cv2.GaussianBlur(lum,(0,0),sg); xx=cv2.Sobel(g,cv2.CV_32F,2,0)/4; yy=cv2.Sobel(g,cv2.CV_32F,0,2)/4; xy=cv2.Sobel(g,cv2.CV_32F,1,1)/4
+        return ((np.sqrt(((xx-yy)/2)**2+xy*xy)-(xx+yy)/2)*sg*sg).clip(0)
+    r=np.maximum(ridge(1.1),ridge(1.8)); top=cv2.dilate(r,np.ones((5,5),'uint8')); line=(gn>.42)&(r>np.maximum(2.6,.34*top))&(cl!=0)&(cl!=3)
+    c,lb,st,_=cv2.connectedComponentsWithStats((line|(cl==6)|(cl==7)).astype('uint8'),connectivity=8)
+    strong=np.bincount(lb[(r>6)],minlength=c)>8; good=(np.maximum(st[:,2],st[:,3])>26)&strong; good[0]=False; line&=good[lb]
+    # railways are blue-grey where roads are nearly white: judge by the brightest thread of the line
+    pk=(r>=.93*cv2.dilate(r,np.ones((3,3),'uint8')))&(r>4)&(line|(cl==4)|(cl==5)|(cl==6)); w=pk.astype('float32'); W_=cv2.blur(w,(15,15))+1e-6
+    bw=cv2.blur(w*lab[...,2],(15,15))/W_; lw=cv2.blur(w*lab[...,0],(15,15))/W_; aw=cv2.blur(w*lab[...,1],(15,15))/W_
+    rail=(line|((cl==4)|(cl==5)|(cl==6))&(r>3)&(gn>.42))&(bw<125)&(lw<202)&(lw>140)&(aw<128.3)&(W_>.02)
+    # in town the tracks have the colour of roofs but are never wider than a few metres
+    bm=((cl==4)|(cl==5)).astype('uint8'); narrow=(bm>0)&(cv2.morphologyEx(bm,cv2.MORPH_OPEN,np.ones((13,13),'uint8'))==0)&(r>2.2)
+    c,lb,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(narrow.astype('uint8'),cv2.MORPH_CLOSE,np.ones((5,5),'uint8')),connectivity=8); L_=np.maximum(st[:,2],st[:,3]); long=(L_>120)&(st[:,4]<L_*32); long[0]=False; rail|=narrow&long[lb]
+    rail=cv2.morphologyEx(rail.astype('uint8'),cv2.MORPH_CLOSE,np.ones((5,5),'uint8'))>0; c,lb,st,_=cv2.connectedComponentsWithStats(cv2.dilate(rail.astype('uint8'),np.ones((9,9),'uint8')),connectivity=8); big=np.maximum(st[:,2],st[:,3])>110; big[0]=False; rail&=big[lb]
+    # a track always has one long unbroken piece; rows of houses and parking islands do not
+    c2,l2,s2,_=cv2.connectedComponentsWithStats(rail.astype('uint8'),connectivity=8); own=np.maximum(s2[:,2],s2[:,3]); seed=(own>100)&(s2[:,4]<own*28); seed[0]=False
+    grp=np.zeros(c,bool); grp[np.unique(lb[seed[l2]])]=True; grp[0]=False; rail&=grp[lb]&(own>22)[l2]
+    cl[line]=6; cl[rail&(cl!=0)&(cl!=7)]=9
     ok=np.ones(cl.shape,bool)
     for n in('urban','bld','roof','sand','hwy','runway','green'):
         m=(cl==C.index(n)); k=np.ones((5,5),'uint8') if n in('sand','runway') else K3
@@ -45,7 +61,7 @@ def layers(cl,lum):
         a=cv2.GaussianBlur(lum*mask,(0,0),s); b=cv2.GaussianBlur(mask.astype('float32'),(0,0),s); return a/np.maximum(b,1e-3)
     wm=ground==0; wl=nb(cl==0,2.0); gm=ground==1; gl=nb(cl==1,3.0)
     out.update(deep=wm&(wl<138.5),shal=wm&(wl>148),land=~wm,sand=ground==3,green=gm,gdk=gm&(gl<137),glt=gm&(gl>151.5),
-      bld=(cl==4)|(cl==5),roof=cl==5,road=cl>=6,run=cl==8,hwy=cl==7)
+      bld=(cl==4)|(cl==5),roof=cl==5,road=(cl>=6)&(cl<9),rail=cl==9,run=cl==8,hwy=cl==7)
     return out
 SETS=dict(land=[1,2,3,4,5,6,7,8],sand=[3],green=[1],bld=[4,5],roof=[5],road=[6,7,8],run=[8],hwy=[7])
 def soft(name,mask,D):
@@ -91,9 +107,9 @@ def grab(z,tx,ty,n=4,buf=32):
 def tile(z,tx,ty,n=4,buf=32):
     cl,D,lum=classes(grab(z,tx,ty,n,buf))
     return {k:p for k,m in layers(cl,lum).items() if (p:=path(soft(k,m,D),k,buf,256*n,curve=True))},cl[buf:-buf,buf:-buf],lum[buf:-buf,buf:-buf].astype('uint8')
-ORDER=['deep','shal','land','sand','green','gdk','glt','bld','roof','road','run','hwy']
-DAY=dict(bg='#8ccbdf',deep='#7dc0d7',shal='#a3d8e8',land='#e6e3ec',sand='#f3dfae',green='#c9e2bb',gdk='#b5d5a7',glt='#d6e9ca',bld='#cbc6d9',roof='#d8d4e3',road='#ffffff',run='#d3d8e4',hwy='#ffb84d')
-NIGHT=dict(bg='#101d33',deep='#0c1729',shal='#152641',land='#252b40',sand='#4a4439',green='#1f3b38',gdk='#1a3331',glt='#254440',bld='#363d58',roof='#404866',road='#5b6485',run='#3a4260',hwy='#d98a2b')
+ORDER=['deep','shal','land','sand','green','gdk','glt','bld','roof','rail','road','run','hwy']
+DAY=dict(rail='#b5afc4',bg='#8ccbdf',deep='#7dc0d7',shal='#a3d8e8',land='#e6e3ec',sand='#f3dfae',green='#c9e2bb',gdk='#b5d5a7',glt='#d6e9ca',bld='#cbc6d9',roof='#d8d4e3',road='#ffffff',run='#d3d8e4',hwy='#ffb84d')
+NIGHT=dict(rail='#4a5272',bg='#101d33',deep='#0c1729',shal='#152641',land='#252b40',sand='#4a4439',green='#1f3b38',gdk='#1a3331',glt='#254440',bld='#363d58',roof='#404866',road='#5b6485',run='#3a4260',hwy='#d98a2b')
 def svg(t,size,scale,view=None,pal=DAY):
     v=view or (0,0,size,size); 
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{int(v[2]*scale)}" height="{int(v[3]*scale)}" viewBox="{v[0]*Q} {v[1]*Q} {v[2]*Q} {v[3]*Q}"><rect x="-99999" y="-99999" width="999999" height="999999" fill="{pal["bg"]}"/>'+''.join(f'<path fill-rule="evenodd" fill="{pal[k]}" d="{t[k]}"/>' for k in ORDER if k in t)+'</svg>'

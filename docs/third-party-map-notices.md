@@ -6,7 +6,7 @@ Data and image license: **Creative Commons Attribution 4.0 International**. Lice
 
 Changes: on 1 January 2027 Taish Gaming traced the "day" tiles into its own vector shapes, simplified them for each zoom level, chose new colours, and added labels, hill shading and a satellite look. The picture tiles are no longer served. Area and street names are written near the median position of the landmarks filed under them, so a label's position is approximate. Landmark data: filtered public fields, normalized positions and stable IDs.
 
-The geography is Rockstar Games' own. Taish Gaming is an independent fan site and claims only the drawing. The satellite look is painted by the browser; it is not game footage or real imagery.
+The geography is Rockstar Games' own. Taish Gaming is an independent fan site and claims only the drawing. The realistic look is made entirely by the scripts in `scripts/leonida-map/satellite`: ground, trees, roofs, sea and cars are generated, not photographed or captured from the game. Building heights, trees and cars are decoration.
 
 The scripts that made the shapes are in `scripts/leonida-map/`.
 

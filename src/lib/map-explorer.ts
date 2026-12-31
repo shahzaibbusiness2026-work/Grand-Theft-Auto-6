@@ -16,6 +16,7 @@ type MapParams = Record<string, string | string[] | undefined>;
 export function mapView(params: MapParams) {
   if (params.edition === "legacy" || params.view === "community") return "planner";
   if (params.view === "vice-city") return "vice-city";
+  if (params.item) return "full";
   if (params.place || params.style === "official") return "explore";
   // The GTA-style full map is the default view. The place-search explorer
   // stays at ?view=search and the pin planner at ?view=community.

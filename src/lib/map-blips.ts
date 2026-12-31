@@ -1,5 +1,5 @@
 import type { CommunityLandmark } from "./community-map";
-import { locationSubcategoryForTypes } from "./map-icons";
+import { placeKind } from "./map-icons";
 
 /**
  * GTA-style map legend: each in-game service gets a coloured round blip.
@@ -17,25 +17,25 @@ export type BlipGroup = {
 
 export const BLIP_GROUPS: BlipGroup[] = [
   { id: "weapons", label: "Gun stores", color: "#e5484d", subcategories: ["guns"], defaultOn: true },
-  { id: "vehicles", label: "Mod shops & garages", color: "#3b9eff", subcategories: ["modshop", "paynspray", "garage", "carwash", "bikeshop"], defaultOn: true },
+  { id: "vehicles", label: "Mod shops & garages", color: "#3b9eff", subcategories: ["modshop", "paynspray", "garage", "carwash", "bikeshop", "auto"], defaultOn: true },
   { id: "safehouses", label: "Safehouses & hotels", color: "#a970ff", subcategories: ["safehouse", "hotel"], defaultOn: true },
   { id: "money", label: "Banks, pawn & fences", color: "#f5c542", subcategories: ["bank", "pawn", "fence", "jewels"], defaultOn: true },
-  { id: "shops", label: "Shops & clothing", color: "#30c56a", subcategories: ["convenience", "supermarket", "clothes", "shoes", "electronics", "pharmacy", "souvenirs", "liquor", "beer", "vendor", "retail"], defaultOn: true },
+  { id: "shops", label: "Shops & clothing", color: "#30c56a", subcategories: ["convenience", "supermarket", "clothes", "shoes", "electronics", "pharmacy", "souvenirs", "liquor", "beer", "vendor", "retail", "hardware", "fishing", "laundry"], defaultOn: true },
   { id: "style", label: "Barbers & tattoos", color: "#ff6fb5", subcategories: ["hair", "tattoos"], defaultOn: true },
-  { id: "food", label: "Food & bars", color: "#ff9f3a", subcategories: ["restaurant", "fastfood", "streetfood", "icecream", "bar", "nightclub", "stripclub"], defaultOn: true },
+  { id: "food", label: "Food & bars", color: "#ff9f3a", subcategories: ["restaurant", "eatery", "cafe", "bakery", "fastfood", "streetfood", "icecream", "bar", "nightclub", "stripclub"], defaultOn: true },
   { id: "fuel", label: "Gas stations", color: "#9aa7b3", subcategories: ["gas"], defaultOn: true },
-  { id: "travel", label: "Airports, marinas & trains", color: "#4fd1e8", subcategories: ["airport", "marina", "train", "metro"], defaultOn: true },
+  { id: "travel", label: "Airports, marinas & trains", color: "#4fd1e8", subcategories: ["airport", "marina", "boats", "ship", "train", "metro"], defaultOn: true },
   { id: "activities", label: "Activities", color: "#e879f9", subcategories: ["gym", "cinema", "golf", "tennis", "racetrack", "beachvolley", "ferriswheel"], defaultOn: true },
-  { id: "services", label: "Police & hospitals", color: "#f1f5f9", subcategories: ["police", "hospital", "jail"], defaultOn: false },
-  { id: "landmarks", label: "Landmarks", color: "#c4b5fd", subcategories: ["landmark"], defaultOn: false },
-  { id: "bus", label: "Bus stops", color: "#94a3b8", subcategories: ["bus"], defaultOn: false },
-  { id: "nature", label: "Lakes, hills & nature", color: "#84cc16", subcategories: ["natural"], defaultOn: false },
-  { id: "venues", label: "Public buildings & venues", color: "#fda4af", subcategories: ["government", "public", "events", "leisure"], defaultOn: false },
-  { id: "homes", label: "Homes & apartments", color: "#0ea5a4", subcategories: ["residential"], defaultOn: false },
-  { id: "industry", label: "Industry & offices", color: "#b45309", subcategories: ["industrial", "construction", "utilities", "office"], defaultOn: false },
-  { id: "roads", label: "Bridges, parking & transport", color: "#6366f1", subcategories: ["transportation"], defaultOn: false },
-  // Named by GTADB but with no type we can group. Keeps every named place on the map.
-  { id: "other", label: "Other named places", color: "#475569", subcategories: ["poi"], defaultOn: false },
+  { id: "services", label: "Police, fire & hospitals", color: "#f1f5f9", subcategories: ["police", "hospital", "clinic", "fire", "jail"], defaultOn: true },
+  { id: "landmarks", label: "Landmarks", color: "#c4b5fd", subcategories: ["landmark", "museum", "mast", "sign", "wreck"], defaultOn: true },
+  { id: "bus", label: "Bus stops", color: "#94a3b8", subcategories: ["bus"], defaultOn: true },
+  { id: "nature", label: "Lakes, hills & nature", color: "#84cc16", subcategories: ["natural", "water", "hill", "beach", "park"], defaultOn: true },
+  { id: "venues", label: "Public buildings & venues", color: "#fda4af", subcategories: ["government", "public", "events", "leisure", "church", "school", "library", "post", "news"], defaultOn: true },
+  { id: "homes", label: "Homes & apartments", color: "#0ea5a4", subcategories: ["residential"], defaultOn: true },
+  { id: "industry", label: "Industry & offices", color: "#b45309", subcategories: ["industrial", "construction", "utilities", "office"], defaultOn: true },
+  { id: "roads", label: "Bridges, parking & transport", color: "#6366f1", subcategories: ["transportation", "parking"], defaultOn: true },
+  // Named by GTADB, but neither the type nor the name says what it is. Keeps every named place on the map.
+  { id: "other", label: "Other named places", color: "#475569", subcategories: ["poi", "building"], defaultOn: true },
 ];
 
 const groupBySubcategory = new Map(
@@ -56,6 +56,8 @@ export type Blip = {
   y: number;
   /** In-game service tags (GTADB "#") outrank inferred categories. */
   inGame: boolean;
+  /** False for a service whose name is not known; `name` then says what it is. */
+  named?: boolean;
   /** GTADB marks names it hasn't confirmed with a trailing "?". */
   nameUnconfirmed: boolean;
 };
@@ -63,12 +65,17 @@ export type Blip = {
 export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] {
   const blips: Blip[] = [];
   for (const row of landmarks) {
-    if (!row.position || !row.name || row.name.startsWith("Unnamed ")) continue;
-    const sub = locationSubcategoryForTypes(row.types);
+    if (!row.position || !row.name) continue;
+    // A shop or service without a known name still gets its pin, called by its kind.
+    const unnamed = row.name.startsWith("Unnamed ");
+    if (unnamed && !row.types.some((type) => type.startsWith("#"))) continue;
+    const sub = placeKind(unnamed ? "" : row.name, row.types);
+    if (unnamed && (sub.id === "building" || sub.id === "poi")) continue;
     const group = groupBySubcategory.get(sub.id) ?? OTHER_GROUP;
     blips.push({
       id: row.id,
-      name: row.name.replace(/^["“](.*)["”]$/, "$1").replace(/\?+$/, "").trim(),
+      named: !unnamed,
+      name: unnamed ? sub.label : row.name.replace(/^["“](.*)["”]$/, "$1").replace(/\?+$/, "").trim(),
       nameUnconfirmed: /\?\s*$/.test(row.name),
       area: row.area,
       group,
@@ -79,20 +86,24 @@ export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] 
       inGame: row.types.some((type) => type.startsWith("#")),
     });
   }
-  // In-game services first so they win screen-space collisions, untyped places last.
-  return blips.sort((a, b) => Number(b.inGame) - Number(a.inGame) || Number(a.group === OTHER_GROUP) - Number(b.group === OTHER_GROUP));
+  // When two pins would overlap the lower number stays: services first, then sights,
+  // then everyday things such as homes, bus stops and parking, unknown places last.
+  const quiet = new Set(["bus", "homes", "industry", "roads"]);
+  const rank = (blip: Blip) =>
+    blip.group === OTHER_GROUP ? 3 : quiet.has(blip.group.id) || blip.subcategory === "sign" || /^turn\b/i.test(blip.name) ? 2 : blip.inGame && blip.named ? 0 : 1;
+  return blips.sort((a, b) => rank(a) - rank(b));
 }
 
 /** Drops blips that would overlap on screen, keeping higher-priority ones. */
-export function visibleBlips(
-  blips: Blip[],
+export function visibleBlips<T extends Blip>(
+  blips: T[],
   view: { x: number; y: number; zoom: number },
   size: { width: number; height: number },
   gap: number,
-): Blip[] {
+): T[] {
   const cell = gap;
   const taken = new Set<string>();
-  const shown: Blip[] = [];
+  const shown: T[] = [];
   for (const blip of blips) {
     const sx = view.x + blip.x * view.zoom;
     const sy = view.y + blip.y * view.zoom;

@@ -50,7 +50,7 @@ export default async function MapPage({ searchParams }: MapPageProps) {
     );
   }
   const view = mapView(params);
-  const initialPlace = typeof params.place === "string" ? params.place : undefined;
+  const initialPlace = [params.item, params.place].find((value) => typeof value === "string") as string | undefined;
   return (
     <SiteShell>
       <link

@@ -3,8 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import tileset from "../lib/leonida-map-tiles.json";
 import labels from "../lib/leonida-map-labels.json";
+import { MAP_METRES, paintSatellite } from "../lib/leonida-satellite";
 import { MAP_CANVAS, MAP_OVERVIEW } from "../lib/map-explorer";
-import { MAP_LAYERS, MAP_PALETTES, satelliteTextures, type LeonidaLook, type MapLayer } from "../lib/leonida-map-style";
+import { MAP_LAYERS, MAP_PALETTES, type LeonidaLook, type MapLayer } from "../lib/leonida-map-style";
 
 export type MapBaseStyle = "community" | "streets" | "satellite";
 /** Something already on the map, in 1400-unit coordinates. `box` is the screen space it covers around that point. */
@@ -96,20 +97,35 @@ function paintShapes(canvas: HTMLCanvasElement, camera: Camera, size: Size, look
   if (!frame) return;
   const { ctx, density, pw, ph } = frame;
   const palette = MAP_PALETTES[look];
-  const satellite = look === "satellite";
-  const textures = satellite ? satelliteTextures() : undefined;
   const ox = camera.x + MARGIN, oy = camera.y + MARGIN;
-
-  // `unit` is device pixels per path unit. Texture scale moves in powers of two,
-  // which keeps it sharp and lined up across tiles at every zoom.
-  const fillFor = (layer: MapLayer | "bg", unit: number): string | CanvasPattern => {
-    const image = textures?.[layer];
-    const pattern = image && ctx.createPattern(image, "repeat");
-    if (!pattern) return palette[layer];
-    const scale = 1 / 2 ** Math.round(Math.log2(unit / Math.max(1, density * 0.7)));
-    pattern.setTransform(new DOMMatrix([scale, 0, 0, scale, 0, 0]));
-    return pattern;
-  };
+  if (look === "satellite") {
+    const scale = (MAP_CANVAS * camera.zoom * density) / MAP_METRES;
+    paintSatellite({ ctx, width: pw, height: ph, scale, x: ox * density, y: oy * density }, redraw);
+    // From far away the main roads would vanish, so they are marked on top.
+    if (scale < 0.34) {
+      const level = levelFor(camera.zoom, density);
+      const roads = tilesInView(level, camera, size);
+      const unit = ((MAP_CANVAS / 2 ** level) * camera.zoom * density) / UNITS;
+      for (const { key, x, y } of roads) {
+        requestTile(key, redraw);
+        const tile = tiles.get(key);
+        if (typeof tile !== "object") continue;
+        ctx.save();
+        ctx.setTransform(unit, 0, 0, unit, (ox + x * camera.zoom) * density, (oy + y * camera.zoom) * density);
+        ctx.beginPath();
+        ctx.rect(0, 0, UNITS, UNITS);
+        ctx.clip();
+        for (const [layer, color] of [["road", "rgba(235,232,222,.34)"], ["hwy", "rgba(255,206,110,.85)"]] as const) {
+          const path = tile[layer];
+          if (!path) continue;
+          ctx.fillStyle = color;
+          ctx.fill(path, "evenodd");
+        }
+        ctx.restore();
+      }
+    }
+    return;
+  }
 
   const drawLevel = (level: number) => {
     const visible = tilesInView(level, camera, size);
@@ -118,36 +134,17 @@ function paintShapes(canvas: HTMLCanvasElement, camera: Camera, size: Size, look
     const unit = ((MAP_CANVAS / 2 ** level) * camera.zoom * density) / UNITS;
     const place = (tile: { x: number; y: number }) =>
       ctx.setTransform(unit, 0, 0, unit, (ox + tile.x * camera.zoom) * density, (oy + tile.y * camera.zoom) * density);
-    const water = fillFor("bg", unit);
     for (const tile of ready) {
       place(tile);
-      ctx.fillStyle = water;
+      ctx.fillStyle = palette.bg;
       ctx.fillRect(-1 / unit, -1 / unit, UNITS + 2 / unit, UNITS + 2 / unit);
     }
     for (const layer of MAP_LAYERS) {
-      const fill = fillFor(layer, unit);
-      if (satellite && layer === "bld") {
-        // Low sun from the north-west: buildings throw a short shadow.
-        const reach = Math.min(14 * density, 7 * unit * 4);
-        for (const tile of ready) {
-          const path = (tiles.get(tile.key) as Tile).bld;
-          if (!path) continue;
-          ctx.save();
-          place(tile);
-          ctx.beginPath();
-          ctx.rect(0, 0, UNITS, UNITS);
-          ctx.clip();
-          ctx.translate(reach / unit, reach / unit);
-          ctx.fillStyle = "rgba(12,14,20,.42)";
-          ctx.fill(path, "evenodd");
-          ctx.restore();
-        }
-      }
       for (const tile of ready) {
         const path = (tiles.get(tile.key) as Tile)[layer];
         if (!path) continue;
         place(tile);
-        ctx.fillStyle = fill;
+        ctx.fillStyle = palette[layer];
         ctx.fill(path, "evenodd");
       }
       if (layer === "glt" && look !== "night") {
@@ -155,7 +152,7 @@ function paintShapes(canvas: HTMLCanvasElement, camera: Camera, size: Size, look
         if (shading) {
           const area = tileset.relief;
           ctx.setTransform(density, 0, 0, density, 0, 0);
-          ctx.globalAlpha = satellite ? 0.85 : 0.38;
+          ctx.globalAlpha = 0.38;
           ctx.imageSmoothingQuality = "high";
           ctx.drawImage(shading, ox + area.x * camera.zoom, oy + area.y * camera.zoom, area.width * camera.zoom, area.height * camera.zoom);
           ctx.globalAlpha = 1;
@@ -299,6 +296,7 @@ export function LeonidaVectorMap({
     window.clearTimeout(arrival.current);
   }, []);
 
+  const brighten = look === "satellite" ? "brightness(1.14) saturate(1.06)" : undefined;
   const filter = mode === "tactical" ? "grayscale(1) contrast(1.2)" : mode === "radar" ? "sepia(0.8) hue-rotate(90deg)" : undefined;
   return (
     <div className="pointer-events-none absolute inset-0" style={{ filter, background: MAP_PALETTES[look].bg }}>
@@ -312,9 +310,9 @@ export function LeonidaVectorMap({
         decoding="async"
         draggable={false}
         className="absolute inset-0 h-full w-full"
-        style={look === "day" ? undefined : { visibility: "hidden" }}
+        style={look === "satellite" ? { filter: brighten } : { visibility: "hidden" }}
       />
-      <canvas ref={canvas} aria-hidden className="absolute left-0 top-0 max-w-none origin-top-left" style={{ opacity: 0 }} />
+      <canvas ref={canvas} aria-hidden className="absolute left-0 top-0 max-w-none origin-top-left" style={{ opacity: 0, filter: brighten }} />
       <canvas ref={names} aria-hidden className="absolute left-0 top-0 max-w-none origin-top-left font-sans" style={{ opacity: 0 }} />
     </div>
   );
