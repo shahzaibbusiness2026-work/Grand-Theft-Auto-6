@@ -192,7 +192,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
       <div className="container-site py-8">
         <ConceptNotice subject="location records and fan-map placements" />
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 font-mono">
+        <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 tabular-nums">
           <Link href="/" className="hover:text-primary transition-colors">
             Home
           </Link>
@@ -225,7 +225,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
             <div className="card-carbon p-6 md:p-8 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-primary/20 text-primary border border-primary/30">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-primary/20 text-primary border border-primary/30">
                     {loc.category}
                   </span>
                   <ConfidenceBadge confidence={loc.confidence} source={loc.source} />
@@ -233,7 +233,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
                 <FavoriteButton type="locations" id={loc.id} />
               </div>
 
-              <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-foreground leading-tight">
+              <h1 className="text-foreground">
                 {loc.name}
               </h1>
 
@@ -255,7 +255,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
                   {loc.top && loc.left ? (
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-muted-foreground bg-muted/50 backdrop-blur-md px-4 py-2.5 rounded-xl border border-border">
-                      <span className="font-mono text-muted-foreground min-w-0 truncate">
+                      <span className="tabular-nums text-muted-foreground min-w-0 truncate">
                         Map Grid: Top {loc.top} / Left {loc.left}
                       </span>
                       <Link
@@ -278,13 +278,13 @@ export default async function LocationDetailPage({ params }: PageProps) {
             {((loc.relatedVehicles?.length || 0) > 0 ||
               (loc.relatedWeapons?.length || 0) > 0) && (
               <div className="card-carbon p-6 space-y-4">
-                <h3 className="font-display text-base font-bold text-foreground uppercase tracking-wider">
+                <h3 className="text-foreground">
                   Associated Field Assets
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {(loc.relatedVehicles?.length || 0) > 0 && (
                     <div className="p-4 rounded-xl bg-card border border-border space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                      <div className="flex items-center gap-2 text-xs font-bold text-primary">
                         <Car className="h-4 w-4" /> Spawning Vehicles
                       </div>
                       <ul className="text-xs text-foreground space-y-1">
@@ -312,7 +312,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
 
                   {(loc.relatedWeapons?.length || 0) > 0 && (
                     <div className="p-4 rounded-xl bg-card border border-border space-y-2">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-light">
+                      <div className="flex items-center gap-2 text-xs font-bold text-gold-light">
                         <Crosshair className="h-4 w-4" /> Available Armory
                       </div>
                       <ul className="text-xs text-foreground space-y-1">
@@ -346,7 +346,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
           <div className="space-y-6">
             {/* Quick Action Map Launcher */}
             <div className="card-carbon p-6 space-y-4 border-accent/30 bg-accent/5">
-              <h3 className="font-display text-base font-bold text-foreground uppercase tracking-wider">
+              <h3 className="text-foreground">
                 Tactical Navigation
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -355,7 +355,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
               </p>
               <Link
                 href={`/map?poi=${loc.id}`}
-                className="btn-accent w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold uppercase tracking-wider"
+                className="btn-accent w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold"
               >
                 <Navigation className="h-4 w-4" /> Open Interactive Map
               </Link>
@@ -363,7 +363,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
 
             {/* Nearby District POIs */}
             <div className="card-carbon p-6 space-y-4">
-              <h4 className="font-display text-sm font-bold text-foreground uppercase tracking-wider">
+              <h4 className="text-foreground">
                 Nearby in {loc.district}
               </h4>
               {nearbyLocations.length === 0 ? (
@@ -378,7 +378,7 @@ export default async function LocationDetailPage({ params }: PageProps) {
                       href={`/locations/${item.slug}`}
                       className="block p-3 rounded-lg bg-card border border-border hover:border-primary/40 transition-colors group"
                     >
-                      <div className="text-xs uppercase font-bold text-muted-foreground mb-0.5">
+                      <div className="text-xs font-bold text-muted-foreground mb-0.5">
                         {item.category}
                       </div>
                       <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">

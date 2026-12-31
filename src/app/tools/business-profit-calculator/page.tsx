@@ -2,7 +2,7 @@ import { pageOpenGraph } from "@/lib/page-metadata";
 ﻿import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { BusinessCalculatorClient } from "./business-calculator-client";
-import { Building2, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -69,13 +69,7 @@ export default function BusinessProfitCalculatorPage() {
         </nav>
 
         <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#00F0FF] mb-3">
-            <Building2 className="h-3 w-3" /> Enterprise Cashflow Engine
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            BUSINESS PROFIT &{" "}
-            <span className="text-primary">ROI CALCULATOR</span>
-          </h1>
+<h1 className="text-foreground">Business profit & ROI calculator</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Model income, operating costs, losses and capital recovery using
             your own assumptions. These examples are not verified GTA VI

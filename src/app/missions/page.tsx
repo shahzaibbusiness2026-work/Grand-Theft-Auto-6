@@ -8,7 +8,6 @@ export const revalidate = 3600;
 
 import { ThemeImage } from "@/components/theme-image";
 import { MissionsClient } from "./missions-client";
-import { Flag } from "lucide-react";
 import type { Metadata } from "next";
 import { canonicalMissions, type CanonicalMission } from "@/lib/canonical-data";
 import { getMissions, type MissionRecord } from "@/lib/services/missions";
@@ -120,7 +119,7 @@ export default async function MissionsPage() {
       </div>
       {/* HERO */}
       <section className="container-site pt-6">
-        <div className="card-surface relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
+        <div className="card-surface relative overflow-hidden rounded-xl border border-white/10">
           <ThemeImage
             dark="/img/taish-coastal-skyline.jpg"
             light="/img/boat.jpg"
@@ -129,12 +128,7 @@ export default async function MissionsPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/10" />
           <div className="on-dark relative px-6 py-12 sm:px-10 max-w-xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-accent mb-3">
-              <Flag className="h-3 w-3" /> Fan Concepts — Not Confirmed Missions
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-white">
-              Leonida mission concepts
-            </h1>
+<h1 className="text-white">Leonida mission concepts</h1>
             <p className="mt-4 text-sm leading-relaxed text-white/80">
               Fictional mission-planning examples — names, objectives,
               rewards and unlocks are not verified GTA VI missions. Browse
@@ -144,7 +138,7 @@ export default async function MissionsPage() {
         </div>
 
         {/* Global Live Stats Counter */}
-        <div className="card-surface -mt-6 relative mx-4 sm:mx-6 grid grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border sm:grid-cols-3 rounded-2xl shadow-xl border border-border">
+        <div className="card-surface -mt-6 relative mx-4 sm:mx-6 grid grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border sm:grid-cols-3 rounded-xl border border-border">
           {[
             [String(missions.length), "Fan Concepts Listed"],
             ["Lucia & Jason", "Dual Protagonists"],
@@ -154,10 +148,10 @@ export default async function MissionsPage() {
               key={l}
               className="flex flex-col items-center gap-1 px-4 py-5 text-center"
             >
-              <span className="font-display text-xl sm:text-2xl font-black text-accent">
+              <span className="font-display text-xl sm:text-2xl font-bold text-accent">
                 {v}
               </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              <span className="text-xs font-bold text-muted-foreground">
                 {l}
               </span>
             </div>

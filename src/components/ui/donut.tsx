@@ -84,10 +84,10 @@ export function Donut({
         {label && (
           <span
             className={cn(
-              "font-display font-extrabold tabular-nums leading-none tracking-tight",
+              "font-display font-bold tabular-nums leading-none",
               isLarge &&
-                "text-4xl sm:text-5xl font-black text-primary",
-              isMedium && "text-2xl text-foreground font-black",
+                "text-4xl sm:text-5xl font-bold text-primary",
+              isMedium && "text-2xl text-foreground font-bold",
               isSmall && "text-[12px] font-bold text-foreground"
             )}
           >
@@ -97,9 +97,9 @@ export function Donut({
         {sublabel && (
           <span
             className={cn(
-              "font-bold uppercase text-muted-foreground",
-              isLarge && "mt-2 max-w-[130px] text-xs tracking-[0.22em] text-foreground/80",
-              isMedium && "mt-0.5 text-xs tracking-wider",
+              "font-bold text-muted-foreground",
+              isLarge && "mt-2 max-w-[130px] text-xs text-foreground/80",
+              isMedium && "mt-0.5 text-xs",
               isSmall && "sr-only"
             )}
           >

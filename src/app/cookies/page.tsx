@@ -17,12 +17,10 @@ export default function CookiesPage() {
     <SiteShell>
       <div className="container-site py-12 sm:py-16 max-w-4xl space-y-10">
         <div className="space-y-3">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-primary">
+          <p className="tabular-nums text-xs font-bold text-primary">
             Legal & Compliance
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-black text-foreground tracking-tight">
-            Cookie Policy
-          </h1>
+          <h1 className="text-foreground">Cookie Policy</h1>
           <p className="text-xs text-muted-foreground">
             Last Updated: October 27, 2026
           </p>
@@ -30,7 +28,7 @@ export default function CookiesPage() {
 
         <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">
+            <h2 className="text-foreground">
               1. What Are Cookies?
             </h2>
             <p>
@@ -42,7 +40,7 @@ export default function CookiesPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">
+            <h2 className="text-foreground">
               2. How We Use Cookies & Client Storage
             </h2>
             <div className="space-y-4">
@@ -79,7 +77,7 @@ export default function CookiesPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-foreground">
+            <h2 className="text-foreground">
               3. Managing Your Preferences
             </h2>
             <p>

@@ -6,18 +6,14 @@ export function ConceptNotice({ subject }: { subject: string }) {
       className="mb-6 rounded-xl border border-amber-600/40 bg-amber-500/10 p-4 text-sm leading-relaxed"
       aria-label="Evidence status"
     >
-      <strong>Fan concept: {subject}.</strong> These are editorial planning
-      examples, not confirmed GTA VI records or walkthroughs. Names, placement,
-      prices, rewards, hours and gameplay details have not passed field-specific
-      source review. Any numbers describe the fictional example only. Saved
-      progress records your choices on this device, not verified game
-      completion.{" "}
+      <strong>Fan concept: {subject}.</strong> These were written by us before launch and
+      are not from the game. Names, prices, rewards and places are made up.{" "}
       <Link href="/editorial-policy" className="font-semibold underline">
-        Evidence policy
+        How we check facts
       </Link>
-      {" · "}
+      {" or "}
       <Link href="/corrections" className="font-semibold underline">
-        Submit a source
+        send us a source
       </Link>
     </aside>
   );

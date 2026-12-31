@@ -2,15 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import {
-  Timer,
-  Copy,
-  Check,
-  CalendarClock,
-  Info,
-  Maximize2,
-  ExternalLink,
-} from "lucide-react";
+import { Copy, Check, Info, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -79,9 +71,8 @@ export function CountdownWidgetClient() {
       {/* Top row: size picker + target date info */}
       <div className="grid gap-6 lg:grid-cols-12 items-start">
         {/* Size options */}
-        <div className="lg:col-span-7 card-surface p-6 rounded-3xl border border-border shadow-xl">
-          <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2 mb-4">
-            <Maximize2 className="h-4 w-4 text-gold-light" /> Choose Your Size
+        <div className="lg:col-span-7 card-surface p-6 rounded-xl border border-border">
+          <h2 className="text-foreground flex items-center gap-2 mb-4">Choose Your Size
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {SIZE_ORDER.map((id) => {
@@ -92,7 +83,7 @@ export function CountdownWidgetClient() {
                   key={id}
                   onClick={() => setSize(id)}
                   className={cn(
-                    "min-h-[44px] rounded-2xl border p-4 text-left transition-all",
+                    "min-h-[44px] rounded-xl border p-4 text-left transition-all",
                     active
                       ? "border-gold/40 bg-gold/10 shadow-sm"
                       : "border-border bg-muted/60 hover:border-border hover:bg-muted/80"
@@ -102,7 +93,7 @@ export function CountdownWidgetClient() {
                     {s.label}
                   </span>
                   <span className="block text-xs text-muted-foreground mt-0.5">{s.hint}</span>
-                  <span className="block text-xs font-mono text-muted-foreground mt-1.5">
+                  <span className="block text-xs tabular-nums text-muted-foreground mt-1.5">
                     {s.width} × {s.height}
                   </span>
                 </button>
@@ -112,11 +103,10 @@ export function CountdownWidgetClient() {
         </div>
 
         {/* Target date card */}
-        <div className="lg:col-span-5 card-surface p-6 rounded-3xl border border-border">
-          <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2 mb-3">
-            <CalendarClock className="h-4 w-4 text-gold-light" /> Launch Day
+        <div className="lg:col-span-5 card-surface p-6 rounded-xl border border-border">
+          <h2 className="text-foreground flex items-center gap-2 mb-3">Launch Day
           </h2>
-          <p className="font-display text-xl font-black text-foreground">November 19, 2026</p>
+          <p className="font-display text-xl font-bold text-foreground">November 19, 2026</p>
           <p className="text-xs text-muted-foreground mt-1">Midnight local time &bull; the game is out now</p>
           <p className="text-xs leading-relaxed text-muted-foreground mt-3 flex gap-1.5">
             <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-gold-light" />
@@ -127,10 +117,9 @@ export function CountdownWidgetClient() {
       </div>
 
       {/* Live preview */}
-      <div className="card-surface p-6 sm:p-8 rounded-3xl border border-border shadow-2xl">
+      <div className="card-surface p-6 sm:p-8 rounded-xl border border-border">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-            <Timer className="h-4 w-4 text-gold-light" /> Live Preview
+          <h2 className="text-foreground flex items-center gap-2">Live Preview
           </h2>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" /> Live
@@ -140,27 +129,27 @@ export function CountdownWidgetClient() {
         {/* Widget preview (dark by design — this is how the embed looks on any site) */}
         <div className="flex justify-center overflow-x-auto py-2">
           <div
-            className="bg-slate-950 rounded-2xl border border-gold/30 shadow-xl px-6 py-5 flex flex-col items-center gap-3 shrink-0"
+            className="bg-slate-950 rounded-xl border border-gold/30 px-6 py-5 flex flex-col items-center gap-3 shrink-0"
             style={{ width: "100%", maxWidth: previewSize.width }}
           >
-            <span className="text-[11px] font-black uppercase tracking-[0.25em] text-neutral-400">
+            <span className="text-[11px] font-bold text-neutral-400">
               {parts.live ? "GTA 6 Launches In" : "GTA 6 Is Out Now"}
             </span>
             {parts.live ? (
               <div className="flex items-center gap-2 sm:gap-3">
                 {units.map((u) => (
                   <div key={u.label} className="text-center">
-                    <div className="font-mono text-2xl sm:text-3xl font-black text-gold-light tabular-nums">
+                    <div className="tabular-nums text-2xl sm:text-3xl font-bold text-gold-light tabular-nums">
                       {u.value}
                     </div>
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mt-0.5">
+                    <div className="text-[10px] font-bold text-neutral-500 mt-0.5">
                       {u.label}
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm font-bold text-neutral-300">Launched 19 November 2026 — see you in Leonida!</p>
+              <p className="text-sm font-bold text-neutral-300">Launched 19 November 2026</p>
             )}
             <Link
               href="/"
@@ -176,13 +165,13 @@ export function CountdownWidgetClient() {
       </div>
 
       {/* Embed code */}
-      <div className="card-surface p-6 sm:p-8 rounded-3xl border border-border">
-        <h2 className="font-display text-base font-black uppercase text-foreground mb-3">Your Embed Code</h2>
+      <div className="card-surface p-6 sm:p-8 rounded-xl border border-border">
+        <h2 className="text-foreground mb-3">Your Embed Code</h2>
         <textarea
           readOnly
           value={embedCode}
           rows={4}
-          className="w-full rounded-xl border border-border bg-muted/70 p-4 text-xs font-mono text-foreground focus:border-gold/40 focus:outline-none resize-none"
+          className="w-full rounded-xl border border-border bg-muted/70 p-4 text-xs tabular-nums text-foreground focus:border-gold/40 focus:outline-none resize-none"
         />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <Button

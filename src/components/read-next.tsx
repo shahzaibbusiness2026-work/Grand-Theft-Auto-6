@@ -6,7 +6,7 @@ export function ReadNext({ path }: { path: string }) {
   if (!next?.links.length) return null;
   return (
     <nav aria-labelledby="read-next" className="mt-10 rounded-xl border border-border bg-card p-5">
-      <h2 id="read-next" className="text-lg font-bold">Read next: {next.topic}</h2>
+      <h2 id="read-next" >Read next: {next.topic}</h2>
       <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
         {next.links.map((link) => (
           <li key={link.href}>

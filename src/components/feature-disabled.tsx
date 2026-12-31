@@ -11,12 +11,12 @@ export function FeatureDisabled({ title }: { title: string }) {
     <div className="container-site py-16">
       <div className="card-surface mx-auto max-w-xl p-8 text-center">
         <PauseCircle className="mx-auto h-10 w-10 text-gold" aria-hidden="true" />
-        <h1 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-foreground">
+        <h1 className="mt-4 text-foreground">
           {title} is temporarily paused
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           The site owner has switched this section off in the admin dashboard for now.
-          Everything else on Taish Gaming is still open — check back soon.
+          Everything else on Taish Gaming is still open.
         </p>
         <Link
           href="/"

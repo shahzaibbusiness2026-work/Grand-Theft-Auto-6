@@ -26,7 +26,7 @@ export default function Page() {
   return (
     <SiteShell>
       <article className="container-site max-w-3xl py-12 space-y-6 leading-relaxed">
-        <h1 className="font-display text-4xl font-bold">Privacy Policy</h1>
+        <h1>Privacy Policy</h1>
         <p className="text-sm text-muted-foreground">
           Updated November 2, 2026
         </p>
@@ -40,7 +40,7 @@ export default function Page() {
           </Link>
           . A postal contact address has not been provided for publication.
         </p>
-        <h2 className="text-2xl font-bold">Browser storage</h2>
+        <h2>Browser storage</h2>
         <p>
           The site uses browser storage for theme preferences, favorites,
           tracker progress, notes, loadouts and recently viewed entries. This
@@ -49,7 +49,7 @@ export default function Page() {
           reports saved, pending, offline and conflict states. Changes that have
           not successfully synced can be lost if browser storage is cleared.
         </p>
-        <h2 className="text-2xl font-bold">Accounts and security</h2>
+        <h2>Accounts and security</h2>
         <p>
           Account creation sends your email address, supplied profile names and
           authentication information to the server. Site accounts store password
@@ -67,7 +67,7 @@ export default function Page() {
           devices and provider backups may remain until they are cleared or
           expire.
         </p>
-        <h2 className="text-2xl font-bold">
+        <h2>
           Personal collections and public profiles
         </h2>
         <p>
@@ -83,7 +83,7 @@ export default function Page() {
           downloaded by others cannot be recalled. Deleting the account removes
           its active public profile.
         </p>
-        <h2 className="text-2xl font-bold">Newsletter and contact forms</h2>
+        <h2>Newsletter and contact forms</h2>
         <p>
           Newsletter signup stores your email address and subscription date on
           the server. Newsletter registration requires confirmation through the
@@ -96,7 +96,7 @@ export default function Page() {
           to request deletion of account or contact records. We may need to
           verify control of an account before acting.
         </p>
-        <h2 className="text-2xl font-bold">Technical data and third parties</h2>
+        <h2>Technical data and third parties</h2>
         <p>
           Hosting and security systems may process network addresses, request
           paths, browser information and timestamps for delivery, diagnostics
@@ -142,7 +142,7 @@ export default function Page() {
           .
         </p>
         <PrivacyControls />
-        <h2 className="text-2xl font-bold">Retention and deletion</h2>
+        <h2>Retention and deletion</h2>
         <p>
           Effective 28 October 2026, Taish Gaming uses the following manual
           review policy. These are operational targets; an automatic cleanup job
@@ -203,7 +203,7 @@ export default function Page() {
           as our active records. The operator reviews outstanding requests and
           records the date, action and any continuing reason for retention.
         </p>
-        <h2 className="text-2xl font-bold">Security and policy changes</h2>
+        <h2>Security and policy changes</h2>
         <p>
           We use HTTPS and access controls, but no service can guarantee
           complete security. Material changes to this description should be

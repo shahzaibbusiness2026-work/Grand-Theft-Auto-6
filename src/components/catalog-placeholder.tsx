@@ -1,5 +1,18 @@
 import {
-  Bike, Bomb, Car, CarFront, Crosshair, Plane, Sailboat, Ship, Shield, Swords, Target, Truck, Zap, type LucideIcon,
+  Bike,
+  Bomb,
+  Car,
+  CarFront,
+  Crosshair,
+  Plane,
+  Sailboat,
+  Ship,
+  Shield,
+  Swords,
+  Target,
+  Truck,
+  Zap,
+  type LucideIcon,
 } from "lucide-react";
 import type { CatalogKind } from "@/lib/catalog-evidence";
 
@@ -42,7 +55,7 @@ export function CatalogPlaceholder({
       className="absolute inset-0 grid place-content-center justify-items-center gap-2 bg-[radial-gradient(circle_at_50%_40%,#1d3a4a,#101827_70%)] text-[#8fd3d0]"
     >
       <Icon size={compact ? 44 : 72} strokeWidth={1.4} aria-hidden />
-      <span className={`${compact ? "text-[11px]" : "text-sm"} font-semibold uppercase tracking-wide text-white/70`}>
+      <span className={`${compact ? "text-[11px]" : "text-sm"} font-semibold   text-white/70`}>
         {category || (kind === "vehicles" ? "Vehicle" : "Weapon")}
       </span>
       {!compact && <span className="text-xs text-white/60">No verified in-game image yet</span>}

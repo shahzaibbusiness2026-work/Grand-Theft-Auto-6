@@ -15,7 +15,7 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
       aria-label="Taish Gaming Home"
     >
       <Gamepad2 className="h-7 w-7 text-[#FF2E9A]" aria-hidden="true" />
-      <span className="font-sans text-[21px] font-black tracking-tight">
+      <span className="font-display text-[19px] font-bold tracking-[-0.02em]">
         <span className="text-foreground">TAISH</span>
         {" "}
         <span className="bg-gradient-to-r from-[#FF2E9A] to-violet-500 bg-clip-text text-transparent">
@@ -30,16 +30,16 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
 export function AppLogo({ className, href = "/dashboard" }: { className?: string; href?: string }) {
   return (
     <Link href={href} className={cn("flex shrink-0 items-center gap-3", className)}>
-      <span className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#00F0FF] shadow-[0_0_16px_rgba(0,240,255,0.4)]">
-        <span className="font-display text-xs font-black tracking-wide text-gold dark:text-gold-light" aria-hidden="true">
+      <span className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#00F0FF]">
+        <span className="font-display text-xs font-bold text-gold dark:text-gold-light" aria-hidden="true">
           TG
         </span>
       </span>
       <span className="leading-none">
-        <span className="block font-display text-lg font-black tracking-wide text-foreground">
+        <span className="block font-display text-lg font-bold text-foreground">
           TAISH
         </span>
-        <span className="block text-xs font-bold uppercase tracking-[0.4em] text-gold dark:text-gold-light">
+        <span className="block text-xs font-bold text-gold dark:text-gold-light">
           Gaming
         </span>
       </span>

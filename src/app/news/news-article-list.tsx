@@ -12,7 +12,7 @@ function NewsArticleCard({ article }: { article: PublishedArticle }) {
   return (
     <Link
       href={`/news/${article.slug}`}
-      className="group card-surface block overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+      className="group card-surface block overflow-hidden transition-all duration-300"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <SafeImage
@@ -20,7 +20,7 @@ function NewsArticleCard({ article }: { article: PublishedArticle }) {
           alt=""
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-500"
           loading="lazy"
         />
         {badge && (
@@ -30,7 +30,7 @@ function NewsArticleCard({ article }: { article: PublishedArticle }) {
         )}
       </div>
       <div className="p-4 sm:p-5">
-        <h3 className="font-display text-xl font-bold leading-snug group-hover:text-primary">
+        <h3 className="group-hover:text-primary">
           {article.title}
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">

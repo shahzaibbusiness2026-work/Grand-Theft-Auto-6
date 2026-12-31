@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Map as MapIcon } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { ALL_TOOLS } from "@/lib/tools-data";
 import type { Metadata } from "next";
@@ -192,12 +192,7 @@ export default function SiteMapPage() {
 
         {/* Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-primary">
-            <MapIcon className="h-3 w-3" aria-hidden="true" /> Site Index
-          </div>
-          <h1 className="font-display text-3xl font-black uppercase tracking-tight text-foreground sm:text-4xl">
-            Site<span className="text-primary">map</span>
-          </h1>
+<h1 className="text-foreground">Sitemap</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Every page on Taish Gaming, organized by section. Looking for the
             machine-readable version? See our{" "}
@@ -219,7 +214,7 @@ export default function SiteMapPage() {
               aria-label={section.title}
               className="card-surface p-5"
             >
-              <h2 className="font-display text-base font-extrabold uppercase tracking-wide text-foreground">
+              <h2 className="text-foreground">
                 {section.title}
               </h2>
               <ul className="mt-3 space-y-1">
@@ -246,7 +241,7 @@ export default function SiteMapPage() {
 
           {/* Tools — all 26, grouped by category */}
           <div className="card-surface p-5 md:col-span-2 xl:col-span-3">
-            <h2 className="font-display text-base font-extrabold uppercase tracking-wide text-foreground">
+            <h2 className="text-foreground">
               All {ALL_TOOLS.length} Interactive Tools
             </h2>
             <div className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -255,7 +250,7 @@ export default function SiteMapPage() {
                 if (catTools.length === 0) return null;
                 return (
                   <div key={cat}>
-                    <h3 className="text-xs font-black uppercase tracking-widest text-primary">
+                    <h3 className="text-primary">
                       {cat}
                     </h3>
                     <ul className="mt-2 space-y-1">

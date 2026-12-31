@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  Compass,
-  RotateCcw,
-  CheckCircle2,
-  Circle,
-  AlertTriangle,
-} from "lucide-react";
+import { Compass, RotateCcw, CheckCircle2, Circle, AlertTriangle } from "lucide-react";
 
 type Item = {
   name: string;
@@ -175,11 +169,11 @@ export function ActivitiesClient() {
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-2">
             <Compass className="h-5 w-5 text-primary" />
-            <span className="font-black text-lg">
+            <span className="font-bold text-lg">
               {done} / {ITEMS.length} ideas saved
             </span>
           </div>
-          <span className="font-mono font-bold text-primary text-xl">
+          <span className="tabular-nums font-bold text-primary text-xl">
             {pct}%
           </span>
         </div>
@@ -247,7 +241,7 @@ export function ActivitiesClient() {
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 text-xs font-black px-2 py-1 rounded-full border ${false ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40" : "bg-amber-500/15 text-amber-400 border-amber-500/40"}`}
+                  className={`shrink-0 text-xs font-bold px-2 py-1 rounded-full border ${false ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40" : "bg-amber-500/15 text-amber-400 border-amber-500/40"}`}
                 >
                   {item.status}
                 </span>

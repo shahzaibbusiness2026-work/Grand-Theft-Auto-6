@@ -18,10 +18,7 @@ export function RadioClient() {
   return (
     <div className="container-site space-y-8 py-10">
       <header className="max-w-3xl space-y-4">
-        <p className="section-eyebrow">Official music reference</p>
-        <h1 className="font-display text-3xl font-black sm:text-5xl">
-          GTA 6 radio stations
-        </h1>
+<h1>GTA 6 radio stations</h1>
         <p className="leading-relaxed text-muted-foreground">
           These six stations and their hosts are listed on Rockstar&apos;s GTA
           VI music page. This is a source-checked preview, not the complete
@@ -63,7 +60,7 @@ export function RadioClient() {
         {stations.map((s) => (
           <article id={s.id} key={s.id} className="card-surface p-6">
             <p className="text-sm font-semibold text-accent">{s.genre}</p>
-            <h2 className="mt-2 font-display text-2xl font-bold">{s.name}</h2>
+            <h2 className="mt-2">{s.name}</h2>
             <p className="mt-3">Hosts: {s.host}</p>
             <a
               href={RADIO_SOURCE}
@@ -88,7 +85,7 @@ export function RadioClient() {
         </p>
       )}
       <section className="card-surface space-y-3 p-6">
-        <h2 className="text-xl font-bold">
+        <h2>
           Trailer music and legacy stations are different
         </h2>
         <p>

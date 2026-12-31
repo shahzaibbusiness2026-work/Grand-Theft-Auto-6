@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SafeImage } from "@/components/safe-image";
-import { ArrowRight, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Article } from "@/lib/data";
 import { cn, toIsoDate } from "@/lib/utils";
@@ -17,7 +17,7 @@ export function ArticleCard({
     <Link
       href={href}
       className={cn(
-        "group card-surface block overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-sm",
+        "group card-surface block overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-sm",
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function ArticleCard({
           alt={article.title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          className="object-cover transition-transform duration-500"
           loading="lazy"
         />
         {article.tag && (
@@ -46,14 +46,14 @@ export function ArticleCard({
             <Clock className="h-3 w-3" aria-hidden="true" /> {article.read}
           </span>
         </div>
-        <h3 className="mt-2 font-display text-sm font-bold leading-snug group-hover:text-primary">
+        <h3 className="mt-2 group-hover:text-primary">
           {article.title}
         </h3>
         <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
           {article.excerpt}
         </p>
         <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-          Read More <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          Read More
         </span>
       </div>
     </Link>

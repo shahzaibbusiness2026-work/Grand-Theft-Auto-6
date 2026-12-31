@@ -235,14 +235,14 @@ export default async function GuideDetailPage({
               </span>
             )}
           </div>
-          <h1 className="mt-3 font-display text-4xl font-black leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-3 text-foreground">
             {guide.title}
           </h1>
           <PlayerBookmarkButton title={guide.title} path={`/guides/${guide.slug}`} kind="guide" />
         </div>
 
         {guide.image && (
-          <div className="mt-6 aspect-video overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-[#0c1222] to-[#1a2340]">
+          <div className="mt-6 aspect-video overflow-hidden rounded-xl border border-border bg-gradient-to-br from-[#0c1222] to-[#1a2340]">
             <img
               src={guide.image}
               alt={guide.title}
@@ -254,7 +254,7 @@ export default async function GuideDetailPage({
         <div className="mt-6 space-y-4">
           {ready && sections.length >= 3 && (
             <nav aria-label="On this page" className="rounded-xl border border-border bg-card p-5">
-              <h2 className="text-lg font-bold">On this page</h2>
+              <h2>On this page</h2>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                 {sections.map((section) => (
                   <li key={section.id}><a className="underline" href={"#" + section.id}>{section.text}</a></li>
@@ -293,7 +293,7 @@ export default async function GuideDetailPage({
             </div>
           ) : (
             <div className="rounded-xl border border-border bg-muted/40 p-5">
-              <h2 className="text-lg font-bold">
+              <h2>
                 This guide is not ready for publication
               </h2>
               <p className="mt-2 leading-relaxed">
@@ -324,7 +324,7 @@ export default async function GuideDetailPage({
 
         {related.length > 0 && (
           <section className="mt-10">
-            <h2 className="font-display text-xl font-extrabold uppercase tracking-wider text-foreground">
+            <h2 className="text-foreground">
               Related Guides
             </h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -340,7 +340,7 @@ export default async function GuideDetailPage({
                         loading="lazy"
                         src={g.image}
                         alt={g.title}
-                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-contain transition-transform duration-500"
                       />
                     </div>
                   )}
@@ -349,7 +349,7 @@ export default async function GuideDetailPage({
                       {g.category}
                       {g.read_time ? ` • ${g.read_time}` : ""}
                     </p>
-                    <h3 className="mt-1.5 font-display text-sm font-bold leading-snug group-hover:text-accent">
+                    <h3 className="mt-1.5 group-hover:text-accent">
                       {g.title}
                     </h3>
                   </div>

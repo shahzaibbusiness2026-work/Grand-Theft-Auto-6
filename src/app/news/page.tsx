@@ -5,7 +5,7 @@ export const revalidate = 3600;
 
 
 import Link from "next/link";
-import { ArrowRight, Clock, Gamepad2 } from "lucide-react";
+import { Clock, Gamepad2 } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { SafeImage } from "@/components/safe-image";
 import type { Article } from "@/lib/data";
@@ -102,15 +102,13 @@ export default async function NewsPage() {
                 </span>
               </p>
               <Link href={`/news/${heroArticle.slug}`} className={styles.heroAction}>
-                Read the featured story <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Read the featured story
               </Link>
             </div>
           </div>
         </section>
       ) : (
-        <h1 className="container-site pt-8 font-display text-3xl font-extrabold">
-          GTA 6 News &amp; Articles
-        </h1>
+        <h1 className="container-site pt-8">GTA 6 News &amp; Articles</h1>
       )}
 
       {/* LATEST + SIDEBAR */}
@@ -122,7 +120,7 @@ export default async function NewsPage() {
               aria-hidden="true"
             />
             <div>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <h2>
                 Latest GTA 6 News
               </h2>
             </div>
@@ -132,7 +130,7 @@ export default async function NewsPage() {
 
         <aside className="space-y-5 lg:self-start">
           <section className="card-surface space-y-3 p-4" aria-labelledby="news-reference-heading">
-            <h2 id="news-reference-heading" className="font-display text-lg font-extrabold">GTA 6 essentials</h2>
+            <h2 id="news-reference-heading" >GTA 6 essentials</h2>
             <ul className="space-y-2 text-sm">
               {featuredReading.filter(([slug]) => liveSlugs.has(slug)).map(([slug, label]) => (
                 <li key={slug}><Link className="underline" href={`/news/${slug}`}>{label}</Link></li>
@@ -142,7 +140,7 @@ export default async function NewsPage() {
           </section>
           {categories.length > 0 && (
             <section className="card-surface p-4" aria-labelledby="news-categories">
-              <h2 id="news-categories" className="mb-3 font-display text-lg font-extrabold">
+              <h2 id="news-categories" className="mb-3">
                 Article categories
               </h2>
               <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2">

@@ -5,7 +5,6 @@ import {
   SunMoon,
   Sun,
   Moon,
-  Clock,
   ArrowRightLeft,
   Copy,
   Check,
@@ -160,8 +159,8 @@ export function DayNightConverterClient() {
         editable example assumption.
       </label>
       {/* Mode Toggle */}
-      <div className="card-surface p-4 rounded-2xl border border-border flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-2 flex items-center gap-1">
+      <div className="card-surface p-4 rounded-xl border border-border flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-muted-foreground mr-2 flex items-center gap-1">
           <ArrowRightLeft className="h-3.5 w-3.5 text-gold-light" /> Conversion
           Mode:
         </span>
@@ -189,9 +188,8 @@ export function DayNightConverterClient() {
       {/* Main Converter Grid */}
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* INPUTS COLUMN (5 cols) */}
-        <div className="lg:col-span-5 card-surface p-6 rounded-3xl border border-border shadow-xl space-y-5">
-          <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2 pb-3 border-b border-border">
-            <Clock className="h-4 w-4 text-accent" /> Time Parameters
+        <div className="lg:col-span-5 card-surface p-6 rounded-xl border border-border space-y-5">
+          <h2 className="text-foreground flex items-center gap-2 pb-3 border-b border-border">Time Parameters
           </h2>
 
           {/* Current in-game time */}
@@ -205,7 +203,7 @@ export function DayNightConverterClient() {
               onChange={(e) =>
                 e.target.value && setCurrentGameTime(e.target.value)
               }
-              className="w-full rounded-xl border border-border bg-muted/70 p-3 text-sm font-mono text-foreground focus:border-accent focus:outline-none"
+              className="w-full rounded-xl border border-border bg-muted/70 p-3 text-sm tabular-nums text-foreground focus:border-accent focus:outline-none"
             />
             <p className="mt-1.5 text-xs text-muted-foreground">
               Read this off your in-game phone or pause menu clock.
@@ -217,7 +215,7 @@ export function DayNightConverterClient() {
             <div>
               <label className="block text-xs font-bold text-muted-foreground mb-1.5 flex justify-between">
                 <span>Real Minutes You Will Play</span>
-                <span className="font-mono text-gold-light font-bold">
+                <span className="tabular-nums text-gold-light font-bold">
                   {realMinutes} min
                 </span>
               </label>
@@ -259,7 +257,7 @@ export function DayNightConverterClient() {
                 onChange={(e) =>
                   e.target.value && setTargetGameTime(e.target.value)
                 }
-                className="w-full rounded-xl border border-border bg-muted/70 p-3 text-sm font-mono text-foreground focus:border-accent focus:outline-none"
+                className="w-full rounded-xl border border-border bg-muted/70 p-3 text-sm tabular-nums text-foreground focus:border-accent focus:outline-none"
               />
               <p className="mt-1.5 text-xs text-muted-foreground">
                 When do you want it to be in Leonida? We&apos;ll tell you how
@@ -272,20 +270,20 @@ export function DayNightConverterClient() {
         {/* OUTPUTS (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Result Card */}
-          <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl">
+          <div className="card-surface p-6 rounded-xl border border-border">
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">
+                <span className="text-xs font-bold text-muted-foreground">
                   {result.headlineCaption}
                 </span>
-                <div className="font-display text-3xl sm:text-4xl font-black text-foreground mt-0.5">
+                <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-0.5">
                   {result.headline}
                 </div>
                 <p className="mt-1.5 text-xs text-muted-foreground">
                   {result.secondary}
                 </p>
               </div>
-              <div className="text-center rounded-2xl border border-border bg-muted/60 px-5 py-3">
+              <div className="text-center rounded-xl border border-border bg-muted/60 px-5 py-3">
                 <PhaseIcon
                   className={cn(
                     "h-6 w-6 mx-auto mb-1",
@@ -294,10 +292,10 @@ export function DayNightConverterClient() {
                       : "text-muted-foreground",
                   )}
                 />
-                <span className="font-mono text-sm font-black text-foreground">
+                <span className="tabular-nums text-sm font-bold text-foreground">
                   {result.phase}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Day Phase
                 </span>
               </div>
@@ -305,7 +303,7 @@ export function DayNightConverterClient() {
 
             {/* Sun Position Indicator */}
             <div className="mt-6">
-              <span className="text-xs uppercase font-bold text-muted-foreground flex items-center gap-1.5 mb-2">
+              <span className="text-xs font-bold text-muted-foreground flex items-center gap-1.5 mb-2">
                 <SunMoon className="h-3.5 w-3.5 text-gold-light" /> Sun Position
               </span>
               <div className="relative pt-2">
@@ -325,7 +323,7 @@ export function DayNightConverterClient() {
                       transform: "translateX(-50%)",
                     }}
                   >
-                    <div className="rounded-full border-2 border-background bg-card p-1.5 shadow-lg">
+                    <div className="rounded-full border-2 border-background bg-card p-1.5">
                       {result.phaseIcon === "sun" ? (
                         <Sun className="h-4 w-4 text-gold-light" />
                       ) : (
@@ -336,7 +334,7 @@ export function DayNightConverterClient() {
                   </div>
                 </div>
                 {/* Tick labels */}
-                <div className="flex justify-between text-xs font-mono text-muted-foreground mt-1 px-0.5">
+                <div className="flex justify-between text-xs tabular-nums text-muted-foreground mt-1 px-0.5">
                   <span>00</span>
                   <span>06</span>
                   <span>12</span>
@@ -363,8 +361,8 @@ export function DayNightConverterClient() {
           </div>
 
           {/* Quick Presets */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-3 flex items-center gap-2">
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-3 flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-gold-light" /> Quick Presets
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -384,7 +382,7 @@ export function DayNightConverterClient() {
                   )}
                   {p.label === "Midnight" && <Moon className="h-3.5 w-3.5" />}
                   {p.label}
-                  <span className="font-mono text-muted-foreground">
+                  <span className="tabular-nums text-muted-foreground">
                     {p.time}
                   </span>
                 </button>
@@ -400,8 +398,8 @@ export function DayNightConverterClient() {
 
       {/* DISCLAIMER & FAQ */}
       <div className="grid gap-6 md:grid-cols-2 pt-6 border-t border-border">
-        <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
-          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
+        <div className="card-surface p-6 rounded-xl border border-border space-y-3">
+          <h3 className="text-foreground flex items-center gap-2">
             <Info className="h-4 w-4 text-gold-light" /> About the Time Scale
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
@@ -415,8 +413,8 @@ export function DayNightConverterClient() {
           </p>
         </div>
 
-        <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
-          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
+        <div className="card-surface p-6 rounded-xl border border-border space-y-3">
+          <h3 className="text-foreground flex items-center gap-2">
             <HelpCircle className="h-4 w-4 text-accent" /> Day/Night Converter
             FAQ
           </h3>

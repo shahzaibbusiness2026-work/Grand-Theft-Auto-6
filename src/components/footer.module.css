@@ -50,9 +50,11 @@
   align-items: center;
   gap: 10px;
   color: #f4f6fc;
-  font-size: 24px;
-  font-weight: 850;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 112%;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   text-decoration: none;
 }
@@ -94,7 +96,7 @@
 
 .colBar {
   color: #ff2e9a;
-  font-weight: 900;
+  font-weight: 700;
   margin-right: 8px;
 }
 

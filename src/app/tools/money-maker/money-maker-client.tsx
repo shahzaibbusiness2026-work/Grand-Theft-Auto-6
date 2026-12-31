@@ -24,9 +24,9 @@ export function MoneyMakerClient() {
         {rows.map((r) => (
           <section
             key={r.id}
-            className="rounded-2xl border border-border bg-card p-5 space-y-4"
+            className="rounded-xl border border-border bg-card p-5 space-y-4"
           >
-            <h2 className="text-xl font-bold">{r.name}</h2>
+            <h2>{r.name}</h2>
             <label className="block text-sm">
               Scenario name
               <input
@@ -66,7 +66,7 @@ export function MoneyMakerClient() {
         aria-label="Scenario results"
         className="rounded-xl border border-border p-5 space-y-4"
       >
-        <h2 className="text-xl font-bold">Net return using your inputs</h2>
+        <h2>Net return using your inputs</h2>
         {scored.map((r) => (
           <p key={r.id}>
             <strong>{r.name}:</strong>{" "}

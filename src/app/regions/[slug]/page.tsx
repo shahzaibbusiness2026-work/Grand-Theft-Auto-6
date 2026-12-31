@@ -95,13 +95,13 @@ export default async function RegionPage({
           <p className="mt-4 text-sm font-semibold text-white/80">
             Region confirmed by Rockstar
           </p>
-          <h1 className="mt-2 text-4xl font-black tracking-tight md:text-5xl">
+          <h1 className="mt-2">
             {page.title}
           </h1>
           <p className="mt-3 text-lg text-white/70">
             Rockstar’s tagline: “{page.tagline}”
           </p>
-          <div className="relative mt-6 overflow-hidden rounded-2xl border border-white/10">
+          <div className="relative mt-6 overflow-hidden rounded-xl border border-white/10">
             <div className="relative aspect-[16/9] w-full">
               <Image
                 src={page.hero}
@@ -128,12 +128,12 @@ export default async function RegionPage({
 
         {page.images.length > 0 && (
           <section className="container-site px-4 pb-10">
-            <h2 className="text-2xl font-bold">In the region</h2>
+            <h2>In the region</h2>
             <div className="mt-4 grid gap-5 md:grid-cols-2">
               {page.images.map((img) => (
                 <figure
                   key={img.src}
-                  className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
+                  className="overflow-hidden rounded-xl border border-white/10 bg-white/5"
                 >
                   <div className="relative aspect-[16/9] w-full">
                     <Image
@@ -154,7 +154,7 @@ export default async function RegionPage({
         )}
 
         <section className="container-site px-4 pb-10">
-          <h2 className="text-2xl font-bold">What Rockstar confirmed</h2>
+          <h2>What Rockstar confirmed</h2>
           <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-white/80">
             {page.confirmed.map((item, i) => (
               <li key={i}>{item}</li>
@@ -163,8 +163,8 @@ export default async function RegionPage({
         </section>
 
         <section className="container-site px-4 pb-10">
-          <div className="max-w-3xl rounded-2xl border border-amber-400/30 bg-amber-400/10 p-5">
-            <h2 className="text-xl font-bold text-amber-300">
+          <div className="max-w-3xl rounded-xl border border-amber-400/30 bg-amber-400/10 p-5">
+            <h2 className="text-amber-300">
               Not confirmed
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-white/80">
@@ -176,7 +176,7 @@ export default async function RegionPage({
         </section>
 
         <section className="container-site px-4 pb-16">
-          <h2 className="text-2xl font-bold">Related</h2>
+          <h2>Related</h2>
           <div className="mt-4 flex flex-wrap gap-3">
             {page.related.map((link) => (
               <Link

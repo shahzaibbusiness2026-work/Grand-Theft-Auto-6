@@ -68,13 +68,7 @@ export default function DownloadTimeCalculatorPage() {
 
         {/* Page Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-black uppercase tracking-widest text-muted-foreground">
-            <Download className="h-3 w-3 text-gold-light" /> Download
-            Utility
-          </div>
-          <h1 className="font-display text-3xl font-black uppercase leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            GTA 6 <span className="text-primary">DOWNLOAD TIME CALCULATOR</span>
-          </h1>
+<h1 className="text-foreground">GTA 6 download time calculator</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             The GTA 6 download is up to 212 GB (Rockstar, November 3,
             2026). Enter your sustained download speed to see how long it
@@ -86,19 +80,19 @@ export default function DownloadTimeCalculatorPage() {
 
         {/* Related launch guides */}
         <section className="mt-10" aria-labelledby="related-guides-heading">
-          <h2 id="related-guides-heading" className="font-display text-2xl font-bold">
+          <h2 id="related-guides-heading" >
             Related launch guides
           </h2>
           <ul className="mt-5 grid gap-4 sm:grid-cols-3">
-            <li className="card-surface rounded-2xl p-4">
+            <li className="card-surface rounded-xl p-4">
               <Link className="font-bold underline" href="/news/gta-6-release-date-pre-order-editions">GTA 6 release date, platforms and pre-order checks</Link>
               <p className="mt-1 text-sm text-muted-foreground">Midnight-local release on 19 November 2026 and pre-load start times.</p>
             </li>
-            <li className="card-surface rounded-2xl p-4">
+            <li className="card-surface rounded-xl p-4">
               <Link className="font-bold underline" href="/news/gta-6-file-size-210-gb-ps5-storage-guide">GTA 6 file size and PS5 storage guide</Link>
               <p className="mt-1 text-sm text-muted-foreground">Platform start times, setup steps and fixes for the 212 GB download.</p>
             </li>
-            <li className="card-surface rounded-2xl p-4">
+            <li className="card-surface rounded-xl p-4">
               <Link className="font-bold underline" href="/map">Explore the GTA 6 interactive fan map</Link>
               <p className="mt-1 text-sm text-muted-foreground">Leonida regions, cities and landmarks, with fan-map pins.</p>
             </li>

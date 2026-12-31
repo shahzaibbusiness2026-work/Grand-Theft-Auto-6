@@ -5,7 +5,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import Link from "@/components/player-tool-link";
 import { trackPublicEvent } from "@/lib/public-events";
 import {
-  ArrowRight,
   Check,
   ChevronDown,
   Heart,
@@ -699,7 +698,6 @@ export function EvidenceCatalog({
                 onClick={closePicker}
               >
                 View comparison
-                <ArrowRight size={15} aria-hidden="true" />
               </button>
             </div>
           </dialog>
@@ -743,7 +741,6 @@ export function EvidenceCatalog({
                   href={`/compare/${kind}?ids=${encodeURIComponent(selected.join(","))}`}
                 >
                   Compare picks
-                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </section>

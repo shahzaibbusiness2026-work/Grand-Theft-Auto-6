@@ -13,10 +13,7 @@ import {
   X,
   LayoutGrid,
   Crown,
-  MapPin,
-  Building2,
   Users,
-  Newspaper,
   Wrench,
   Calculator,
   TrendingUp,
@@ -82,8 +79,8 @@ const MORE_SECTIONS: MoreSection[] = [
       { href: "/tools", label: "All Tools", icon: Wrench },
       { href: "/tools/money-calculator", label: "Money Calculator", icon: Calculator },
       { href: "/guides/make-money-fast", label: "Money Guide", icon: TrendingUp },
-      { href: "/tools/money-maker", label: "Money-Making Method Finder", icon: DollarSign },
-      { href: "/tools/loadout-builder", label: "Tactical Loadout Builder", icon: Crosshair },
+      { href: "/tools/money-maker", label: "Money Method Finder", icon: DollarSign },
+      { href: "/tools/loadout-builder", label: "Loadout Builder", icon: Crosshair },
     ],
   },
   {
@@ -95,8 +92,8 @@ const MORE_SECTIONS: MoreSection[] = [
   },
 ];
 
-/** Flat list of all More-menu hrefs, for active-state highlighting. */
-const MORE_HREFS = MORE_SECTIONS.flatMap((s) => s.links.map((l) => l.href));
+/** Sections that light up the Tools menu. Contact and Characters live in it but are not tools. */
+const MORE_HREFS = ["/tools"];
 
 function useDropdown() {
   const [open, setOpen] = useState(false);
@@ -154,7 +151,7 @@ function SplitNavDropdown({
       <Link
         href={href}
         aria-current={active ? "page" : undefined}
-        className="rounded-lg py-1.5 pl-2.5 pr-px text-xs font-semibold tracking-wide lg:text-[13px]"
+        className="rounded-lg py-1.5 pl-2.5 pr-px text-xs font-semibold lg:text-[13px]"
       >
         {label}
       </Link>
@@ -176,7 +173,7 @@ function SplitNavDropdown({
       {open && (
         <div
           role="menu"
-          className="absolute left-1/2 top-full z-50 mt-2.5 w-56 -translate-x-1/2 rounded-xl border border-border bg-card/95 p-1.5 shadow-2xl backdrop-blur-2xl text-card-foreground animate-in fade-in zoom-in-95 duration-150"
+          className="absolute left-1/2 top-full z-50 mt-2.5 w-56 -translate-x-1/2 rounded-xl border border-border bg-card/95 p-1.5 backdrop-blur-2xl text-card-foreground animate-in fade-in zoom-in-95 duration-150 shadow-2xl"
         >
           {menu.map((m) => (
             <Link
@@ -185,7 +182,7 @@ function SplitNavDropdown({
               role="menuitem"
               onClick={() => setOpen(false)}
               className={cn(
-                "block rounded-lg px-3 py-2 text-xs font-medium tracking-wide transition-colors",
+                "block rounded-lg px-3 py-2 text-xs font-medium transition-colors",
                 pathname === m.href
                   ? "bg-primary/10 text-primary font-bold"
                   : "text-muted-foreground hover:bg-muted hover:text-primary"
@@ -278,7 +275,7 @@ export function Navbar() {
                 href={l.href}
                 aria-current={isActive(l.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-2.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 lg:text-[13px]",
+                  "rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all duration-200 lg:text-[13px]",
                   isActive(l.href)
                     ? "bg-primary/10 text-primary font-bold"
                     : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
@@ -297,7 +294,7 @@ export function Navbar() {
               aria-haspopup="true"
               aria-expanded={more.open}
               className={cn(
-                "flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 lg:text-[13px]",
+                "flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all duration-200 lg:text-[13px]",
                 MORE_HREFS.some((href) => isActive(href))
                   ? "bg-primary/10 text-primary font-bold"
                   : more.open
@@ -316,12 +313,12 @@ export function Navbar() {
             {more.open && (
               <div
                 role="menu"
-                className="absolute right-0 top-full z-50 mt-2.5 w-[38rem] max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card/95 p-4 shadow-2xl backdrop-blur-2xl text-card-foreground animate-in fade-in zoom-in-95 duration-150"
+                className="absolute right-0 top-full z-50 mt-2.5 w-[38rem] max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card/95 p-4 backdrop-blur-2xl text-card-foreground animate-in fade-in zoom-in-95 duration-150 shadow-2xl"
               >
                 <div className="grid grid-cols-3 gap-4">
                   {MORE_SECTIONS.map((section) => (
                     <div key={section.title}>
-                      <p className="px-2 pb-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground/70">
+                      <p className="px-2 pb-2 text-xs font-bold text-muted-foreground/70">
                         {section.title}
                       </p>
                       <div className="space-y-0.5">
@@ -335,7 +332,7 @@ export function Navbar() {
                               role="menuitem"
                               onClick={() => more.setOpen(false)}
                               className={cn(
-                                "flex items-center gap-2.5 rounded-xl px-2 py-2 text-[13px] font-medium tracking-wide transition-colors",
+                                "flex items-center gap-2.5 rounded-xl px-2 py-2 text-[13px] font-medium transition-colors",
                                 active
                                   ? "bg-primary/10 text-primary font-bold"
                                   : "text-muted-foreground hover:bg-muted hover:text-primary"
@@ -369,7 +366,7 @@ export function Navbar() {
             href="/gta-6-world"
             aria-current={isActive("/gta-6-world") ? "page" : undefined}
             className={cn(
-              "rounded-lg px-2.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 lg:text-[13px]",
+              "rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all duration-200 lg:text-[13px]",
               isActive("/gta-6-world")
                 ? "bg-primary/10 text-primary font-bold"
                 : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
@@ -512,7 +509,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     aria-current={parentActive ? "page" : undefined}
                     className={cn(
-                      "flex min-h-[48px] w-full items-center rounded-xl px-4 text-[15px] font-semibold tracking-wide transition-colors",
+                      "flex min-h-[48px] w-full items-center rounded-xl px-4 text-[15px] font-semibold transition-colors",
                       parentActive
                         ? "bg-primary/10 text-primary font-bold"
                         : "text-foreground/90 hover:bg-muted hover:text-primary"
@@ -541,7 +538,7 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       aria-current={isActive(l.href) ? "page" : undefined}
                       className={cn(
-                        "flex min-h-[48px] flex-1 items-center px-4 text-[15px] font-semibold tracking-wide",
+                        "flex min-h-[48px] flex-1 items-center px-4 text-[15px] font-semibold",
                         parentActive ? "font-bold" : "text-foreground/90"
                       )}
                     >
@@ -574,7 +571,7 @@ export function Navbar() {
                             onClick={() => setMobileOpen(false)}
                             aria-current={subActive ? "page" : undefined}
                             className={cn(
-                              "flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium tracking-wide transition-colors",
+                              "flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium transition-colors",
                               subActive
                                 ? "bg-primary/10 text-primary font-bold"
                                 : "text-muted-foreground hover:bg-muted hover:text-primary"
@@ -598,7 +595,7 @@ export function Navbar() {
                 aria-expanded={openMobileSection === "tools"}
                 aria-label={`${openMobileSection === "tools" ? "Collapse" : "Expand"} Tools menu`}
                 className={cn(
-                  "flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-[15px] font-semibold tracking-wide transition-colors",
+                  "flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-[15px] font-semibold transition-colors",
                   MORE_HREFS.some((href) => isActive(href))
                     ? "bg-primary/10 text-primary font-bold"
                     : openMobileSection === "tools"
@@ -618,7 +615,7 @@ export function Navbar() {
                 <div className="flex flex-col gap-0.5 pb-1">
                   {MORE_SECTIONS.map((section) => (
                     <div key={section.title} className="pl-3">
-                      <p className="px-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground/70">
+                      <p className="px-4 pb-1 pt-2 text-[11px] font-bold text-muted-foreground/70">
                         {section.title}
                       </p>
                       {section.links.map((l) => {
@@ -632,7 +629,7 @@ export function Navbar() {
                             onClick={() => setMobileOpen(false)}
                             aria-current={subActive ? "page" : undefined}
                             className={cn(
-                              "flex min-h-[44px] items-center gap-3 rounded-lg px-4 text-sm font-medium tracking-wide transition-colors",
+                              "flex min-h-[44px] items-center gap-3 rounded-lg px-4 text-sm font-medium transition-colors",
                               subActive
                                 ? "bg-primary/10 text-primary font-bold"
                                 : "text-muted-foreground hover:bg-muted hover:text-primary"
@@ -656,7 +653,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               aria-current={isActive("/gta-6-world") ? "page" : undefined}
               className={cn(
-                "flex min-h-[48px] w-full items-center rounded-xl px-4 text-[15px] font-semibold tracking-wide transition-colors",
+                "flex min-h-[48px] w-full items-center rounded-xl px-4 text-[15px] font-semibold transition-colors",
                 isActive("/gta-6-world")
                   ? "bg-primary/10 text-primary font-bold"
                   : "text-foreground/90 hover:bg-muted hover:text-primary"
@@ -683,7 +680,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   aria-current={isActive("/news") ? "page" : undefined}
                   className={cn(
-                    "flex min-h-[48px] flex-1 items-center px-4 text-[15px] font-semibold tracking-wide",
+                    "flex min-h-[48px] flex-1 items-center px-4 text-[15px] font-semibold",
                     isActive("/news") ? "font-bold" : "text-foreground/90"
                   )}
                 >
@@ -712,7 +709,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     aria-current={pathname === "/news" ? "page" : undefined}
                     className={cn(
-                      "flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium tracking-wide transition-colors",
+                      "flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium transition-colors",
                       pathname === "/news"
                         ? "bg-primary/10 text-primary font-bold"
                         : "text-muted-foreground hover:bg-muted hover:text-primary"

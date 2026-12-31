@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section aria-labelledby={id} className="rounded-xl border border-white/10 bg-black/20 p-5 sm:p-6">
-      <h2 id={id} className="font-bold text-xl mb-3">{title}</h2>
+      <h2 id={id} className="mb-3">{title}</h2>
       <div className="text-sm text-foreground/75 leading-relaxed space-y-2">{children}</div>
     </section>
   );
@@ -35,10 +35,8 @@ export default function SettingsGuidePage() {
     <SiteShell>
       <div className="container-site py-8">
         <div className="max-w-3xl mb-8">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">Guides</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground mt-2">
-            GTA 6 Settings Guide
-          </h1>
+          <p className="text-xs font-bold text-primary">Guides</p>
+          <h1 className="text-foreground mt-2">GTA 6 Settings Guide</h1>
           <p className="text-foreground/70 mt-3">
             Pause GTA 6 and select <strong>Settings</strong>. Open <strong>Display</strong> for HDR, {" "}
             <strong>Control Scheme</strong> for button layouts or <strong>UI</strong> for subtitles.

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { SafeImage } from "@/components/safe-image";
 import { NewsletterForm } from "@/components/newsletter-form";
 import type { Article, Character } from "@/lib/data";
@@ -20,7 +19,7 @@ function Heading({
     <div className="mb-3 flex items-center justify-between gap-3">
       <h2
         id={id}
-        className="font-display text-lg font-extrabold text-foreground"
+        className="text-foreground"
       >
         {title}
       </h2>
@@ -29,7 +28,6 @@ function Heading({
         className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-semibold text-foreground underline underline-offset-4"
       >
         {label}
-        <ArrowRight className="h-3 w-3" aria-hidden="true" />
       </Link>
     </div>
   );
@@ -66,7 +64,7 @@ export function MobileHomepage({
             href="/news"
             label="All articles"
           />
-          <div className="card-surface divide-y divide-border rounded-2xl px-4">
+          <div className="card-surface divide-y divide-border rounded-xl px-4">
             {articles.slice(0, 3).map((article) => (
               <Link
                 key={article.slug || article.title}
@@ -83,7 +81,7 @@ export function MobileHomepage({
                   />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="line-clamp-2 text-sm font-bold leading-snug text-foreground">
+                  <h3 className="line-clamp-2 text-foreground">
                     {article.title}
                   </h3>
                   <time
@@ -137,12 +135,11 @@ export function MobileHomepage({
       {show("community") && (
         <section
           aria-labelledby="mobile-updates-heading"
-          className="card-surface rounded-2xl p-5"
+          className="card-surface rounded-xl p-5"
         >
           <h2
             id="mobile-updates-heading"
-            className="font-display text-lg font-bold"
-          >
+                      >
             Get site updates
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">

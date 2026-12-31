@@ -33,7 +33,7 @@ export type WorldSection = {
 const WORLD_SECTION_CONTENT: WorldSection[] = [
   {
     id: "nature-wildlife",
-    title: "NATURE & WILDLIFE",
+    title: "Nature and wildlife",
     color: "#63E6AD",
     icon: "leaf",
     cards: [
@@ -62,7 +62,7 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
   },
   {
     id: "music-media",
-    title: "MUSIC & MEDIA",
+    title: "Music and media",
     color: "#F13AAE",
     icon: "music",
     cards: [
@@ -98,7 +98,7 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
   },
   {
     id: "city-life",
-    title: "CITY LIFE",
+    title: "City life",
     color: "#11D6ED",
     icon: "building",
     cards: [
@@ -127,7 +127,7 @@ const WORLD_SECTION_CONTENT: WorldSection[] = [
   },
   {
     id: "people-activities",
-    title: "PEOPLE & ACTIVITIES",
+    title: "People and activities",
     color: "#C756F7",
     icon: "users",
     cards: [

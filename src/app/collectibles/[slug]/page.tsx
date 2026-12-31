@@ -85,7 +85,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
       />
       <div className="container-site py-8">
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 font-mono">
+        <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 tabular-nums">
           <Link href="/" className="hover:text-primary transition-colors">
             Home
           </Link>
@@ -114,7 +114,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
             {/* Header Hero */}
             <div className="card-carbon p-6 md:p-8 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-primary/20 text-primary border border-primary/30">
+                <span className="text-xs font-bold px-2.5 py-1 rounded bg-primary/20 text-primary border border-primary/30">
                   {collectible.category}
                 </span>
                 <span className="text-xs text-muted-foreground flex items-center gap-1 font-medium">
@@ -123,7 +123,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
                 <ConfidenceBadge confidence={collectible.confidence} source={collectible.source} />
               </div>
 
-              <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-foreground leading-tight">
+              <h1 className="text-foreground">
                 {collectible.title}
               </h1>
 
@@ -144,7 +144,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
                   {collectible.coordinates.top && collectible.coordinates.left ? (
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-muted-foreground bg-muted/50 backdrop-blur-md px-3 py-2 rounded-lg border border-border">
-                      <span className="flex min-w-0 items-center gap-1.5 font-mono truncate">
+                      <span className="flex min-w-0 items-center gap-1.5 tabular-nums truncate">
                         <Compass className="h-4 w-4 text-accent" /> Relative Map Coordinates: Top {collectible.coordinates.top} / Left {collectible.coordinates.left}
                       </span>
                       <Link
@@ -166,7 +166,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
             {/* Step-by-Step Guide Tip — only when a real tip exists */}
             {collectible.guideTip ? (
               <div className="card-carbon p-6 space-y-3 border-accent/30 bg-accent/5">
-                <div className="flex items-center gap-2 text-accent font-bold text-sm uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-accent font-bold text-sm">
                   <Lightbulb className="h-4 w-4" /> Discovery Guide & Tactics
                 </div>
                 <p className="text-sm text-foreground leading-relaxed">
@@ -177,23 +177,23 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
 
             {/* Requirements & Unlock Details */}
             <div className="card-carbon p-6 space-y-4">
-              <h3 className="font-display text-base font-bold text-foreground uppercase tracking-wide">
+              <h3 className="text-foreground">
                 Requirements & Unlocks
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-card border border-border space-y-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <span className="text-xs font-bold text-muted-foreground">
                     Prerequisites
                   </span>
-                  <p className="text-xs text-foreground font-mono">
+                  <p className="text-xs text-foreground tabular-nums">
                     {collectible.requirements || "N/A"}
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-card border border-gold/20 space-y-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-gold-dark dark:text-gold-light flex items-center gap-1">
+                  <span className="text-xs font-bold text-gold-dark dark:text-gold-light flex items-center gap-1">
                     <Trophy className="h-3 w-3" /> Reward Upon Collection
                   </span>
-                  <p className="text-xs text-amber-600 dark:text-amber-300 font-mono font-semibold">
+                  <p className="text-xs text-amber-600 dark:text-amber-300 tabular-nums font-semibold">
                     {collectible.reward || "Unknown"}
                   </p>
                 </div>
@@ -205,7 +205,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
           <div className="space-y-6">
             {/* Action Box */}
             <div className="card-carbon p-6 space-y-4 border-primary/30">
-              <h3 className="font-display text-base font-bold text-foreground uppercase tracking-wider">
+              <h3 className="text-foreground">
                 Leonida Status
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -213,13 +213,13 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
               </p>
               <Link
                 href="/guides/100-percent-completion-guide"
-                className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold uppercase tracking-wider"
+                className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold"
               >
                 <CheckCircle2 className="h-4 w-4" /> Open 100% Completion Guide
               </Link>
               <Link
                 href="/map"
-                className="btn-secondary w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold uppercase tracking-wider"
+                className="btn-secondary w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold"
               >
                 <MapPin className="h-4 w-4" /> View On Satellite Map
               </Link>
@@ -227,7 +227,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
 
             {/* Data Source Audit */}
             <div className="card-carbon p-6 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Data Confidence Audit
               </div>
               <div className="text-xs space-y-2">
@@ -250,7 +250,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
 
             {/* Related Collectibles */}
             <div className="card-carbon p-6 space-y-4">
-              <h4 className="font-display text-sm font-bold text-foreground uppercase tracking-wider">
+              <h4 className="text-foreground">
                 Other Collectibles
               </h4>
               <div className="space-y-3">
@@ -260,7 +260,7 @@ export default async function CollectibleDetailPage({ params }: PageProps) {
                     href={`/collectibles/${item.slug}`}
                     className="block p-3 rounded-lg bg-card border border-border hover:border-primary/40 transition-colors group"
                   >
-                    <div className="text-xs uppercase font-bold text-muted-foreground mb-0.5">
+                    <div className="text-xs font-bold text-muted-foreground mb-0.5">
                       {item.category}
                     </div>
                     <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">

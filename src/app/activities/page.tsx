@@ -18,12 +18,10 @@ export default function ActivitiesPage() {
     <SiteShell>
       <div className="container-site py-8">
         <div className="max-w-3xl mb-8">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">
+          <p className="text-xs font-bold text-primary">
             Side Content
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground mt-2">
-            Activities &amp; Hobbies
-          </h1>
+          <h1 className="text-foreground mt-2">Activities &amp; Hobbies</h1>
           <p className="text-foreground/70 mt-3">
             Explore fan activity ideas and save the ones that interest you. This
             planning list does not establish playable GTA VI activities or

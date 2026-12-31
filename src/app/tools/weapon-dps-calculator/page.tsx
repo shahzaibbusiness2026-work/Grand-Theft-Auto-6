@@ -2,7 +2,7 @@ import { PUBLIC_TOOL_COPY } from "@/lib/public-tool-copy";
 import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { WeaponDpsCalculatorClient } from "./weapon-dps-calculator-client";
-import { Crosshair, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -71,16 +71,9 @@ export default function WeaponDpsCalculatorPage() {
 
         {/* Page Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/40 bg-orange-500/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-orange-400 mb-3">
-            <Crosshair className="h-3 w-3" /> Combat Analytics
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            GTA 6 <span className="text-primary">WEAPON DPS CALCULATOR</span>
-          </h1>
+<h1 className="text-foreground">GTA 6 weapon DPS calculator</h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Choose an example preset, edit its assumptions and calculate
-            hypothetical damage per second. Copied outputs retain the simulation
-            label and input values. Each preset lists damage per pellet, pellets per shot, rounds per minute and magazine size; toggle attachments to see how they change the damage per second. Presets and attachment effects are example inputs for planning — not verified GTA VI statistics.
+            Type in a weapon’s damage, pellets, fire rate and magazine size to see its damage per second. Tick attachments to see what they would change.
           </p>
         </div>
 

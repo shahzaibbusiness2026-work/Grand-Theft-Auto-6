@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useId } from "react";
-import { ArrowRight, Mail, CheckCircle } from "lucide-react";
+import { Mail, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -74,8 +74,7 @@ export function NewsletterForm() {
         />
       </div>
       <Button type="submit" size="lg" className="shrink-0" disabled={loading}>
-        {loading ? "Subscribing…" : "Subscribe Now"}{" "}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        {loading ? "Subscribing…" : "Subscribe Now"}
       </Button>
       {status === "error" && (
         <p role="alert" className="mt-1 text-xs text-destructive">

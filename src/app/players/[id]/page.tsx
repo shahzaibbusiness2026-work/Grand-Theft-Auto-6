@@ -30,7 +30,7 @@ export default async function PublicCollection({
   return (
     <SiteShell>
       <article className="container-site py-10 space-y-6">
-        <header className="card-surface rounded-2xl p-6 flex flex-wrap gap-5 items-center">
+        <header className="card-surface rounded-xl p-6 flex flex-wrap gap-5 items-center">
           {profile.image && (
             <img
               src={profile.image}
@@ -44,7 +44,7 @@ export default async function PublicCollection({
             <p className="text-sm text-muted-foreground">
               Shared player collection
             </p>
-            <h1 className="font-display text-3xl font-bold break-words">
+            <h1 className="break-words">
               {profile.name}
             </h1>
             <p className="mt-3 whitespace-pre-wrap break-words">
@@ -72,7 +72,7 @@ export default async function PublicCollection({
           {profile.assets.map((item) => (
             <section
               key={item.id}
-              className="card-surface rounded-2xl overflow-hidden border border-border"
+              className="card-surface rounded-xl overflow-hidden border border-border"
             >
               {item.image && (
                 <img
@@ -83,10 +83,10 @@ export default async function PublicCollection({
                 />
               )}
               <div className="p-5 space-y-2">
-                <p className="text-xs uppercase text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {item.kind} · {item.status}
                 </p>
-                <h2 className="font-display text-xl font-bold break-words">
+                <h2 className="break-words">
                   {item.name}
                 </h2>
                 {profile.showValues && (

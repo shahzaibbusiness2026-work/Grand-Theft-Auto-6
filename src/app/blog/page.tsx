@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const revalidate = 3600;
 
 import { SafeImage } from "@/components/safe-image";
-import { ArrowRight, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "@/components/section-header";
@@ -37,15 +37,10 @@ export default async function BlogPage() {
       {/* HERO */}
       <section className="container-site pt-6">
         <div className="card-surface relative overflow-hidden bg-gradient-to-br from-card via-card/85 to-primary/5">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute right-1/3 bottom-0 h-48 w-48 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative px-6 py-12 sm:px-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-accent mb-3">Our Blog</div>
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground">
-              News, Stories & <span className="text-primary">Updates</span>
-            </h1>
+<h1 className="mt-3 text-foreground">News, Stories & Updates</h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Stay up to date with the latest GTA 6 news, in-depth articles, exclusive insights and behind-the-scenes stories from Leonida.
+              GTA 6 news, guides and explainers from Taish Gaming.
             </p>
           </div>
         </div>
@@ -70,7 +65,7 @@ export default async function BlogPage() {
               </div>
               <div className="p-6">
                 <p className="section-eyebrow text-accent">{featured.tag || "News"}</p>
-                <h2 className="mt-2 font-display text-xl font-extrabold">
+                <h2 className="mt-2">
                   {featured.title}
                 </h2>
                 <p className="mt-3 text-sm text-muted-foreground">
@@ -85,7 +80,7 @@ export default async function BlogPage() {
                     <Clock className="h-3 w-3" /> {featured.read}
                   </span>
                   <span className="ml-auto inline-flex items-center gap-1 font-semibold text-accent">
-                    Read More <ArrowRight className="h-3 w-3" />
+                    Read More
                   </span>
                 </div>
               </div>
@@ -116,13 +111,13 @@ export default async function BlogPage() {
           </div>
         ) : (
           <p className="text-sm text-muted-foreground">
-            No articles published yet — check back soon.
+            No articles yet.
           </p>
         )}
       </section>
 
       <section className="container-site pb-10">
-        <NewsletterBar title="Never Miss an Update" text="Subscribe to our newsletter and get the latest GTA 6 news, trailers and exclusive content straight to your inbox." />
+        <NewsletterBar title="GTA 6 news by email" text="New guides and news from Taish Gaming. Unsubscribe any time." />
       </section>
     </SiteShell>
   );

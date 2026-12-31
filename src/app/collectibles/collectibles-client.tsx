@@ -3,14 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  CheckCircle2,
-  Circle,
-  Search,
-  MapPin,
-  HelpCircle,
-  Trophy,
-} from "lucide-react";
+import { CheckCircle2, Circle, Search, MapPin, HelpCircle, Trophy } from "lucide-react";
 import { canonicalCollectibles as collectiblesFallback, type CanonicalCollectible } from "@/lib/canonical-data";
 import { ConfidenceBadge } from "@/components/confidence-badge";
 import {
@@ -97,26 +90,26 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
       {/* Overview Stat Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="card-carbon p-4 text-center border-border">
-          <span className="font-display text-2xl sm:text-3xl font-black text-foreground">{totalCount}</span>
-          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mt-1">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-foreground">{totalCount}</span>
+          <span className="text-xs font-bold text-muted-foreground block mt-1">
             Listed Collectibles
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-emerald-500/20 bg-emerald-950/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">{collectedCount}</span>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-600/80 dark:text-emerald-400/80 block mt-1">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">{collectedCount}</span>
+          <span className="text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 block mt-1">
             Found / Collected
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-gold/20 bg-amber-950/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-gold-dark dark:text-gold-light">{totalCount - collectedCount}</span>
-          <span className="text-xs font-bold uppercase tracking-wider text-gold-dark/80 dark:text-gold-light/80 block mt-1">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-gold-dark dark:text-gold-light">{totalCount - collectedCount}</span>
+          <span className="text-xs font-bold text-gold-dark/80 dark:text-gold-light/80 block mt-1">
             Remaining To Find
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-accent/20 bg-accent/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-accent">{progressPercent}%</span>
-          <span className="text-xs font-bold uppercase tracking-wider text-accent/80 block mt-1">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-accent">{progressPercent}%</span>
+          <span className="text-xs font-bold text-accent/80 block mt-1">
             Collection Progress
           </span>
         </div>
@@ -124,9 +117,9 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
 
       {/* Progress Bar */}
       <div className="card-carbon p-4">
-        <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+        <div className="flex justify-between items-center text-xs font-bold text-muted-foreground mb-2">
           <span>Overall Leonida Collectible Progress</span>
-          <span className="font-mono text-primary">{collectedCount} / {totalCount} Items</span>
+          <span className="tabular-nums text-primary">{collectedCount} / {totalCount} Items</span>
         </div>
         <Progress value={progressPercent} className="h-2 bg-muted" />
       </div>
@@ -204,7 +197,7 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
                 className={cn(
                   "text-xs px-3 py-3 rounded-full font-semibold transition-all border",
                   isSelected
-                    ? "border-primary bg-primary text-primary-foreground shadow-[0_0_12px_rgba(244,63,94,0.4)]"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card/80 text-muted-foreground hover:border-primary/40 hover:bg-card"
                 )}
               >
@@ -220,7 +213,7 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
         {filteredItems.length === 0 ? (
           <div className="col-span-full card-carbon p-12 text-center">
             <HelpCircle className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-            <h3 className="font-display text-lg font-bold text-foreground">No Collectibles Found</h3>
+            <h3 className="text-foreground">No Collectibles Found</h3>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
               No items match your filter criteria. Try expanding your search or selecting &quot;All Categories&quot;.
             </p>
@@ -259,7 +252,7 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
                         alt={`${item.title} - GTA 6 Collectible`}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                        className="object-cover transition-transform duration-500 opacity-80 group-hover:opacity-100"
                         loading="lazy"
                       />
                     ) : null}
@@ -271,7 +264,7 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
                       className={cn(
                         "absolute top-3 right-3 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full backdrop-blur-md border transition-all",
                         isDone
-                          ? "bg-emerald-500 text-white border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.5)]"
+                          ? "bg-emerald-500 text-white border-emerald-400"
                           : "bg-muted/50 text-muted-foreground border-border hover:text-foreground hover:border-slate-500"
                       )}
                       title={isDone ? "Mark as uncollected" : "Mark as collected"}
@@ -281,7 +274,7 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
 
                     {/* District & Category */}
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-muted/80 text-foreground border border-border">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-muted/80 text-foreground border border-border">
                         {item.category}
                       </span>
                       <ConfidenceBadge confidence={item.confidence} source={item.source} size="sm" />
@@ -308,7 +301,7 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
                       {item.description}
                     </p>
 
-                    <div className="p-2.5 rounded-lg bg-muted/50 border border-border text-xs font-mono space-y-1">
+                    <div className="p-2.5 rounded-lg bg-muted/50 border border-border text-xs tabular-nums space-y-1">
                       <div className="text-gold-dark dark:text-gold-light flex items-center gap-1">
                         <Trophy className="h-3 w-3 text-gold-dark dark:text-gold-light flex-shrink-0" />
                         <span className="truncate">Reward: {item.reward}</span>
@@ -334,7 +327,7 @@ export function CollectiblesClient({ initialCollectibles }: { initialCollectible
                   )}
 
                   <span className="text-xs px-3 py-2.5 inline-flex items-center gap-1 font-semibold text-muted-foreground">
-                    Rumoured — no walkthrough yet
+                    Rumoured
                   </span>
                 </div>
               </div>

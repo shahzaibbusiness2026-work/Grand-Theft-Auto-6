@@ -115,7 +115,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
       <div className="container-site py-8">
         <ConceptNotice subject="property scenarios" />
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 font-mono">
+        <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 tabular-nums">
           <Link href="/" className="hover:text-primary transition-colors">
             Home
           </Link>
@@ -148,7 +148,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             <div className="card-carbon p-6 md:p-8 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-primary/20 text-primary border border-primary/30">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded bg-primary/20 text-primary border border-primary/30">
                     {prop.type}
                   </span>
                   <span className="text-xs text-muted-foreground flex items-center gap-1 font-medium">
@@ -163,11 +163,11 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <FavoriteButton type="properties" id={prop.id} />
               </div>
 
-              <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-foreground leading-tight">
+              <h1 className="text-foreground">
                 {prop.name}
               </h1>
 
-              <div className="font-display text-2xl sm:text-3xl font-black text-gold-light">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-gold-light">
                 {prop.priceDisplay}{" "}
                 <span
                   className="text-sm font-bold text-amber-500"
@@ -194,7 +194,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-muted-foreground bg-muted/50 backdrop-blur-md px-4 py-2.5 rounded-xl border border-border">
-                  <span className="font-mono text-muted-foreground min-w-0 truncate">
+                  <span className="tabular-nums text-muted-foreground min-w-0 truncate">
                     Map Location: Top {prop.mapCoords.top} / Left{" "}
                     {prop.mapCoords.left}
                   </span>
@@ -213,40 +213,40 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             {hourly > 0 ? (
               <div className="card-carbon p-6 space-y-4 border-emerald-500/30 bg-emerald-950/10">
                 <EstimatedDataNote />
-                <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
                   <TrendingUp className="h-4 w-4" /> Passive Revenue & ROI
                   Breakdown (Estimated)
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-center">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 tabular-nums text-center">
                   <div className="p-3 rounded-xl bg-muted/80 border border-border">
-                    <span className="text-xs uppercase font-bold text-muted-foreground block mb-1">
+                    <span className="text-xs font-bold text-muted-foreground block mb-1">
                       Per Hour
                     </span>
-                    <span className="text-base font-black text-emerald-400">
+                    <span className="text-base font-bold text-emerald-400">
                       ${hourly.toLocaleString()}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-muted/80 border border-border">
-                    <span className="text-xs uppercase font-bold text-muted-foreground block mb-1">
+                    <span className="text-xs font-bold text-muted-foreground block mb-1">
                       Daily (24h)
                     </span>
-                    <span className="text-base font-black text-emerald-400">
+                    <span className="text-base font-bold text-emerald-400">
                       ${dailyIncome.toLocaleString()}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-muted/80 border border-border">
-                    <span className="text-xs uppercase font-bold text-muted-foreground block mb-1">
+                    <span className="text-xs font-bold text-muted-foreground block mb-1">
                       Weekly (7d)
                     </span>
-                    <span className="text-base font-black text-emerald-400">
+                    <span className="text-base font-bold text-emerald-400">
                       ${weeklyIncome.toLocaleString()}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-muted/80 border border-border">
-                    <span className="text-xs uppercase font-bold text-muted-foreground block mb-1">
+                    <span className="text-xs font-bold text-muted-foreground block mb-1">
                       Break-Even
                     </span>
-                    <span className="text-base font-black text-gold-light">
+                    <span className="text-base font-bold text-gold-light">
                       {breakEvenDays ? `${breakEvenDays} Days` : "N/A"}
                     </span>
                   </div>
@@ -254,7 +254,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               </div>
             ) : (
               <div className="card-carbon p-6 space-y-2 border-border">
-                <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="text-xs font-bold text-muted-foreground">
                   Residential / Private Safehouse
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -268,7 +268,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             {/* Features & Available Upgrades */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="card-carbon p-6 space-y-3">
-                <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-foreground flex items-center gap-2">
                   <Layers className="h-4 w-4 text-primary" /> Included Features
                 </h3>
                 <ul className="space-y-2 text-xs text-muted-foreground">
@@ -282,7 +282,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               </div>
 
               <div className="card-carbon p-6 space-y-3">
-                <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-foreground flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-accent" /> Available
                   Upgrades
                 </h3>
@@ -302,10 +302,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           <div className="space-y-6">
             {/* Quick Specs Box */}
             <div className="card-carbon p-6 space-y-4">
-              <h3 className="font-display text-base font-bold text-foreground uppercase tracking-wider">
+              <h3 className="text-foreground">
                 Property Summary
               </h3>
-              <div className="space-y-2.5 text-xs font-mono">
+              <div className="space-y-2.5 text-xs tabular-nums">
                 <div className="flex justify-between py-1.5 border-b border-border">
                   <span className="text-muted-foreground">Price:</span>
                   <span className="font-bold text-gold-light">
@@ -340,7 +340,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
               <Link
                 href="/guides/make-money-fast"
-                className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold uppercase tracking-wider"
+                className="btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-2 font-bold"
               >
                 <TrendingUp className="h-4 w-4" /> Read the Money Guide
               </Link>
@@ -348,7 +348,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
             {/* Other Properties */}
             <div className="card-carbon p-6 space-y-4">
-              <h4 className="font-display text-sm font-bold text-foreground uppercase tracking-wider">
+              <h4 className="text-foreground">
                 Other Real Estate
               </h4>
               <div className="space-y-3">
@@ -358,13 +358,13 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                     href={`/properties/${item.slug}`}
                     className="block p-3 rounded-lg bg-card border border-border hover:border-primary/40 transition-colors group"
                   >
-                    <div className="text-xs uppercase font-bold text-primary mb-0.5">
+                    <div className="text-xs font-bold text-primary mb-0.5">
                       {item.type}
                     </div>
                     <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
                       {item.name}
                     </div>
-                    <div className="text-xs text-gold-light font-mono mt-1">
+                    <div className="text-xs text-gold-light tabular-nums mt-1">
                       {item.priceDisplay}{" "}
                       <span
                         className="text-[10px] text-amber-500"

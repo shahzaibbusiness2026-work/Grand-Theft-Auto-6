@@ -96,34 +96,34 @@ export function PropertiesClient({
       {/* Top Banner Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="card-carbon p-4 text-center">
-          <span className="font-display text-2xl sm:text-3xl font-black text-foreground">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-foreground">
             {properties.length}
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mt-1">
+          <span className="text-xs font-bold text-muted-foreground block mt-1">
             Fan Property Concepts
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-gold/20 bg-amber-950/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-gold-light">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-gold-light">
             Example only
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-gold-light/80 block mt-1">
+          <span className="text-xs font-bold text-gold-light/80 block mt-1">
             Fictional prices
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-emerald-500/20 bg-emerald-950/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-emerald-400">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-emerald-400">
             Unverified
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400/80 block mt-1">
+          <span className="text-xs font-bold text-emerald-400/80 block mt-1">
             No verified yields
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-primary/20 bg-primary/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-primary">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-primary">
             Example only
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-primary/80 block mt-1">
+          <span className="text-xs font-bold text-primary/80 block mt-1">
             Max Garage Storage
           </span>
         </div>
@@ -131,13 +131,13 @@ export function PropertiesClient({
 
       {/* Floating Compare Banner when 1 or 2 items selected */}
       {compareIds.length > 0 && (
-        <div className="sticky top-20 z-30 p-4 rounded-2xl bg-card/95 border border-primary/40 backdrop-blur-xl shadow-2xl flex flex-wrap items-center justify-between gap-4">
+        <div className="sticky top-20 z-30 p-4 rounded-xl bg-card/95 border border-primary/40 backdrop-blur-xl flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="p-2 rounded-xl bg-primary/20 text-primary">
               <ArrowRightLeft className="h-5 w-5" />
             </span>
             <div>
-              <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
+              <span className="text-xs font-bold text-foreground block">
                 Side-by-Side Property Comparison ({compareIds.length} / 2
                 Selected)
               </span>
@@ -153,7 +153,7 @@ export function PropertiesClient({
             {compareIds.length === 2 && (
               <button
                 onClick={() => setShowCompareModal(true)}
-                className="btn-primary text-xs px-4 py-3 font-bold flex items-center gap-1.5 shadow-lg shadow-primary/30"
+                className="btn-primary text-xs px-4 py-3 font-bold flex items-center gap-1.5"
               >
                 Launch Duel <ArrowRightLeft className="h-3.5 w-3.5" />
               </button>
@@ -212,7 +212,7 @@ export function PropertiesClient({
                 className={cn(
                   "text-xs px-3 py-2.5 rounded-full font-semibold transition-all border",
                   isSelected
-                    ? "border-primary bg-primary text-primary-foreground shadow-[0_0_12px_rgba(244,63,94,0.4)]"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card/80 text-muted-foreground hover:border-primary/40 hover:bg-card",
                 )}
               >
@@ -228,7 +228,7 @@ export function PropertiesClient({
         {filteredProperties.length === 0 ? (
           <div className="col-span-full card-carbon p-12 text-center">
             <HelpCircle className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-            <h3 className="font-display text-lg font-bold text-foreground">
+            <h3 className="text-foreground">
               No Properties Found
             </h3>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
@@ -255,7 +255,7 @@ export function PropertiesClient({
                 className={cn(
                   "card-carbon overflow-hidden flex flex-col justify-between border transition-all duration-200 group bg-card/60",
                   isCompared
-                    ? "border-primary shadow-[0_0_15px_rgba(244,63,94,0.3)]"
+                    ? "border-primary"
                     : "border-border hover:border-primary/40",
                 )}
               >
@@ -268,21 +268,21 @@ export function PropertiesClient({
                         alt={`${item.name} - GTA 6 Property (${item.type})`}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-85 group-hover:opacity-100"
+                        className="object-cover transition-transform duration-500 opacity-85 group-hover:opacity-100"
                         loading="lazy"
                       />
                     ) : null}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-muted/80 text-primary border border-primary/30 backdrop-blur-md">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded bg-muted/80 text-primary border border-primary/30 backdrop-blur-md">
                         {item.type}
                       </span>
                       <FavoriteButton type="properties" id={item.id} />
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                      <div className="text-lg font-display font-black text-gold-light drop-shadow-md">
+                      <div className="text-lg font-display font-bold text-gold-light drop-shadow-md">
                         {item.priceDisplay}
                       </div>
                       <ConfidenceBadge
@@ -300,7 +300,7 @@ export function PropertiesClient({
                       <span>{item.district}</span>
                     </div>
 
-                    <h3 className="font-display text-lg font-bold text-foreground leading-snug">
+                    <h3 className="text-foreground">
                       {item.name}
                     </h3>
 
@@ -309,9 +309,9 @@ export function PropertiesClient({
                     </p>
 
                     {/* Stats Metrics Grid */}
-                    <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+                    <div className="grid grid-cols-2 gap-2 pt-1 tabular-nums text-xs">
                       <div className="p-2.5 rounded-lg bg-muted/50 border border-border">
-                        <span className="text-xs uppercase font-bold text-muted-foreground block mb-0.5">
+                        <span className="text-xs font-bold text-muted-foreground block mb-0.5">
                           Garage Space
                         </span>
                         <span className="font-bold text-foreground flex items-center gap-1">
@@ -320,7 +320,7 @@ export function PropertiesClient({
                         </span>
                       </div>
                       <div className="p-2.5 rounded-lg bg-muted/50 border border-border">
-                        <span className="text-xs uppercase font-bold text-muted-foreground block mb-0.5">
+                        <span className="text-xs font-bold text-muted-foreground block mb-0.5">
                           Passive Yield
                         </span>
                         <span className="font-bold text-emerald-400 flex items-center gap-1">
@@ -351,7 +351,7 @@ export function PropertiesClient({
                     </button>
 
                     <span className="text-xs px-3 py-2.5 inline-flex items-center gap-1 font-semibold text-muted-foreground">
-                      Fan concept — no dossier yet
+                      Fan concept
                     </span>
                   </div>
                 </div>
@@ -364,11 +364,11 @@ export function PropertiesClient({
       {/* Side-by-Side Comparison Modal */}
       {showCompareModal && comparedProps.length === 2 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-muted/50 backdrop-blur-md overflow-y-auto">
-          <div className="relative w-full max-w-4xl rounded-2xl bg-card border border-border p-6 shadow-2xl space-y-6 my-8">
+          <div className="relative w-full max-w-4xl rounded-xl bg-card border border-border p-6 space-y-6 my-8">
             <div className="flex items-center justify-between border-b border-border pb-4">
               <div className="flex items-center gap-2">
                 <ArrowRightLeft className="h-5 w-5 text-primary" />
-                <h3 className="font-display text-lg font-bold text-foreground uppercase tracking-wide">
+                <h3 className="text-foreground">
                   Property Duel Comparison
                 </h3>
               </div>
@@ -381,7 +381,7 @@ export function PropertiesClient({
             </div>
 
             {/* Duel Grid */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 font-mono text-xs">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 tabular-nums text-xs">
               {comparedProps.map((p, idx) => (
                 <div key={p.id} className="space-y-4">
                   <div className="h-36 rounded-xl overflow-hidden relative bg-background">
@@ -397,10 +397,10 @@ export function PropertiesClient({
                     ) : null}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent pointer-events-none" />
                     <div className="absolute bottom-2 left-2 right-2">
-                      <span className="text-xs uppercase font-bold text-primary block">
+                      <span className="text-xs font-bold text-primary block">
                         {p.type}
                       </span>
-                      <h4 className="font-display text-sm font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] truncate">
+                      <h4 className="text-white truncate">
                         {p.name}
                       </h4>
                     </div>
@@ -446,7 +446,7 @@ export function PropertiesClient({
 
                   {/* Upgrades */}
                   <div className="bg-muted/50 p-3 rounded-xl border border-border space-y-1.5">
-                    <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-xs font-bold text-muted-foreground block">
                       Available Upgrades:
                     </span>
                     <ul className="text-xs text-muted-foreground space-y-1">
@@ -460,7 +460,7 @@ export function PropertiesClient({
                   </div>
 
                   <span className="btn-primary w-full py-2 text-center block text-xs font-bold opacity-60">
-                    Fan concept — no dossier yet
+                    Fan concept
                   </span>
                 </div>
               ))}

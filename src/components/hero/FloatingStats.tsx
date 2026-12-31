@@ -81,7 +81,7 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
   ];
 
   return (
-    <div className="w-full rounded-2xl sm:rounded-3xl border border-border bg-card/90 dark:bg-card/75 backdrop-blur-2xl px-4 py-3 sm:px-6 lg:px-8 shadow-lg text-card-foreground">
+    <div className="w-full rounded-xl sm:rounded-xl border border-border bg-card/90 dark:bg-card/75 backdrop-blur-2xl px-4 py-3 sm:px-6 lg:px-8 text-card-foreground">
       <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
         {/* 6 Stats Horizontal Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-2 w-full lg:w-auto flex-1">
@@ -94,7 +94,7 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
                 className="group flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-2 rounded-xl transition-all hover:bg-muted/60"
               >
                 <div
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${stat.iconBg} transition-transform duration-200 group-hover:scale-105`}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${stat.iconBg} transition-transform duration-200 `}
                 >
                   <Icon className={`h-4 w-4 ${stat.iconColor}`} />
                 </div>
@@ -113,10 +113,10 @@ export function FloatingStats({ stats }: FloatingStatsProps) {
 
         {/* Right Quote Section */}
         <div className="hidden xl:flex flex-col items-end text-right border-l border-border pl-6 shrink-0">
-          <span className="font-display text-sm font-semibold tracking-wide text-foreground/90 uppercase">
+          <span className="font-display text-sm font-semibold text-foreground/90">
             &ldquo;VICE CITY LIVES AGAIN.&rdquo;
           </span>
-          <span className="font-mono text-xs font-extrabold tracking-[0.25em] text-gold dark:text-gold-light uppercase mt-0.5">
+          <span className="tabular-nums text-xs font-bold text-gold dark:text-gold-light mt-0.5">
             — ROCKSTAR GAMES
           </span>
         </div>

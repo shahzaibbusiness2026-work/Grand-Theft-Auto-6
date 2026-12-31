@@ -2,7 +2,7 @@ import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { CountdownWidgetClient } from "./countdown-widget-client";
 import { TimezoneNoteClient } from "./timezone-note-client";
-import { Code2, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/page-metadata";
@@ -48,12 +48,7 @@ export default function CountdownWidgetPage() {
 
         {/* Page Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-gold-light mb-3">
-            <Code2 className="h-3 w-3" /> Free Embed Widget
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            GTA 6 <span className="text-primary">RELEASE DATE &amp; LAUNCH TIMELINE</span>
-          </h1>
+<h1 className="text-foreground">GTA 6 release date &amp; launch timeline</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             GTA 6 launched on 19 November 2026 on PlayStation 5 and Xbox Series X|S,
             at local midnight in every region. Digital pre-loading opened on 10 November:

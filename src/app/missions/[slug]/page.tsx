@@ -2,16 +2,7 @@ import { asConcept } from "@/lib/world-evidence";
 import { ConceptNotice } from "@/components/concept-notice";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ChevronRight,
-  Target,
-  CheckCircle2,
-  Sparkles,
-  MapPin,
-  Lightbulb,
-  Split,
-  Unlock,
-} from "lucide-react";
+import { ChevronRight, CheckCircle2, Sparkles, MapPin, Lightbulb } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -216,7 +207,7 @@ export default async function MissionDetailPage({
         </nav>
 
         {/* HERO BANNER */}
-        <div className="card-surface relative overflow-hidden rounded-3xl border border-border shadow-2xl p-6 sm:p-10">
+        <div className="card-surface relative overflow-hidden rounded-xl border border-border p-6 sm:p-10">
           <div className="absolute inset-0">
             {mission.img ? (
               <img
@@ -243,7 +234,7 @@ export default async function MissionDetailPage({
               />
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase text-white leading-tight">
+            <h1 className="text-white">
               {mission.title}
             </h1>
 
@@ -253,37 +244,37 @@ export default async function MissionDetailPage({
 
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
-              <div className="rounded-2xl border border-border bg-muted/70 p-3 text-center">
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted/70 p-3 text-center">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Operative
                 </span>
-                <span className="font-display text-sm font-black text-accent">
+                <span className="font-display text-sm font-bold text-accent">
                   {mission.character}
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/70 p-3 text-center">
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted/70 p-3 text-center">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Cash Payout
                 </span>
-                <span className="font-mono text-sm font-black text-gold-dark dark:text-gold-light">
+                <span className="tabular-nums text-sm font-bold text-gold-dark dark:text-gold-light">
                   {mission.cashRewardDisplay === "TBD"
                     ? "TBD"
                     : `${mission.cashRewardDisplay} (est.)`}
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/70 p-3 text-center">
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted/70 p-3 text-center">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Duration
                 </span>
-                <span className="font-display text-sm font-black text-foreground">
+                <span className="font-display text-sm font-bold text-foreground">
                   {mission.duration === "Unknown" ? "Unknown" : `${mission.duration} (est.)`}
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/70 p-3 text-center">
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+              <div className="rounded-xl border border-border bg-muted/70 p-3 text-center">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Difficulty
                 </span>
-                <span className="font-display text-sm font-black text-cyan-700 dark:text-[#00F0FF]">
+                <span className="font-display text-sm font-bold text-cyan-700 dark:text-[#00F0FF]">
                   {mission.difficulty}
                 </span>
               </div>
@@ -294,9 +285,8 @@ export default async function MissionDetailPage({
         {/* MISSION OBJECTIVES & CHOICES */}
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {/* Objectives Checklist */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h2 className="font-display text-base font-bold uppercase tracking-wider flex items-center gap-2 text-foreground">
-              <Target className="h-4 w-4 text-accent" /> Key Objectives
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h2 className="flex items-center gap-2 text-foreground">Key Objectives
             </h2>
             <ul className="mt-4 space-y-3">
               {mission.objectives.map((obj, i) => (
@@ -314,8 +304,8 @@ export default async function MissionDetailPage({
 
             {/* Tactical Guide Tips */}
             {mission.guideTips.length > 0 && (
-              <div className="mt-6 rounded-2xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 p-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-cyan-700 dark:text-[#00F0FF] uppercase">
+              <div className="mt-6 rounded-xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-cyan-700 dark:text-[#00F0FF]">
                   <Lightbulb className="h-4 w-4" /> Tactical Pro-Tip
                 </div>
                 {mission.guideTips.map((tip, idx) => (
@@ -333,9 +323,8 @@ export default async function MissionDetailPage({
           {/* Branching Choices & Unlocks */}
           <div className="space-y-6">
             {/* Choices */}
-            <div className="card-surface p-6 rounded-3xl border border-border">
-              <h2 className="font-display text-base font-bold uppercase tracking-wider flex items-center gap-2 text-foreground">
-                <Split className="h-4 w-4 text-gold-dark dark:text-gold-light" />{" "}
+            <div className="card-surface p-6 rounded-xl border border-border">
+              <h2 className="flex items-center gap-2 text-foreground">{" "}
                 Approaches & Branching Choices
               </h2>
               <div className="mt-4 space-y-2.5">
@@ -344,7 +333,7 @@ export default async function MissionDetailPage({
                     key={c}
                     className="rounded-xl border border-border bg-muted/60 p-3 text-xs text-muted-foreground"
                   >
-                    <span className="block text-xs uppercase font-bold text-gold-dark dark:text-gold-light mb-1">
+                    <span className="block text-xs font-bold text-gold-dark dark:text-gold-light mb-1">
                       Approach #{i + 1}:
                     </span>
                     <span>{c}</span>
@@ -354,9 +343,8 @@ export default async function MissionDetailPage({
             </div>
 
             {/* Rewards & Unlocks */}
-            <div className="card-surface p-6 rounded-3xl border border-border">
-              <h2 className="font-display text-base font-bold uppercase tracking-wider flex items-center gap-2 text-foreground">
-                <Unlock className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />{" "}
+            <div className="card-surface p-6 rounded-xl border border-border">
+              <h2 className="flex items-center gap-2 text-foreground">{" "}
                 Rewards & Permanent Unlocks
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -385,7 +373,7 @@ export default async function MissionDetailPage({
 
         {/* RELATED INTEL & MAP LINK */}
         {relatedLocation && (
-          <div className="mt-8 card-surface p-6 rounded-3xl border border-border flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="mt-8 card-surface p-6 rounded-xl border border-border flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               {relatedLocation.img ? (
                 <img
@@ -394,14 +382,14 @@ export default async function MissionDetailPage({
                   alt={relatedLocation.name}
                   width={80}
                   height={64}
-                  className="h-16 w-20 rounded-2xl object-cover border border-border"
+                  className="h-16 w-20 rounded-xl object-cover border border-border"
                 />
               ) : null}
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">
+                <span className="text-xs font-bold text-muted-foreground">
                   Mission District & Hotspot
                 </span>
-                <h3 className="font-display text-lg font-bold text-foreground">
+                <h3 className="text-foreground">
                   {relatedLocation.name}
                 </h3>
                 <p className="text-xs text-muted-foreground">

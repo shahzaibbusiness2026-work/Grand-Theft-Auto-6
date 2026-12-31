@@ -41,8 +41,8 @@ export function PlayerQuickActions() {
   return <section className="player-panel space-y-6" aria-labelledby="player-quick-title">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-pink-700 dark:text-pink-300">Make it yours</p>
-        <h2 id="player-quick-title" className="mt-1 text-xl font-bold">Your next move</h2>
+        <p className="text-xs font-bold text-pink-700 dark:text-pink-300">Make it yours</p>
+        <h2 id="player-quick-title" className="mt-1">Your next move</h2>
       </div>
       <Link className="player-button" href="/dashboard/goals">All goals & notes</Link>
     </div>
@@ -58,7 +58,7 @@ export function PlayerQuickActions() {
         <p className="text-xs text-muted-foreground">Your personal plans and notes. Account sync status appears above.</p>
       </form>
       <div>
-        <h3 className="font-bold">Your open goals <span className="text-muted-foreground">({goals.length})</span></h3>
+        <h3>Your open goals <span className="text-muted-foreground">({goals.length})</span></h3>
         {goals.length ? <ul className="mt-3 space-y-2">
           {goals.slice(0, 3).map((goal) => <li key={goal.id}>
             <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-border p-3">

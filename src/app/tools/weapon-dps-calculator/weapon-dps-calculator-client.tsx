@@ -1,17 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import {
-  Crosshair,
-  Copy,
-  Check,
-  RotateCcw,
-  Info,
-  Zap,
-  Target,
-  Timer,
-  Layers,
-} from "lucide-react";
+import { Copy, Check, RotateCcw, Info, Zap, Target, Timer, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -221,13 +211,8 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
 
   return (
     <div className="space-y-8">
-      <p className="rounded-xl border border-amber-600/40 bg-amber-500/10 p-4 text-sm">
-        <strong>Hypothetical simulation.</strong> Presets and attachment effects
-        are examples, not verified GTA VI data. Edit the input assumptions
-        below; all outputs depend on them.
-      </p>
       <fieldset className="grid grid-cols-2 gap-4 rounded-xl border border-border p-4">
-        <legend className="px-2 font-bold">Editable example inputs</legend>
+        <legend className="px-2 font-bold">Weapon numbers</legend>
         {(
           [
             ["damage", "Damage per pellet"],
@@ -258,10 +243,9 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
       </fieldset>
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* INPUTS COLUMN (5 cols) */}
-        <div className="lg:col-span-5 card-surface p-6 rounded-3xl border border-border shadow-xl space-y-5">
+        <div className="lg:col-span-5 card-surface p-6 rounded-xl border border-border space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-border">
-            <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-              <Crosshair className="h-4 w-4 text-accent" /> Loadout Builder
+            <h2 className="text-foreground flex items-center gap-2">Weapon and attachments
             </h2>
             <button
               onClick={handleReset}
@@ -290,7 +274,7 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
                 </option>
               ))}
             </select>
-            <p className="mt-1.5 text-xs text-muted-foreground font-mono">
+            <p className="mt-1.5 text-xs text-muted-foreground tabular-nums">
               {weapon.damage}
               {weapon.pellets > 1 ? ` × ${weapon.pellets} pellets` : ""} dmg ·{" "}
               {weapon.rpm} rpm · {weapon.mag} rd mag
@@ -333,7 +317,7 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
                       {a.tags.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-light"
+                          className="rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[10px] font-bold text-gold-light"
                         >
                           {t}
                         </span>
@@ -349,45 +333,43 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
         {/* OUTPUTS (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Live stat cards */}
-          <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl">
-            <h2 className="font-display text-base font-black uppercase text-foreground mb-4 flex items-center gap-2">
-              <Zap className="h-4 w-4 text-gold-light" /> {weapon.name} —
-              Simulated Outputs
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h2 className="text-foreground mb-4 flex items-center gap-2">{weapon.name}
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="rounded-2xl border border-gold/40 bg-gold/10 p-3.5 text-center">
+              <div className="rounded-xl border border-gold/40 bg-gold/10 p-3.5 text-center">
                 <Zap className="h-4 w-4 text-gold-light mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   {stats.dps.toFixed(0)}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Damage / Sec
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <Target className="h-4 w-4 text-orange-400 mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   {stats.damagePerMag.toFixed(0)}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Damage / Mag
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <Timer className="h-4 w-4 text-accent mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   {stats.timeToEmpty.toFixed(1)}s
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Time to Empty
                 </span>
               </div>
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <Layers className="h-4 w-4 text-emerald-400 mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   {stats.mag}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Mag Size
                 </span>
               </div>
@@ -407,7 +389,7 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
                   {copied ? "Loadout Copied!" : "Copy loadout summary"}
                 </span>
               </Button>
-              <span className="text-xs text-muted-foreground font-mono">
+              <span className="text-xs text-muted-foreground tabular-nums">
                 {activeAttachments.size} attachment
                 {activeAttachments.size === 1 ? "" : "s"} equipped
               </span>
@@ -415,10 +397,9 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
           </div>
 
           {/* DPS comparison chart */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-4 flex items-center gap-2">
-              <Crosshair className="h-4 w-4 text-orange-400" /> Example Presets
-              — Simulated DPS
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-4 flex items-center gap-2">
+              Example weapons compared
             </h3>
             <div className="space-y-2.5">
               {comparison.map((c) => (
@@ -444,7 +425,7 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
                       }}
                     />
                   </div>
-                  <span className="w-14 shrink-0 text-right font-mono text-xs font-bold text-foreground">
+                  <span className="w-14 shrink-0 text-right tabular-nums text-xs font-bold text-foreground">
                     {c.dps.toFixed(0)}
                   </span>
                 </div>
@@ -460,13 +441,10 @@ DPS: ${stats.dps.toFixed(1)} | Damage per shot: ${stats.perShot.toFixed(1)} | Da
       </div>
 
       {/* Disclaimer */}
-      <div className="card-surface p-5 rounded-3xl border border-border flex items-start gap-3">
+      <div className="card-surface p-5 rounded-xl border border-border flex items-start gap-3">
         <Info className="h-4 w-4 text-orange-400 shrink-0 mt-0.5" />
         <p className="text-xs leading-relaxed text-muted-foreground">
-          All inputs and attachment effects are hypothetical examples, not
-          measured or predicted GTA VI values. The formula models damage ×
-          pellets × rounds per second, with the displayed example multipliers;
-          it does not establish actual weapon balance or attachment mechanics.
+          Damage per second here is damage × pellets × rounds per second, plus the attachment effects shown. The starting numbers and attachment effects are our examples, not figures from the game.
         </p>
       </div>
     </div>

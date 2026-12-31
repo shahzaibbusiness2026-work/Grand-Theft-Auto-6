@@ -5,14 +5,7 @@ import { publicLocation } from "@/lib/world-evidence";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  MapPin,
-  Search,
-  Car,
-  Crosshair,
-  HelpCircle,
-  Navigation,
-} from "lucide-react";
+import { MapPin, Search, Car, Crosshair, HelpCircle, Navigation } from "lucide-react";
 import { type CanonicalLocation } from "@/lib/canonical-data";
 import { canonicalLocations as locationsFallback } from "@/lib/canonical-data";
 import { ConfidenceBadge } from "@/components/confidence-badge";
@@ -99,26 +92,26 @@ export function LocationsClient({
       {/* Top Banner Quick Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div className="card-carbon p-4 text-center">
-          <span className="font-display text-2xl sm:text-3xl font-black text-foreground">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-foreground">
             {locations.length}
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mt-1">
+          <span className="text-xs font-bold text-muted-foreground block mt-1">
             Directory Entries
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-accent/20 bg-accent/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-accent">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-accent">
             {districts.length - 1}
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-accent/80 block mt-1">
+          <span className="text-xs font-bold text-accent/80 block mt-1">
             Area Labels
           </span>
         </div>
         <div className="card-carbon p-4 text-center border-emerald-500/20 bg-emerald-950/10">
-          <span className="font-display text-2xl sm:text-3xl font-black text-emerald-400">
+          <span className="font-display text-2xl sm:text-3xl font-bold text-emerald-400">
             {locations.filter((l) => l.verified).length}
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400/80 block mt-1">
+          <span className="text-xs font-bold text-emerald-400/80 block mt-1">
             Source-reviewed records
 
           </span>
@@ -171,7 +164,7 @@ export function LocationsClient({
                 className={cn(
                   "text-xs px-3 py-3 rounded-full font-semibold transition-all border",
                   isSelected
-                    ? "border-primary bg-primary text-primary-foreground shadow-[0_0_12px_rgba(244,63,94,0.4)]"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card/80 text-muted-foreground hover:border-primary/40 hover:bg-card",
 
                 )}
@@ -184,12 +177,12 @@ export function LocationsClient({
       </div>
 
       {/* Locations Grid */}
-      <h2 className="font-display text-xl font-bold text-foreground">Browse all locations</h2>
+      <h2 className="text-foreground">Browse all locations</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredLocations.length === 0 ? (
           <div className="col-span-full card-carbon p-12 text-center">
             <HelpCircle className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-            <h3 className="font-display text-lg font-bold text-foreground">
+            <h3 className="text-foreground">
               No Locations Found
             </h3>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
@@ -225,7 +218,7 @@ export function LocationsClient({
                       alt={`${item.name} - GTA 6 Location`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-85 group-hover:opacity-100"
+                      className="object-cover transition-transform duration-500 opacity-85 group-hover:opacity-100"
                       loading="lazy"
                       />
                     ) : null}
@@ -238,7 +231,7 @@ export function LocationsClient({
 
                     {/* Bottom Category & Confidence */}
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-muted/80 text-foreground border border-border">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-muted/80 text-foreground border border-border">
                         {item.category}
                       </span>
                       <ConfidenceBadge
@@ -257,7 +250,7 @@ export function LocationsClient({
                       <span>{item.district}</span>
                     </div>
 
-                    <h3 className="font-display text-base font-bold text-foreground leading-snug">
+                    <h3 className="text-foreground">
                       {item.name}
                     </h3>
 
@@ -266,7 +259,7 @@ export function LocationsClient({
                     </p>
 
                     {/* Meta info chips */}
-                    <div className="space-y-1.5 pt-1 text-xs font-mono text-muted-foreground">
+                    <div className="space-y-1.5 pt-1 text-xs tabular-nums text-muted-foreground">
 
                       {/* Associated Vehicles or Weapons */}
                       {(item.relatedVehicles?.length || 0) > 0 && (
@@ -304,7 +297,7 @@ export function LocationsClient({
                   )}
 
                   <span className="text-xs px-3 py-2.5 inline-flex items-center gap-1 font-semibold text-muted-foreground">
-                    Fan concept — no dossier yet
+                    Fan concept
                   </span>
                 </div>
               </div>

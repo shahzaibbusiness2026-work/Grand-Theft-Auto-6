@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, ArrowRight, CheckCircle } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -15,8 +15,8 @@ interface NewsletterBarProps {
 }
 
 export function NewsletterBar({
-  title = "Stay Updated",
-  text = "Get the latest mission updates, guides & more.",
+  title = "Get new guides by email",
+  text = "We write when there is something new to read.",
   className,
 }: NewsletterBarProps) {
   const [email, setEmail] = useState("");
@@ -41,13 +41,9 @@ export function NewsletterBar({
 
   return (
     <div className={cn("card-surface relative overflow-hidden", className)}>
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/5 to-transparent" />
       <div className="relative flex flex-col gap-5 px-6 py-6 md:flex-row md:items-center">
-        <span className="icon-tile h-14 w-14 shrink-0 rounded-full border border-primary/50 bg-primary/10 text-primary shadow-sm" aria-hidden="true">
-          <Mail className="h-6 w-6" />
-        </span>
         <div className="flex-1">
-          <h3 className="font-display text-base font-bold uppercase tracking-wide text-primary">{title}</h3>
+          <h3>{title}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{text}</p>
         </div>
         {status === "success" ? (
@@ -63,7 +59,7 @@ export function NewsletterBar({
                 <Input
                   id="newsletter-bar-email"
                   type="email"
-                  placeholder="Enter your email address"
+                  placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -72,7 +68,7 @@ export function NewsletterBar({
                 />
               </div>
               <Button type="submit" className="shrink-0 min-h-[44px]" disabled={loading}>
-                {loading ? "..." : "Subscribe"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {loading ? "..." : "Subscribe"}
               </Button>
             </div>
           </form>

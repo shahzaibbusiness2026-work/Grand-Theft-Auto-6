@@ -1,7 +1,7 @@
 import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import { VehicleUpgradeCalculatorClient } from "./vehicle-upgrade-calculator-client";
-import { Wrench, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -65,12 +65,7 @@ export default function VehicleUpgradeCalculatorPage() {
 
         {/* Page Header */}
         <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FF2E9A]/40 bg-[#FF2E9A]/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#8F0E56] dark:text-[#FF2E9A] mb-3">
-            <Wrench className="h-3 w-3" /> Performance Tuning Utility
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-            GTA 6 <span className="text-primary">VEHICLE UPGRADE CALCULATOR</span>
-          </h1>
+<h1 className="text-foreground">GTA 6 vehicle upgrade calculator</h1>
           <p className="mt-3 text-sm text-muted-foreground">{description} Choose a vehicle, then add upgrades — transmission, boost, brakes, downforce and more — to see the cost and the performance gain of each part. Start from a budget preset like the Budget Street Build or set your own limit. Prices and gains are examples; GTA VI upgrade costs and effects are unverified.</p>
         </div>
 

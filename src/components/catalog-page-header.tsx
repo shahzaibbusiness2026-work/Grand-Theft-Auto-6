@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Car,
-  Crosshair,
-  ChevronRight,
-  Layers2,
-} from "lucide-react";
+import { Car, Crosshair, ChevronRight, Layers2 } from "lucide-react";
 import { SafeImage } from "@/components/safe-image";
 import type { CatalogKind } from "@/lib/catalog-evidence";
 import styles from "./catalog-ui.module.css";
@@ -71,7 +65,6 @@ export function CatalogPageHeader({
             ) : (
               <>
                 Browse {kind}
-                <ArrowRight size={16} aria-hidden="true" />
               </>
             )}
           </Link>
@@ -80,7 +73,6 @@ export function CatalogPageHeader({
             href={(compare ? "/" : "/compare/") + kind}
           >
             {compare ? `Browse all ${kind}` : `Compare ${kind}`}
-            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
         </div>

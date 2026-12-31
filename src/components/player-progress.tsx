@@ -34,9 +34,9 @@ export function PlayerProgress({
   return (
     <section className="player-panel space-y-4">
       {embeddedHeading ? (
-        <h2 className="text-2xl font-bold">{title}</h2>
+        <h2>{title}</h2>
       ) : (
-        <h1 className="text-2xl font-bold">{title}</h1>
+        <h1>{title}</h1>
       )}
       <p className="text-sm text-slate-400">
         Track your own progress against source-reviewed requirements. This list
@@ -111,7 +111,7 @@ export function PlayerProgress({
                   ? "Official source"
                   : "Observed and reviewed"}
               </p>
-              <h2 className="mt-2 font-bold">{item.title}</h2>
+              <h2 className="mt-2">{item.title}</h2>
               <p className="my-2 text-sm text-slate-300">{item.description}</p>
               <a
                 href={item.source}

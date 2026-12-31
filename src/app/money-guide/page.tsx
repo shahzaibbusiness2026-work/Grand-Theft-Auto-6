@@ -24,8 +24,8 @@ export default function MoneyGuidePage() {
     <SiteShell>
       <div className="container-site py-8">
         <div className="max-w-3xl mb-8">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">Guides</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground mt-2">Money Guide</h1>
+          <p className="text-xs font-bold text-primary">Guides</p>
+          <h1 className="text-foreground mt-2">Money Guide</h1>
           <p className="text-foreground/70 mt-3">GTA 6 launched on 19 November 2026, and the methods below are now verified from gameplay reporting. Payouts are ranges, not promises — they change with the car, the loot and the chapter. Our calculators demonstrate custom or fictional inputs; they do not establish GTA VI earnings.</p>
           <p className="mt-3 text-sm text-foreground/70">Correction, October 30, 2026: earlier payout and effort rankings were unsupported and have been withdrawn. Story context: <a className="underline" href="https://www.rockstargames.com/VI" target="_blank" rel="noreferrer">Rockstar&apos;s official GTA VI page</a>. Character business backgrounds: <a className="underline" href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noreferrer">Only in Leonida</a>.</p>
         </div>
@@ -34,8 +34,8 @@ export default function MoneyGuidePage() {
             <article key={m.name} className="rounded-xl border border-white/10 bg-black/20 p-5 sm:p-6 flex flex-col sm:flex-row gap-4 sm:items-start">
               <div className="flex-1">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <h2 className="font-bold text-lg">{m.name}</h2>
-                  <span className="text-xs font-black px-2 py-1 rounded-full border bg-primary/10 text-primary border-primary/40">{m.status}</span>
+                  <h2>{m.name}</h2>
+                  <span className="text-xs font-bold px-2 py-1 rounded-full border bg-primary/10 text-primary border-primary/40">{m.status}</span>
                 </div>
                 <p className="text-sm text-foreground/70 mt-2 leading-relaxed">{m.desc}</p>
               </div>

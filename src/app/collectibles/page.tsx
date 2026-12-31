@@ -1,6 +1,5 @@
 import { SiteShell } from "@/components/shells";
 import { CollectiblesClient } from "./collectibles-client";
-import {  Compass } from "lucide-react";
 import type { Metadata } from "next";
 import { canonicalCollectibles, type CanonicalCollectible } from "@/lib/canonical-data";
 import { getPublicCollectibles, type CollectibleRecord } from "@/lib/services/collectibles";
@@ -66,12 +65,7 @@ export default async function CollectiblesPage() {
       <div className="container-site py-8">
         {/* Header Hero */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-primary mb-3">
-            <Compass className="h-3 w-3" /> Leonida Collectibles Database
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground">
-            COLLECTIBLES <span className="text-primary">FINDER & GUIDE</span>
-          </h1>
+<h1 className="text-foreground">Collectibles finder & guide</h1>
           <p className="mt-3 text-sm text-muted-foreground max-w-2xl">
             Selected rumoured collectibles across the State of Leonida — hidden packages, stunt ramps, pirate radio masts, and wildlife subjects reported by the community.
             Filter by district and check off collected items. Exact locations are unconfirmed until launch.

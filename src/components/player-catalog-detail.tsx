@@ -18,7 +18,7 @@ export async function PlayerCatalogDetail({
       <Link href={`/${kind}`} className="text-sm text-gold-light">
         ← Back to {kind}
       </Link>
-      <h1 className="my-4 text-3xl font-bold">{item.name}</h1>
+      <h1 className="my-4">{item.name}</h1>
       <p className="mb-4 text-sm text-slate-400">
         Editorial category: {item.category}. A catalog identification does not
         establish gameplay specifications.
@@ -29,7 +29,7 @@ export async function PlayerCatalogDetail({
           Manage my garage & wishlist
         </Link>
       )}
-      <h2 className="mb-3 mt-6 text-lg font-bold">Reviewed evidence</h2>
+      <h2 className="mb-3 mt-6">Reviewed evidence</h2>
       {!item.claims.length && (
         <p className="text-sm text-slate-400">
           No field-specific evidence has been approved. Gameplay statistics
@@ -42,7 +42,7 @@ export async function PlayerCatalogDetail({
             key={`${claim.field}:${claim.source}`}
             className="rounded-xl border border-white/10 p-4"
           >
-            <h3 className="font-bold">{claim.field}</h3>
+            <h3>{claim.field}</h3>
             <p className="my-2 text-sm">{claim.value}</p>
             <a
               href={claim.source}

@@ -2,21 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import {
-  Wrench,
-  RotateCcw,
-  Copy,
-  Check,
-  Sparkles,
-  HelpCircle,
-  TrendingUp,
-  Gauge,
-  DollarSign,
-  ArrowRight,
-  Info,
-  Shield,
-  Palette,
-} from "lucide-react";
+import { Wrench, RotateCcw, Copy, Check, Sparkles, HelpCircle, TrendingUp, Gauge, DollarSign, Shield, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -137,8 +123,8 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
   return (
     <div className="space-y-10">
       {/* Presets Bar */}
-      <div className="card-surface p-4 rounded-2xl border border-border flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-2 flex items-center gap-1">
+      <div className="card-surface p-4 rounded-xl border border-border flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-muted-foreground mr-2 flex items-center gap-1">
           <Sparkles className="h-3.5 w-3.5 text-gold-light" /> Build Presets:
         </span>
         {PRESETS.map((p) => {
@@ -165,10 +151,9 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
       {/* Main Calculator Grid */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
         {/* INPUTS COLUMN (5 cols) */}
-        <div className="min-w-0 lg:col-span-5 card-surface p-4 sm:p-6 rounded-3xl border border-border shadow-xl space-y-5">
+        <div className="min-w-0 lg:col-span-5 card-surface p-4 sm:p-6 rounded-xl border border-border space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
-            <h2 className="font-display text-base font-black uppercase text-foreground flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-accent" /> Build Configuration
+            <h2 className="text-foreground flex items-center gap-2">Build Configuration
             </h2>
             <button
               onClick={handleReset}
@@ -182,7 +167,7 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
           <div>
             <label htmlFor="upgrade-vehicle" className="text-xs font-bold text-muted-foreground mb-1.5 flex flex-wrap gap-2 justify-between">
               <span>Example Vehicle &amp; Price</span>
-              <span className="font-mono text-gold-light font-bold">
+              <span className="tabular-nums text-gold-light font-bold">
                 ${vehicle.price.toLocaleString()}
               </span>
             </label>
@@ -235,7 +220,7 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
                       </span>
                     </span>
                     <span className="text-right shrink-0">
-                      <span className="block font-mono text-xs font-black text-foreground">
+                      <span className="block tabular-nums text-xs font-bold text-foreground">
                         ${u.cost.toLocaleString()}
                       </span>
                       {u.perf > 0 ? (
@@ -254,11 +239,11 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
         {/* OUTPUTS / STATS (7 cols) */}
         <div className="min-w-0 lg:col-span-7 space-y-6">
           {/* Totals Card */}
-          <div className="card-surface p-6 rounded-3xl border border-border shadow-2xl bg-gradient-to-br from-card via-card to-primary/5 dark:from-[#0e0717] dark:via-[#070b15] dark:to-[#040810]">
+          <div className="card-surface p-6 rounded-xl border border-border bg-gradient-to-br from-card via-card to-primary/5 dark:from-[#0e0717] dark:via-[#070b15] dark:to-[#040810]">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs uppercase font-bold text-muted-foreground">Total Build Cost</span>
-                <div className="font-display text-3xl sm:text-4xl font-black text-foreground mt-0.5">
+                <span className="text-xs font-bold text-muted-foreground">Total Build Cost</span>
+                <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-0.5">
                   ${calculations.totalBuild.toLocaleString()}
                 </div>
                 <span className="text-xs text-muted-foreground">
@@ -266,10 +251,10 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
                 </span>
               </div>
               <div className="text-right">
-                <span className="font-mono text-2xl font-black text-accent">
+                <span className="tabular-nums text-2xl font-bold text-accent">
                   +{calculations.perfPoints}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Example Perf. Pts
                 </span>
               </div>
@@ -278,8 +263,8 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
             {/* Performance Bar */}
             <div className="mt-4">
               <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
-                <span className="font-bold uppercase tracking-wider">Example Performance Points</span>
-                <span className="font-mono">{perfPct}% of max</span>
+                <span className="font-bold">Example Performance Points</span>
+                <span className="tabular-nums">{perfPct}% of max</span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/80 border border-border">
                 <div
@@ -291,32 +276,32 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
 
             {/* 3 Output Metrics */}
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <DollarSign className="h-4 w-4 text-accent mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   ${calculations.upgradeCost.toLocaleString()}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Mods Cost</span>
+                <span className="block text-xs font-bold text-muted-foreground">Mods Cost</span>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center">
                 <Gauge className="h-4 w-4 text-accent mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   {calculations.perfPoints > 0
                     ? `$${calculations.costPerPoint.toLocaleString()}`
                     : "—"}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">
+                <span className="block text-xs font-bold text-muted-foreground">
                   Cost / Perf Point
                 </span>
               </div>
 
-              <div className="rounded-2xl border border-border bg-muted/60 p-3.5 text-center col-span-2 sm:col-span-1">
+              <div className="rounded-xl border border-border bg-muted/60 p-3.5 text-center col-span-2 sm:col-span-1">
                 <TrendingUp className="h-4 w-4 text-emerald-400 mx-auto mb-1" />
-                <span className="font-mono text-lg font-black text-foreground">
+                <span className="tabular-nums text-lg font-bold text-foreground">
                   {calculations.selected.length}/{UPGRADES.length}
                 </span>
-                <span className="block text-xs uppercase font-bold text-muted-foreground">Mods Selected</span>
+                <span className="block text-xs font-bold text-muted-foreground">Mods Selected</span>
               </div>
             </div>
 
@@ -335,43 +320,42 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:text-foreground transition-colors"
               >
                 <span>Can You Afford This Build?</span>
-                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
 
           {/* SELECTED MODS BREAKDOWN */}
-          <div className="card-surface p-6 rounded-3xl border border-border">
-            <h3 className="font-display text-base font-bold uppercase tracking-wider text-foreground mb-3 flex items-center gap-2">
+          <div className="card-surface p-6 rounded-xl border border-border">
+            <h3 className="text-foreground mb-3 flex items-center gap-2">
               <Wrench className="h-4 w-4 text-accent" /> Selected Mods Breakdown
             </h3>
             {calculations.selected.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                No mods selected yet — tick upgrades on the left to price out your build.
+                Tick upgrades on the left to see the price.
               </p>
             ) : (
               <div className="space-y-2.5">
                 {calculations.selected.map((u) => (
                   <div
                     key={u.id}
-                    className="rounded-2xl border border-border bg-muted/60 p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-xl border border-border bg-muted/60 p-3.5 flex items-center justify-between gap-3"
                   >
                     <div>
-                      <h4 className="font-display text-sm font-bold text-foreground">{u.name}</h4>
+                      <h4 className="text-foreground">{u.name}</h4>
                       <p className="text-xs text-muted-foreground">
                         {u.category} &bull; {u.note}
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="font-mono font-bold text-foreground text-xs">
+                      <span className="tabular-nums font-bold text-foreground text-xs">
                         ${u.cost.toLocaleString()}
                       </span>
                       {u.perf > 0 ? (
-                        <span className="block text-xs uppercase font-black text-emerald-700 dark:text-emerald-400">
+                        <span className="block text-xs font-bold text-emerald-700 dark:text-emerald-400">
                           +{u.perf} perf
                         </span>
                       ) : (
-                        <span className="block text-xs uppercase font-black text-muted-foreground">
+                        <span className="block text-xs font-bold text-muted-foreground">
                           cosmetic
                         </span>
                       )}
@@ -386,20 +370,17 @@ Cost per Performance Point: $${calculations.costPerPoint.toLocaleString()}`;
 
       {/* FORMULA EXPLANATION & FAQ */}
       <div className="grid gap-6 md:grid-cols-2 pt-6 border-t border-border">
-        <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
-          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
-            <Info className="h-4 w-4 text-accent" /> How the Formula Works
+        <div className="card-surface p-6 rounded-xl border border-border space-y-3">
+          <h3 className="text-foreground flex items-center gap-2">
+            How it is worked out
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Total build cost is <code className="bg-muted/80 px-1.5 py-0.5 rounded text-gold-light">Base Price + Sum of Mod Costs</code>.
-            Example performance points are the sum of the selected preset values. Cost per performance
-            point equals <code className="bg-muted/80 px-1.5 py-0.5 rounded text-accent">Mods Cost / Total Perf Points</code> —
-            the example cosmetic presets add cost but no performance points. These points are not measured speed gains.
+            The total is the car’s price plus the upgrades you tick. Points are the sum of our example values, and cost per point is the upgrade cost divided by those points. Cosmetic parts add cost but no points. The points are not measured speed gains.
           </p>
         </div>
 
-        <div className="card-surface p-6 rounded-3xl border border-border space-y-3">
-          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
+        <div className="card-surface p-6 rounded-xl border border-border space-y-3">
+          <h3 className="text-foreground flex items-center gap-2">
             <HelpCircle className="h-4 w-4 text-accent" /> Upgrade Calculator FAQ
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground">

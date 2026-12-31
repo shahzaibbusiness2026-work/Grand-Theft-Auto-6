@@ -38,7 +38,7 @@ export function HeroSignup() {
   if (status === "success") {
     return (
       <div
-        className="mx-auto mt-6 flex w-full max-w-md items-center justify-center gap-2.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4"
+        className="mx-auto mt-6 flex w-full max-w-md items-center justify-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4"
         role="status"
       >
         <CheckCircle2
@@ -57,7 +57,7 @@ export function HeroSignup() {
       <form
         onSubmit={handleSubmit}
         aria-label="Get notified about GTA VI news and updates"
-        className="flex items-center gap-2 rounded-2xl border border-white/20 bg-[#0a0f1e]/90 p-2 pl-4 shadow-lg backdrop-blur-xl transition-shadow focus-within:shadow-md focus-within:border-[#FF2E9A]/50"
+        className="flex items-center gap-2 rounded-xl border border-white/20 bg-[#0a0f1e]/90 p-2 pl-4 backdrop-blur-xl transition-shadow focus-within:border-[#FF2E9A]/50"
       >
         <Mail className="h-4 w-4 shrink-0 text-white/50" aria-hidden="true" />
         <label htmlFor="hero-signup-email" className="sr-only">
@@ -77,7 +77,7 @@ export function HeroSignup() {
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-5 text-sm font-bold text-white shadow-md transition-all hover:brightness-110 active:scale-95 disabled:opacity-60"
+          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-5 text-sm font-bold text-white transition-all hover:brightness-110 active:scale-95 disabled:opacity-60"
         >
           <BellRing className="h-4 w-4" aria-hidden="true" />
           {loading ? "Joining…" : "Notify me"}
@@ -96,7 +96,7 @@ export function HeroSignup() {
           role="alert"
           className="mt-1.5 text-center text-xs font-semibold text-red-400"
         >
-          Something went wrong — please try again.
+          That did not work. Please try again.
         </p>
       )}
     </div>

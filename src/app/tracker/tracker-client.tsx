@@ -306,8 +306,8 @@ export function TrackerClient({ config }: TrackerClientProps) {
 
   if (totalMilestones === 0)
     return (
-      <section className="rounded-2xl border border-border bg-card p-6 space-y-4">
-        <h2 className="text-2xl font-bold">
+      <section className="rounded-xl border border-border bg-card p-6 space-y-4">
+        <h2>
           Checklist not yet available
         </h2>
         <p>
@@ -346,10 +346,10 @@ export function TrackerClient({ config }: TrackerClientProps) {
               color="var(--primary)"
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="font-display text-3xl font-black text-foreground">
+              <span className="font-display text-3xl font-bold text-foreground">
                 {overallPercent}%
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <span className="text-xs font-bold text-muted-foreground">
                 Total
               </span>
             </div>
@@ -357,7 +357,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
           <div className="flex-1 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
               <Trophy className="h-5 w-5 text-gold-dark dark:text-gold-light" />
-              <h2 className="font-display text-xl font-extrabold uppercase tracking-wider text-foreground">
+              <h2 className="text-foreground">
                 100% Leonida Completion
               </h2>
             </div>
@@ -365,7 +365,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
               Track all story milestones, submerged caches, high-stakes
               robberies, and pastimes across Leonida.
             </p>
-            <div className="flex items-center justify-center sm:justify-start gap-4 text-xs font-mono">
+            <div className="flex items-center justify-center sm:justify-start gap-4 text-xs tabular-nums">
               <span className="text-primary font-bold">
                 {totalCompleted} Done
               </span>
@@ -381,10 +381,10 @@ export function TrackerClient({ config }: TrackerClientProps) {
         <div className="card-carbon p-6 flex flex-col justify-between border-primary/20">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+              <span className="text-xs font-bold text-primary flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4" /> Data Sync & Backup
               </span>
-              <span className="text-xs font-mono text-muted-foreground">
+              <span className="text-xs tabular-nums text-muted-foreground">
                 Local Auto-Save
               </span>
             </div>
@@ -424,10 +424,10 @@ export function TrackerClient({ config }: TrackerClientProps) {
         {/* Interactive Map Link Box */}
         <div className="card-carbon p-6 flex flex-col justify-between bg-gradient-to-br from-card via-card to-primary/10 border-border">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-accent mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-accent mb-2">
               <MapPin className="h-3.5 w-3.5" /> Live Map Sync
             </div>
-            <h3 className="font-display text-base font-black text-foreground mb-2">
+            <h3 className="text-foreground mb-2">
               Locate Milestones on Map
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -437,7 +437,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
           </div>
           <Link
             href="/map"
-            className="btn-primary text-xs px-4 py-3 mt-4 flex items-center justify-center gap-2 font-bold tracking-wide"
+            className="btn-primary text-xs px-4 py-3 mt-4 flex items-center justify-center gap-2 font-bold"
           >
             Launch Interactive Map <ChevronRight className="h-4 w-4" />
           </Link>
@@ -446,7 +446,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
 
       {/* Category Progress Badges */}
       <div className="card-carbon p-5">
-        <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3 flex items-center gap-2">
+        <div className="text-xs font-bold text-muted-foreground mb-3 flex items-center gap-2">
           <BookOpen className="h-4 w-4 text-primary" /> Category Completion
           Breakdown ({visibleCategories.length}
           {visibleCategories.length === 1 ? " Category" : " Categories"})
@@ -474,12 +474,12 @@ export function TrackerClient({ config }: TrackerClientProps) {
                   <span className="font-semibold text-foreground truncate pr-1">
                     {cat}
                   </span>
-                  <span className="font-mono font-black text-accent">
+                  <span className="tabular-nums font-bold text-accent">
                     {stat.percent}%
                   </span>
                 </div>
                 <Progress value={stat.percent} className="h-1.5 bg-muted" />
-                <div className="flex justify-between items-center text-xs text-muted-foreground mt-1.5 font-mono">
+                <div className="flex justify-between items-center text-xs text-muted-foreground mt-1.5 tabular-nums">
                   <span>
                     {stat.completed} / {stat.total}
                     {categoryWeights[cat] != null && (
@@ -557,7 +557,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
         {filteredMilestones.length === 0 ? (
           <div className="card-carbon p-12 text-center">
             <HelpCircle className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-            <h3 className="font-display text-lg font-bold text-foreground">
+            <h3 className="text-foreground">
               No Milestones Found
             </h3>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
@@ -608,7 +608,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
                   {/* Main Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border">
                         {item.category}
                       </span>
                       <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
@@ -636,7 +636,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
                     </p>
 
                     <div className="mt-2.5 flex flex-wrap items-center gap-4 text-xs">
-                      <div className="flex items-center gap-1.5 text-gold-dark dark:text-gold-light font-mono text-xs">
+                      <div className="flex items-center gap-1.5 text-gold-dark dark:text-gold-light tabular-nums text-xs">
                         <Trophy className="h-3.5 w-3.5 text-gold-dark dark:text-gold-light" />
                         <span>Reward: {item.reward}</span>
                       </div>
@@ -665,8 +665,8 @@ export function TrackerClient({ config }: TrackerClientProps) {
 
                     {/* Personal Note Box */}
                     {userNote && !isEditing && (
-                      <div className="mt-2.5 p-2.5 rounded-lg bg-muted/50 border border-border text-xs text-foreground font-mono">
-                        <span className="text-primary font-bold uppercase tracking-wider text-xs block mb-1">
+                      <div className="mt-2.5 p-2.5 rounded-lg bg-muted/50 border border-border text-xs text-foreground tabular-nums">
+                        <span className="text-primary font-bold text-xs block mb-1">
                           Personal Field Note:
                         </span>
                         {userNote}
@@ -675,8 +675,8 @@ export function TrackerClient({ config }: TrackerClientProps) {
 
                     {/* Note Editor Drawer */}
                     {isEditing && (
-                      <div className="mt-3 p-3 rounded-lg bg-card border border-primary/40 shadow-lg space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
+                      <div className="mt-3 p-3 rounded-lg bg-card border border-primary/40 space-y-2">
+                        <label className="text-xs font-bold text-muted-foreground block">
                           Add Field Note for: {item.title}
                         </label>
                         <textarea
@@ -684,7 +684,7 @@ export function TrackerClient({ config }: TrackerClientProps) {
                           value={noteText}
                           onChange={(e) => setNoteText(e.target.value)}
                           placeholder="e.g., Hidden package located underneath eastern dock piling at low tide..."
-                          className="w-full bg-background border border-border rounded-lg p-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 font-mono transition-all"
+                          className="w-full bg-background border border-border rounded-lg p-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 tabular-nums transition-all"
                         />
                         <div className="flex justify-end gap-2">
                           <button

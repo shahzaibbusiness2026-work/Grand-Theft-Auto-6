@@ -26,16 +26,16 @@ export default function BusinessesPage() {
     <SiteShell>
       <div className="container-site py-8">
         <div className="max-w-3xl mb-8">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">Fan concepts · Not confirmed</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground mt-2">Businesses</h1>
+          <p className="text-xs font-bold text-primary">Fan concepts · Not confirmed</p>
+          <h1 className="text-foreground mt-2">Businesses</h1>
           <p className="text-foreground/70 mt-3">This is a fan-made concept list, not a guide to confirmed GTA VI features. Rockstar has not verified these businesses as purchasable, their income, or how they would operate. Calculator links below use hypothetical inputs only.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {BIZ.map((b) => (
             <article key={b.name} className="rounded-xl border border-white/10 bg-black/20 p-5 flex flex-col">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="font-bold text-lg leading-snug">{b.name}</h2>
-                <span className="shrink-0 text-xs font-black px-2 py-1 rounded-full border bg-primary/10 text-primary border-primary/40">Fan concept</span>
+                <h2>{b.name}</h2>
+                <span className="shrink-0 text-xs font-bold px-2 py-1 rounded-full border bg-primary/10 text-primary border-primary/40">Fan concept</span>
               </div>
               <p className="text-sm text-foreground/70 mt-2 leading-relaxed flex-1">{b.desc}</p>
               <p className="text-sm text-foreground/90 mt-3"><strong>Evidence:</strong> No verified ownership or income data.</p>

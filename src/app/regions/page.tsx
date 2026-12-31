@@ -15,14 +15,9 @@ export const metadata: Metadata = {
 export default function RegionsHubPage() {
   return (
     <SiteShell>
-      <main className="min-h-screen bg-[#000713] text-white">
+      <main className="on-dark min-h-screen bg-[#000713] text-white">
         <section className="container-site px-4 pt-12 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#34D399]">
-            Leonida
-          </p>
-          <h1 className="mt-2 text-4xl font-black tracking-tight md:text-5xl">
-            GTA 6 Regions
-          </h1>
+          <h1>GTA 6 Regions</h1>
           <p className="mt-3 max-w-3xl text-white/70">
             Rockstar highlights six Leonida destinations, from Vice City to
             Mount Kalaga, in <a href={ROCKSTAR_LEONIDA_PLACES_URL} className="underline text-white">Only in Leonida</a>.
@@ -30,24 +25,19 @@ export default function RegionsHubPage() {
             Region boundaries on our interactive map follow the county names on Rockstar’s map.
           </p>
           <p className="mt-3 max-w-3xl text-white/70">
-            The six regions are Vice City — Rockstar&apos;s sun and fun capital
-            of America; the Leonida Keys, a tropical archipelago where
-            Jason&apos;s story begins; Grassrivers, the untamable jewel of
-            Leonida&apos;s crown; Port Gellhorn, the forgotten coast of cheap
-            motels and shut-down attractions; Ambrosia, the industrial heart
-            built around the Allied Crystal sugar refinery; and Mount Kalaga,
-            the state&apos;s wild backwoods. Each region page quotes
-            Rockstar&apos;s own description and lists the places, people and
-            details the trailers and official material actually confirm.
+            Vice City is the big city on the coast. The Leonida Keys are the
+            islands where Jason&apos;s story begins, and Grassrivers is the
+            swamp. Port Gellhorn is a run-down coast of cheap motels, Ambrosia
+            grew up around the Allied Crystal sugar refinery, and Mount Kalaga
+            is the wild backcountry. Open a region for Rockstar&apos;s own
+            description and the places and people shown there.
           </p>
           <p className="mt-4 text-sm text-white/70">
-            Explore the{" "}
+            See all six on the{" "}
             <Link href="/map" className="underline text-white">
               GTA 6 map
-            </Link>{" "}
-            with provisional pins and device-local notes. Pin placement is
-            separate from Rockstar&apos;s confirmed destination names.
-            {" "}The text under the map explains how to find each region.
+            </Link>
+            .
           </p>
         </section>
         <section className="container-site px-4 pb-16">
@@ -56,22 +46,19 @@ export default function RegionsHubPage() {
               <Link
                 key={region.slug}
                 href={`/regions/${region.slug}`}
-                className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition hover:border-white/30"
+                className="group overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-white/30"
               >
                 <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
                     src={region.hero}
                     alt={region.heroAlt}
                     fill
-                    className="object-cover transition duration-300 group-hover:scale-105"
+                    className="object-cover transition duration-300"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
                 <div className="p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#34D399]">
-                    Rockstar confirmed
-                  </p>
-                  <h2 className="mt-1 text-xl font-bold">{region.name}</h2>
+                  <h2>{region.name}</h2>
                   <p className="mt-1 text-sm text-white/60">
                     {region.tagline}
                   </p>

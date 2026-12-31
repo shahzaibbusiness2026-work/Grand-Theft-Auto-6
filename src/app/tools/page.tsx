@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Wrench } from "lucide-react";
+import { Wrench } from "lucide-react";
 import { SiteShell } from "@/components/shells";
 import { serializeJsonLd } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -67,9 +67,7 @@ export default function ToolsPage() {
         {/* Header Hero */}
         <div className="mb-10">
           <div className="relative z-10 max-w-2xl space-y-4">
-            <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground">
-              GTA 6 tools and calculators
-            </h1>
+            <h1 className="text-foreground">GTA 6 tools and calculators</h1>
             <p className="text-base text-muted-foreground leading-relaxed">
               {ALL_TOOLS.length} free tools for GTA 6: an interactive map of Leonida, vehicle and weapon comparisons, money calculators and checklists. No account needed. Tools marked “Example numbers” let you plan with your own figures, because the game&apos;s exact values are not confirmed.
             </p>
@@ -83,7 +81,7 @@ export default function ToolsPage() {
             return (
               <section key={cat} className="space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-2">
-                  <h2 className="font-display text-2xl font-bold text-foreground">
+                  <h2 className="text-foreground">
                     {cat}
                   </h2>
                   <span className="text-sm text-muted-foreground">
@@ -110,7 +108,7 @@ export default function ToolsPage() {
                             )}
                           </div>
 
-                          <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                          <h3 className="text-foreground group-hover:text-primary transition-colors">
                             {t.name}
                           </h3>
 
@@ -121,7 +119,6 @@ export default function ToolsPage() {
 
                         <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-sm font-semibold text-accent group-hover:text-foreground transition-colors">
                           <span>Open</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </div>
                       </Link>
                     );
@@ -135,11 +132,11 @@ export default function ToolsPage() {
         {/* Suggest / Contact Bar */}
         <div className="card-carbon p-6 md:p-8 mt-16 border-border flex flex-col sm:flex-row items-center justify-between gap-6 bg-card/60">
           <div className="flex items-center gap-4">
-            <span className="h-12 w-12 rounded-2xl bg-primary/20 text-primary flex items-center justify-center flex-shrink-0">
+            <span className="h-12 w-12 rounded-xl bg-primary/20 text-primary flex items-center justify-center flex-shrink-0">
               <Wrench className="h-6 w-6" />
             </span>
             <div>
-              <h3 className="font-display text-base font-bold text-foreground uppercase tracking-wider">
+              <h3 className="text-foreground">
                 Missing a tool?
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5">

@@ -101,7 +101,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
       {/* LEFT SIDEBAR */}
       <aside className="hidden space-y-6 lg:block">
         <div className="card-surface p-4">
-          <h2 className="px-2 font-display text-xl font-bold text-foreground">Guide Categories</h2>
+          <h2 className="px-2 text-foreground">Guide Categories</h2>
           <nav aria-label="Guide categories" className="mt-4 space-y-1">
             {liveCategories.map((c) => (
               <button
@@ -129,7 +129,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
         {/* Hub hero */}
         <div className="card-surface relative overflow-hidden">
           <div className="relative p-6">
-            <h1 className="font-display text-4xl sm:text-5xl font-black uppercase leading-tight tracking-tight text-foreground">GTA 6 Guides</h1>
+            <h1 className="text-foreground">GTA 6 Guides</h1>
             <p className="mt-2 max-w-2xl text-base text-muted-foreground">Find the right guide for what you&apos;re doing in GTA 6. Start with setup and controls, look up a weapon or vehicle pickup, or see what counts toward 100% completion.</p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
               <Link className="underline" href="/guides/gta-6-beginners-guide">Start your first session</Link>
@@ -151,7 +151,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
         {/* A shelf with one or two items reads as a hole in the page. */}
         {featuredCards.length > 2 && <div className="card-surface p-6">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-bold text-foreground">Featured Guides</h2>
+            <h2 className="text-foreground">Featured Guides</h2>
             <a href="#browse-guides" className="flex items-center gap-1 text-xs font-semibold text-accent px-2 py-2">
               View All <ChevronRight className="h-3 w-3" />
             </a>
@@ -171,7 +171,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
                       <Clock className="h-3 w-3" /> {g.read}
                     </p>
                   ) : null}
-                  <h3 className="mt-1.5 font-display text-sm font-bold leading-snug">{g.title}</h3>
+                  <h3 className="mt-1.5">{g.title}</h3>
                   <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{g.desc}</p>
                 </div>
               </Link>
@@ -182,7 +182,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
         {/* Popular list */}
         <div id="browse-guides" className="card-surface scroll-mt-24 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-bold text-foreground">Browse Guides</h2>
+            <h2 className="text-foreground">Browse Guides</h2>
           </div>
           <ul className="mt-5 space-y-3">
             {/* Every guide is a plain link in the HTML. Behind a button, crawlers
@@ -192,7 +192,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
                 <Link href={g.href} className="flex min-w-0 flex-1 items-center gap-4">
                 <SafeImage loading="lazy" src={g.img} alt={g.title} width={320} height={180} sizes="(max-width: 639px) 96px, 160px" style={g.filter ? { filter: g.filter } : undefined} className="aspect-[4/3] w-24 shrink-0 self-start rounded-md object-cover sm:aspect-video sm:w-40" />
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-bold leading-snug">{g.title}</h3>
+                  <h3>{g.title}</h3>
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{g.desc}</p>
                   <p className="mt-1.5 text-xs font-medium text-muted-foreground">
                     {[g.tag || g.category, g.read].filter(Boolean).join(", ")}
@@ -209,7 +209,7 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
       {/* RIGHT SIDEBAR */}
       <aside className="space-y-6">
         <div className="card-surface p-5">
-          <h2 className="font-display text-xl font-bold">Quick Links</h2>
+          <h2>Quick Links</h2>
           <div className="mt-4 grid grid-cols-3 gap-2.5">
             {quickLinks.map((q) => (
               <a key={q.label} href={q.href} className="card-surface flex flex-col items-center gap-2 px-2 py-4 text-center transition-colors hover:border-accent/60">
@@ -222,13 +222,13 @@ export function GuidesClient({ guides }: { guides?: GuideRecord[] }) {
 
         {weekTop.length > 0 && <div className="card-surface p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-bold">Editor&apos;s Picks</h2>
+            <h2>Editor&apos;s Picks</h2>
             <a href="#browse-guides" className="text-xs font-semibold text-accent px-2 py-2">View All</a>
           </div>
           <ul className="mt-4 space-y-3">
             {weekTop.map((w, i) => (
               <li key={w.title} className="flex items-center gap-3">
-                <span className="w-4 text-center font-display text-[13px] font-extrabold text-accent">{i + 1}</span>
+                <span className="w-4 text-center font-display text-[13px] font-bold text-accent">{i + 1}</span>
                 {w.img ? (
                   <SafeImage loading="lazy" src={w.img} alt={w.title} width={96} height={96} sizes="48px" className="aspect-square w-12 shrink-0 rounded-md object-cover" />
                 ) : null}

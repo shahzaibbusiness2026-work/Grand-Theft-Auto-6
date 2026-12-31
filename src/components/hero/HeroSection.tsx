@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Car, Coins, Crosshair, Gamepad2, Map, Newspaper, Star } from "lucide-react";
+import {
+  BookOpen,
+  Car,
+  Coins,
+  Crosshair,
+  Gamepad2,
+  Map,
+  Newspaper,
+  Star,
+} from "lucide-react";
 import { HeroBackground } from "./HeroBackground";
 import { HeroSearch } from "./HeroSearch";
 import type { ComprehensiveSiteSettings } from "@/lib/services/settings";
@@ -32,8 +41,6 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
   const trust = [
     counts?.vehicles ? `${counts.vehicles} vehicles` : null,
     counts?.weapons ? `${counts.weapons} weapons` : null,
-    "every stat sourced",
-    "updated daily",
   ].filter(Boolean);
 
   return (
@@ -48,11 +55,11 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
         </h1>
 
         <div className="hero-enter w-full" style={{ animationDelay: "0.05s" }}>
-          <p className="font-display text-5xl font-extrabold leading-none text-white sm:text-6xl lg:text-7xl">
-            GTA 6 is <span className="text-[#FF2E9A]">OUT NOW</span>
+          <p className="mx-auto max-w-[15ch] font-display text-[2.375rem] font-bold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:max-w-[18ch] lg:text-[4.25rem]">
+            Find cars, guns and places in GTA 6
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">
-            Prices, locations and stats for every car and weapon, each with its source.
+            Prices, speeds, damage and where to find them, with the sources named.
           </p>
         </div>
 
@@ -69,13 +76,13 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
             <Link
               key={href}
               href={href}
-              className="group flex items-center gap-3 rounded-2xl border border-white/15 bg-black/45 px-3.5 py-3 text-left backdrop-blur-xl transition-colors hover:border-[#FF2E9A]/70 hover:bg-black/65 lg:flex-col lg:items-start lg:gap-2"
+              className="group flex items-center gap-3 rounded-xl border border-white/15 bg-black/45 px-3.5 py-3 text-left backdrop-blur-xl transition-colors hover:border-[#FF2E9A]/70 hover:bg-black/65 lg:flex-col lg:items-start lg:gap-2"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FF2E9A]/35 bg-[#FF2E9A]/10 text-[#FF5CAD]">
                 <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block font-display text-lg font-bold leading-tight text-white">{label}</span>
+                <span className="block text-base font-semibold leading-tight text-white">{label}</span>
                 <span className="hidden truncate text-xs text-white/65 sm:block">{hint}</span>
               </span>
             </Link>
@@ -83,10 +90,10 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
         </nav>
 
         <p
-          className="hero-enter mt-5 text-xs font-medium uppercase tracking-[0.12em] text-white/65 sm:text-[13px]"
+          className="hero-enter mt-5 text-xs font-medium text-white/65 sm:text-[13px]"
           style={{ animationDelay: "0.45s" }}
         >
-          {trust.join(" · ")}
+          {trust.join(" and ")} so far
         </p>
       </div>
 
@@ -95,7 +102,7 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
           className="hero-enter relative z-0 mx-auto mt-7 w-full max-w-5xl border-t pt-5"
           style={{ animationDelay: "0.55s", borderColor: "rgba(255,255,255,0.12)" }}
         >
-          <p className="mb-3 text-left font-display text-sm font-bold uppercase tracking-[0.14em] text-[#FF5CAD]">
+          <p className="mb-3 text-left text-sm font-semibold text-white/80">
             This week
           </p>
           <ul className="grid gap-3 md:grid-cols-3">
@@ -106,13 +113,12 @@ export function HeroSection({ settings, latest = [], counts }: HeroSectionProps)
                   <Link href={item.href} className="group flex items-start gap-3 text-left">
                     <Icon className="mt-0.5 h-4 w-4 shrink-0 text-white/55" aria-hidden="true" />
                     <span className="min-w-0">
-                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-white/55">
+                      <span className="block text-[11px] font-semibold text-white/55">
                         {item.label}
-                        {item.meta ? ` · ${item.meta}` : ""}
+                        {item.meta ? `, ${item.meta}` : ""}
                       </span>
                       <span className="line-clamp-2 text-sm font-semibold text-white group-hover:text-[#FF8CC6]">
                         {item.title}
-                        <ArrowRight className="ml-1 inline h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </span>
                   </Link>
