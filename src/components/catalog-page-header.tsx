@@ -9,6 +9,7 @@ import {
 import { SafeImage } from "@/components/safe-image";
 import type { CatalogKind } from "@/lib/catalog-evidence";
 import styles from "./catalog-ui.module.css";
+import view from "./comparison.module.css";
 
 export function CatalogPageHeader({
   kind,
@@ -133,5 +134,40 @@ export function CatalogSwitcher({
         );
       })}
     </nav>
+  );
+}
+
+/** Slim dark heading that runs straight into the picks on the comparison pages. */
+export function ComparisonHeader({ kind }: { kind: CatalogKind }) {
+  const vehicles = kind === "vehicles";
+  return (
+    <header className={view.head}>
+      <div className={view.wrap}>
+        <nav aria-label="Breadcrumb" className={view.crumbs}>
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={"/" + kind}>{vehicles ? "Vehicles" : "Weapons"}</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Comparison</span>
+        </nav>
+        <div className={view.titleRow}>
+          <div>
+            <h1 className={view.title}>GTA 6 {vehicles ? "Vehicle" : "Weapon"} Comparison</h1>
+            <p className={view.intro}>
+              {vehicles
+                ? "Put up to four GTA 6 vehicles side by side and see which is faster, tougher and better to drive."
+                : "Put up to four GTA 6 weapons side by side and see which hits harder, what each one costs and where to get it."}
+            </p>
+          </div>
+          <nav aria-label="Comparison tools" className={view.switch}>
+            {(["vehicles", "weapons"] as const).map((k) => (
+              <Link key={k} href={"/compare/" + k} aria-current={kind === k ? "page" : undefined}>
+                {k === "vehicles" ? "Vehicles" : "Weapons"}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
   );
 }

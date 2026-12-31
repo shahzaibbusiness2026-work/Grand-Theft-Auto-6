@@ -1252,3 +1252,15 @@
     transition: none;
   }
 }
+
+/* In the picker on a phone the class tabs scroll in one row, so the items show at once. */
+@media (max-width: 767px) {
+  .dialogBody .tabList {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dialogBody .tabButton {
+    flex: none;
+  }
+}

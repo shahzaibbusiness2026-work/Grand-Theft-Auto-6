@@ -114,6 +114,24 @@ export function editorialCategory(value: string): string {
     pistols: "Pistol",
     shotguns: "Shotgun",
     smgs: "SMG",
+    muscle: "Muscle Car",
+    // One shelf per kind of weapon. The shop's exact wording ("Service Pistol")
+    // stays on the weapon's page as its Weapon class.
+    "compact pistol": "Pistol",
+    "heavy pistol": "Pistol",
+    "military pistol": "Pistol",
+    "service pistol": "Pistol",
+    "magnum revolver": "Revolver",
+    "machine pistol": "SMG",
+    "micro smg": "SMG",
+    "tactical smg": "SMG",
+    "carbine rifle": "Assault Rifle",
+    "tactical rifle": "Assault Rifle",
+    "hunting sniper rifle": "Sniper Rifle",
+    "sporting sniper rifle": "Sniper Rifle",
+    "pump action shotgun": "Shotgun",
+    "stubby shotgun": "Shotgun",
+    "unarmed combat": "Melee",
   };
   const trimmed = value.trim();
   return aliases[trimmed.toLowerCase()] || trimmed || "Uncategorized";

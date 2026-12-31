@@ -1,361 +1,193 @@
 "use client";
-import { catalogEntryPath } from "@/lib/catalog-detail-availability";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Download, Link2 } from "lucide-react";
 import Link from "@/components/player-tool-link";
-import {
-  ChevronDown,
-  Download,
-  ExternalLink,
-  Minus,
-  RotateCcw,
-  Share2,
-} from "lucide-react";
 import type { CatalogKind, EvidenceEntry } from "@/lib/catalog-evidence";
-import {
-  comparisonGroups,
-  claimFor,
-  comparisonCsv,
-} from "@/lib/comparison-fields";
+import { comparisonCsv, comparisonGroups } from "@/lib/comparison-fields";
+import { comparisonRows, comparisonVerdict, type FactRow } from "@/lib/comparison-scores";
+import { formatRatingValue } from "@/lib/catalog-summary";
+import { catalogEntryPath } from "@/lib/catalog-detail-availability";
 import { selectionUrl } from "@/lib/catalog-selection";
-import styles from "./catalog-ui.module.css";
+import styles from "./comparison.module.css";
 
-export function EvidenceComparison({
-  kind,
-  entries,
-  onRemove,
-  onReset,
-}: {
-  kind: CatalogKind;
-  entries: EvidenceEntry[];
-  onRemove: (id: string) => void;
-  onReset: () => void;
-}) {
-  const [group, setGroup] = useState("");
-  const [query, setQuery] = useState("");
-  const [reviewed, setReviewed] = useState(false);
-  const [differences, setDifferences] = useState(false);
+const amount = (value: string) => value.match(/^(\$[\d,]+(?:\.\d+)?)\s*(.*)$/);
+
+function Unknown() {
+  return (
+    <span className={styles.none}>
+      <span aria-hidden="true">–</span>
+      <span className="sr-only">Not confirmed yet</span>
+    </span>
+  );
+}
+
+function Facts({ title, rows, entries }: { title: string; rows: FactRow[]; entries: EvidenceEntry[] }) {
+  if (!rows.length) return null;
+  return (
+    <section className={styles.block}>
+      <h2 className={styles.heading}>{title}</h2>
+      <dl className={styles.facts}>
+        {rows.map((row) => (
+          <div key={row.field} className={styles.fact} data-long={row.long}>
+            <dt>{row.label}</dt>
+            {row.values.map((value, i) => {
+              const price = value ? amount(value) : null;
+              return (
+                <dd key={entries[i].id}>
+                  <span className={styles.factName}>{entries[i].name}</span>
+                  {price ? (
+                    <>
+                      <strong className={styles.amount}>{price[1]}</strong> {price[2]}
+                    </>
+                  ) : (
+                    value ?? <Unknown />
+                  )}
+                </dd>
+              );
+            })}
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function EvidenceComparison({ kind, entries }: { kind: CatalogKind; entries: EvidenceEntry[] }) {
   const [message, setMessage] = useState("");
   const [shareLink, setShareLink] = useState("");
-  const [expanded, setExpanded] = useState(["Identity & appearance"]);
   const selectionKey = entries.map((entry) => entry.id).join(",");
   useEffect(() => {
     setShareLink("");
     setMessage("");
   }, [selectionKey]);
-  const groups = useMemo(
-    () => comparisonGroups(kind, entries),
-    [kind, entries],
-  );
+  const { scores, get, specs, unconfirmed } = useMemo(() => comparisonRows(kind, entries), [kind, entries]);
+  // The names follow the reader only once the photos have scrolled away.
+  const top = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    if (query || group || reviewed) setExpanded(groups.map((g) => g.name));
-  }, [query, group, reviewed, groups]);
-  const shown = groups
-    .filter((g) => !group || g.name === group)
-    .map((g) => ({
-      ...g,
-      fields: g.fields.filter((field) => {
-        const claims = entries.map((e) => claimFor(e, field));
-        if (reviewed && !claims.some(Boolean)) return false;
-        if (
-          differences &&
-          entries.length > 1 &&
-          claims.every(Boolean) &&
-          new Set(claims.map((c) => c?.value)).size === 1
-        )
-          return false;
-        return (
-          !query ||
-          [field, ...claims.map((c) => c?.value || "Not verified")]
-            .join(" ")
-            .toLowerCase()
-            .includes(query.trim().toLowerCase())
-        );
-      }),
-    }))
-    .filter((g) => g.fields.length);
-  const fieldCount = groups.reduce((n, g) => n + g.fields.length, 0);
-  const visibleCount = shown.reduce((n, g) => n + g.fields.length, 0);
-  const resetFilters = () => {
-    setGroup("");
-    setQuery("");
-    setReviewed(false);
-    setDifferences(false);
-    setExpanded(["Identity & appearance"]);
-  };
-  const share = async () => {
-    const url = selectionUrl(
-      new URL(window.location.href),
-      entries.map((e) => e.id),
+    if (!top.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      // Everything below the header counts as "in view", so a fast flick past it still registers.
+      { rootMargin: "-65px 0px 99999px 0px" },
     );
+    observer.observe(top.current);
+    return () => observer.disconnect();
+  }, []);
+  const verdict = comparisonVerdict(entries, scores);
+  const pair = entries.length === 2;
+
+  const share = async () => {
+    const url = selectionUrl(new URL(window.location.href), entries.map((e) => e.id));
     url.hash = "";
-    setShareLink(url.href);
     try {
       await navigator.clipboard.writeText(url.href);
-      setMessage("Comparison link copied.");
+      setMessage("Link copied.");
     } catch {
-      setMessage("Select and copy the comparison link below.");
+      setShareLink(url.href);
+      setMessage("Copy the link below.");
     }
   };
   // A real download link supports keyboard activation and Save link as.
-  // The small four-item export needs no short-lived blob URL or extra request.
   const downloadHref =
     "data:text/csv;charset=utf-8,%EF%BB%BF" +
-    encodeURIComponent(
-      comparisonCsv(
-        entries,
-        shown.flatMap((g) => g.fields),
-      ),
-    );
+    encodeURIComponent(comparisonCsv(entries, comparisonGroups(kind, entries).flatMap((g) => g.fields)));
+
   return (
-    <section aria-labelledby="comparison-details-heading">
-      <div className={styles.detailsHeader}>
-        <div>
-          <h2 id="comparison-details-heading">The details, side by side.</h2>
-          <p>
-            {fieldCount} comparison fields · {entries.length} selected {kind}
-          </p>
+    <div className={styles.results} style={{ "--picks": entries.length } as React.CSSProperties}>
+      <div ref={top} className={styles.marker} />
+      <div className={styles.names} data-on={scrolled} aria-hidden="true">
+        <div className={styles.columns}>
+          {entries.map((e) => <span key={e.id}>{e.name}</span>)}
         </div>
-        <div className={styles.actions}>
-          <button type="button" className={styles.secondary} onClick={share}>
-            <Share2 size={14} aria-hidden="true" />
-            Share comparison
+      </div>
+
+      {scores.length > 0 && (
+        <section className={styles.block} aria-labelledby="scores-heading">
+          <h2 id="scores-heading" className={styles.heading}>Scores out of 10</h2>
+          {verdict.length > 0 && <p className={styles.verdict}>{verdict.join(" ")}</p>}
+          <table className={pair ? `${styles.scores} ${styles.pair}` : styles.scores}>
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">Score</th>
+                {entries.map((e) => <th scope="col" key={e.id}>{e.name}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {scores.map((row) => (
+                <tr key={row.field}>
+                  <th scope="row">{row.label}</th>
+                  {row.scores.map((score, i) => (
+                    <td key={entries[i].id} data-lead={row.leader === i}>
+                      {score === null ? (
+                        <Unknown />
+                      ) : (
+                        <span className={styles.number}>{formatRatingValue(score)}</span>
+                      )}
+                      <span className={styles.track} aria-hidden="true">
+                        <span style={{ width: `${(score ?? 0) * 10}%` }} />
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      <Facts title="Price and where to get it" rows={get} entries={entries} />
+      <Facts title="Specifications" rows={specs} entries={entries} />
+
+      <section className={styles.block} aria-label="Sources and sharing">
+        <div className={styles.tools}>
+          <button type="button" onClick={share}>
+            <Link2 size={17} aria-hidden="true" /> Copy link
           </button>
-          <a
-            className={styles.secondary}
-            href={downloadHref}
-            download={"taish-" + kind + "-comparison.csv"}
-            onClick={() =>
-              setMessage(
-                `Export requested with ${visibleCount} visible fields and their source reviews.`,
-              )
-            }
-          >
-            <Download size={14} aria-hidden="true" />
-            Download CSV
+          <a href={downloadHref} download={`taish-${kind}-comparison.csv`}>
+            <Download size={17} aria-hidden="true" /> Download as spreadsheet
           </a>
-          <button
-            type="button"
-            className={styles.secondary}
-            onClick={() => {
-              onReset();
-              resetFilters();
-            }}
-          >
-            <RotateCcw size={14} aria-hidden="true" />
-            Reset comparison
-          </button>
+          <span role="status">{message}</span>
         </div>
-      </div>
-      <div className={styles.detailTools}>
-        <label>
-          Find a detail
+        {shareLink && (
           <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className={styles.input}
-            placeholder={
-              kind === "vehicles"
-                ? "Speed, engine, price, customization…"
-                : "Damage, reload, attachments, price…"
-            }
-          />
-        </label>
-        <label>
-          Field group
-          <select
-            value={group}
-            onChange={(e) => setGroup(e.target.value)}
-            className={styles.select}
-          >
-            <option value="">All details ({fieldCount})</option>
-            {groups.map((g) => (
-              <option key={g.name} value={g.name}>
-                {g.name} ({g.fields.length})
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className={styles.detailChecks}>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={reviewed}
-              onChange={(e) => setReviewed(e.target.checked)}
-            />
-            Reviewed fields only
-          </label>
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={differences}
-              onChange={(e) => setDifferences(e.target.checked)}
-            />
-            Hide matching reviewed values
-          </label>
-          <button
-            type="button"
-            className={styles.textButton}
-            onClick={resetFilters}
-          >
-            Clear filters
-          </button>
-        </div>
-      </div>
-      <p role="status" className={styles.status}>
-        {message}
-      </p>
-      {shareLink && (
-        <label className="mt-3 block text-xs font-semibold">
-          Comparison link
-          <input
-            className={styles.input}
+            className={styles.shareLink}
+            aria-label="Comparison link"
             readOnly
             value={shareLink}
             onFocus={(e) => e.currentTarget.select()}
           />
-        </label>
-      )}
-      <div className={styles.groupActions}>
-        <p>
-          {visibleCount} of {fieldCount} fields · Unknown values stay “Not
-          verified”.
-        </p>
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.textButton}
-            onClick={() => setExpanded(groups.map((g) => g.name))}
-          >
-            Expand all
-          </button>
-          <button
-            type="button"
-            className={styles.textButton}
-            onClick={() => setExpanded([])}
-          >
-            Collapse all
-          </button>
-        </div>
-      </div>
-      {shown.map((g) => (
-        <details
-          key={g.name}
-          className={styles.tableGroup}
-          open={expanded.includes(g.name)}
-        >
-          <summary
-            className={styles.groupSummary}
-            onClick={(event) => {
-              event.preventDefault();
-              setExpanded((previous) =>
-                previous.includes(g.name)
-                  ? previous.filter((name) => name !== g.name)
-                  : [...previous, g.name],
-              );
-            }}
-          >
-            <span>{g.name}</span>
-            <span className={styles.fieldCount}>{g.fields.length} fields</span>
-            <ChevronDown size={17} aria-hidden="true" />
-          </summary>
-          <div
-            role="region"
-            aria-label={g.name + " comparison table"}
-            tabIndex={0}
-            className={styles.tableRegion}
-          >
-            <table className={styles.table}>
-              <caption className="sr-only">
-                {g.name}: reviewed sources for selected {kind}. Scroll
-                horizontally to view all selections.
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Detail</th>
-                  {entries.map((e) => (
-                    <th scope="col" key={e.id}>
-                      <Link href={catalogEntryPath(kind, e)}>{e.name}</Link>
-                      <button
-                        type="button"
-                        className={styles.textButton}
-                        onClick={() => onRemove(e.id)}
-                        aria-label={`Remove ${e.name} from ${g.name} comparison`}
-                      >
-                        Remove
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {g.fields.map((field) => (
-                  <tr key={field}>
-                    <th scope="row">{field}</th>
-                    {entries.map((e) => {
-                      const c = claimFor(e, field);
-                      return (
-                        <td key={e.id}>
-                          {c ? (
-                            <>
-                              <p>{c.value}</p>
-                              <details className={styles.source}>
-                                <summary>Source & review</summary>
-                                <a
-                                  href={c.source}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  {c.locator}
-                                  <ExternalLink size={11} aria-hidden="true" />
-                                </a>
-                                <p>
-                                  {c.reviewer} · {c.reviewedAt}
-                                </p>
-                              </details>
-                            </>
-                          ) : (
-                            <span className={styles.unverified}>
-                              <Minus size={12} aria-hidden="true" />
-                              Not verified
-                            </span>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
+        )}
+        {unconfirmed.length > 0 && (
+          <details className={styles.more}>
+            <summary>{unconfirmed.length} details not confirmed yet</summary>
+            <p>
+              A dash above means that one detail is not confirmed. No source we trust gives these for {pair ? "either pick" : "your picks"}, so we leave them out:{" "}
+              {unconfirmed.join(", ").toLowerCase()}.
+            </p>
+          </details>
+        )}
+        <details className={styles.more}>
+          <summary>Where these details come from</summary>
+          {entries.map((e) => (
+            <div key={e.id} className={styles.sources}>
+              <h3><Link href={catalogEntryPath(kind, e)}>{e.name}</Link></h3>
+              <ul>
+                {e.claims.map((c) => (
+                  <li key={`${c.field}:${c.source}:${c.locator}`}>
+                    <strong>{c.field}:</strong> {c.locator}{" "}
+                    <a href={c.source} target="_blank" rel="noreferrer">Source</a>
+                    <span> Checked {c.reviewedAt.slice(0, 10)}</span>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      ))}
-      {!shown.length && (
-        <div className={styles.empty}>
-          <h3>No fields match these filters</h3>
+              </ul>
+            </div>
+          ))}
           <p>
-            Unknown values are never treated as confirmed matches or used to
-            declare a winner.
+            Read how we check facts in our <Link href="/editorial-policy">editorial policy</Link>.
           </p>
-          <button
-            type="button"
-            className={styles.secondary}
-            onClick={resetFilters}
-          >
-            Show all details
-          </button>
-        </div>
-      )}
-      <p className={styles.status}>
-        Swipe a table sideways on mobile to see every selection. Open “Source &
-        review” for the evidence behind a published value.
-      </p>
-      <p className={styles.status}>
-        Reviews marked “Taish Gaming” are done by the publication&apos;s
-        research team, which checks each claim against official footage and
-        reporting under the editor&apos;s review — see the{" "}
-        <a href="/editorial-policy">editorial policy</a>.
-      </p>
-    </section>
+        </details>
+      </section>
+    </div>
   );
 }

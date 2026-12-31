@@ -151,9 +151,14 @@ export function comparisonGroups(
   const extra = [
     ...new Set(entries.flatMap((e) => e.claims.map((c) => c.field))),
   ].filter((f) => !known.has(normalizeField(f)));
+  // Ratings first: they are what people open a comparison for.
+  const ordered = [
+    ...groups.filter((g) => /performance/i.test(g.name)),
+    ...groups.filter((g) => !/performance/i.test(g.name)),
+  ];
   return extra.length
-    ? [...groups, { name: "Other reviewed fields", fields: extra }]
-    : groups;
+    ? [...ordered, { name: "Other reviewed fields", fields: extra }]
+    : ordered;
 }
 export function normalizeField(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");

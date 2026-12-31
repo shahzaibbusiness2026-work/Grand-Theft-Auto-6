@@ -1,11 +1,7 @@
 import { SiteShell } from "@/components/shells";
-import {
-  CatalogPageHeader,
-  CatalogSwitcher,
-} from "@/components/catalog-page-header";
+import { ComparisonHeader } from "@/components/catalog-page-header";
 import { EvidenceCatalog } from "@/components/evidence-catalog";
 import { getEvidenceCatalog } from "@/lib/services/evidence-catalog";
-import styles from "@/components/catalog-ui.module.css";
 import { catalogComparisonMetadata } from "@/lib/catalog-metadata";
 import {
   COMPARE_PAGE_SIZE,
@@ -28,23 +24,15 @@ export default async function ComparisonPage({ searchParams }: PageProps) {
   const selection = selectionFromParams(params, "weapons", entries);
   return (
     <SiteShell>
-      <CatalogPageHeader
+      <ComparisonHeader kind="weapons" />
+      <EvidenceCatalog
         kind="weapons"
+        entries={entries.map((entry) => catalogListEntry("weapons", entry))}
         compare
-        count={entries.length}
-        categories={new Set(entries.map((e) => e.category)).size}
+        initialState={readCatalogState(params, entries, COMPARE_PAGE_SIZE, "weapons")}
+        initialSelection={selection}
+        initialDetails={entries.filter((entry) => selection.includes(entry.id))}
       />
-      <div className={styles.area}>
-        <CatalogSwitcher kind="weapons" compare />
-        <EvidenceCatalog
-          kind="weapons"
-          entries={entries.map((entry) => catalogListEntry("weapons", entry))}
-          compare
-          initialState={readCatalogState(params, entries, COMPARE_PAGE_SIZE, "weapons")}
-          initialSelection={selection}
-          initialDetails={entries.filter((entry) => selection.includes(entry.id))}
-        />
-      </div>
     </SiteShell>
   );
 }

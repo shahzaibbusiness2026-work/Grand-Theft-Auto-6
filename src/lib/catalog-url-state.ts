@@ -20,7 +20,7 @@ export const CATALOG_TABS: Record<CatalogKind, CatalogTabDef[]> = {
     {
       key: "fastest-cars",
       label: "Fastest cars",
-      categories: ["Sports Car", "Super Car", "Muscle Car", "Muscle", "Classic sedan"],
+      categories: ["Sports Car", "Super Car", "Muscle Car", "Classic sedan"],
       stat: "Speed rating",
     },
     {
@@ -43,6 +43,7 @@ export const CATALOG_TABS: Record<CatalogKind, CatalogTabDef[]> = {
     { key: "sniper-rifles", label: "Sniper rifles", categories: ["Sniper Rifle"], stat: "Damage" },
     { key: "heavy", label: "Heavy & launchers", categories: ["Heavy"], stat: "Damage" },
     { key: "melee", label: "Melee", categories: ["Melee"] },
+    { key: "throwables", label: "Throwables", categories: ["Throwable"] },
   ],
 };
 
