@@ -20,7 +20,7 @@ export const BLIP_GROUPS: BlipGroup[] = [
   { id: "vehicles", label: "Mod shops & garages", color: "#3b9eff", subcategories: ["modshop", "paynspray", "garage", "carwash", "bikeshop"], defaultOn: true },
   { id: "safehouses", label: "Safehouses & hotels", color: "#a970ff", subcategories: ["safehouse", "hotel"], defaultOn: true },
   { id: "money", label: "Banks, pawn & fences", color: "#f5c542", subcategories: ["bank", "pawn", "fence", "jewels"], defaultOn: true },
-  { id: "shops", label: "Shops & clothing", color: "#30c56a", subcategories: ["convenience", "supermarket", "clothes", "shoes", "electronics", "pharmacy", "souvenirs", "liquor", "beer", "vendor"], defaultOn: true },
+  { id: "shops", label: "Shops & clothing", color: "#30c56a", subcategories: ["convenience", "supermarket", "clothes", "shoes", "electronics", "pharmacy", "souvenirs", "liquor", "beer", "vendor", "retail"], defaultOn: true },
   { id: "style", label: "Barbers & tattoos", color: "#ff6fb5", subcategories: ["hair", "tattoos"], defaultOn: true },
   { id: "food", label: "Food & bars", color: "#ff9f3a", subcategories: ["restaurant", "fastfood", "streetfood", "icecream", "bar", "nightclub", "stripclub"], defaultOn: true },
   { id: "fuel", label: "Gas stations", color: "#9aa7b3", subcategories: ["gas"], defaultOn: true },
@@ -29,11 +29,20 @@ export const BLIP_GROUPS: BlipGroup[] = [
   { id: "services", label: "Police & hospitals", color: "#f1f5f9", subcategories: ["police", "hospital", "jail"], defaultOn: false },
   { id: "landmarks", label: "Landmarks", color: "#c4b5fd", subcategories: ["landmark"], defaultOn: false },
   { id: "bus", label: "Bus stops", color: "#94a3b8", subcategories: ["bus"], defaultOn: false },
+  { id: "nature", label: "Lakes, hills & nature", color: "#84cc16", subcategories: ["natural"], defaultOn: false },
+  { id: "venues", label: "Public buildings & venues", color: "#fda4af", subcategories: ["government", "public", "events", "leisure"], defaultOn: false },
+  { id: "homes", label: "Homes & apartments", color: "#0ea5a4", subcategories: ["residential"], defaultOn: false },
+  { id: "industry", label: "Industry & offices", color: "#b45309", subcategories: ["industrial", "construction", "utilities", "office"], defaultOn: false },
+  { id: "roads", label: "Bridges, parking & transport", color: "#6366f1", subcategories: ["transportation"], defaultOn: false },
+  // Named by GTADB but with no type we can group. Keeps every named place on the map.
+  { id: "other", label: "Other named places", color: "#475569", subcategories: ["poi"], defaultOn: false },
 ];
 
 const groupBySubcategory = new Map(
   BLIP_GROUPS.flatMap((group) => group.subcategories.map((sub) => [sub, group] as const)),
 );
+
+const OTHER_GROUP = BLIP_GROUPS[BLIP_GROUPS.length - 1];
 
 export type Blip = {
   id: string;
@@ -56,8 +65,7 @@ export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] 
   for (const row of landmarks) {
     if (!row.position || !row.name || row.name.startsWith("Unnamed ")) continue;
     const sub = locationSubcategoryForTypes(row.types);
-    const group = groupBySubcategory.get(sub.id);
-    if (!group) continue;
+    const group = groupBySubcategory.get(sub.id) ?? OTHER_GROUP;
     blips.push({
       id: row.id,
       name: row.name.replace(/^["“](.*)["”]$/, "$1").replace(/\?+$/, "").trim(),
@@ -71,8 +79,8 @@ export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] 
       inGame: row.types.some((type) => type.startsWith("#")),
     });
   }
-  // In-game services first so they win screen-space collisions.
-  return blips.sort((a, b) => Number(b.inGame) - Number(a.inGame));
+  // In-game services first so they win screen-space collisions, untyped places last.
+  return blips.sort((a, b) => Number(b.inGame) - Number(a.inGame) || Number(a.group === OTHER_GROUP) - Number(b.group === OTHER_GROUP));
 }
 
 /** Drops blips that would overlap on screen, keeping higher-priority ones. */

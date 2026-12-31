@@ -40,7 +40,7 @@ export function MapClient({ view, initialPlace, markers = [], embedded = false }
           </p>
         ) : view === "full" ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Every gun store, mod shop, safehouse, bank, shop and garage in Leonida, on Rockstar’s official map. Use the legend to show or hide icons, or search for a place.
+            Every gun store, mod shop, safehouse, bank, shop and garage in Leonida, on Rockstar’s official map. The legend adds landmarks, nature and the rest of the {named.length.toLocaleString("en-US")} named places, or search for one by name.
           </p>
         ) : view === "explore" ? (
           <p className="max-w-3xl text-sm text-muted-foreground">

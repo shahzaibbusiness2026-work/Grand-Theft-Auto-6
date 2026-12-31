@@ -8,14 +8,14 @@ import type { AdminMapMarker } from "@/lib/admin-store";
 import { BLIP_GROUPS, mapBlips, visibleBlips, type Blip } from "@/lib/map-blips";
 import { keepMapVisible, mapFit, MAP_NATIVE_ZOOM, zoomAt } from "@/lib/map-explorer";
 import type { MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
-import { locationSubcategoryForTypes, LOCATION_SUBCATEGORIES } from "@/lib/map-icons";
+import { FALLBACK_SUBCATEGORY, LOCATION_SUBCATEGORIES } from "@/lib/map-icons";
 import { CommunityMapTiles } from "./community-map-tiles";
 
 const BLIP = 26;
 const iconFor = (subcategory: string) =>
   LOCATION_SUBCATEGORIES.find((sub) => sub.id === subcategory)?.icon ??
-  locationSubcategoryForTypes([]).icon;
-const darkText = (color: string) => ["#f5c542", "#f1f5f9", "#4fd1e8", "#30c56a", "#c4b5fd", "#94a3b8", "#9aa7b3"].includes(color);
+  FALLBACK_SUBCATEGORY.icon;
+const darkText = (color: string) => ["#f5c542", "#f1f5f9", "#4fd1e8", "#30c56a", "#c4b5fd", "#94a3b8", "#9aa7b3", "#84cc16", "#fda4af"].includes(color);
 const center = ({ width, height }: MapSize) => ({ x: width / 2, y: height / 2 });
 
 /** Full-screen GTA-style map: coloured blips for every in-game service, legend and search on the map. */
@@ -226,7 +226,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       {/* Search */}
       <div className="absolute left-1/2 top-3 z-40 w-[min(26rem,calc(100%-7rem))] -translate-x-1/2">
         <div className="relative">
-          <Search size={16} aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+          <Search size={16} aria-hidden className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
             value={query}
@@ -257,7 +257,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       {/* Legend */}
       <div className="absolute left-3 top-3 z-40">
         {legendOpen ? (
-          <div className="w-60 max-h-[calc(78dvh-1.5rem)] overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/92 p-3 text-white shadow-2xl backdrop-blur">
+          <div className="w-60 max-h-[calc(78dvh-1.5rem)] overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white shadow-2xl backdrop-blur">
             <div className="mb-2 flex items-center justify-between">
               <p className="text-xs font-black uppercase tracking-wider">Legend</p>
               <button type="button" aria-label="Hide legend" className="grid h-7 w-7 place-items-center rounded-md hover:bg-white/10" onClick={() => setLegendOpen(false)}>
@@ -268,6 +268,9 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
               <button type="button" onClick={() => setEnabled(new Set(BLIP_GROUPS.map((g) => g.id)))}>Show all</button>
               <button type="button" onClick={() => setEnabled(new Set())}>Hide all</button>
             </div>
+            <p className="mb-2 text-xs text-white/70">
+              {active.length.toLocaleString("en-US")} of {blips.length.toLocaleString("en-US")} named places on. Zoom in to separate them.
+            </p>
             <ul className="space-y-0.5">
               {BLIP_GROUPS.filter((group) => counts[group.id]).map((group) => {
                 const on = enabled.has(group.id);

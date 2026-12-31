@@ -32,11 +32,11 @@ export function EvidenceComparison({
 }) {
   const [group, setGroup] = useState("");
   const [query, setQuery] = useState("");
-  const [reviewed, setReviewed] = useState(false);
+  const [showEmpty, setShowEmpty] = useState(false);
   const [differences, setDifferences] = useState(false);
   const [message, setMessage] = useState("");
   const [shareLink, setShareLink] = useState("");
-  const [expanded, setExpanded] = useState(["Identity & appearance"]);
+  const [collapsed, setCollapsed] = useState<string[]>([]);
   const selectionKey = entries.map((entry) => entry.id).join(",");
   useEffect(() => {
     setShareLink("");
@@ -47,15 +47,15 @@ export function EvidenceComparison({
     [kind, entries],
   );
   useEffect(() => {
-    if (query || group || reviewed) setExpanded(groups.map((g) => g.name));
-  }, [query, group, reviewed, groups]);
+    if (query || group) setCollapsed([]);
+  }, [query, group]);
   const shown = groups
     .filter((g) => !group || g.name === group)
     .map((g) => ({
       ...g,
       fields: g.fields.filter((field) => {
         const claims = entries.map((e) => claimFor(e, field));
-        if (reviewed && !claims.some(Boolean)) return false;
+        if (!showEmpty && !claims.some(Boolean)) return false;
         if (
           differences &&
           entries.length > 1 &&
@@ -74,13 +74,18 @@ export function EvidenceComparison({
     }))
     .filter((g) => g.fields.length);
   const fieldCount = groups.reduce((n, g) => n + g.fields.length, 0);
+  const confirmedCount = groups.reduce(
+    (n, g) =>
+      n + g.fields.filter((field) => entries.some((e) => claimFor(e, field))).length,
+    0,
+  );
   const visibleCount = shown.reduce((n, g) => n + g.fields.length, 0);
   const resetFilters = () => {
     setGroup("");
     setQuery("");
-    setReviewed(false);
+    setShowEmpty(false);
     setDifferences(false);
-    setExpanded(["Identity & appearance"]);
+    setCollapsed([]);
   };
   const share = async () => {
     const url = selectionUrl(
@@ -112,7 +117,8 @@ export function EvidenceComparison({
         <div>
           <h2 id="comparison-details-heading">The details, side by side.</h2>
           <p>
-            {fieldCount} comparison fields · {entries.length} selected {kind}
+            {confirmedCount} details with a source · {entries.length} selected{" "}
+            {kind}
           </p>
         </div>
         <div className={styles.actions}>
@@ -168,10 +174,10 @@ export function EvidenceComparison({
             onChange={(e) => setGroup(e.target.value)}
             className={styles.select}
           >
-            <option value="">All details ({fieldCount})</option>
+            <option value="">All details</option>
             {groups.map((g) => (
               <option key={g.name} value={g.name}>
-                {g.name} ({g.fields.length})
+                {g.name}
               </option>
             ))}
           </select>
@@ -180,10 +186,10 @@ export function EvidenceComparison({
           <label className={styles.check}>
             <input
               type="checkbox"
-              checked={reviewed}
-              onChange={(e) => setReviewed(e.target.checked)}
+              checked={showEmpty}
+              onChange={(e) => setShowEmpty(e.target.checked)}
             />
-            Reviewed fields only
+            Show details nobody has confirmed yet
           </label>
           <label className={styles.check}>
             <input
@@ -218,21 +224,22 @@ export function EvidenceComparison({
       )}
       <div className={styles.groupActions}>
         <p>
-          {visibleCount} of {fieldCount} fields · Unknown values stay “Not
-          verified”.
+          {showEmpty
+            ? `Showing ${visibleCount} of ${fieldCount} details.`
+            : `Showing ${visibleCount} details. ${fieldCount - confirmedCount} more have no confirmed value yet.`}
         </p>
         <div className={styles.actions}>
           <button
             type="button"
             className={styles.textButton}
-            onClick={() => setExpanded(groups.map((g) => g.name))}
+            onClick={() => setCollapsed([])}
           >
             Expand all
           </button>
           <button
             type="button"
             className={styles.textButton}
-            onClick={() => setExpanded([])}
+            onClick={() => setCollapsed(groups.map((g) => g.name))}
           >
             Collapse all
           </button>
@@ -242,13 +249,13 @@ export function EvidenceComparison({
         <details
           key={g.name}
           className={styles.tableGroup}
-          open={expanded.includes(g.name)}
+          open={!collapsed.includes(g.name)}
         >
           <summary
             className={styles.groupSummary}
             onClick={(event) => {
               event.preventDefault();
-              setExpanded((previous) =>
+              setCollapsed((previous) =>
                 previous.includes(g.name)
                   ? previous.filter((name) => name !== g.name)
                   : [...previous, g.name],
@@ -256,7 +263,9 @@ export function EvidenceComparison({
             }}
           >
             <span>{g.name}</span>
-            <span className={styles.fieldCount}>{g.fields.length} fields</span>
+            <span className={styles.fieldCount}>
+              {g.fields.length} {g.fields.length === 1 ? "detail" : "details"}
+            </span>
             <ChevronDown size={17} aria-hidden="true" />
           </summary>
           <div
@@ -340,7 +349,10 @@ export function EvidenceComparison({
           <button
             type="button"
             className={styles.secondary}
-            onClick={resetFilters}
+            onClick={() => {
+              resetFilters();
+              setShowEmpty(true);
+            }}
           >
             Show all details
           </button>
