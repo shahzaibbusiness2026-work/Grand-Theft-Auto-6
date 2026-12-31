@@ -9,9 +9,9 @@ import type { Metadata } from "next";
 import { ToolStatusBanner } from "@/components/tool-status-banner";
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/tools/money-calculator"),
-  title: "GTA 6 Money Calculator: How Long to Save",
+  title: "GTA 6 Money Calculator: How Much to Save",
   description:
-    "Use the GTA 6 money calculator to plan a savings goal: enter what you earn and see how many jobs or hours you still need to reach it.",
+    "How much money do you need to save in GTA 6? Set a goal, enter what you earn per job and see how many jobs or hours are left.",
 
   alternates: { canonical: "/tools/money-calculator" },
 };

@@ -8,9 +8,9 @@ import { pageOpenGraph } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/tools/download-time-calculator"),
-  title: "GTA 6 Download Time Calculator",
+  title: "GTA 6 Download Time & File Size Calculator",
   description:
-    "How long does the GTA 6 download take? Enter your download speed and game size to estimate ideal and realistic download times, plus the free space to keep.",
+    "GTA 6 needs up to 212 GB. Enter your internet speed to see how long it will take to download and how much storage to keep free.",
   alternates: { canonical: "/tools/download-time-calculator" },
 };
 
@@ -83,6 +83,16 @@ export default function DownloadTimeCalculatorPage() {
         </div>
 
         <DownloadTimeCalculatorClient />
+
+        <section className="mt-10 max-w-2xl" aria-labelledby="file-size-heading">
+          <h2 id="file-size-heading" className="font-display text-2xl font-bold">
+            How many GB is GTA 6?
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Rockstar says to allow up to 212 GB, depending on your device. At a steady 100 Mbps, a 212 GB
+            download takes at least 4 hours and 42 minutes. Updates need extra storage, so keep more than that free.
+          </p>
+        </section>
 
         {/* Related launch guides */}
         <section className="mt-10" aria-labelledby="related-guides-heading">

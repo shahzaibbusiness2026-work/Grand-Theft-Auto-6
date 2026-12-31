@@ -23,15 +23,15 @@ export const PUBLIC_TOOL_COPY: Record<string, string> = {
   "/tools/loadout-builder":
     "Organize a hypothetical loadout. Verified GTA VI firepower, mobility and stealth ratings are unavailable.",
   "/tools/weapon-dps-calculator":
-    "Model hypothetical GTA 6 weapon DPS with editable example inputs. Presets and attachment effects are not verified GTA VI statistics — for planning only.",
+    "Work out GTA 6 weapon DPS from damage, fire rate and magazine size. Presets are editable examples, not confirmed game stats.",
   "/tools/day-night-converter":
-    "Convert GTA 6 in-game time to real time, or check the in-game time after a real-world wait. Set your own clock rate or use the example.",
+    "Convert GTA 6 time to real time and plan around the day and night cycle. See how long an in-game hour or night takes at the clock rate you set.",
   "/tools/map-distance-calculator":
-    "Model straight-line distances with fictional coordinates, editable scale and example speeds. No verified routes or vehicle recommendations.",
+    "Measure the distance between two points on a GTA 6 map and estimate travel time. The scale and speeds are editable examples, not confirmed values.",
   "/tools/vehicle-upgrade-calculator":
-    "Explore a hypothetical tuning budget with example prices and performance multipliers. GTA VI upgrade costs and gains are unverified.",
+    "Plan a GTA 6 car upgrade budget before you visit a mod shop. Prices and performance gains are editable examples, not confirmed game values.",
   "/tools/garage-planner":
-    "Organize a fictional vehicle collection on this device. Garage capacities, vehicle prices and ownership rules are example assumptions.",
+    "Plan your GTA 6 garage: list your cars and see how much space they fill. Capacities and prices are examples you can use for planning.",
   "/tools/money-calculator":
     "Plan a fictional GTA VI budget using amounts you choose. Verified game prices, payouts and required play time are not available.",
   "/tools/business-profit-calculator":
@@ -55,5 +55,5 @@ export const PUBLIC_TOOL_COPY: Record<string, string> = {
   "/tools/business-income-calculator":
     "Model hypothetical business income and expenses with example inputs. GTA VI businesses, costs and yields are unverified.",
   "/tools/heist-payout-splitter":
-    "Divide a hypothetical crew budget using your own amounts and percentages. This utility does not establish GTA VI heist payouts or rules.",
+    "Split a GTA 6 heist payout by percentage. Enter the take, crew cuts and costs to see each share. Use your own numbers; no payout is confirmed here.",
 };

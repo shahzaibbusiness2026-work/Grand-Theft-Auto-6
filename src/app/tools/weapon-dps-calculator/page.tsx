@@ -10,7 +10,7 @@ import { ToolStatusBanner } from "@/components/tool-status-banner";
 import { pageOpenGraph } from "@/lib/page-metadata";
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/tools/weapon-dps-calculator"),
-  title: "GTA 6 Weapon DPS Calculator",
+  title: "GTA 6 Weapon DPS & Damage Calculator",
   description: PUBLIC_TOOL_COPY["/tools/weapon-dps-calculator"],
 
   alternates: { canonical: "/tools/weapon-dps-calculator" },

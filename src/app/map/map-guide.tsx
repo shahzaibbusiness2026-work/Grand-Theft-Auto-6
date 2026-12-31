@@ -35,6 +35,12 @@ export function MapGuide() {
         </table>
       </div>
 
+      <h2 className="mt-10 font-display text-2xl font-bold">Where does GTA 6 take place?</h2>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
+        GTA 6 is set in Leonida, a fictional state based on Florida. Vice City is its main city, and the
+        table above covers the other areas.
+      </p>
+
       <h2 className="mt-10 font-display text-2xl font-bold">How to find gun stores, mod shops and safehouses</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">
         Open the legend and leave on only the icons you need, such as Ammu-Nation or mod shops. Zoom in

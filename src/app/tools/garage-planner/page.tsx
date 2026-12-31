@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import { ToolStatusBanner } from "@/components/tool-status-banner";
 import { PUBLIC_TOOL_COPY } from "@/lib/public-tool-copy";
 import { pageOpenGraph } from "@/lib/page-metadata";
-const title = "GTA 6 Garage Planner: Example Collection";
+const title = "GTA 6 Garage Planner: Organize Your Cars";
 const description = PUBLIC_TOOL_COPY["/tools/garage-planner"];
 export const metadata: Metadata = {
     openGraph: pageOpenGraph("/tools/garage-planner"),
