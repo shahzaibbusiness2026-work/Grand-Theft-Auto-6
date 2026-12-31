@@ -2,7 +2,25 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-const KEY = "taish-optional-consent";
+import Link from "next/link";
+import { CONSENT_KEY as KEY } from "@/lib/consent";
+
+const isPrivatePage = (path: string | null) =>
+  /^\/(admin|api|dashboard|login|signup|auth|unsubscribe|reset-password|forgot-password)(\/|$)/.test(path || "");
+
+/** Saves the choice and applies it to Google Analytics straight away. */
+function saveChoice(value: "granted" | "declined") {
+  try {
+    localStorage.setItem(KEY, value);
+  } catch {}
+  window.dataLayer = window.dataLayer || [];
+  // The tag reads the arguments object itself, so this cannot be an array.
+  (function gtag(..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
+  })("consent", "update", { analytics_storage: value === "granted" ? "granted" : "denied" });
+  window.dispatchEvent(new Event("taish:privacy"));
+}
 function useConsent() {
   const [choice, setChoice] = useState<string>("declined");
   useEffect(() => {
@@ -28,10 +46,7 @@ export function OptionalIntegrations({
 }) {
   const choice = useConsent();
   const path = usePathname();
-  const privatePage =
-    /^\/(admin|api|dashboard|login|signup|auth|unsubscribe|reset-password|forgot-password)(\/|$)/.test(
-      path || "",
-    );
+  const privatePage = isPrivatePage(path);
   useEffect(() => {
     if (choice !== "granted" || privatePage || !domain || window.plausible)
       return;
@@ -72,14 +87,57 @@ export function OptionalIntegrations({
     </>
   );
 }
+/** Asks once, until the visitor picks. The choice can be changed on /privacy. */
+export function CookieBanner() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      try {
+        setOpen(!localStorage.getItem(KEY));
+      } catch {
+        // Storage is blocked, so an answer could not be remembered.
+        setOpen(false);
+      }
+    };
+    update();
+    window.addEventListener("taish:privacy", update);
+    return () => window.removeEventListener("taish:privacy", update);
+  }, []);
+  if (!open || isPrivatePage(path) || path?.startsWith("/embed")) return null;
+  const button =
+    "min-h-11 flex-1 rounded-lg border border-foreground/30 px-4 text-sm font-semibold text-foreground hover:bg-muted sm:flex-none";
+  return (
+    <section
+      aria-label="Cookie choice"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card shadow-lg"
+    >
+      <div className="container-site flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-foreground">
+          We use Google Analytics cookies to see which pages help players. See our{" "}
+          <Link href="/privacy" className="underline">
+            privacy policy
+          </Link>
+          .
+        </p>
+        <div className="flex gap-2">
+          <button type="button" className={button} onClick={() => saveChoice("declined")}>
+            Decline
+          </button>
+          <button type="button" className={button} onClick={() => saveChoice("granted")}>
+            Accept
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function PrivacyControls() {
   const choice = useConsent();
-  const change = (value: string) => {
-    try {
-      localStorage.setItem(KEY, value);
-      window.dispatchEvent(new Event("taish:privacy"));
-      window.location.reload();
-    } catch {}
+  const change = (value: "granted" | "declined") => {
+    saveChoice(value);
+    window.location.reload();
   };
   return (
     <section
@@ -90,10 +148,13 @@ export function PrivacyControls() {
         Optional service choices
       </h2>
       <p>
-        Optional analytics and advertising are currently{" "}
-        {choice === "granted" ? "allowed" : "off"} in this browser. Choosing
-        Allow permits configured Plausible and Google AdSense scripts to load on
-        public pages. Required storage and security requests continue.
+        {choice === "granted"
+          ? "You have allowed optional services in this browser."
+          : "You have not allowed optional services in this browser."}{" "}
+        Allowing them turns on Google Analytics cookies and permits configured
+        Plausible and Google AdSense scripts to load on public pages. Keeping
+        them off turns Google Analytics cookies off. Required storage and
+        security requests continue.
       </p>
       <div className="flex flex-wrap gap-3">
         <button

@@ -5,6 +5,7 @@ type Props = Record<string, string | number>;
 declare global {
   interface Window {
     plausible?: (name: string, options: { props: Props }) => void;
+    dataLayer?: unknown[];
   }
 }
 export function WebVitals() {

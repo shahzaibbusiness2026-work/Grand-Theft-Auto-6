@@ -7,9 +7,9 @@ import { pageOpenGraph } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
   openGraph: pageOpenGraph("/site-map"),
-  title: "Sitemap — Every Page on Taish Gaming",
+  title: "Site Map",
   description:
-    "Complete sitemap of Taish Gaming: interactive tools, vehicle and weapon databases, character guides, the Leonida map, news, and guides.",
+    "Main sections of Taish Gaming: interactive tools, vehicle and weapon databases, character guides, the Leonida map, news, and guides.",
   alternates: { canonical: "/site-map" },
   robots: { index: false, follow: true },
 };
@@ -61,17 +61,6 @@ export default function SiteMapPage() {
           label: "Characters",
           href: "/characters",
           desc: "Lucia, Jason & the Leonida cast",
-        },
-        { label: "Missions", href: "/missions", desc: "Mission guides" },
-        {
-          label: "Properties & Real Estate",
-          href: "/properties",
-          desc: "Safehouses & businesses",
-        },
-        {
-          label: "Collectibles",
-          href: "/collectibles",
-          desc: "Hidden packages & caches",
         },
       ],
     },

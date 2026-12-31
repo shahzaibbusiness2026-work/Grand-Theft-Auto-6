@@ -74,6 +74,8 @@ export const TOOL_STATUS_META: Record<
   },
 };
 
+// Pages still waiting for verified data (missions, properties, businesses,
+// collectibles, activities) are not listed until they have it.
 export const ALL_TOOLS: ToolItem[] = (
   [
     // Maps & Exploration
@@ -90,7 +92,7 @@ export const ALL_TOOLS: ToolItem[] = (
     },
     {
       id: "tool-tracker",
-      status: "postlaunch",
+      status: "verified",
       name: "100% Completion Guide",
       category: "Maps & Exploration",
       desc: "Browse the GTA 6 completion checklist and see which requirements belong to the main story, exploration and discovery.",
@@ -98,16 +100,6 @@ export const ALL_TOOLS: ToolItem[] = (
       badge: "Tool 09",
       icon: Trophy,
       highlight: true,
-    },
-    {
-      id: "tool-collectibles",
-      status: "postlaunch",
-      name: "Collectibles Finder",
-      category: "Maps & Exploration",
-      desc: "Pinpoint hidden packages, stunt ramps, rebel radio towers, and wildlife photo locations with coordinate step-by-step guides.",
-      href: "/collectibles",
-      badge: "Tool 10",
-      icon: Compass,
     },
     {
       id: "tool-map-distance",
@@ -155,16 +147,6 @@ export const ALL_TOOLS: ToolItem[] = (
       highlight: true,
     },
     {
-      id: "tool-missions",
-      status: "postlaunch",
-      name: "Mission Database & Finder",
-      category: "Databases & Compare",
-      desc: "Walkthroughs, objectives, branch choices, cash rewards, and unlock trees for confirmed Lucia & Jason story and heist contracts.",
-      href: "/missions",
-      badge: "Tool 04",
-      icon: Flag,
-    },
-    {
       id: "tool-weapons",
       status: "reference",
       name: "Weapon Database & Armory",
@@ -183,16 +165,6 @@ export const ALL_TOOLS: ToolItem[] = (
       href: "/compare/weapons",
       badge: "Tool 08",
       icon: Crosshair,
-    },
-    {
-      id: "tool-properties",
-      status: "postlaunch",
-      name: "Properties & Real Estate",
-      category: "Databases & Compare",
-      desc: "Directory of safehouses, luxury penthouses, chop shops, and nightclubs with garage storage sizes, passive earnings, and side-by-side duels.",
-      href: "/properties",
-      badge: "Tool 12",
-      icon: Building2,
     },
     {
       id: "tool-vehicle-upgrade",
@@ -290,24 +262,14 @@ export const ALL_TOOLS: ToolItem[] = (
     // New: the user's requested hub pages
     {
       id: "tool-achievements",
-      status: "postlaunch",
-      name: "Achievements & Trophies Tracker",
+      status: "verified",
+      name: "Trophy List",
       category: "Maps & Exploration",
-      desc: "Fan-made achievement checklist concept. Rockstar has not published GTA VI trophies or achievements; entries are fictional examples.",
-      href: "/achievements",
+      desc: "All 55 GTA 6 trophies, with what you need to do for each one.",
+      href: "/guides/gta-6-trophy-list",
       badge: "Tool 26",
       icon: Trophy,
       highlight: true,
-    },
-    {
-      id: "tool-activities",
-      status: "postlaunch",
-      name: "Activities & Hobbies",
-      category: "Maps & Exploration",
-      desc: "Save fan activity ideas on this device. Playable GTA VI activities, rewards and locations have not been verified.",
-      href: "/activities",
-      badge: "Tool 27",
-      icon: Compass,
     },
     {
       id: "tool-easter-eggs",
@@ -320,21 +282,11 @@ export const ALL_TOOLS: ToolItem[] = (
       icon: Egg,
     },
     {
-      id: "tool-businesses",
-      status: "postlaunch",
-      name: "Businesses Database",
-      category: "Financial & Business",
-      desc: "Fan-made business concepts for Leonida. GTA VI business ownership, income and operating mechanics are not verified.",
-      href: "/businesses",
-      badge: "Tool 29",
-      icon: Building2,
-    },
-    {
       id: "tool-money-guide",
-      status: "postlaunch",
+      status: "verified",
       name: "Money Guide",
       category: "Guides & Reference",
-      desc: "Review GTA VI money claims and corrections. Confirmed payouts, earning methods and efficiency rankings are not available here.",
+      desc: "Compare the reported ways to make money in GTA 6.",
       href: "/guides/make-money-fast",
       badge: "Tool 30",
       icon: DollarSign,
