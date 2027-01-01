@@ -195,7 +195,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const selectedScreen = selected && { x: view.x + selected.x * view.zoom, y: view.y + selected.y * view.zoom };
 
   return (
-    <div ref={shell} className={`relative overflow-hidden bg-[#2f90b0] ${fullscreen ? "h-full w-full" : "h-[78dvh] min-h-[520px] rounded-xl border border-border"}`}>
+    <div ref={shell} className={`relative isolate overflow-hidden bg-[#2f90b0] ${fullscreen ? "h-full w-full" : "h-[78dvh] min-h-[520px] rounded-xl border border-border"}`}>
       <div
         ref={canvas}
         role="region"
