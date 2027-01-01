@@ -12,18 +12,58 @@ require.extensions[".ts"] = (module, filename) => module._compile(
 
 const root = path.resolve(__dirname, "..");
 
-test("the official-map tiles stay inside the configured artwork bounds and credit Rockstar", () => {
-  assert.ok(!fs.existsSync(path.join(root, "public/maps/gtadb-yanis17")));
-  const atlas = path.join(root, "public/maps/gtadb-official-day");
-  const source = require(path.join(atlas, "source.json"));
-  const config = require(path.join(root, "src/lib/community-map-assets.json"));
-  assert.equal(source.cleanArtworkVersion, config.artworkVersion);
-  assert.match(source.mapCopyright, /Rockstar Games/);
-  for (const level of Object.keys(config.upstreamRanges)) {
-    const side = 4 * 2 ** Number(level);
-    const maxX = Math.ceil(config.artworkRight * side) - 1;
-    const files = fs.readdirSync(path.join(atlas, "tiles", level));
-    assert.ok(files.length && files.every((file) => Number(file.split(",")[2].split(".")[0]) <= maxX));
+test("our own map ships every tile it lists and credits where its shapes come from", () => {
+  const tileset = require(path.join(root, "src/lib/leonida-map-tiles.json"));
+  const folder = path.join(root, "public", tileset.directory);
+  const source = require(path.join(folder, "source.json"));
+  assert.match(source.basedOn, /GTADB.*CC BY 4\.0/);
+  assert.match(source.gameMapCopyright, /Rockstar Games/);
+  assert.ok(fs.existsSync(path.join(folder, "LICENSE-DATA.txt")));
+  const layers = new Set(["deep", "shal", "land", "sand", "green", "gdk", "glt", "bld", "roof", "rail", "road", "run", "hwy"]);
+  for (const [level, names] of Object.entries(tileset.levels)) {
+    assert.deepEqual(fs.readdirSync(path.join(folder, level)).map((file) => file.replace(".json", "")).sort(), [...names].sort());
+    for (const name of names.slice(0, 12)) {
+      const tile = JSON.parse(fs.readFileSync(path.join(folder, level, `${name}.json`), "utf8"));
+      for (const [layer, shape] of Object.entries(tile)) {
+        assert.ok(layers.has(layer), layer);
+        assert.match(shape, /^M[-\d]/);
+      }
+    }
+  }
+  assert.ok(!fs.existsSync(path.join(root, "public/maps/gtadb-official-day")), "picture tiles blur when stretched");
+});
+
+test("the realistic view ships every file it asks for", () => {
+  const levels = require(path.join(root, "src/lib/leonida-satellite-levels.json"));
+  const folder = path.join(root, "public/maps/taish-leonida-v1/satellite");
+  for (const [level, names] of Object.entries(levels)) {
+    const files = fs.readdirSync(path.join(folder, level)).map((file) => file.replace(/\.\w+$/, "")).sort();
+    assert.deepEqual(files, [...names].sort());
+  }
+  for (const name of ["base", "macro", "trees", "forest", "scrub", "field", "sand", "town", "road", "roof", "tile", "sea"])
+    assert.ok(fs.existsSync(path.join(folder, `${name}.webp`)), name);
+});
+
+test("vehicles, weapons and collectibles on the map match the site's current pages", async () => {
+  const { buildMapItems } = await import("../scripts/leonida-map/link-items.mjs");
+  const { items, stores } = buildMapItems();
+  assert.deepEqual(require(path.join(root, "src/lib/map-items.json")), JSON.parse(JSON.stringify({ items, stores })), "run: node scripts/leonida-map/link-items.mjs");
+  assert.ok(items.length > 90 && items.every((item) => item.note && item.href && item.at));
+  const { itemBlips, mapItemHref } = require("../src/lib/map-items.ts");
+  const blips = itemBlips();
+  assert.equal(new Set(blips.map((blip) => blip.id)).size, blips.length);
+  assert.match(mapItemHref(items.find((item) => item.kind === "vehicle").href), /^\/map\?item=item-\d+-/);
+  const { mapView } = require("../src/lib/map-explorer.ts");
+  assert.equal(mapView({ item: blips[0].id }), "full");
+});
+
+test("map labels sit on the map and use only names from the landmark data", () => {
+  const labels = require(path.join(root, "src/lib/leonida-map-labels.json"));
+  const areas = new Set(require(path.join(root, "src/lib/community-map-data.json")).flatMap((row) => row.area.split(",").map((part) => part.trim())));
+  assert.ok(labels.length > 100);
+  for (const [name, x, y, rank] of labels) {
+    assert.ok(areas.has(name), name);
+    assert.ok(x > 0 && x < 1400 && y > 0 && y < 1400 && rank >= 0 && rank <= 3, name);
   }
 });
 
@@ -67,7 +107,7 @@ test("Jason's safehouse is searchable with a single pin and a reviewed preview",
 });
 
 test("old map links stay on-site and zoom retains its anchor", () => {
-  const { mapView, mapFit, zoomAt, MAP_NATIVE_ZOOM } = require("../src/lib/map-explorer.ts");
+  const { mapView, mapFit, zoomAt, MAP_MAX_ZOOM } = require("../src/lib/map-explorer.ts");
   assert.equal(mapView({}), "full");
   assert.equal(mapView({ view: "community" }), "planner");
   assert.equal(mapView({ view: "search" }), "explore");
@@ -78,7 +118,7 @@ test("old map links stay on-site and zoom retains its anchor", () => {
   const camera = mapFit({ width: 390, height: 520 });
   const anchor = { x: 170, y: 230 };
   const zoomed = zoomAt(camera, 99, anchor, camera.zoom);
-  assert.equal(zoomed.zoom, MAP_NATIVE_ZOOM);
+  assert.equal(zoomed.zoom, MAP_MAX_ZOOM);
   assert.ok(Math.abs((anchor.x - zoomed.x) / zoomed.zoom - (anchor.x - camera.x) / camera.zoom) < 1e-6);
 });
 
@@ -140,4 +180,16 @@ test("the full map shows coloured blips for in-game services without overlaps", 
       const a = shown[i], b = shown[j];
       assert.ok(Math.hypot((a.x - b.x) * view.zoom, (a.y - b.y) * view.zoom) > 12);
     }
+});
+
+test("the closest services are real pins, measured in metres and never the place itself", () => {
+  const { mapBlips, nearestServices } = require("../src/lib/map-blips.ts");
+  const blips = mapBlips(require("../src/lib/community-map-data.json"));
+  const store = blips.find((blip) => blip.subcategory === "guns");
+  const near = nearestServices(store, blips);
+  assert.deepEqual(near.map(({ label }) => label), ["Gun store", "Mod shop", "Clothes", "Gas station"]);
+  for (const { blip, metres } of near) {
+    assert.notEqual(blip.id, store.id);
+    assert.ok(Math.abs(metres - Math.hypot(blip.x - store.x, blip.y - store.y) * (32768 / 1400)) <= 5.01);
+  }
 });

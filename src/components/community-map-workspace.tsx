@@ -117,7 +117,7 @@ export function CommunityMapWorkspace({
           License
         </a>
         {" · "}
-        <a className="underline" href="/maps/gtadb-official-day/source.json">
+        <a className="underline" href="/maps/taish-leonida-v1/source.json">
           Changes
         </a>
       </p>

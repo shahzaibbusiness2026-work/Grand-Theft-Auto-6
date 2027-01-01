@@ -1,4 +1,26 @@
 import {
+  Building,
+  CarFront,
+  ChefHat,
+  Church,
+  Croissant,
+  Fish,
+  Flame,
+  Hammer,
+  Mail,
+  Newspaper,
+  Palette,
+  RadioTower,
+  School,
+  Signpost,
+  SquareParking,
+  Trees,
+  WashingMachine,
+  Stethoscope,
+  Library,
+  Ship,
+  Skull,
+  Sailboat,
   Anchor,
   Banknote,
   Beer,
@@ -320,3 +342,95 @@ export const DEFAULT_HIDDEN_SUBCATEGORIES: string[] = [
   "bus",
   "leisure",
 ];
+
+/**
+ * Kinds of place read from the name, for the many landmarks that have a name but
+ * no usable type. Used by the full map only.
+ */
+const NAMED_KINDS: (LocationSubcategory & { match: RegExp })[] = [
+  { id: "parking", label: "Parking", icon: SquareParking, tokens: [], match: /\bparking\b|^p$|\bvalet\b/i },
+  { id: "fire", label: "Fire station", icon: Flame, tokens: [], match: /\bfire (?:station|rescue|dep|house)|\bfirehouse\b/i },
+  { id: "church", label: "Church or temple", icon: Church, tokens: [], match: /\b(?:church|chapel|cathedral|temple(?! parks)|synagogue|mosque|ministr(?:y|ies)|iglesia|funeral|cemetery)\b/i },
+  { id: "school", label: "School", icon: School, tokens: [], match: /\b(?:school|college|university|academy|kindergarten)\b/i },
+  { id: "museum", label: "Museum or gallery", icon: Palette, tokens: [], match: /\b(?:museum|gallery|mural|art (?:center|centre))\b/i },
+  { id: "library", label: "Library", icon: Library, tokens: [], match: /\blibrary\b/i },
+  { id: "post", label: "Post and parcels", icon: Mail, tokens: [], match: /\b(?:post office|go postal|postal|courier|parcel|mail service)\b/i },
+  { id: "clinic", label: "Clinic", icon: Stethoscope, tokens: [], match: /\b(?:clinic|medical|dentist|dental|doctor|health|veterinar\w*|surgery|surgeon)\b/i },
+  { id: "laundry", label: "Laundry", icon: WashingMachine, tokens: [], match: /\b(?:laundry|laundromat|laundrette|cleaners|wash haus)\b/i },
+  { id: "cafe", label: "Café", icon: Coffee, tokens: [], match: /\b(?:coffee|caf[eé]|espresso|tea house|juice)\b/i },
+  { id: "bakery", label: "Bakery", icon: Croissant, tokens: [], match: /\b(?:bakery|donuts?|doughnuts?|panader[ií]a|cupcakes?)\b/i },
+  { id: "eatery", label: "Restaurant", icon: ChefHat, tokens: [], match: /\b(?:restaurant|kitchen|diner|grill|seafood|pizz(?:a|eria)|taco\w*|burger\w*|chicken|sushi|bbq|barbecue|steak\w*|bistro|cuisine|foods?|sandwich\w*|waffles?|eatery|cantina|noodles?|deli|oysters|tapas|creps?|grilled cheese|flamingrill)\b/i },
+  { id: "auto", label: "Car repair and sales", icon: CarFront, tokens: [], match: /\b(?:autocare|auto|autos|motors?|tires?|tyres?|used cars|car sales|dealership|mechanic\w*|customs|collision|muffler|towing|rental|motorsports|rent-a-car)\b/i },
+  { id: "hardware", label: "Hardware and repairs", icon: Hammer, tokens: [], match: /\b(?:hardware|repair|salvage|tools?|glass services|plumbing|electric(?:al)?|appliances|lumber|scrap\w*|junkyard)\b/i },
+  { id: "fishing", label: "Bait and tackle", icon: Fish, tokens: [], match: /\b(?:bait|tackle|fishing|fish market)\b/i },
+  { id: "boats", label: "Boats and docks", icon: Sailboat, tokens: [], match: /\b(?:marina|pier|docks?|boat\w*|yacht\w*|jetty|wharf|harbou?r|ramp|sailing|dry dock|cruise|shipyard|sea port|berth|breakwater|coast guard)\b/i },
+  { id: "wreck", label: "Wreck", icon: Skull, tokens: [], match: /\b(?:wreck|shipwreck|derelict|crash site)\b/i },
+  { id: "ship", label: "Ship", icon: Ship, tokens: [], match: /\b(?:ship|ferry|vessel|barge|tanker)\b/i },
+  { id: "mast", label: "Tower or mast", icon: RadioTower, tokens: [], match: /\b(?:radio|mast|antenna|radar|water tower|control tower|lighthouse|observatory|transmitter)\b/i },
+  { id: "sign", label: "Sign", icon: Signpost, tokens: [], match: /\b(?:sign|billboard|entrance|gate|guard ?(?:booth|house)|checkpoint)\b/i },
+  { id: "news", label: "Media", icon: Newspaper, tokens: [], match: /\b(?:news|press|studios?|tv|television|broadcast\w*)\b/i },
+  { id: "beach", label: "Beach", icon: Palmtree, tokens: [], match: /\b(?:beach access|beach|sandbars?|lifeguard tower)$/i },
+  { id: "water", label: "Water", icon: Waves, tokens: [], match: /\b(?:lake|river|creek|canal|bay|swamp|lagoon|reservoir|spring|pond|bight|sound|pool|falls)(?: \w+)?$/i },
+  { id: "hill", label: "Hill or mountain", icon: Mountain, tokens: [], match: /\b(?:mount|mountain|hill|peak|canyon|ridge|cave|quarry)\b/i },
+  { id: "park", label: "Park", icon: Trees, tokens: [], match: /\b(?:park|gardens?|playground|plaza|square|nature|preserve|orchard|farm|trail|campground|camp)\b/i },
+];
+/** Names that clearly belong to an existing kind. */
+const NAMED_TYPES: [RegExp, string][] = [
+  [/^turn\b/i, "racetrack"],
+  [/\bcar wash\b/i, "carwash"],
+  [/\b(?:binco|suburban)\b/i, "clothes"],
+  [/\bbean machine\b/i, "restaurant"],
+  [/\b(?:police|sheriff|v?cpd)\b/i, "police"],
+  [/\bhospital\b/i, "hospital"],
+  [/\b(?:prison|jail|correctional)\b/i, "jail"],
+  [/\b(?:pharmacy|drugstore)\b/i, "pharmacy"],
+  [/\b(?:bank|credit union|fleeca|lombank)\b/i, "bank"],
+  [/\bpawn\b/i, "pawn"],
+  [/\b(?:jewel\w*|diamonds?)\b/i, "jewels"],
+  [/\b(?:liquor|wine)\b/i, "liquor"],
+  [/\b(?:bar|pub|tavern|saloon|brewery|lounge)\b/i, "bar"],
+  [/\b(?:nightclub|disco)\b/i, "nightclub"],
+  [/\b(?:barber\w*|salon|hair|cutz|nails|beauty|spa)\b/i, "hair"],
+  [/\btattoos?\b/i, "tattoos"],
+  [/\b(?:gym|fitness|boxing)\b/i, "gym"],
+  [/\b(?:golf|links)\b/i, "golf"],
+  [/\b(?:cinema|theat(?:er|re)|movies)\b/i, "cinema"],
+  [/\b(?:supermarket|grocer\w*|organic food market)\b/i, "supermarket"],
+  [/\b(?:mini ?mart|food mart|mart|24.?7|megamart|convenience)\b/i, "convenience"],
+  [/\b(?:clothing|fashion|apparel|boutique|suits?|outfitters)\b/i, "clothes"],
+  [/\bshoes?\b/i, "shoes"],
+  [/\b(?:souvenirs?|gifts?|emporium)\b/i, "souvenirs"],
+  [/\b(?:electronics|phones?|computers?)\b/i, "electronics"],
+  [/\b(?:gas|fuel|oil|petrol)\b/i, "gas"],
+  [/\b(?:airfield|airport|airstrip|runway|hangars?|aviation|seaplane|helipad|air station)\b/i, "airport"],
+  [/\bmetro(?:mover)?\b/i, "metro"],
+  [/\b(?:train|rail\w*) (?:station|depot)\b/i, "train"],
+  [/\b(?:bridge|tunnel|interchange|bus loop|intersection|highway|overpass|causeway|toll\w*|roundabout|crossing)\b/i, "transportation"],
+  [/\b(?:hotel|motel|inn|resort|lodge|aparthotel|hostel)\b/i, "hotel"],
+  [/\b(?:apartments?|apts|condo\w*|residences?|villas?|house|home|mansion|heights|trailer|cottage|cabin|mobile homes?|lofts?|manor|estates?|flats?|shack)\b/i, "residential"],
+  [/\b(?:city hall|court\w*|county|embassy|town hall|visitor center|department|monument|memorial)\b/i, "government"],
+  [/\b(?:warehouse|factory|storage|distribution|industr\w*|logistics|shipping|refinery|crane|depot|plant|mill|works|mining|aggregates|supply|supplies|freight|citrus|packing)\b/i, "industrial"],
+  [/\b(?:construction|empty lot|site office)\b/i, "construction"],
+  [/\b(?:power|substation|pump\w*|utility|sewage|drain|dam)\b/i, "utilities"],
+  [/\b(?:office\w*|building|tower|center|centre|hq|financial|capital|law firm|law group|insurance|realty|real estate|holdings|partners|associates|consult\w*|agency|unlimited)\b/i, "office"],
+  [/\b(?:shop|store|market|mall|antiques|florist|flowers|pets?|smoke|vape|books?|furniture|toys|sports|trading)\b/i, "retail"],
+  [/\b(?:club|arcade|bowling|casino|stadium|arena|oceanarium|speedway|raceway)\b/i, "leisure"],
+  [/\b(?:key|island|islands|keys)$/i, "natural"],
+];
+const NAMED_PLACE: LocationSubcategory = { id: "building", label: "Named building or place", icon: Building, tokens: [] };
+export const PLACE_KINDS: LocationSubcategory[] = [...LOCATION_SUBCATEGORIES, ...NAMED_KINDS, NAMED_PLACE];
+
+/** The best kind for a place: its own type first, then what its name says. */
+export function placeKind(name: string, types: string[]): LocationSubcategory {
+  const typed = locationSubcategoryForTypes(types);
+  const vague = ["poi", "public", "retail", "transportation", "leisure", "industrial"].includes(typed.id);
+  if (!vague) return typed;
+  const kind = NAMED_KINDS.find(({ match }) => match.test(name));
+  const known = NAMED_TYPES.find(([match]) => match.test(name))?.[1];
+  // "Beach Hotel" is a hotel, "Marina Warehouse" a warehouse: weak words lose to clear ones.
+  const weak = kind && ["park", "water", "beach", "hill", "sign", "news", "museum", "boats", "ship", "mast"].includes(kind.id);
+  const byType = known && LOCATION_SUBCATEGORIES.find(({ id }) => id === known);
+  if (kind && !(weak && byType && !(["natural", "transportation", "leisure"].includes(byType.id) || (byType.id === "office" && kind.id !== "water")))) return kind;
+  if (byType) return byType;
+  return typed.id === "poi" || typed.id === "public" ? NAMED_PLACE : typed;
+}

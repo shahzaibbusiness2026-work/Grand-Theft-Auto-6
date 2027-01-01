@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: MAP_OVERVIEW,
-        alt: "GTA 6 map of Leonida rendered from Rockstar’s official map",
+        alt: "GTA 6 map of Leonida drawn by Taish Gaming",
       },
     ],
   },
@@ -50,7 +50,7 @@ export default async function MapPage({ searchParams }: MapPageProps) {
     );
   }
   const view = mapView(params);
-  const initialPlace = typeof params.place === "string" ? params.place : undefined;
+  const initialPlace = [params.item, params.place].find((value) => typeof value === "string") as string | undefined;
   return (
     <SiteShell>
       <link

@@ -765,20 +765,13 @@ test("map source preserves unknown positions and viewport clusters keep every vi
   );
 });
 
-test("deep community zoom renders only tiles bundled with the current snapshot", () => {
-  const { CommunityMapTiles } = load("src/components/community-map-tiles.tsx");
-  const tileLayer = CommunityMapTiles({
-    zoom: 24,
-    pan: { x: -5400, y: -5400 },
-    viewport: { width: 1000, height: 650 },
-    mode: "satellite",
-  });
-  const html = require("react-dom/server").renderToStaticMarkup(tileLayer);
-  const tiles = [...new Set(html.match(/\/maps\/gtadb-official-day\/tiles\/5\/[^" ]+\.jpg/g))];
-  assert.ok(tiles.length > 0, "the edge viewport must contain z5 tiles");
-  for (const tile of tiles) {
-    assert.ok(fs.existsSync(path.join(root, "public", tile)), `Missing tile ${tile}`);
-  }
+test("deep zoom asks only for map shapes that ship with the site", () => {
+  const { tilesInView, levelFor } = load("src/components/leonida-vector-map.tsx");
+  const camera = { x: -18000, y: -15000, zoom: 24 };
+  const found = tilesInView(levelFor(camera.zoom), camera, { width: 1000, height: 650 });
+  assert.ok(found.length > 0, "the edge viewport must contain detail tiles");
+  for (const { key } of found)
+    assert.ok(fs.existsSync(path.join(root, "public/maps/taish-leonida-v1", `${key}.json`)), `Missing tile ${key}`);
 });
 
 test("location directory uses the legacy canvas only when both coordinates are usable", () => {

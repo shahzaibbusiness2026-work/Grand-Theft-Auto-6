@@ -19,7 +19,7 @@ export function HomeMapPreview() {
         className="group relative block aspect-[4/5] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:aspect-[16/9] lg:aspect-[21/9]"
       >
         <Image
-          src="/maps/gtadb-official-day/preview.webp"
+          src="/maps/taish-leonida-v1/preview.webp"
           alt="Map of Leonida with Vice City on the east coast"
           fill
           sizes="(min-width: 1280px) 1240px, 100vw"
@@ -42,7 +42,7 @@ export function HomeMapPreview() {
           ))}
         </nav>
         <p className="text-xs text-muted-foreground">
-          Map artwork © Rockstar Games. Tiles by{" "}
+          Map drawn by Taish Gaming from Rockstar’s game map, with data from{" "}
           <a className="underline" href="https://map.gtadb.org/" target="_blank" rel="noopener noreferrer">
             GTADB
           </a>
@@ -50,7 +50,7 @@ export function HomeMapPreview() {
           <a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
             CC BY 4.0
           </a>
-          , cropped.
+          .
         </p>
       </div>
     </div>

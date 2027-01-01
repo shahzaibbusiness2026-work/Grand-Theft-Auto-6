@@ -18,6 +18,7 @@ import {
   similarEntries,
   standing,
 } from "@/lib/catalog-summary";
+import { mapItemHref } from "@/lib/map-items";
 import styles from "./catalog-detail.module.css";
 import { SafeImage } from "./safe-image";
 import imageSizes from "@/lib/weapon-image-sizes.json";
@@ -62,6 +63,7 @@ export function WeaponDetail({
 
   const price = claim(entry, "Price shown");
   const priceParts = price ? splitPrice(price.value) : null;
+  const onMap = mapItemHref(`/weapons/${entry.slug}`);
   const where =
     (claim(entry, "Purchase locations") && { label: "Where to buy", c: claim(entry, "Purchase locations")! }) ||
     (claim(entry, "Acquisition method") && { label: "How to get it", c: claim(entry, "Acquisition method")! }) ||
@@ -190,6 +192,7 @@ export function WeaponDetail({
               </>
             )}
             {spot && <p className={styles.where}>{spot.value}</p>}
+            {onMap && <p><Link href={onMap} className="font-semibold text-primary underline">See it on the map</Link></p>}
             {specs.length > 0 && (
               <dl className={styles.specs}>
                 {specs.map((s) => (

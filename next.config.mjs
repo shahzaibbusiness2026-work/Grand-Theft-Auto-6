@@ -63,8 +63,9 @@ const nextConfig = {
       // Retired URLs from the admin SEO redirect defaults — real routes,
       // not just rows in a settings table.
       { source: "/old-map", destination: "/map", permanent: true },
-      // The pre-launch Yanis artwork was replaced by the official-map render (15 Dec 2026).
-      { source: "/maps/gtadb-yanis17/:path*", destination: "/maps/gtadb-official-day/:path*", permanent: true },
+      // Our own vector map replaced the picture tiles (1 Jan 2027). Only the two pictures had public links.
+      { source: "/maps/:old(gtadb-yanis17|gtadb-official-day)/overview.webp", destination: "/maps/taish-leonida-v1/overview.webp", permanent: true },
+      { source: "/maps/:old(gtadb-yanis17|gtadb-official-day)/preview.webp", destination: "/maps/taish-leonida-v1/preview.webp", permanent: true },
       { source: "/vehicle-list", destination: "/vehicles", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       { source: "/gta-6", destination: "/", permanent: true },
@@ -219,12 +220,12 @@ const nextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
-        // Artwork is refreshed at this path. Revalidate public requests.
-        source: "/maps/gtadb-official-day/:path*",
+        // The version is part of the path, so a file here never changes.
+        source: "/maps/taish-leonida-v1/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=0, must-revalidate",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

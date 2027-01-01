@@ -18,7 +18,7 @@ tiles_only=os.environ.get('MAP_IMPORT_TILES_ONLY')=='1'
 # Change this pin only after checking the new artwork and right-side trim.
 sha='d9a123218243bbad5d963015d9d6d5a231fe5761'
 base='https://raw.githubusercontent.com/rolux/gtadb.org/'+sha+'/'
-out=root/'public/maps/gtadb-official-day';out.mkdir(parents=True,exist_ok=True)
+out=root/'.map-source/gtadb-official-day';out.mkdir(parents=True,exist_ok=True)
 if tiles_only:
  print('Tiles-only mode: landmark data file left untouched.',flush=True)
  old_manifest=json.loads((out/'source.json').read_text(encoding='utf-8')) if (out/'source.json').is_file() else {}

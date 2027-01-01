@@ -19,7 +19,7 @@ const evidence = require("../src/lib/catalog-evidence.json");
 test("the main map holds every named place, so the 2,000+ in its title is true", () => {
   const named = communityLandmarks.filter((row) => row.position && row.name && !row.name.startsWith("Unnamed "));
   const blips = mapBlips(communityLandmarks);
-  assert.equal(blips.length, named.length);
+  assert.equal(blips.filter((blip) => blip.named).length, named.length);
   assert.ok(blips.length > 2000);
 });
 
