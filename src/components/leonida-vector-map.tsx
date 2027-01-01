@@ -102,8 +102,10 @@ function paintShapes(canvas: HTMLCanvasElement, camera: Camera, size: Size, look
     const neon = look === "neon";
     const scale = (MAP_CANVAS * camera.zoom * density) / MAP_METRES;
     paintSatellite({ ctx, width: pw, height: ph, scale, x: ox * density, y: oy * density, night: neon }, redraw);
-    // From far away the main roads would vanish, so they are marked on top.
-    if (scale < 0.34 || (neon && scale <= LIVE_FROM)) {
+    // Grey streets get lost between grey roofs, so the road network is marked on top:
+    // strongly from far away, and lighter the closer you get to the real asphalt.
+    if (!neon || scale <= LIVE_FROM) {
+      const near = Math.min(1, Math.max(0, Math.log2(scale / 0.34) / 3.4));
       const level = levelFor(camera.zoom, density);
       const roads = tilesInView(level, camera, size);
       const unit = ((MAP_CANVAS / 2 ** level) * camera.zoom * density) / UNITS;
@@ -133,11 +135,18 @@ function paintShapes(canvas: HTMLCanvasElement, camera: Camera, size: Size, look
             ctx.fillStyle = color;
             ctx.fill(path, "evenodd");
           }
-        } else for (const [layer, color] of [["road", "rgba(235,232,222,.34)"], ["hwy", "rgba(255,206,110,.85)"]] as const) {
-          const path = tile[layer];
-          if (!path) continue;
-          ctx.fillStyle = color;
-          ctx.fill(path, "evenodd");
+        } else {
+          const thin = density / unit;
+          ctx.lineJoin = "round";
+          for (const [layer, color, far, close] of [["road", "238,235,226", 0.62, 0.2], ["hwy", "255,212,122", 0.92, 0.34]] as const) {
+            const path = tile[layer];
+            if (!path) continue;
+            ctx.strokeStyle = `rgba(24,26,30,${0.5 - 0.3 * near})`;
+            ctx.lineWidth = (layer === "hwy" ? 2.2 : 1.3) * thin;
+            ctx.stroke(path);
+            ctx.fillStyle = `rgba(${color},${far + (close - far) * near})`;
+            ctx.fill(path, "evenodd");
+          }
         }
         ctx.restore();
       }

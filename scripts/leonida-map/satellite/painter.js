@@ -16,7 +16,7 @@ function paintSatellite(ctx,W,H,view,tiles,A,opt={}){
  if(s>.6)layer('land',0,t=>inTile(t,()=>{ctx.lineWidth=2.4*PX;ctx.strokeStyle='rgba(235,240,232,.20)';ctx.stroke(t.d.land)}));
  ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(A.macro,view.x+4096*s,view.y+4096*s,17408*s,22528*s);
  {const l=view.x+4096*s,t=view.y+4096*s,r=l+17408*s,b=t+22528*s;ctx.fillStyle='rgba(6,34,58,.62)';if(l>0)ctx.fillRect(0,0,l,H);if(r<W)ctx.fillRect(r,0,W-r,H);const a=Math.max(0,l),z=Math.min(W,r);if(z>a){if(t>0)ctx.fillRect(a,0,z-a,t);if(b<H)ctx.fillRect(a,b,z-a,H-b)}}
- layer('po','#4fb9c6');
+ layer('pi','#a9a59b');layer('po','#4fb9c6');
  layer('rail','#847a70');if(s>1.6)layer('rail',0,t=>inTile(t,()=>{ctx.lineWidth=.5*PX;ctx.strokeStyle='rgba(40,34,32,.6)';ctx.stroke(t.d.rail)}));
  if(s>1.2)layer('road',0,t=>inTile(t,()=>{ctx.lineWidth=2.6*PX;ctx.strokeStyle='rgba(186,181,170,.8)';ctx.stroke(t.d.road)}));
  layer('road',fill('road'));for(const[k,c]of[['hwy','rgba(158,154,146,.40)'],['run','rgba(34,36,40,.45)']])layer(k,0,t=>inTile(t,()=>{ctx.fillStyle=c;ctx.fill(t.d[k],'evenodd')}));

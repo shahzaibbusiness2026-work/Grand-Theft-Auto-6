@@ -771,7 +771,7 @@ test("deep zoom asks only for map shapes that ship with the site", () => {
   const found = tilesInView(levelFor(camera.zoom), camera, { width: 1000, height: 650 });
   assert.ok(found.length > 0, "the edge viewport must contain detail tiles");
   for (const { key } of found)
-    assert.ok(fs.existsSync(path.join(root, "public/maps/taish-leonida-v2", `${key}.json`)), `Missing tile ${key}`);
+    assert.ok(fs.existsSync(path.join(root, "public/maps/taish-leonida-v3", `${key}.json`)), `Missing tile ${key}`);
 });
 
 test("location directory uses the legacy canvas only when both coordinates are usable", () => {
