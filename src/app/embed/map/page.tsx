@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { MapClient } from "@/app/map/map-client";
+import { LeonidaBlipMap } from "@/components/leonida-blip-map";
 import { getMapMarkers } from "@/lib/services/map";
 
 /**
- * Public embeddable GTA 6 interactive map, served for the iframe code the
- * /map page hands out. Deliberately bare: no site shell, noindex so embeds
- * never pollute search.
+ * The map that other sites show with the code from /map. Deliberately bare:
+ * no site header, no cookies, and noindex so copies never appear in search.
  */
 export const metadata: Metadata = {
   title: "GTA 6 Interactive Map",
   robots: { index: false, follow: false },
 };
 
-export default async function EmbedMapPage() {
+export default async function EmbedMapPage({ searchParams }: { searchParams: Promise<{ place?: string | string[] }> }) {
+  const { place } = await searchParams;
   return (
-    <main className="h-screen w-screen overflow-hidden">
-      <MapClient view="planner" embedded markers={await getMapMarkers()} />
+    <main className="h-dvh w-full overflow-hidden">
+      <LeonidaBlipMap embedded markers={await getMapMarkers()} initialPlace={typeof place === "string" ? place : undefined} />
     </main>
   );
 }

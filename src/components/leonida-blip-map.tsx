@@ -58,7 +58,7 @@ const PinFace = memo(function PinFace({ group, subcategory, size, found = false,
 const center = ({ width, height }: MapSize) => ({ x: width / 2, y: height / 2 });
 
 /** Full-screen GTA-style map: coloured blips for every in-game service, legend and search on the map. */
-export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: AdminMapMarker[]; initialPlace?: string }) {
+export function LeonidaBlipMap({ markers = [], initialPlace, embedded = false }: { markers?: AdminMapMarker[]; initialPlace?: string; embedded?: boolean }) {
   const blips = useMemo<(Blip | ItemBlip)[]>(() => [...itemBlips(), ...mapBlips(applyCommunityOverrides(markers))], [markers]);
   const counts = useMemo(() => {
     const result: Record<string, number> = {};
@@ -66,7 +66,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
     return result;
   }, [blips]);
   const [enabled, setEnabled] = useState(() => new Set(BLIP_GROUPS.filter((g) => g.defaultOn).map((g) => g.id)));
-  const [legendOpen, setLegendOpen] = useState(true);
+  const [legendOpen, setLegendOpen] = useState(!embedded);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Blip | ItemBlip | undefined>(() => {
     const wanted = initialPlace?.startsWith("item-") ? findItemPin(initialPlace) : initialPlace;
@@ -205,7 +205,17 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const selectedScreen = selected && { x: view.x + selected.x * view.zoom, y: view.y + selected.y * view.zoom };
 
   return (
-    <div ref={shell} className={`relative isolate overflow-hidden bg-[#2f90b0] ${fullscreen ? "h-full w-full" : "h-[78dvh] min-h-[520px] rounded-xl border border-border"}`}>
+    <div
+      ref={shell}
+      // Inside someone else's page, links open the full site in a new tab.
+      onClickCapture={embedded ? (event) => {
+        const link = (event.target as Element).closest("a");
+        if (!link) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.open(link.href, "_blank", "noopener");
+      } : undefined}
+      className={`relative isolate overflow-hidden bg-[#2f90b0] ${fullscreen || embedded ? "h-full w-full" : "h-[78dvh] min-h-[520px] rounded-xl border border-border"}`}>
       <div
         ref={canvas}
         role="region"
@@ -323,7 +333,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
           <button
             type="button"
             className="mt-2 text-xs font-semibold text-[#ff6bbd] underline"
-            onClick={() => navigator.clipboard?.writeText(window.location.href)}
+            onClick={() => navigator.clipboard?.writeText(embedded ? `https://www.taishgaming.com/map?item=${encodeURIComponent(selected.id)}` : window.location.href)}
           >
             Copy link to this place
           </button>
@@ -428,7 +438,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
       </div>
 
       <p className="pointer-events-auto absolute bottom-0 right-0 z-30 max-w-full rounded-tl-lg bg-[#0b1620]/80 px-2 py-1 text-right text-[11px] leading-tight text-white">
-        Map by Taish Gaming, based on Rockstar’s game map. Data: <a href="https://map.gtadb.org/" className="underline">GTADB</a> (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>)
+        {embedded ? <a href="https://www.taishgaming.com/map" className="font-semibold underline">Map by Taish Gaming</a> : "Map by Taish Gaming"}, based on Rockstar’s game map. Data: <a href="https://map.gtadb.org/" className="underline">GTADB</a> (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>)
       </p>
     </div>
   );

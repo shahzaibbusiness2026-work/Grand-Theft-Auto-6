@@ -69,6 +69,16 @@ export default async function CatalogPage({ searchParams }: PageProps) {
           />
         </SectionErrorBoundary>
       </section>
+      <details className="container-site pb-10">
+        <summary className="cursor-pointer py-2 font-semibold">All vehicles from A to Z</summary>
+        <ul className="mt-3 gap-x-6 text-sm sm:columns-2 lg:columns-4">
+          {[...entries].filter(indexReady).sort((a, b) => a.name.localeCompare(b.name)).map((entry) => (
+            <li key={entry.slug} className="break-inside-avoid py-1">
+              <Link href={`/vehicles/${entry.slug}`} prefetch={false} className="underline">{entry.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </details>
       <RelatedArticles category="Vehicles" title="Vehicles Guides & News" />
       <p className="container-site pb-10 text-sm text-muted-foreground">
         Related guides:{" "}
