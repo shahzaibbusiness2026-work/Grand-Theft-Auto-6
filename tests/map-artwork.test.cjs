@@ -35,7 +35,7 @@ test("our own map ships every tile it lists and credits where its shapes come fr
 
 test("the realistic view ships every file it asks for", () => {
   const levels = require(path.join(root, "src/lib/leonida-satellite-levels.json"));
-  const folder = path.join(root, "public/maps/taish-leonida-v2/satellite");
+  const folder = path.join(root, "public/maps/taish-leonida-v3/satellite");
   for (const [level, names] of Object.entries(levels)) {
     const files = fs.readdirSync(path.join(folder, level)).map((file) => file.replace(/\.\w+$/, "")).sort();
     assert.deepEqual(files, [...names].sort());
@@ -205,4 +205,14 @@ test("the closest services are real pins, measured in metres and never the place
     assert.notEqual(blip.id, store.id);
     assert.ok(Math.abs(metres - Math.hypot(blip.x - store.x, blip.y - store.y) * (32768 / 1400)) <= 5.01);
   }
+});
+
+test("the map keeps what stands in the water and marks streets in the satellite view", () => {
+  const live = (key) => JSON.parse(fs.readFileSync(`public/maps/taish-leonida-v3/satellite/live/${key}.json`, "utf8"));
+  // The oil platform at Crude Islands and the marina and ships off Vice City.
+  for (const key of ["7-13", "17-16"]) assert.ok(live(key).pi?.length > 200, `no piers in ${key}`);
+  assert.ok(live("17-16").b5?.length > 200, "cargo ships");
+  const painter = fs.readFileSync("src/lib/leonida-satellite.ts", "utf8");
+  assert.match(painter, /layer\("pi"/);
+  assert.match(fs.readFileSync("src/components/leonida-vector-map.tsx", "utf8"), /if \(!neon \|\| scale <= LIVE_FROM\)/);
 });

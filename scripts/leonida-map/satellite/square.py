@@ -1,6 +1,7 @@
 """Turns a traced building outline into a clean footprint: straight walls and square corners."""
 import numpy as np,cv2
-def _iou(a,b):
+def _iou(a,b,z=4):
+    a,b=np.asarray(a)*z,np.asarray(b)*z
     m=np.vstack([a,b]); o=np.floor(m.min(0))-2; w,h=(np.ceil(m.max(0))-o+3).astype(int)
     A,B=np.zeros((h,w),'uint8'),np.zeros((h,w),'uint8')
     cv2.fillPoly(A,[np.round(a-o).astype('int32')],1); cv2.fillPoly(B,[np.round(b-o).astype('int32')],1)
@@ -31,7 +32,14 @@ def square(ring):
     """ring: outline points in metres. Returns the cleaned outline."""
     p=np.asarray(ring,'float32').reshape(-1,2); (_,(w,h),a)=cv2.minAreaRect(p); area=abs(cv2.contourArea(p))
     if area<14: return p
-    if area/max(1,w*h)>(.8 if area<700 else .88): return cv2.boxPoints(cv2.minAreaRect(p))*.96+p.mean(0)*.04 if 0 else cv2.boxPoints(((cv2.minAreaRect(p)[0]),(w*.965,h*.965),a))
+    M,R=cv2.minEnclosingCircle(p); per=cv2.arcLength(cv2.approxPolyDP(p,.5,True),True)
+    fine=lambda e:cv2.approxPolyDP(p,e,True)[:,0]
+    # roundish things such as tanks and arenas keep a smooth outline
+    if R>2 and area/(np.pi*R*R)>.8 and 4*np.pi*area/per**2>.8:
+        r=np.sqrt(area/np.pi); k=max(16,min(72,int(r*1.5))); t=np.arange(k)*2*np.pi/k; c=p.mean(0); return np.stack([c[0]+r*np.cos(t),c[1]+r*np.sin(t)],1)
+    box=cv2.boxPoints((cv2.minAreaRect(p)[0],(w*.985,h*.985),a))
+    if area/max(1,w*h)>(.8 if area<250 else .9) and _iou(p,box)>(.8 if area<250 else .92): return box
+    if 0: return cv2.boxPoints(cv2.minAreaRect(p))*.96+p.mean(0)*.04 if 0 else cv2.boxPoints(((cv2.minAreaRect(p)[0]),(w*.965,h*.965),a))
     # roundish things such as tanks and arenas keep a smooth outline
     per=cv2.arcLength(p,True)
     if 4*np.pi*area/per**2>.80 and area/max(1,w*h)<.83: 
@@ -47,5 +55,5 @@ def square(ring):
         if r is None or not np.isfinite(r).all() or np.abs(r-q.mean(0)).max()>np.abs(q-q.mean(0)).max()*1.25: continue
         v=_iou(p,r)-.004*len(r)
         if best is None or v>best[0]: best=(v,r)
-    if best and best[0]+.004*len(best[1])>.84: return best[1]
-    return cv2.approxPolyDP(p,1.2,True)[:,0]
+    if best and best[0]+.004*len(best[1])>(.88 if area<250 else .95): return best[1]
+    return fine(.6)

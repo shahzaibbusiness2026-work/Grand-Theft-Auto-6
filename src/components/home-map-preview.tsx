@@ -19,7 +19,7 @@ export function HomeMapPreview() {
         className="group relative block aspect-[4/5] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:aspect-[16/9] lg:aspect-[21/9]"
       >
         <Image
-          src="/maps/taish-leonida-v2/preview.webp"
+          src="/maps/taish-leonida-v3/preview.webp"
           alt="Map of Leonida with Vice City on the east coast"
           fill
           sizes="(min-width: 1280px) 1240px, 100vw"

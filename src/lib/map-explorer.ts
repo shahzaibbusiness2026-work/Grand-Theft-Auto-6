@@ -5,7 +5,7 @@ import { ROCKSTAR_LEONIDA_MAP_URL } from "./regions";
 export const MAP_CANVAS = 1400;
 /** The map is made of vector shapes, so this limit is about usefulness, not sharpness. */
 export const MAP_MAX_ZOOM = 64;
-export const MAP_OVERVIEW = "/maps/taish-leonida-v2/overview.webp";
+export const MAP_OVERVIEW = "/maps/taish-leonida-v3/overview.webp";
 export const VICE_CITY_VIEWPORT = { x: 683, y: 663, width: 283, height: 274 };
 export type ExplorerMode = "explore" | "vice-city";
 

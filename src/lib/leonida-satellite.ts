@@ -8,7 +8,7 @@
  */
 import levels from "./leonida-satellite-levels.json";
 
-const ROOT = "/maps/taish-leonida-v2/satellite";
+const ROOT = "/maps/taish-leonida-v3/satellite";
 /** Metres across the 1400-unit map canvas. */
 export const MAP_METRES = 32768;
 const TILE = 1024; // metres across one live tile
@@ -216,6 +216,8 @@ function drawLive(frame: SatelliteFrame, tiles: Placed[], ground: Record<Ground,
   if (top > 0) ctx.fillRect(Math.max(0, left), 0, Math.min(width, right) - Math.max(0, left), top);
   if (bottom < height) ctx.fillRect(Math.max(0, left), bottom, Math.min(width, right) - Math.max(0, left), height - bottom);
 
+  // Jetties, walkways and broken bridges standing in the water.
+  layer("pi", "#a9a59b");
   layer("po", "#4fb9c6");
   layer("rail", "#847a70");
   if (s > 1.6)

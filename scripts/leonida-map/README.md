@@ -2,6 +2,8 @@
 
 1. `python scripts/import-community-map.py` downloads the GTADB tiles (CC BY 4.0) into `.map-source/`.
 2. `detail.py` traces every tile at full detail and keeps a class map (`cl.dat`, `lum.dat`).
+   Then `trace_fine.py` (with `fine_tiles.py`) traces again from GTADB's sharpest level, half a metre per pixel, and writes the
+   final shapes, a cleaner class map and `b6.dat` (buildings and piers). It keeps only sea depth, hill tints and dirt tracks from step 2.
 3. `simplify.py` builds the simpler zoom levels from that class map. Town streets thin out; country roads stay whole.
 4. `relief.py` makes the soft hill shading.
 
@@ -16,6 +18,8 @@ Needs `numpy opencv-python pillow contourpy`. Copy the `out/` tiles into a **new
    `square.py` straightens the traced building outlines into clean footprints and keeps round ones round.
 3. `bake.cjs all` draws every square with `painter.js`, and `pictures.py` shrinks them into the zoomed-out levels.
    `src/lib/leonida-satellite.ts` is the same painter for the browser; change both together.
+
+`pools.py` removes slivers of sea between ships and quays that look like pools. `score.py` compares our shapes with the source.
 
 ## Finds on the map
 
