@@ -1,3 +1,4 @@
+import { ArticleExtras } from "@/components/article-extras";
 import { searchTitle } from "@/lib/search-title";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
@@ -311,6 +312,7 @@ export default async function GuideDetailPage({
           )}
         </div>
 
+        {ready && <ArticleExtras text={guide.content || ""} />}
         <ReadNext path={`/guides/${guide.slug}`} />
 
         <div className="mt-8 flex justify-start">

@@ -56,8 +56,8 @@ export default function DisclaimerPage() {
               gameplay guides. Anything that has not been officially confirmed
               is labelled with its evidence level — observed in official
               media, credible report, community identification, or
-              speculation — and content is corrected with first-hand gameplay
-              information as it is verified.
+              speculation — and content is corrected when better evidence from
+              the released game is available.
             </p>
           </section>
 

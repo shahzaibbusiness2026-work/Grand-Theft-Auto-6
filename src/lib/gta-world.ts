@@ -1,4 +1,5 @@
 import { getWorldMedia } from "./world-media";
+import { RELEASED_WORLD, type WorldPlaces } from "./world-released";
 import { WORLD_WILDLIFE_CATEGORIES } from "./world-wildlife-categories";
 
 /**
@@ -183,7 +184,7 @@ export type WorldEntry = {
 };
 
 export type RetailWorldEntry = Omit<WorldEntry, "tier" | "sourceHref"> & {
-  tier: "Observed in retail gameplay";
+  tier: "Observed in retail gameplay" | "Rockstar confirmed";
   sourceHref: string;
 };
 
@@ -204,6 +205,9 @@ export type WorldCategory = {
   notConfirmed: string[];
   entries: WorldEntry[];
   related: { label: string; href: string }[];
+  /** Lists of real places from our map. */
+  places?: WorldPlaces[];
+  table?: { title: string; intro: string; head: string[]; rows: string[][] };
 };
 
 /**
@@ -1261,10 +1265,13 @@ export const WORLD_CATEGORIES: WorldCategory[] = [
   ...WORLD_WILDLIFE_CATEGORIES,
 ].map(category => {
   const media = getWorldMedia(`/gta-6-world/${category.slug}`);
+  const released = RELEASED_WORLD[category.slug];
   return {
     ...category,
+    ...released,
     ...(media ? { image: media.src, imageAlt: media.alt } : {}),
-    entries: category.entries.map(entry =>
+    // An entry without a link to its source is not shown.
+    entries: (released ? [] : category.entries).filter(entry => entry.sourceHref).map(entry =>
       entry.image === "/img/world/tv-halloween-horrors-poster.jpg" ||
       entry.image === "/img/world/weather-daytime-street.jpg"
         ? { ...entry, image: undefined, imageAlt: undefined }

@@ -47,7 +47,7 @@ const T1 = {
   duration: "1:31",
   date: "4 December 2023",
   uploadDate: "2023-12-04",
-  breakdownHref: "/news/gta-6-trailer-1-breakdown",
+  breakdownHref: "/news/trailer-2-breakdown-analysis",
 };
 const T2 = {
   videoId: "FKUW7_I4QwA",

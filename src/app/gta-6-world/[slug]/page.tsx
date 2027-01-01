@@ -19,6 +19,8 @@ import { SafeImage } from "@/components/safe-image";
 import { WorldMediaFigure } from "@/components/world-media-figure";
 import { getWorldMedia, worldImageSchema } from "@/lib/world-media";
 import { absoluteUrl } from "@/lib/page-metadata";
+import { pinFor, placeHref } from "@/lib/place-directory";
+import { ChainTable, PlaceDirectory } from "@/components/place-directory";
 
 export function generateStaticParams() {
   return WORLD_CATEGORIES
@@ -71,6 +73,13 @@ const TIER_STYLES: Record<EvidenceTier, string> = {
     "border-amber-400/40 bg-amber-400/10 text-amber-300",
 };
 
+const TIER_LABELS: Record<WorldEntry["tier"] | RetailWorldEntry["tier"], string> = {
+  "Rockstar confirmed": "From Rockstar",
+  "Observed in official media": "Seen in official media",
+  "Community identification": "Found by players",
+  "Observed in retail gameplay": "From the game",
+};
+
 const RETAIL_TIER_STYLE = "border-teal-400/40 bg-teal-400/10 text-teal-300";
 
 function WorldEntryCard({
@@ -101,27 +110,35 @@ function WorldEntryCard({
           {entry.name}
         </Heading>
         <span
-          className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${entry.sourceHref ? tierStyle : "border-amber-400/40 bg-amber-400/10 text-amber-300"}`}
+          className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${tierStyle}`}
         >
-          {entry.sourceHref ? entry.tier : "Source review pending"}
+          {TIER_LABELS[entry.tier]}
         </span>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-white/70">
-        {!entry.sourceHref && <strong>Unreviewed source note: </strong>}
         {entry.observation}
       </p>
       <p className="mt-3 text-xs text-white/45">
         Source:{" "}
-        {entry.sourceHref ? (
-          <a className="underline text-white/80" href={entry.sourceHref}>
-            {entry.source}
-          </a>
-        ) : (
-          <>{entry.source} · exact source link pending review</>
-        )}
+        <a className="underline text-white/80" href={entry.sourceHref}>
+          {entry.source}
+        </a>
       </p>
     </article>
   );
+}
+
+/** Links the names in a table cell that have a pin on our map. */
+function MapNames({ text }: { text: string }) {
+  return text.split(", ").map((name, index) => {
+    const place = pinFor(name);
+    return (
+      <span key={name}>
+        {index > 0 && ", "}
+        {place ? <Link href={placeHref(place)} prefetch={false} className="text-white underline decoration-white/30 underline-offset-4">{name}</Link> : name}
+      </span>
+    );
+  });
 }
 
 function sectionColorFor(slug: string): string {
@@ -287,16 +304,42 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
           )}
           {!retail && intro}
 
-          <div className="mt-6 flex flex-wrap gap-2" aria-label="Evidence key">
+          {category.table && (
+            <section aria-labelledby="world-table" className="mt-10">
+              <h2 id="world-table" className="text-white">{category.table.title}</h2>
+              <p className="mt-2 max-w-3xl leading-relaxed text-white/75">{category.table.intro}</p>
+              <div role="region" aria-label={category.table.title} tabIndex={0} className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+                <table role="table" className="w-full text-left text-sm">
+                  <thead className="bg-white/5 text-white">
+                    <tr>{category.table.head.map((cell) => <td role="columnheader" key={cell} className="p-3 font-semibold">{cell}</td>)}</tr>
+                  </thead>
+                  <tbody className="text-white/75">
+                    {category.table.rows.map(([first, ...rest]) => (
+                      <tr key={first} className="border-t border-white/10 align-top">
+                        <td role="rowheader" className="p-3 font-semibold text-white">{first}</td>
+                        {rest.map((cell) => <td key={cell} className="p-3 leading-relaxed"><MapNames text={cell} /></td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {category.places?.map((places, index) => places.chains
+            ? <ChainTable key={places.title} id={`places-${index}`} {...places} minimum={places.chains} />
+            : <PlaceDirectory key={places.title} id={`places-${index}`} {...places} />)}
+
+          {category.entries.length > 0 && <div className="mt-6 flex flex-wrap gap-2" aria-label="Evidence key">
             {(Object.keys(TIER_STYLES) as EvidenceTier[]).map((tier) => (
               <span
                 key={tier}
                 className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${TIER_STYLES[tier]}`}
               >
-                {tier}
+                {TIER_LABELS[tier]}
               </span>
             ))}
-          </div>
+          </div>}
 
           {category.entries.length > 0 && (
             <section
@@ -306,7 +349,7 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
             >
               {retail && (
                 <h2 id="promotional-sightings" className="mb-4 text-white">
-                  Pre-release sightings
+                  Also seen
                 </h2>
               )}
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -322,11 +365,11 @@ export default async function GTAWorldCategoryPage({ params }: Props) {
           )}
 
           <section
-            aria-label="What is not confirmed yet"
+            aria-label="What we could not confirm"
             className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5"
           >
             <h2 className="text-white">
-              What is NOT confirmed yet
+              What we could not confirm
             </h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
               {category.notConfirmed.map((note) => (

@@ -1,3 +1,4 @@
+import { charactersGuideRevision } from "./published-rebuilt";
 import { freshEvidenceGuideRevision } from "./published-long-guide-revisions";
 import { moneyGuideRevision } from "./published-money-guide-revision";
 export const CONTROL_SCREEN_SOURCE =
@@ -40,20 +41,25 @@ interface GuideRevision {
   reviewedAt?: string;
   /** Keeps winning over later CMS saves for as long as the old text (marker) is there. */
   untilReplaced?: boolean;
+  /** CMS sections, by heading, that are kept after the revised text. */
+  keepSections?: RegExp;
 }
 
 const currentGuideReview = "2026-11-28T13:08:45.000Z";
 const settingsGuideReview = "2026-11-29T04:13:27.000Z";
 const settingsGuideBatteryReview = "2026-11-29T13:20:00.000Z";
-const settingsGuideDowngradeReview = "2026-11-29T17:04:00.000Z";
+const contentReview = "2027-01-01T15:30:00.000Z";
 
 export const publishedGuideRevisions: Record<string, GuideRevision> = {
   "make-money-fast": moneyGuideRevision,
+  "all-main-characters-explained": charactersGuideRevision,
   "gta-6-fresh-evidence-mission-guide": freshEvidenceGuideRevision,
   "best-gta-6-settings-ps5": {
     originalTitle: "Best GTA 6 Settings for PS5: HDR, Audio & Controls",
     marker: "What to inspect inside GTA VI after release",
-    reviewedAt: settingsGuideDowngradeReview,
+    reviewedAt: contentReview,
+    untilReplaced: true,
+    keepSections: /^## Accessibility settings/,
     title: "GTA 6 PS5 Settings for HDR, Audio and Controls",
     description: "Set up GTA 6 on base PS5. Find the retail HDR calibration, motion blur, subtitles, audio and DualSense settings, and understand the 30 FPS target.",
     content: `On base PS5, open **Settings → Display → HDR Calibration** inside GTA 6 to set up the picture. Use **Controller** for stick response and DualSense effects, and **UI** for subtitles. The console version targets **30 FPS** and has no selectable 60 FPS performance mode as of 29 November 2026. See [Rockstar’s console announcement](${ROCKSTAR_CONSOLE_PERFORMANCE}) and the [retail PS5 Display menu captures](${RETAIL_HDR_MENU}).
@@ -157,7 +163,8 @@ Xbox One access is through cloud streaming in eligible markets. Check the game p
   "gta-6-beginners-guide": {
     originalTitle: "GTA 6 Beginner’s Guide: 10 Things to Do First",
     marker: "Before your first session: practical checklist",
-    reviewedAt: currentGuideReview,
+    reviewedAt: contentReview,
+    untilReplaced: true,
     title: "GTA 6 Beginner’s Guide: What to Do First",
     description: "Start GTA 6 on PS5 or Xbox with a spoiler-light checklist for installation, the default controls, your first drive and the opening story.",
     content: `Start in **Story Mode**, play through the opening prompts, and check your control scheme before changing several settings at once. The first session is easier if you know how to run, drive and set a waypoint before heading off to explore.
@@ -325,27 +332,6 @@ The [Ultimate Edition Upgrade listing](https://store.playstation.com/en-us/produ
 We only ranked weapons that have all four menu ratings and a reviewed image in our catalog. Within each tier, a weapon had to stand out in the ratings that matter for its role: damage, accuracy and range for rifles, damage and handling for pistols and shotguns. Price and how early you can get the weapon decided close calls.
 
 Ratings can change with game updates. If a number on a weapon page doesn’t match your shop menu, use the correction link on that page and tell us which store and chapter you were in.`,
-  },
-  "heists-big-score-guide": {
-    originalTitle: "GTA 6 Heists and Robberies: Details and Questions",
-    marker: "GTA VI plainly revolves around criminal jobs",
-    title: "GTA 6 Heists and Robberies: Story Jobs, Safes and Vaults",
-    description: "Learn how GTA 6 story heists, optional robberies and Big Bank Jobs differ, with a Chapter 2 example and a sourced vault unlock.",
-    content: `GTA 6 has both scripted story jobs and optional robberies. The method used in a story mission can be different from the one that works at the same type of location in free roam. Check the objective and chapter before following a walkthrough.
-
-## Chapter 2 example: Hit Kingpin Bowling
-
-Kingpin Bowling in Port Gellhorn is an optional robbery with a separate safe and collectible. In [PC Gamer’s playthrough](https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/), the safe combination came from a map inside Brooks Boatworks. The same write-up documents the [Gutterball Moreland 850](/weapons/gutterball-moreland-850) on a pool table in Kingpin’s main room.
-
-Treat the safe and the weapon as two different tasks. Finding the right room for one doesn’t tell you where the other is. If you’re completing a checklist, note which objective you came for before starting the job.
-
-## How the Big Bank Jobs are introduced
-
-The retail [Big Bank Jobs walkthrough](https://www.pcgamer.com/games/grand-theft-auto/gta-6-vault-how-to-open/) documents an optional Chapter 4 tip from Yasmani after his earlier jobs. Look under Robberies on the in-game map for the Big Bank Jobs category. The walkthrough shows how a free-roam vault is opened in that activity and explains why the story mission’s drill sequence is a different case.
-
-## Plan your next job
-
-If you are still early in the campaign, follow the [first-session guide](/guides/gta-6-beginners-guide) and explore the jobs that appear on your current map. Record the chapter, costs and payout when comparing runs. The [earnings calculator](/tools/money-maker) can compare two runs using your own numbers, including the time you spent travelling and preparing.`,
   },
   "gta-6-ps5-controls": {
     originalTitle: "GTA 6 PS5 Controls: Button Guide",
