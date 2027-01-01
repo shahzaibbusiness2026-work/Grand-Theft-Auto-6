@@ -24,6 +24,8 @@ const GENERIC = new Set(["warehouse", "garage", "marina", "church", "hospital", 
 // "West of X" says which way to go, not where the thing is.
 const DIRECTION = /\b(north|south|east|west|northeast|northwest|southeast|southwest|north east|north west|south east|south west)(ern)?( [a-z]+){0,3} of( the)?( [a-z0-9]+)?$/;
 const BESIDE = /\b(near|by|beside|behind|outside|across|off|close to|next to|down the road from|past|toward|east|west|north|south|directly beneath)\b[^,;]*$/;
+// The name of a lake, bay or island covers too much ground to be an exact spot.
+const WIDE = /^lake |\b(lake|creek|swamp|bight|bay|reservoir|river|sound|lagoon|springs|straits|keys?|islands?|beach|national park|county)$/;
 const NOT_A_PLACE = /^\s*(register|take it|collect it|reward from|restore)/i;
 
 export function buildMapItems() {
@@ -59,7 +61,7 @@ export function buildMapItems() {
       if (spread > 4) continue; // the same name in different towns: not safe to choose
       const before = ` ${clean} `.split(` ${name} `)[0].trim().split(" ").slice(-7).join(" ").replace(/ the$/, "");
       if (DIRECTION.test(before) && !/directly/.test(before)) continue;
-      return { x: found[0].x, y: found[0].y, at: found[0].name, exact: !BESIDE.test(before) };
+      return { x: found[0].x, y: found[0].y, at: found[0].name, exact: !BESIDE.test(before) && !WIDE.test(name) };
     }
     for (const name of streetNames) {
       if (!has(clean, name)) continue;

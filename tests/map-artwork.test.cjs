@@ -49,6 +49,7 @@ test("vehicles, weapons and collectibles on the map match the site's current pag
   const { items, stores } = buildMapItems();
   assert.deepEqual(require(path.join(root, "src/lib/map-items.json")), JSON.parse(JSON.stringify({ items, stores })), "run: node scripts/leonida-map/link-items.mjs");
   assert.ok(items.length > 90 && items.every((item) => item.note && item.href && item.at));
+  assert.ok(items.filter((item) => /^Lake |(Bight|Swamp|Creek|Reservoir|Bay)$/.test(item.at)).every((item) => !item.exact), "a lake or bay is not an exact spot");
   const { itemBlips, mapItemHref } = require("../src/lib/map-items.ts");
   const blips = itemBlips();
   assert.equal(new Set(blips.map((blip) => blip.id)).size, blips.length);
