@@ -90,7 +90,6 @@
   ]},
   {"topic": "Characters and story", "tool": ["/tools/character-quiz", "Which GTA 6 character are you?"], "pages": [
     ["/guides/all-main-characters-explained", "Characters explained"],
-    ["/news/gta-6-characters-lucia-jason-cast", "Full cast guide"],
     ["/news/gta-6-cal-hampton", "Who is Cal Hampton?"],
     ["/news/gta-6-brian-heder-deep-dive", "Who is Brian Heder?"],
     ["/news/gta-6-jason-lucia-son-twist", "The twist Rockstar kept secret (spoiler)"],
@@ -117,7 +116,6 @@
     ["/news/gta-6-update-1-002-002-patch-notes-size", "Patch 1.002.002 notes"],
     ["/news/gta-6-dlc-sideways-expansion", "What Rockstar says about DLC"],
     ["/news/gta-6-online-multiplayer-at-launch", "Is there an online mode?"],
-    ["/news/is-gta-6-crossplay", "Is it crossplay?"],
     ["/news/gta-6-gta-plus-benefits", "What GTA+ gives you"],
     ["/guides/gta-6-standard-vs-ultimate-edition", "Standard vs Ultimate Edition"],
     ["/news/gta-6-release-date-pre-order-editions", "Release date and platforms"],
@@ -130,7 +128,6 @@
     ["/news/gta-6-time-best-game-of-2026", "TIME’s best game of 2026"],
     ["/news/gta-6-gamesradar-game-of-the-year", "GamesRadar+ Game of the Year"],
     ["/news/gta-6-bafta-2027-longlist-12-entries", "BAFTA longlist"],
-    ["/news/gta-6-players-voice-vote", "Players’ Voice vote"],
     ["/news/gta-6-national-library-france", "Why it’s in France’s National Library"]
   ]},
   {"topic": "Sales and records", "pages": [
@@ -147,10 +144,8 @@
     ["/news/gta-6-developer-notes", "Rockstar’s developer notes"],
     ["/news/gta-6-cut-features", "Features Rockstar cut"],
     ["/news/gta-6-sound-design", "How the sound was made"],
-    ["/news/gta-6-trailer-1-breakdown", "Trailer 1 breakdown"],
     ["/news/trailer-2-breakdown-analysis", "Trailer 2 breakdown"],
     ["/news/gta-6-launch-trailer-breakdown", "Launch trailer breakdown"],
-    ["/news/gta-6-netflix-extended-look-breakdown", "Extended Look breakdown"],
     ["/news/gta-6-prostitutes-removed", "Why one feature was removed"],
     ["/news/gta-6-plagiarism-accusation", "The decal plagiarism claim"]
   ]},
@@ -162,19 +157,14 @@
     ["/news/gta-6-thanksgiving-radio-ad", "The Thanksgiving radio ad"],
     ["/news/gta-6-new-merch-rockstar-store", "New Rockstar merch"],
     ["/news/gta-6-panini-trading-cards", "Panini trading cards"],
-    ["/news/gta-6-limited-edition-ps5-pro-console", "Limited edition PS5 Pro"],
-    ["/news/gta-6-gift-box-giveaway", "Gift box giveaway"]
+    ["/news/gta-6-limited-edition-ps5-pro-console", "Limited edition PS5 Pro"]
   ]},
   {"topic": "Launch news", "pages": [
-    ["/news/gta-6-new-zealand-trick-play-early", "The New Zealand trick"],
-    ["/news/gta-6-live-new-zealand-global-rollout-begins", "How the global launch went"],
-    ["/news/gta-6-psn-down-gta-6-launch-eve", "PSN outages at launch"],
     ["/news/gta-6-psn-ban-nudist-colony-photo", "A 30-day PSN ban"],
     ["/news/gta-6-banned-in-iraq", "Why Iraq banned it"],
     ["/news/gta-6-banned-in-jordan", "Is it banned in Jordan?"],
     ["/news/gta-6-japan-version-censored", "What Japan’s version censors"],
     ["/news/gta-6-festival-miami-set-times-lineup", "The Miami festival"],
-    ["/news/gta-6-turtle-beach-palm-hunt-25000", "Turtle Beach palm hunt"],
     ["/news/gta-6-ironman", "A full triathlon in the game"]
   ]}
 ]

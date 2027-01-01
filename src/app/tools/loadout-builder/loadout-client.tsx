@@ -60,9 +60,9 @@ export function LoadoutClient({ entries }: { entries: EvidenceEntry[] }) {
   return (
     <div className="space-y-6">
       <p className="rounded-xl border border-border p-5">
-        This is a personal planning notebook. Weapon names are editorial
-        identifications pending review. Slot limits, equipment compatibility,
-        performance and prices are not verified GTA VI rules.
+        This is a personal planning notebook. It does not check
+        the game’s slot limits. For prices, damage and where to buy each gun,
+        open its page in the weapons database.
       </p>
       <label className="block">
         Plan name

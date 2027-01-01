@@ -1,3 +1,4 @@
+import { heistsGuide, rebuildHeistsGuide } from "./published-rebuilt";
 import { CONTROL_SCREEN_SOURCE, publishedGuideRevisions } from "./published-guide-revisions";
 import { priorityEditorialRefresh, publishedNewsRevisions } from "./published-news-revisions";
 import { SCORE_CORRECTIONS } from "./published-score-corrections";
@@ -49,6 +50,17 @@ const editorialDestinations = [
   ["/guides/vice-city-map-guide", "/map"],
   ["/tools/countdown-widget", "/tools"],
   ["/news/gta-6-map-guide-leonida-regions-size", "/map"],
+  // 1 Jan 2027: finished events and pages with the same answer.
+  ["/news/gta-6-trailer-1-breakdown", "/news/trailer-2-breakdown-analysis"],
+  ["/news/gta-6-netflix-extended-look-breakdown", "/news/trailer-2-breakdown-analysis"],
+  ["/news/gta-6-characters-lucia-jason-cast", "/guides/all-main-characters-explained"],
+  ["/news/is-gta-6-crossplay", "/news/gta-6-online-multiplayer-at-launch"],
+  ["/news/gta-6-live-new-zealand-global-rollout-begins", "/news/gta-6-release-date-pre-order-editions"],
+  ["/news/gta-6-new-zealand-trick-play-early", "/news/gta-6-release-date-pre-order-editions"],
+  ["/news/gta-6-players-voice-vote", "/news/gta-6-game-awards-2026-results"],
+  ["/news/gta-6-gift-box-giveaway", "/news/gta-6-new-merch-rockstar-store"],
+  ["/news/gta-6-psn-down-gta-6-launch-eve", "/news/gta-6-launch-bugs"],
+  ["/news/gta-6-turtle-beach-palm-hunt-25000", "/guides/gta-6-photo-mode-locations"],
   ["/news/gta-6-weapons-confirmed-guns-gunplay", "/weapons"],
   ["/news/gta-6-launch-week-checklist", "/guides/gta-6-beginners-guide"],
   ["/news/gta-6-best-early-cars-steal-keep-guide", "/guides/gta-6-best-early-cars-steal-keep-guide"],
@@ -127,8 +139,12 @@ export function correctPublishedGuideContent(slug: string, content: string) {
   content = updateEditorialLinks(correctRightsGuide(slug, content));
   const revision = Object.hasOwn(publishedGuideRevisions, slug) ? publishedGuideRevisions[slug] : undefined;
   if (revision && normalizeRevisionText(content).includes(normalizeRevisionText(revision.marker))) {
-    return updateEditorialLinks(revision.content);
+    const kept = revision.keepSections
+      ? content.split(/\n(?=## )/).filter((section) => revision.keepSections!.test(section))
+      : [];
+    return updateEditorialLinks([revision.content, ...kept].join("\n\n"));
   }
+  if (slug === "heists-big-score-guide") return updateEditorialLinks(rebuildHeistsGuide(content));
   if (slug === "gta-6-car-customization") {
     return content
       .replace(/the \[vehicle database\]\(\/vehicles\) ranks every car by its in-game tuning stats, and the \[fastest cars guide\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/fastest-cars-in-gta-6\) covers the top end\./,
@@ -159,13 +175,45 @@ export function correctPublishedGuide<T extends {
     !titleMatches ||
     (!revision.untilReplaced && Date.parse(guide.updated_at || "") > Date.parse(refresh))
   ) ? updateEditorialLinks(guide.content) : correctPublishedGuideContent(guide.slug, guide.content);
-  if (revision && content === updateEditorialLinks(revision.content) && titleMatches) {
+  if (revision && content.startsWith(updateEditorialLinks(revision.content)) && titleMatches) {
     return { ...guide, title: revision.title, description: revision.description, content, updated_at: refresh };
+  }
+  if (guide.slug === "heists-big-score-guide" && content.startsWith("GTA 6 has two big story heists")) {
+    return { ...guide, title: heistsGuide.title, description: heistsGuide.description, content, updated_at: heistsGuide.reviewedAt };
   }
   return content === guide.content ? guide : { ...guide, content };
 }
 
 // These corrections match the audited copy so later CMS edits take precedence.
+const DATED_COPY: Record<string, { excerpt: string; subtitle: string | null; seo_description: string; text?: [string, string][] }> = {
+  "gta-6-online-multiplayer-at-launch": {
+    excerpt: "GTA 6 has no online mode, no co-op and no crossplay. Rockstar has not given a date for one. Here is what it has said, and what reports say about timing.",
+    subtitle: null,
+    seo_description: "Does GTA 6 have multiplayer or crossplay? No. It is single-player for now. What Rockstar has said and what reports say about GTA 6 Online.",
+    text: [["That distinction matters if you have already planned a midnight session with friends. You can get ready to follow Jason and Lucia through Leonida; you cannot assume there will be GTA 6 online lobbies, co-op missions, or cross-platform sessions waiting on day one.", "So you cannot play GTA 6 with a friend, whether they are on the same console or the other one."]],
+  },
+  "gta-6-ps5-update-required-firmware-14-23": {
+    excerpt: "GTA 6 needs PS5 system software 26.07-14.23.00 or later. It is a 1.267 GB update. Here is how to install it if the game won’t start.",
+    subtitle: null,
+    seo_description: "GTA 6 won’t start on PS5? It needs system software 14.23 or later, a 1.267 GB update. How to install it and what Sony said.",
+    text: [["GTA 6 launches tomorrow, Thursday 19 November 2026 — but PS5 players have one more download to finish first. Sony has released PS5 system software version **26.07-14.23.00**, a roughly **1.267 GB** update, and PlayStation Support says it is **required before playing Grand Theft Auto VI**. Rockstar Games shared the warning with its own followers. Install it before you play — the firmware is required before GTA 6 will run.", "If GTA 6 won’t start on your PS5, check the console’s system software first. PlayStation Support says version **26.07-14.23.00** is **required before playing Grand Theft Auto VI**. It is a download of about **1.267 GB**, and Rockstar shared the same warning. Any later version is fine too."]],
+  },
+  "gta-6-festival-miami-set-times-lineup": {
+    excerpt: "GTA VI: The Festival took over Mana Wynwood in Miami on 21 November 2026. Who played, what was filmed and where the ticket money went.",
+    subtitle: null,
+    seo_description: "GTA VI: The Festival in Miami on 21 November 2026: what happened on the night, the full line-up and set times, and the charities it paid for.",
+    text: [["Rockstar Games is closing GTA 6 launch week with a real-world party in the city the game recreates. GTA VI: The Festival takes over Mana Wynwood", "Rockstar Games closed GTA 6 launch week with a real-world party in the city the game recreates. GTA VI: The Festival took over Mana Wynwood"], ["Doors open at 4:00 p.m. Miami time, two stages run non-stop sets until 2:00 a.m., and Travis Scott closes the night", "Doors opened at 4:00 p.m. Miami time, two stages ran until 2:00 a.m., and Travis Scott closed the night"], [" There is no livestream announced, so for most fans the festival is a watch-from-afar event, not a watch-along.", " There was no livestream."]],
+  },
+};
+
+/** Summaries written before an event, brought up to date. A later CMS summary wins. */
+function refreshDatedCopy<T extends { slug: string; excerpt: string; content?: string | null }>(article: T): T {
+  const copy = Object.hasOwn(DATED_COPY, article.slug) ? DATED_COPY[article.slug] : undefined;
+  if (!copy || !/November 19\b|not at midnight|takes over Mana Wynwood/.test(article.excerpt)) return article;
+  const { text = [], ...summary } = copy;
+  return { ...article, ...summary, content: text.reduce((body, [from, to]) => body.replace(from, () => to), article.content ?? "") };
+}
+
 export function correctPublishedArticle<
   T extends {
     slug: string;
@@ -177,7 +225,8 @@ export function correctPublishedArticle<
     seo_title?: string | null;
     seo_description?: string | null;
   },
->(article: T): T {
+>(original: T): T {
+  let article = refreshDatedCopy(original);
   if (!article.content) return article;
   const { slug } = article;
   const sourceContent = slug === "gta-6-missables-guide"

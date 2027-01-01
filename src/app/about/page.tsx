@@ -54,7 +54,7 @@ export default function AboutPage() {
               <Link href="/gta-6-world" className="font-bold text-foreground underline">The world</Link>: wildlife, food, hotels, gangs, clothing and radio across Leonida.
             </li>
             <li className="rounded-xl border border-border bg-card p-4">
-              <Link href="/map" className="font-bold text-foreground underline">The map</Link>: more than 2,000 named places on Rockstar’s official map of Leonida.
+              <Link href="/map" className="font-bold text-foreground underline">The map</Link>: more than 3,000 named places on a map of Leonida that we drew ourselves, based on Rockstar’s game map.
             </li>
             <li className="rounded-xl border border-border bg-card p-4">
               <Link href="/news" className="font-bold text-foreground underline">News and guides</Link>: walkthroughs, settings, money and what changed in the latest update.
@@ -81,7 +81,7 @@ export default function AboutPage() {
         <div className="max-w-4xl space-y-4">
           <h2 className="text-foreground">Corrections, and how we update</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Information about a live game changes fast, and we get things wrong sometimes. If you spot an error, tell us through the <Link href="/contact" className="font-bold text-foreground underline">contact page</Link> and we will fix it. Since the November 19, 2026 launch, pre-launch reporting on this site is being replaced with first-hand gameplay information as it is checked in game.
+            Information about a live game changes fast, and we get things wrong sometimes. If you spot an error, tell us through the <Link href="/contact" className="font-bold text-foreground underline">contact page</Link> and we will fix it. Since the November 19, 2026 launch, we have been replacing pre-launch reporting with information from the released game. Each page names the sources it relies on.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed">
             For the fine print, see our <Link href="/terms" className="font-bold text-foreground underline">Terms of Service</Link>, <Link href="/disclaimer" className="font-bold text-foreground underline">Disclaimer</Link>, and <Link href="/privacy" className="font-bold text-foreground underline">Privacy Policy</Link>.

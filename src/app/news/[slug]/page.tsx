@@ -8,6 +8,7 @@ import { ReadNext } from "@/components/read-next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
+import { ArticleExtras } from "@/components/article-extras";
 import { publicImageSource } from "@/lib/public-image-source";
 import { Clock, ArrowLeft } from "lucide-react";
 import { extractHeadings } from "@/lib/toc";
@@ -354,6 +355,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                   {bodyMarkdown}
                 </ReactMarkdown>
               </div>
+              <ArticleExtras text={bodyMarkdown} />
               {resources.length > 0 && (
                 <nav aria-label="Explore this topic" className="mt-8 border-t border-border pt-6">
                   <h2>Explore this topic</h2>

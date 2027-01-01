@@ -1,4 +1,5 @@
 import { brianHederRevision, calHamptonRevision } from "./published-character-revisions";
+import { trailersRevision } from "./published-rebuilt";
 import { reviewScoresRevision } from "./published-review-scores-revision";
 
 export const priorityEditorialRefresh = "2026-11-28T13:08:45.000Z";
@@ -58,6 +59,7 @@ interface NewsRevision {
 }
 
 export const publishedNewsRevisions: Record<string, NewsRevision> = {
+  "trailer-2-breakdown-analysis": trailersRevision,
   "gta-6-review-scores-metacritic-99": reviewScoresRevision,
   "gta-6-cal-hampton": calHamptonRevision,
   "gta-6-brian-heder-deep-dive": brianHederRevision,
