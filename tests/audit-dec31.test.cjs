@@ -13,3 +13,10 @@ test("the cookie default is set before Google Analytics starts", () => {
   const script = read("src/lib/consent.ts");
   assert.ok(script.indexOf("'consent', 'default'") < script.indexOf("gtag('config'"));
 });
+
+test("the shortened Fresh Evidence guide still matches the CMS text it replaces", () => {
+  const source = read("src/lib/published-long-guide-revisions.ts");
+  const guide = JSON.parse(read("src/data/content-snapshot/guides.json")).find((row) => row.slug === "gta-6-fresh-evidence-mission-guide");
+  assert.ok(source.includes(JSON.stringify(guide.title)));
+  assert.ok(guide.content.includes(source.match(/marker: "([^"]+)"/)[1]));
+});
