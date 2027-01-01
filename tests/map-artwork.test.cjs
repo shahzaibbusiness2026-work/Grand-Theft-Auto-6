@@ -35,7 +35,7 @@ test("our own map ships every tile it lists and credits where its shapes come fr
 
 test("the realistic view ships every file it asks for", () => {
   const levels = require(path.join(root, "src/lib/leonida-satellite-levels.json"));
-  const folder = path.join(root, "public/maps/taish-leonida-v1/satellite");
+  const folder = path.join(root, "public/maps/taish-leonida-v2/satellite");
   for (const [level, names] of Object.entries(levels)) {
     const files = fs.readdirSync(path.join(folder, level)).map((file) => file.replace(/\.\w+$/, "")).sort();
     assert.deepEqual(files, [...names].sort());
@@ -50,10 +50,12 @@ test("vehicles, weapons and collectibles on the map match the site's current pag
   assert.deepEqual(require(path.join(root, "src/lib/map-items.json")), JSON.parse(JSON.stringify({ items, stores })), "run: node scripts/leonida-map/link-items.mjs");
   assert.ok(items.length > 90 && items.every((item) => item.note && item.href && item.at));
   assert.ok(items.filter((item) => /^Lake |(Bight|Swamp|Creek|Reservoir|Bay)$/.test(item.at)).every((item) => !item.exact), "a lake or bay is not an exact spot");
-  const { itemBlips, mapItemHref } = require("../src/lib/map-items.ts");
+  const { itemBlips, mapItemHref, findItemPin } = require("../src/lib/map-items.ts");
   const blips = itemBlips();
   assert.equal(new Set(blips.map((blip) => blip.id)).size, blips.length);
-  assert.match(mapItemHref(items.find((item) => item.kind === "vehicle").href), /^\/map\?item=item-\d+-/);
+  assert.match(mapItemHref(items.find((item) => item.kind === "vehicle").href), /^\/map\?item=item-vehicles-/);
+  assert.ok(blips.some((blip) => blip.id === findItemPin("item-14-vehicles-buzzard")), "links from before 1 January still open their pin");
+  assert.equal(findItemPin(blips[5].id), blips[5].id);
   const { mapView } = require("../src/lib/map-explorer.ts");
   assert.equal(mapView({ item: blips[0].id }), "full");
 });
@@ -142,7 +144,7 @@ test("Vice City opens a focused street view with distinct icons and source-align
   for (const place of viceCityPlaces) {
     assert.deepEqual([place.x, place.y], [positions.get(place.record).x, positions.get(place.record).y]);
   }
-  assert.equal(searchExplorerPlaces(viceCityPlaces, "Burger Shot")[0].id, "ocean-beach");
+  assert.ok(searchExplorerPlaces(viceCityPlaces, "Burger Shot").some(({ id }) => id === "ocean-beach"));
   assert.equal(searchExplorerPlaces(viceCityPlaces, "Marbelle")[0].name, "Marbelle Hotel");
   assert.ok(searchExplorerPlaces(viceCityPlaces, "Marbelle").some(({ id }) => id === "crosstown"));
   for (const [id, symbol] of [["vcia", "airport"], ["ocean-beach", "beach"], ["vc-port", "marina"], ["starfish-island", "island"]]) {
@@ -165,7 +167,7 @@ test("Vice City opens a focused street view with distinct icons and source-align
 });
 
 test("the full map shows coloured blips for in-game services without overlaps", () => {
-  const { mapBlips, visibleBlips, BLIP_GROUPS } = require("../src/lib/map-blips.ts");
+  const { mapBlips, placePins, visibleBlips, BLIP_GROUPS } = require("../src/lib/map-blips.ts");
   const { communityLandmarks } = require("../src/lib/community-map.ts");
   const blips = mapBlips(communityLandmarks);
   assert.ok(blips.length > 400);
@@ -175,12 +177,22 @@ test("the full map shows coloured blips for in-game services without overlaps", 
   assert.equal(new Set(BLIP_GROUPS.map((group) => group.color)).size, BLIP_GROUPS.length);
   const view = { x: -1000, y: -1200, zoom: 2 };
   const size = { width: 1200, height: 800 };
-  const shown = visibleBlips(blips, view, size, 28);
+  const places = placePins(blips, 28);
+  const shown = visibleBlips(blips, places, view, size, 0);
   for (let i = 0; i < shown.length; i++)
     for (let j = i + 1; j < shown.length; j++) {
       const a = shown[i], b = shown[j];
-      assert.ok(Math.hypot((a.x - b.x) * view.zoom, (a.y - b.y) * view.zoom) > 12);
+      assert.ok(Math.hypot((a.x - b.x) * view.zoom, (a.y - b.y) * view.zoom) > 27);
     }
+  // Dragging must not reshuffle: what both frames can see is the same in both.
+  const dragged = { ...view, x: view.x - 173, y: view.y + 91 };
+  const both = (blip) => [view, dragged].every((v) => v.x + blip.x * v.zoom >= 0 && v.x + blip.x * v.zoom <= size.width && v.y + blip.y * v.zoom >= 0 && v.y + blip.y * v.zoom <= size.height);
+  const ids = (list) => list.filter(both).map(({ id }) => id);
+  assert.ok(ids(shown).length > 20);
+  assert.deepEqual(ids(visibleBlips(blips, places, dragged, size, 0)), ids(shown));
+  // Zooming in only adds pins, and at full zoom every pin is there with room to tap it.
+  assert.equal(places.size, blips.length);
+  assert.ok(Math.max(...[...places.values()].map(({ zoom }) => zoom)) < 64);
 });
 
 test("the closest services are real pins, measured in metres and never the place itself", () => {

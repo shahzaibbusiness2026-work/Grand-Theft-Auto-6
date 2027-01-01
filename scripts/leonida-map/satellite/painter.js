@@ -11,7 +11,7 @@ function paintSatellite(ctx,W,H,view,tiles,A,opt={}){
  ctx.setTransform(u,0,0,u,view.x,view.y);ctx.fillStyle=fill('sea');ctx.fillRect(-view.x/u,-view.y/u,W/u,H/u);
  const layer=(k,f,each)=>{for(const t of tiles){if(!t.d[k])continue;at(t);if(each)each(t,k);else{ctx.fillStyle=f;ctx.fill(t.d[k],'evenodd')}}};
  const inTile=(t,fn)=>{ctx.save();at(t);ctx.beginPath();ctx.rect(0,0,TILE*PX,TILE*PX);ctx.clip();fn();ctx.restore()};
- layer('land',fill('town'));layer('sand',fill('sand'));layer('green',fill('scrub'));layer('glt',fill('field'));layer('gdk',fill('forest'));
+ layer('land',fill('town'));layer('sand',fill('sand'));layer('green',fill('scrub'));layer('glt',fill('field'));layer('if',fill('field'));layer('ap',fill('road'));layer('ap',0,t=>inTile(t,()=>{ctx.fillStyle='rgba(208,205,197,.52)';ctx.fill(t.d.ap,'evenodd')}));layer('gdk',fill('forest'));
  /* wet edge and surf */
  if(s>.6)layer('land',0,t=>inTile(t,()=>{ctx.lineWidth=2.4*PX;ctx.strokeStyle='rgba(235,240,232,.20)';ctx.stroke(t.d.land)}));
  ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(A.macro,view.x+4096*s,view.y+4096*s,17408*s,22528*s);
@@ -20,6 +20,8 @@ function paintSatellite(ctx,W,H,view,tiles,A,opt={}){
  layer('rail','#847a70');if(s>1.6)layer('rail',0,t=>inTile(t,()=>{ctx.lineWidth=.5*PX;ctx.strokeStyle='rgba(40,34,32,.6)';ctx.stroke(t.d.rail)}));
  if(s>1.2)layer('road',0,t=>inTile(t,()=>{ctx.lineWidth=2.6*PX;ctx.strokeStyle='rgba(186,181,170,.8)';ctx.stroke(t.d.road)}));
  layer('road',fill('road'));for(const[k,c]of[['hwy','rgba(158,154,146,.40)'],['run','rgba(34,36,40,.45)']])layer(k,0,t=>inTile(t,()=>{ctx.fillStyle=c;ctx.fill(t.d[k],'evenodd')}));
+ layer('rm',0,t=>inTile(t,()=>{ctx.fillStyle='rgba(240,240,234,.82)';ctx.fill(t.d.rm)}));
+ if(s>1.6)layer('hwy',0,t=>inTile(t,()=>{ctx.lineWidth=.5*PX;ctx.strokeStyle='rgba(240,236,214,.34)';ctx.stroke(t.d.hwy)}));
  if(s>1.6)for(const t of tiles){const a=t.d.ln;if(!a)continue;at(t);ctx.fillStyle='rgba(240,232,196,.78)';for(let i=0;i<a.length;i+=3){const g=a[i+2]*Math.PI/256,c=Math.cos(g),q=Math.sin(g);ctx.save();ctx.translate(a[i],a[i+1]);ctx.rotate(g);ctx.fillRect(-6,-.35,12,.7);ctx.restore()}}
  if(s>.9)for(const t of tiles){const a=t.d.ca;if(!a)continue;at(t);for(let i=0;i<a.length;i+=4){ctx.save();ctx.translate(a[i],a[i+1]);ctx.rotate(a[i+2]*Math.PI/256);ctx.drawImage(A.cars,a[i+3]*48,0,48,28,-10.2,-5.2,22,12.8);ctx.restore()}}
  layer('sh','rgba(10,14,24,.46)',t=>inTile(t,()=>{ctx.fillStyle='rgba(10,14,24,.46)';ctx.fill(t.d.sh,'evenodd')}));

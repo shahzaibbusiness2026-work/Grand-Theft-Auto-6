@@ -29,7 +29,7 @@ export const BLIP_GROUPS: BlipGroup[] = [
   { id: "services", label: "Police, fire & hospitals", color: "#f1f5f9", subcategories: ["police", "hospital", "clinic", "fire", "jail"], defaultOn: true },
   { id: "landmarks", label: "Landmarks", color: "#c4b5fd", subcategories: ["landmark", "museum", "mast", "sign", "wreck"], defaultOn: true },
   { id: "bus", label: "Bus stops", color: "#94a3b8", subcategories: ["bus"], defaultOn: true },
-  { id: "nature", label: "Lakes, hills & nature", color: "#84cc16", subcategories: ["natural", "water", "hill", "beach", "park"], defaultOn: true },
+  { id: "nature", label: "Lakes, hills & nature", color: "#84cc16", subcategories: ["natural", "water", "hill", "island", "beach", "park"], defaultOn: true },
   { id: "venues", label: "Public buildings & venues", color: "#fda4af", subcategories: ["government", "public", "events", "leisure", "church", "school", "library", "post", "news"], defaultOn: true },
   { id: "homes", label: "Homes & apartments", color: "#0ea5a4", subcategories: ["residential"], defaultOn: true },
   { id: "industry", label: "Industry & offices", color: "#d98a5b", subcategories: ["industrial", "construction", "utilities", "office"], defaultOn: true },
@@ -62,6 +62,7 @@ export type Blip = {
   nameUnconfirmed: boolean;
 };
 
+const ONE_PLACE = new Set(["jail", "leisure", "events", "hotel", "golf"]);
 export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] {
   const blips: Blip[] = [];
   for (const row of landmarks) {
@@ -71,18 +72,21 @@ export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] 
     if (unnamed && !row.types.some((type) => type.startsWith("#"))) continue;
     const sub = placeKind(unnamed ? "" : row.name, row.types);
     if (unnamed && (sub.id === "building" || sub.id === "poi")) continue;
+    // A prison or hotel listed building by building is one place on the map.
+    const x = (row.position.left / 100) * canvas, y = (row.position.top / 100) * canvas;
+    if ((ONE_PLACE.has(sub.id) || row.name === "Prison Building") && blips.some((blip) => blip.name === row.name && blip.subcategory === sub.id && Math.hypot(blip.x - x, blip.y - y) < 25)) continue;
     const group = groupBySubcategory.get(sub.id) ?? OTHER_GROUP;
     blips.push({
       id: row.id,
       named: !unnamed,
-      name: unnamed ? sub.label : row.name.replace(/^["“](.*)["”]$/, "$1").replace(/^\?+\s*(\([NSEW]\))?|\?+$/g, "").trim() || sub.label,
+      name: unnamed ? sub.label : row.name.replace(/^["“](.*)["”]$/, "$1").replace(/^\?+\s*(\([NSEW]\))?|\?+$/g, "").replace(/^[\s/]+|[\s/]+$/g, "") || sub.label,
       nameUnconfirmed: /^\?|\?\s*$/.test(row.name),
       area: row.area,
       group,
       subcategory: sub.id,
       subcategoryLabel: sub.label,
-      x: (row.position.left / 100) * canvas,
-      y: (row.position.top / 100) * canvas,
+      x,
+      y,
       inGame: row.types.some((type) => type.startsWith("#")),
     });
   }
@@ -94,31 +98,66 @@ export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] 
   return blips.sort((a, b) => rank(a) - rank(b));
 }
 
-/** Drops blips that would overlap on screen, keeping higher-priority ones. */
+/** When a pin comes in, and how many screen pixels it stands aside from a neighbour on the same spot. */
+export type PinPlace = { zoom: number; dx: number; dy: number };
+/** Pins come in at these zooms: screen pixels per map unit, each step 1.41 times the last. */
+const ZOOM_STEPS = Array.from({ length: 17 }, (_, step) => 0.2 * Math.SQRT2 ** step);
+const ASIDE = [1, 2, 3].flatMap((ring) => Array.from({ length: 8 * ring }, (_, i) => [Math.cos((i * Math.PI) / (4 * ring)) * ring, Math.sin((i * Math.PI) / (4 * ring)) * ring]));
+
+/**
+ * Decides once, for the whole map, from which zoom each pin is shown. Nothing depends on
+ * what is on screen, so pins do not come and go while the map is dragged, and one that is
+ * visible stays when you zoom in. Earlier blips win a crowded spot; at the last step the
+ * rest come in too, set slightly aside.
+ */
+export function placePins(blips: Pick<Blip, "id" | "x" | "y">[], gap: number): Map<string, PinPlace> {
+  const placed = new Map<string, PinPlace>();
+  let waiting = blips;
+  for (const zoom of ZOOM_STEPS) {
+    const last = zoom === ZOOM_STEPS.at(-1);
+    const reach = gap / zoom;
+    const cells = new Map<string, [number, number][]>();
+    const keep = (x: number, y: number) => {
+      const key = `${Math.floor(x / reach)}:${Math.floor(y / reach)}`;
+      const cell = cells.get(key);
+      if (cell) cell.push([x, y]);
+      else cells.set(key, [[x, y]]);
+    };
+    const free = (x: number, y: number) => {
+      const cx = Math.floor(x / reach), cy = Math.floor(y / reach);
+      for (let dx = -1; dx <= 1; dx++)
+        for (let dy = -1; dy <= 1; dy++)
+          if (cells.get(`${cx + dx}:${cy + dy}`)?.some(([ox, oy]) => Math.hypot(ox - x, oy - y) < reach * 0.999)) return false;
+      return true;
+    };
+    for (const blip of blips) if (placed.has(blip.id)) keep(blip.x, blip.y);
+    waiting = waiting.filter(({ id, x, y }) => {
+      let aside: number[] | undefined = free(x, y) ? [0, 0] : undefined;
+      if (!aside && last) aside = ASIDE.find(([dx, dy]) => free(x + dx * reach, y + dy * reach)) ?? [0, 0];
+      if (!aside) return true;
+      keep(x + aside[0] * reach, y + aside[1] * reach);
+      placed.set(id, { zoom, dx: aside[0] * gap, dy: aside[1] * gap });
+      return false;
+    });
+  }
+  return placed;
+}
+
+/** The pins for this zoom that are on screen or just outside it. */
 export function visibleBlips<T extends Blip>(
   blips: T[],
+  places: Map<string, PinPlace>,
   view: { x: number; y: number; zoom: number },
   size: { width: number; height: number },
-  gap: number,
+  margin: number,
 ): T[] {
-  const cell = gap;
-  const taken = new Set<string>();
-  const shown: T[] = [];
-  for (const blip of blips) {
+  return blips.filter((blip) => {
+    const place = places.get(blip.id);
+    if (!place || view.zoom < place.zoom) return false;
     const sx = view.x + blip.x * view.zoom;
     const sy = view.y + blip.y * view.zoom;
-    if (sx < -20 || sy < -20 || sx > size.width + 20 || sy > size.height + 20) continue;
-    const cx = Math.floor(sx / cell);
-    const cy = Math.floor(sy / cell);
-    let blocked = false;
-    for (let dx = -1; dx <= 1 && !blocked; dx++)
-      for (let dy = -1; dy <= 1 && !blocked; dy++)
-        if (taken.has(`${cx + dx}:${cy + dy}`)) blocked = true;
-    if (blocked) continue;
-    taken.add(`${cx}:${cy}`);
-    shown.push(blip);
-  }
-  return shown;
+    return sx >= -margin && sy >= -margin && sx <= size.width + margin && sy <= size.height + margin;
+  });
 }
 
 const METRES_PER_UNIT = 32768 / 1400;

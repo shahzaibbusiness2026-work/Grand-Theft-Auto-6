@@ -298,7 +298,7 @@ const DISTRICTS = [
 /** Map base styles. Shared by the floating switcher (panel closed) and the
     in-panel switcher (panel open) so the two never drift apart. */
 const MAP_STYLE_OPTIONS = [
-  { id: "satellite", label: "Realistic", icon: Satellite },
+  { id: "satellite", label: "Satellite", icon: Satellite },
   { id: "community", label: "Simple", icon: MapIcon },
   { id: "streets", label: "Night", icon: Moon },
 ] as const;
@@ -1604,19 +1604,9 @@ export function SatelliteInteractiveMap({
   // separation grows with zoom). A gated pin is never hidden for good: it
   // is reachable by search, and selecting it always shows it. Viewport
   // culling is kept so off-screen pins are not rendered.
-  const { clusters, densityHidden } = useMemo(() => {
-    const inView = visiblePOIs.filter((item) => {
-      const x = (parseFloat(item.left) / 100) * CANVAS_W;
-      const y = (parseFloat(item.top) / 100) * CANVAS_H;
-      const screenX = x * zoom + pan.x;
-      const screenY = y * zoom + pan.y;
-      return (
-        screenX >= -80 &&
-        screenY >= -80 &&
-        screenX <= viewportSize.width + 80 &&
-        screenY <= viewportSize.height + 80
-      );
-    });
+  // The choice is made for the whole map at this zoom, not for what is on
+  // screen, so dragging the map never swaps one pin for another.
+  const spaced = useMemo(() => {
     // Minimum on-screen gap between two pins: the icon size plus a small
     // margin, so icons never touch or stack at any zoom. Measured with
     // Chebyshev distance (the larger of |dx|, |dy|), NOT Euclidean:
@@ -1633,32 +1623,46 @@ export function SatelliteInteractiveMap({
           : p.title.startsWith("Unnamed ")
             ? 3
             : 2;
-    const ordered = [...inView].sort(
+    const ordered = [...visiblePOIs].sort(
       (a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title),
     );
     const accepted: MapPOI[] = [];
-    const acceptedXY: { x: number; y: number }[] = [];
+    const cells = new Map<string, { x: number; y: number }[]>();
+    const rowSep = minSep / (is3D ? COS_TILT : 1);
+    const crowded = (x: number, y: number) => {
+      const cx = Math.floor(x / minSep), cy = Math.floor(y / rowSep);
+      for (let dx = -1; dx <= 1; dx++)
+        for (let dy = -1; dy <= 1; dy++)
+          if (cells.get(`${cx + dx}:${cy + dy}`)?.some((p) => Math.abs(p.x - x) < minSep && Math.abs(p.y - y) < rowSep)) return true;
+      return false;
+    };
     for (const item of ordered) {
       const x = (parseFloat(item.left) / 100) * CANVAS_W;
       const y = (parseFloat(item.top) / 100) * CANVAS_H;
-      const sx = x * zoom + pan.x;
-      const sy = y * zoom + pan.y;
+      const sx = x * zoom;
+      const sy = y * zoom;
       const exempt = item.id === selectedPOI?.id || item.personal;
-      if (
-        !exempt &&
-        acceptedXY.some((p) => {
-          // In 3D the tilt compresses on-screen vertical gaps by
-          // cos(55°) — a pair that clears the gate in canvas space can
-          // still touch on screen. Compare the COMPRESSED vertical gap,
-          // so the gate guarantees minSep on screen in both modes.
-          const dy = Math.abs(p.y - sy) * (is3D ? COS_TILT : 1);
-          return Math.max(Math.abs(p.x - sx), dy) < minSep;
-        })
-      )
-        continue;
+      // In 3D the tilt compresses on-screen vertical gaps by cos(55°), so
+      // rows need that much more room on the flat map (rowSep).
+      if (!exempt && crowded(sx, sy)) continue;
       accepted.push(item);
-      acceptedXY.push({ x: sx, y: sy });
+      const cell = `${Math.floor(sx / minSep)}:${Math.floor(sy / rowSep)}`;
+      cells.set(cell, [...(cells.get(cell) ?? []), { x: sx, y: sy }]);
     }
+    return accepted;
+  }, [visiblePOIs, zoom, CANVAS_H, selectedPOI?.id, iconPx, is3D, COS_TILT]);
+  const { clusters, densityHidden } = useMemo(() => {
+    const onScreen = (item: MapPOI) => {
+      const screenX = (parseFloat(item.left) / 100) * CANVAS_W * zoom + pan.x;
+      const screenY = (parseFloat(item.top) / 100) * CANVAS_H * zoom + pan.y;
+      return (
+        screenX >= -80 &&
+        screenY >= -80 &&
+        screenX <= viewportSize.width + 80 &&
+        screenY <= viewportSize.height + 80
+      );
+    };
+    const accepted = spaced.filter(onScreen);
     return {
       clusters: accepted.map((item) => ({
         key: item.id,
@@ -1666,19 +1670,9 @@ export function SatelliteInteractiveMap({
         left: parseFloat(item.left),
         members: [item],
       })),
-      densityHidden: inView.length - accepted.length,
+      densityHidden: visiblePOIs.filter(onScreen).length - accepted.length,
     };
-  }, [
-    visiblePOIs,
-    zoom,
-    pan,
-    viewportSize,
-    CANVAS_H,
-    selectedPOI?.id,
-    iconPx,
-    is3D,
-    COS_TILT,
-  ]);
+  }, [spaced, visiblePOIs, zoom, pan, viewportSize, CANVAS_H]);
 
   const verifiedTotal = allPOIs.filter((poi) => collectedPOIs[poi.id]).length;
   // My Leonida progress: one decimal below 10% so the first marks move
@@ -1748,7 +1742,7 @@ export function SatelliteInteractiveMap({
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              {visiblePOIs.length.toLocaleString("en-US")} locations on Rockstar’s official map
+              {visiblePOIs.length.toLocaleString("en-US")} locations on our Leonida map
             </p>
           </div>
         </div>

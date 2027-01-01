@@ -20,19 +20,21 @@ const plain = (text) =>
     .replace(/[^a-z0-9]+/g, " ").trim();
 const has = (text, name) => ` ${text} `.includes(` ${name} `);
 const TOWNS = /^(vice city|vice beach|port gellhorn|key lento|capri|ambrosia|hamlet|.* county|waning sands|watson bay|belville|downtown|leonida|.* keys?|grassrivers|ocean beach|southside|crosstown|rockridge|stockyard|balsero|salton|little cuba|tequesta|.* beach|.* island|.* islands|la perle|decor district|mount kalaga.*|.* national park|vice city international airport|.* bay)$/;
-const GENERIC = new Set(["warehouse", "garage", "marina", "church", "hospital", "gas station", "bridge", "pool", "motel", "hotel", "school", "parking garage", "police station", "fire station", "construction site", "lighthouse", "radio tower", "water tower", "boat house", "boathouse", "junkyard", "storage", "restaurant", "house", "apartments", "park", "pier", "dock", "harbor", "beach", "bank", "airport", "prison", "white house", "breakwater", "suburban", "intersection", "boardwalk", "mini mart", "quarters", "big house", "car wash", "auto shop", "train station", "trailer park", "refinery", "go postal", "police impound", "liquor store", "gas pumps", "storage unit", "tennis court", "basketball court", "parking lot", "big pine", "gulf of leonida", "the cabin", "effluvia"]);
+const GENERIC = new Set(["warehouse", "garage", "marina", "church", "hospital", "gas station", "bridge", "pool", "motel", "hotel", "school", "parking garage", "police station", "fire station", "construction site", "lighthouse", "radio tower", "water tower", "boat house", "boathouse", "junkyard", "storage", "restaurant", "house", "apartments", "park", "pier", "dock", "harbor", "beach", "bank", "airport", "prison", "white house", "breakwater", "suburban", "intersection", "boardwalk", "mini mart", "quarters", "big house", "car wash", "auto shop", "train station", "trailer park", "refinery", "go postal", "police impound", "liquor store", "gas pumps", "storage unit", "tennis court", "basketball court", "parking lot", "big pine", "gulf of leonida", "the cabin", "effluvia", "moorings", "coast guard", "electrical", "ammu nation", "pay n spray", "pawn shop", "basketball courts", "motel", "clothes shop", "office building", "trailer", "strip mall", "xero gas station", "xero food mart"]);
 // "West of X" says which way to go, not where the thing is.
 const DIRECTION = /\b(north|south|east|west|northeast|northwest|southeast|southwest|north east|north west|south east|south west)(ern)?( [a-z]+){0,3} of( the)?( [a-z0-9]+)?$/;
-const BESIDE = /\b(near|by|beside|behind|outside|across|off|close to|next to|down the road from|past|toward|east|west|north|south|directly beneath)\b[^,;]*$/;
+const BESIDE = /\b(near|by|beside|behind|outside|across|off|close to|next to|down the road from|past|toward|east|west|north|south|directly beneath)\b[^,;]*$|\b(house|home) (down|up) the\b/;
 // The name of a lake, bay or island covers too much ground to be an exact spot.
 const WIDE = /^lake |\b(lake|creek|swamp|bight|bay|reservoir|river|sound|lagoon|springs|straits|keys?|islands?|beach|national park|county)$/;
-const NOT_A_PLACE = /^\s*(register|take it|collect it|reward from|restore)/i;
+const NOT_A_PLACE = /^\s*(register|take it|collect it|reward from|restore)|business card/i;
 
 export function buildMapItems() {
-  const landmarks = read("src/lib/community-map-data.json").filter((row) => row.position && row.name && !row.name.startsWith("Unnamed "));
+  const positioned = read("src/lib/community-map-data.json").filter((row) => row.position && row.name);
+  const landmarks = positioned.filter((row) => !row.name.startsWith("Unnamed "));
   const places = new Map();
   const streets = new Map();
   const streetLabel = new Map();
+  const swamps = new Map();
   for (const row of landmarks) {
     const point = { id: row.id, name: row.name.replace(/^["“](.*)["”]$/, "$1").replace(/\?+$/, "").trim(), area: plain(row.area), x: row.position.left * 14, y: row.position.top * 14 };
     const key = plain(point.name).replace(/^the /, "");
@@ -43,6 +45,9 @@ export function buildMapItems() {
         streetLabel.set(part, label);
       }
   }
+  for (const row of positioned)
+    for (const label of row.area.split(",").map((value) => value.trim()).filter((value) => / Swamp$/.test(value)))
+      swamps.set(label, [...(swamps.get(label) ?? []), { x: row.position.left * 14, y: row.position.top * 14 }]);
   const names = [...places.keys()].sort((a, b) => b.length - a.length);
   const streetNames = [...streets.keys()].sort((a, b) => b.length - a.length);
 
@@ -69,6 +74,12 @@ export function buildMapItems() {
       const xs = found.map((p) => p.x).sort((a, b) => a - b), ys = found.map((p) => p.y).sort((a, b) => a - b);
       if (xs.at(-1) - xs[0] > 28 || ys.at(-1) - ys[0] > 28) continue; // a long street does not say where
       return { x: xs[xs.length >> 1], y: ys[ys.length >> 1], at: streetLabel.get(name), exact: false };
+    }
+    // A swamp known only as an area: its middle, never an exact spot.
+    for (const [label, found] of swamps) {
+      if (found.length < 5 || !has(clean, plain(label))) continue;
+      const mid = (axis) => found.map((p) => p[axis]).sort((a, b) => a - b)[found.length >> 1];
+      return { x: mid("x"), y: mid("y"), at: label, exact: false };
     }
     return null;
   }

@@ -213,7 +213,6 @@ function paintNames(canvas: HTMLCanvasElement, camera: Camera, size: Size, look:
   const taken = pins.map(({ x, y, box }) => [ox + x * z + box[0], oy + y * z + box[1], ox + x * z + box[2], oy + y * z + box[3]]);
   const pinned = new Set(pins.map(({ name }) => name));
   const write = (text: string, x: number, y: number, font: string, gap: number, alpha = 1) => {
-    if (x < -60 || y < -20 || x > width + 60 || y > height + 20) return true;
     ctx.font = `${font} ${family}`;
     const half = ctx.measureText(text).width / 2;
     const box = [x - half - gap, y - 8 - gap, x + half + gap, y + 8 + gap];
@@ -228,13 +227,15 @@ function paintNames(canvas: HTMLCanvasElement, camera: Camera, size: Size, look:
     ctx.globalAlpha = 1;
     return true;
   };
-  if (pinNames) for (const pin of pins) write(pin.name, ox + pin.x * z, oy + pin.y * z + pin.box[3] + 11, "600 12px", 1);
+  if (pinNames) for (const pin of pins) write(pin.name, ox + pin.x * z + (pin.box[0] + pin.box[2]) / 2, oy + pin.y * z + pin.box[3] + 11, "600 12px", 1);
   for (const [text, x, y, rank] of labels as [string, number, number, number][]) {
+    const sx = ox + x * z, sy = oy + y * z;
+    if (sx < -120 || sy < -60 || sx > width + 120 || sy > height + 60) continue;
     if (pinned.has(text)) continue;
     if ((rank === 0 && z > 9) || (rank === 1 && (z < 1.7 || z > 14)) || (rank === 2 && (z < 3.4 || z > 26)) || (rank === 3 && z < 8)) continue;
     // Slide a covered name a little up or down before giving up on it.
     for (const slide of rank === 3 ? [0] : [0, -26, 26, -42, 42])
-      if (write(text, ox + x * z, oy + y * z + slide, ["700 15px", "700 13px", "600 13px", "500 12px"][rank], 4, rank === 3 ? 0.85 : 1)) break;
+      if (write(text, sx, sy + slide, ["700 15px", "700 13px", "600 13px", "500 12px"][rank], 4, rank === 3 ? 0.85 : 1)) break;
   }
 }
 
