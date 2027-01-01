@@ -28,6 +28,8 @@ export type SatelliteFrame = {
   scale: number;
   x: number;
   y: number;
+  /** Paint the same place after dark. */
+  night?: boolean;
 };
 
 const pictures = new Map<string, HTMLImageElement | "failed">();
@@ -226,7 +228,7 @@ function drawLive(frame: SatelliteFrame, tiles: Placed[], ground: Record<Ground,
       ctx.stroke(path);
     });
   layer("road", fill("road"));
-  wash("hwy", "rgba(158,152,140,.62)");
+  wash("hwy", "rgba(158,154,146,.40)");
   wash("run", "rgba(34,36,40,.45)");
 
   const turned = (px: number, py: number, angle: number) => {
@@ -259,6 +261,13 @@ function drawLive(frame: SatelliteFrame, tiles: Placed[], ground: Record<Ground,
   }
 
   wash("sh", "rgba(10,14,24,.46)");
+  layer("el", "#a8a49b");
+  if (s > 1)
+    within("el", (path) => {
+      ctx.lineWidth = 0.9 * PX;
+      ctx.strokeStyle = "rgba(52,50,50,.55)";
+      ctx.stroke(path);
+    });
   for (const name of ["b2", "b3", "b4", "b5", "b6"]) layer(name, fill("roof"));
   layer("b1", fill("tile"));
   wash("b2", "rgba(92,86,82,.46)");
@@ -290,6 +299,99 @@ function drawLive(frame: SatelliteFrame, tiles: Placed[], ground: Record<Ground,
   }
 }
 
+const NEON = ["#ff3fa4", "#27e0ff", "#a66bff", "#ffb02e", "#ff5f6d", "#38f0b6"];
+let halo: HTMLCanvasElement | undefined;
+function glow() {
+  if (halo) return halo;
+  halo = document.createElement("canvas");
+  halo.width = halo.height = 64;
+  const ctx = halo.getContext("2d");
+  if (!ctx) return halo;
+  const light = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  light.addColorStop(0, "rgba(255,226,170,.95)");
+  light.addColorStop(0.16, "rgba(255,186,98,.5)");
+  light.addColorStop(1, "rgba(255,150,60,0)");
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, 64, 64);
+  return halo;
+}
+
+/** Turns what is already on the canvas into moonlight. */
+export function dusk({ ctx, width, height }: Pick<SatelliteFrame, "ctx" | "width" | "height">) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = "#30396e";
+  ctx.fillRect(0, 0, width, height);
+  ctx.globalCompositeOperation = "source-over";
+}
+
+/** Street lamps, headlights, lit pools and neon roof edges over the dark ground. */
+function lightUp(frame: SatelliteFrame, tiles: Placed[]) {
+  const { ctx, width, height, scale: s, x: ox, y: oy } = frame;
+  const unit = s / PX;
+  dusk(frame);
+  ctx.globalCompositeOperation = "lighter";
+  const clipped = (tile: Placed, draw: () => void) => {
+    ctx.save();
+    ctx.setTransform(unit, 0, 0, unit, ox + tile.x * s, oy + tile.y * s);
+    ctx.beginPath();
+    ctx.rect(0, 0, TILE * PX, TILE * PX);
+    ctx.clip();
+    draw();
+    ctx.restore();
+  };
+  for (const tile of tiles)
+    clipped(tile, () => {
+      for (const [name, color] of [["road", "rgba(150,92,44,.30)"], ["hwy", "rgba(190,120,44,.30)"], ["po", "rgba(20,150,190,.42)"]] as const) {
+        if (!tile.d[name]) continue;
+        ctx.fillStyle = color;
+        ctx.fill(tile.d[name], "evenodd");
+      }
+      // Each kind of roof has its own sign colour, wide and faint first, then a bright tube.
+      ["b3", "b4", "b5", "b6", "el"].forEach((name, index) => {
+        const path = tile.d[name];
+        if (!path) return;
+        ctx.strokeStyle = NEON[index];
+        for (const [line, alpha] of [[5, 0.13], [1.1, 0.8]] as const) {
+          ctx.globalAlpha = alpha;
+          ctx.lineWidth = Math.max(line * PX, (line / s) * PX * 0.9);
+          ctx.stroke(path);
+        }
+      });
+      ctx.globalAlpha = 0.16;
+      ctx.fillStyle = "#ffcf87";
+      for (const name of ["b1", "b2"]) if (tile.d[name]) ctx.fill(tile.d[name], "evenodd");
+      ctx.globalAlpha = 1;
+    });
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const lamp = glow(), reach = 15 * s;
+  for (const tile of tiles) {
+    const tx = ox + tile.x * s, ty = oy + tile.y * s;
+    const lanes = tile.d.ln ?? [], cars = tile.d.ca ?? [];
+    // Every third lane mark carries a street lamp.
+    for (let i = 0; i < lanes.length; i += 9) {
+      const px = tx + lanes[i] * unit, py = ty + lanes[i + 1] * unit;
+      if (px > -reach && py > -reach && px < width + reach && py < height + reach) ctx.drawImage(lamp, px - reach, py - reach, reach * 2, reach * 2);
+    }
+    if (s < 1.2) continue;
+    for (let i = 0; i < cars.length; i += 4) {
+      const px = tx + cars[i] * unit, py = ty + cars[i + 1] * unit;
+      if (px < 0 || py < 0 || px > width || py > height) continue;
+      const angle = (cars[i + 2] * Math.PI) / 256, cos = Math.cos(angle), sin = Math.sin(angle);
+      ctx.fillStyle = "rgba(255,244,214,.95)";
+      ctx.beginPath();
+      ctx.arc(px + cos * 2.5 * s, py + sin * 2.5 * s, 0.7 * s, 0, 7);
+      ctx.fill();
+      ctx.drawImage(lamp, px + cos * 6 * s - 5 * s, py + sin * 6 * s - 5 * s, 10 * s, 10 * s);
+      ctx.fillStyle = "rgba(255,40,50,.95)";
+      ctx.beginPath();
+      ctx.arc(px - cos * 2.5 * s, py - sin * 2.5 * s, 0.6 * s, 0, 7);
+      ctx.fill();
+    }
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+
 /** Above this many device pixels per metre the picture is drawn live. */
 export const LIVE_FROM = 0.68;
 
@@ -310,6 +412,7 @@ export function paintSatellite(frame: SatelliteFrame, redraw: () => void) {
     const metres = scale > 0.31 ? 2 : scale > 0.155 ? 4 : 8;
     if (metres === 2) drawPictures(frame, 8, redraw);
     drawPictures(frame, metres, redraw);
+    if (frame.night) dusk(frame);
     return;
   }
 
@@ -322,10 +425,12 @@ export function paintSatellite(frame: SatelliteFrame, redraw: () => void) {
   const macro = picture("macro", redraw), trees = picture("trees", redraw);
   if (tiles.length === wanted.length && macro && trees && GROUND.every((name) => ground[name])) {
     drawLive(frame, tiles, ground as Record<Ground, HTMLImageElement>, macro, trees);
+    if (frame.night) lightUp(frame, tiles);
     return;
   }
   // Until everything has arrived, show the ready-made picture of the same place.
   fallback();
   drawPictures(frame, 8, redraw);
   drawPictures(frame, 2, redraw);
+  if (frame.night) dusk(frame);
 }

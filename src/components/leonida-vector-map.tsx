@@ -3,11 +3,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import tileset from "../lib/leonida-map-tiles.json";
 import labels from "../lib/leonida-map-labels.json";
-import { MAP_METRES, paintSatellite } from "../lib/leonida-satellite";
+import { LIVE_FROM, MAP_METRES, paintSatellite } from "../lib/leonida-satellite";
 import { MAP_CANVAS, MAP_OVERVIEW } from "../lib/map-explorer";
 import { MAP_LAYERS, MAP_PALETTES, type LeonidaLook, type MapLayer } from "../lib/leonida-map-style";
 
-export type MapBaseStyle = "community" | "streets" | "satellite";
+export type MapBaseStyle = "community" | "streets" | "satellite" | "neon";
 /** Something already on the map, in 1400-unit coordinates. `box` is the screen space it covers around that point. */
 export type MapPin = { id: string; name: string; x: number; y: number; box: [number, number, number, number] };
 
@@ -98,11 +98,12 @@ function paintShapes(canvas: HTMLCanvasElement, camera: Camera, size: Size, look
   const { ctx, density, pw, ph } = frame;
   const palette = MAP_PALETTES[look];
   const ox = camera.x + MARGIN, oy = camera.y + MARGIN;
-  if (look === "satellite") {
+  if (look === "satellite" || look === "neon") {
+    const neon = look === "neon";
     const scale = (MAP_CANVAS * camera.zoom * density) / MAP_METRES;
-    paintSatellite({ ctx, width: pw, height: ph, scale, x: ox * density, y: oy * density }, redraw);
+    paintSatellite({ ctx, width: pw, height: ph, scale, x: ox * density, y: oy * density, night: neon }, redraw);
     // From far away the main roads would vanish, so they are marked on top.
-    if (scale < 0.34) {
+    if (scale < 0.34 || (neon && scale <= LIVE_FROM)) {
       const level = levelFor(camera.zoom, density);
       const roads = tilesInView(level, camera, size);
       const unit = ((MAP_CANVAS / 2 ** level) * camera.zoom * density) / UNITS;
@@ -115,7 +116,24 @@ function paintShapes(canvas: HTMLCanvasElement, camera: Camera, size: Size, look
         ctx.beginPath();
         ctx.rect(0, 0, UNITS, UNITS);
         ctx.clip();
-        for (const [layer, color] of [["road", "rgba(235,232,222,.34)"], ["hwy", "rgba(255,206,110,.85)"]] as const) {
+        if (neon) {
+          // City lights: buildings glimmer, streets glow amber, highways run in neon.
+          ctx.globalCompositeOperation = "lighter";
+          const thin = density / unit;
+          for (const [layer, color, line, edge] of [
+            ["bld", "rgba(120,92,190,.30)", 0.7, "rgba(255,90,180,.35)"],
+            ["road", "rgba(255,160,74,.32)", 1.6, "rgba(255,120,40,.13)"],
+            ["hwy", "rgba(255,196,110,.75)", 5, "rgba(255,40,150,.24)"],
+          ] as const) {
+            const path = tile[layer];
+            if (!path) continue;
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = line * thin;
+            ctx.stroke(path);
+            ctx.fillStyle = color;
+            ctx.fill(path, "evenodd");
+          }
+        } else for (const [layer, color] of [["road", "rgba(235,232,222,.34)"], ["hwy", "rgba(255,206,110,.85)"]] as const) {
           const path = tile[layer];
           if (!path) continue;
           ctx.fillStyle = color;
@@ -260,7 +278,7 @@ export function LeonidaVectorMap({
     return () => observer.disconnect();
   }, []);
 
-  const look: LeonidaLook = base === "satellite" ? "satellite" : base === "streets" || dark ? "night" : "day";
+  const look: LeonidaLook = base === "satellite" || base === "neon" ? base : base === "streets" || dark ? "night" : "day";
 
   useLayoutEffect(() => {
     const camera = { x: pan.x, y: pan.y, zoom };
@@ -296,7 +314,7 @@ export function LeonidaVectorMap({
     window.clearTimeout(arrival.current);
   }, []);
 
-  const brighten = look === "satellite" ? "brightness(1.14) saturate(1.06)" : undefined;
+  const brighten = look === "satellite" ? "brightness(1.14) saturate(1.06)" : look === "neon" ? "saturate(1.15) contrast(1.05)" : undefined;
   const filter = mode === "tactical" ? "grayscale(1) contrast(1.2)" : mode === "radar" ? "sepia(0.8) hue-rotate(90deg)" : undefined;
   return (
     <div className="pointer-events-none absolute inset-0" style={{ filter, background: MAP_PALETTES[look].bg }}>
@@ -310,7 +328,7 @@ export function LeonidaVectorMap({
         decoding="async"
         draggable={false}
         className="absolute inset-0 h-full w-full"
-        style={look === "satellite" ? { filter: brighten } : { visibility: "hidden" }}
+        style={look === "satellite" || look === "neon" ? { filter: look === "neon" ? "brightness(.3) saturate(.8) hue-rotate(15deg)" : brighten } : { visibility: "hidden" }}
       />
       <canvas ref={canvas} aria-hidden className="absolute left-0 top-0 max-w-none origin-top-left" style={{ opacity: 0, filter: brighten }} />
       <canvas ref={names} aria-hidden className="absolute left-0 top-0 max-w-none origin-top-left font-sans" style={{ opacity: 0 }} />

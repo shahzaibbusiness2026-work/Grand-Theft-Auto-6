@@ -32,10 +32,10 @@ export const BLIP_GROUPS: BlipGroup[] = [
   { id: "nature", label: "Lakes, hills & nature", color: "#84cc16", subcategories: ["natural", "water", "hill", "beach", "park"], defaultOn: true },
   { id: "venues", label: "Public buildings & venues", color: "#fda4af", subcategories: ["government", "public", "events", "leisure", "church", "school", "library", "post", "news"], defaultOn: true },
   { id: "homes", label: "Homes & apartments", color: "#0ea5a4", subcategories: ["residential"], defaultOn: true },
-  { id: "industry", label: "Industry & offices", color: "#b45309", subcategories: ["industrial", "construction", "utilities", "office"], defaultOn: true },
-  { id: "roads", label: "Bridges, parking & transport", color: "#6366f1", subcategories: ["transportation", "parking"], defaultOn: true },
+  { id: "industry", label: "Industry & offices", color: "#d98a5b", subcategories: ["industrial", "construction", "utilities", "office"], defaultOn: true },
+  { id: "roads", label: "Bridges, parking & transport", color: "#8f91ff", subcategories: ["transportation", "parking"], defaultOn: true },
   // Named by GTADB, but neither the type nor the name says what it is. Keeps every named place on the map.
-  { id: "other", label: "Other named places", color: "#475569", subcategories: ["poi", "building"], defaultOn: true },
+  { id: "other", label: "Other named places", color: "#a8b3c4", subcategories: ["poi", "building"], defaultOn: true },
 ];
 
 const groupBySubcategory = new Map(
@@ -75,8 +75,8 @@ export function mapBlips(landmarks: CommunityLandmark[], canvas = 1400): Blip[] 
     blips.push({
       id: row.id,
       named: !unnamed,
-      name: unnamed ? sub.label : row.name.replace(/^["“](.*)["”]$/, "$1").replace(/\?+$/, "").trim(),
-      nameUnconfirmed: /\?\s*$/.test(row.name),
+      name: unnamed ? sub.label : row.name.replace(/^["“](.*)["”]$/, "$1").replace(/^\?+\s*(\([NSEW]\))?|\?+$/g, "").trim() || sub.label,
+      nameUnconfirmed: /^\?|\?\s*$/.test(row.name),
       area: row.area,
       group,
       subcategory: sub.id,
@@ -119,4 +119,25 @@ export function visibleBlips<T extends Blip>(
     shown.push(blip);
   }
   return shown;
+}
+
+const METRES_PER_UNIT = 32768 / 1400;
+const USEFUL: [label: string, subcategories: string[]][] = [
+  ["Gun store", ["guns"]],
+  ["Mod shop", ["modshop", "paynspray"]],
+  ["Clothes", ["clothes"]],
+  ["Gas station", ["gas"]],
+];
+
+/** The closest useful services to a spot, in a straight line. */
+export function nearestServices<T extends Blip>(from: Pick<Blip, "id" | "x" | "y">, blips: T[]) {
+  return USEFUL.flatMap(([label, kinds]) => {
+    let best: T | undefined, reach = Infinity;
+    for (const blip of blips) {
+      if (blip.id === from.id || !kinds.includes(blip.subcategory)) continue;
+      const distance = Math.hypot(blip.x - from.x, blip.y - from.y);
+      if (distance < reach) [best, reach] = [blip, distance];
+    }
+    return best ? [{ label, blip: best, metres: Math.round((reach * METRES_PER_UNIT) / 10) * 10 }] : [];
+  });
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   Car,
+  Check,
   Crosshair,
   Layers,
   Maximize,
@@ -14,17 +15,18 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { applyCommunityOverrides } from "@/lib/community-map";
 import type { AdminMapMarker } from "@/lib/admin-store";
 import { ITEM_GROUPS, itemBlips, storeStock, type ItemBlip } from "@/lib/map-items";
-import { BLIP_GROUPS as PLACE_GROUPS, mapBlips, visibleBlips, type Blip } from "@/lib/map-blips";
+import { BLIP_GROUPS as PLACE_GROUPS, mapBlips, nearestServices, visibleBlips, type Blip } from "@/lib/map-blips";
 import { keepMapVisible, mapFit, MAP_MAX_ZOOM, zoomAt } from "@/lib/map-explorer";
 import type { MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
 import { FALLBACK_SUBCATEGORY, PLACE_KINDS } from "@/lib/map-icons";
 import { LeonidaVectorMap, type MapPin } from "./leonida-vector-map";
 import { MapStyleSwitch, useMapStyle } from "./map-style-switch";
+import { useFoundItems } from "./use-found-items";
 
 const BLIP = 26;
 const BLIP_GROUPS = [...Object.values(ITEM_GROUPS), ...PLACE_GROUPS];
@@ -33,7 +35,23 @@ const iconFor = (subcategory: string) =>
   ITEM_ICONS[subcategory as keyof typeof ITEM_ICONS] ??
   PLACE_KINDS.find((sub) => sub.id === subcategory)?.icon ??
   FALLBACK_SUBCATEGORY.icon;
-const darkText = (color: string) => ["#ffd60a", "#f5c542", "#f1f5f9", "#4fd1e8", "#30c56a", "#c4b5fd", "#94a3b8", "#9aa7b3", "#84cc16", "#fda4af"].includes(color);
+const isFind = (groupId: string) => Object.values(ITEM_GROUPS).some(({ id }) => id === groupId);
+
+/** Our own pins: places are dark badges edged in their colour, things to find are solid diamonds. */
+const PinFace = memo(function PinFace({ group, subcategory, size, found = false, rough = false }: { group: Blip["group"]; subcategory: string; size: number; found?: boolean; rough?: boolean }) {
+  const Icon = found ? Check : iconFor(subcategory);
+  const find = isFind(group.id);
+  const ink = group.color === "#ffd60a" ? "#111827" : "#ffffff";
+  return (
+    <span aria-hidden className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
+      <span
+        className={`absolute border-2 ${rough ? "border-dashed" : ""} ${find ? "inset-[1px] rotate-45 rounded-[7px]" : "inset-0 rounded-[9px]"}`}
+        style={find ? { background: found ? "#64748b" : group.color, borderColor: "#ffffff" } : { background: "#0b1020", borderColor: group.color }}
+      />
+      <Icon size={Math.round(size * 0.54)} strokeWidth={2.5} className="relative" style={{ color: find ? (found ? "#ffffff" : ink) : group.color }} />
+    </span>
+  );
+});
 const center = ({ width, height }: MapSize) => ({ x: width / 2, y: height / 2 });
 
 /** Full-screen GTA-style map: coloured blips for every in-game service, legend and search on the map. */
@@ -52,6 +70,8 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const [camera, setCamera] = useState<MapCamera>();
   const [fullscreen, setFullscreen] = useState(false);
   const [mapStyle, setMapStyle] = useMapStyle();
+  const [found, toggleFound] = useFoundItems();
+  const [hideFound, setHideFound] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, MapPoint>());
@@ -59,7 +79,10 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
 
   const fit = mapFit(size);
   const view = camera ?? (selected ? focus(selected) : fit);
-  const active = useMemo(() => blips.filter((b) => enabled.has(b.group.id)), [blips, enabled]);
+  const active = useMemo(() => blips.filter((b) => enabled.has(b.group.id) && !(hideFound && "item" in b && found.has(b.item.id))), [blips, enabled, hideFound, found]);
+  const finds = useMemo(() => blips.filter((b): b is ItemBlip => "item" in b), [blips]);
+  const foundCount = finds.filter((b) => found.has(b.item.id)).length;
+  const nearby = useMemo(() => (selected ? nearestServices(selected, blips) : []), [selected, blips]);
   const shown = useMemo(() => {
     const list = visibleBlips(active, view, size, BLIP + 2);
     return selected && !list.some((b) => b.id === selected.id) ? [...list, selected] : list;
@@ -82,6 +105,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   }
 
   function select(blip?: Blip, move = false) {
+    if (blip && size.width < 640) setLegendOpen(false);
     setSelected(blip);
     if (blip && move) setCamera(focus(blip));
     const url = new URL(window.location.href);
@@ -197,28 +221,25 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
           </div>
         )}
         {shown.map((blip) => {
-          const Icon = iconFor(blip.subcategory);
           const isSelected = selected?.id === blip.id;
           return (
             <button
               key={blip.id}
               type="button"
               title={`${blip.name} · ${blip.subcategoryLabel}`}
-              aria-label={`${blip.name}, ${blip.subcategoryLabel}`}
+              aria-label={`${blip.name}, ${blip.subcategoryLabel}${"item" in blip && found.has(blip.item.id) ? ", found" : ""}`}
               aria-pressed={isSelected}
-              className={`absolute grid place-items-center rounded-full border-2 border-white transition-transform hover:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${"item" in blip && !blip.item.exact ? "border-dashed" : ""} ${isSelected ? "z-30 scale-125" : "z-10"}`}
+              className={`absolute rounded-[9px] transition-transform hover:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${isSelected ? "z-30 scale-125" : "z-10"}`}
               style={{
                 left: view.x + blip.x * view.zoom - BLIP / 2,
                 top: view.y + blip.y * view.zoom - BLIP / 2,
                 width: BLIP,
                 height: BLIP,
-                background: blip.group.color,
-                color: darkText(blip.group.color) ? "#111827" : "#ffffff",
               }}
               onPointerDown={(event) => event.stopPropagation()}
               onClick={(event) => { event.stopPropagation(); select(blip); }}
             >
-              <Icon size={14} strokeWidth={2.6} aria-hidden />
+              <PinFace group={blip.group} subcategory={blip.subcategory} size={BLIP} found={"item" in blip && found.has(blip.item.id)} rough={"item" in blip && !blip.item.exact} />
             </button>
           );
         })}
@@ -228,7 +249,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
         <section
           aria-label={selected.name}
           className={`absolute z-50 overflow-y-auto rounded-xl border border-white/15 bg-[#0b1620]/95 p-3 text-white ${phone ? "bottom-3 left-3 right-3 max-h-[46%]" : "max-h-80 w-72 -translate-x-1/2"}`}
-          style={phone ? undefined : { left: Math.min(Math.max(selectedScreen.x, 156), size.width - 156), top: Math.min(selectedScreen.y + 20, size.height - (stock.length || "item" in selected ? 330 : 120)) }}
+          style={phone ? undefined : { left: Math.min(Math.max(selectedScreen.x, 156), size.width - 156), top: Math.min(selectedScreen.y + 20, size.height - 330) }}
         >
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -238,6 +259,14 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
                 <>
                   <p className="mt-2 text-[13px] leading-snug">{selected.item.note}</p>
                   {!selected.item.exact && <p className="mt-1 text-xs text-white/70">The pin marks {selected.item.at}. The source gives no exact spot.</p>}
+                  <button
+                    type="button"
+                    aria-pressed={found.has(selected.item.id)}
+                    onClick={() => toggleFound(selected.item.id)}
+                    className={`mt-2 flex min-h-10 items-center gap-2 rounded-lg border px-3 text-[13px] font-semibold ${found.has(selected.item.id) ? "border-[#38f0b6] bg-[#38f0b6] text-slate-900" : "border-white/30 hover:bg-white/10"}`}
+                  >
+                    <Check size={15} aria-hidden /> {found.has(selected.item.id) ? "Found" : "Mark as found"}
+                  </button>
                   <Link href={selected.item.href} className="mt-2 inline-block text-[13px] font-semibold text-[#ff8fce] underline">
                     {selected.item.kind === "collectible" ? "Open the guide" : `Open the ${selected.item.kind} page`}
                   </Link>
@@ -251,6 +280,21 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
                       <li key={href} className="flex justify-between gap-2 py-0.5">
                         <Link href={href} className="underline decoration-white/40 underline-offset-2">{name}</Link>
                         <span className="text-white/70">{price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {nearby.length > 0 && (
+                <div className="mt-2">
+                  <p className="text-xs font-semibold text-white/70">Closest from here, in a straight line</p>
+                  <ul className="mt-1 text-[13px]">
+                    {nearby.map(({ label, blip, metres }) => (
+                      <li key={label}>
+                        <button type="button" className="flex w-full items-baseline justify-between gap-3 py-1 text-left hover:underline" onClick={() => select(blip, true)}>
+                          <span>{label}{blip.name.toLowerCase() === label.toLowerCase() || blip.named === false ? "" : `: ${blip.name}`}</span>
+                          <span className="shrink-0 text-white/70">{metres >= 1000 ? `${(metres / 1000).toFixed(1)} km` : `${metres} m`}</span>
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -291,7 +335,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             {results.map((blip) => (
               <li key={blip.id}>
                 <button type="button" className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-white/10" onClick={() => { select(blip, true); setQuery(""); }}>
-                  <span aria-hidden className="h-3 w-3 shrink-0 rounded-full border border-white" style={{ background: blip.group.color }} />
+                  <PinFace group={blip.group} subcategory={blip.subcategory} size={22} found={"item" in blip && found.has(blip.item.id)} />
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{blip.name}</span>
                     <span className="block truncate text-xs text-white/60">{blip.subcategoryLabel}{blip.area ? ` · ${blip.area}` : ""}</span>
@@ -320,10 +364,21 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             <p className="mb-2 text-xs text-white/70">
               {active.length.toLocaleString("en-US")} of {blips.length.toLocaleString("en-US")} pins on. Zoom in to separate them. A dashed edge means the spot is approximate.
             </p>
+            <div className="mb-3 rounded-lg border border-white/15 p-2.5">
+              <p className="flex justify-between text-[13px] font-semibold"><span>Your finds</span><span>{foundCount} of {finds.length}</span></p>
+              <div role="progressbar" aria-label="Finds ticked off" aria-valuemin={0} aria-valuemax={finds.length} aria-valuenow={foundCount} className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/15">
+                <div className="h-full rounded-full bg-[#38f0b6]" style={{ width: `${(foundCount / finds.length) * 100}%` }} />
+              </div>
+              <p className="mt-1.5 text-xs text-white/70">{foundCount ? "Saved on this device." : "Open a diamond pin and mark it as found."}</p>
+              {foundCount > 0 && (
+                <button type="button" aria-pressed={hideFound} onClick={() => setHideFound(!hideFound)} className="mt-1 text-xs font-semibold text-[#ff6bbd]">
+                  {hideFound ? "Show found pins" : "Hide found pins"}
+                </button>
+              )}
+            </div>
             <ul className="space-y-0.5">
               {BLIP_GROUPS.filter((group) => counts[group.id]).map((group) => {
                 const on = enabled.has(group.id);
-                const Icon = iconFor(group.subcategories[0]);
                 return (
                   <li key={group.id}>
                     <button
@@ -332,9 +387,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
                       onClick={() => toggle(group.id)}
                       className={`flex w-full items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-[13px] hover:bg-white/10 ${on ? "" : "opacity-45"}`}
                     >
-                      <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-white" style={{ background: group.color, color: darkText(group.color) ? "#111827" : "#fff" }}>
-                        <Icon size={12} strokeWidth={2.6} />
-                      </span>
+                      <PinFace group={group} subcategory={group.subcategories[0]} size={24} />
                       <span className="grow">{group.label}</span>
                       <span className="text-xs text-white/60">{counts[group.id]}</span>
                     </button>
@@ -344,7 +397,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             </ul>
           </div>
         ) : (
-          <button type="button" onClick={() => setLegendOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b1620]/90 px-3 py-2.5 text-sm font-semibold text-white">
+          <button type="button" onClick={() => { setLegendOpen(true); if (phone) select(undefined); }} className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b1620]/90 px-3 py-2.5 text-sm font-semibold text-white">
             <Layers size={16} aria-hidden /> Legend
           </button>
         )}

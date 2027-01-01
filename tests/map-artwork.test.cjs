@@ -181,3 +181,15 @@ test("the full map shows coloured blips for in-game services without overlaps", 
       assert.ok(Math.hypot((a.x - b.x) * view.zoom, (a.y - b.y) * view.zoom) > 12);
     }
 });
+
+test("the closest services are real pins, measured in metres and never the place itself", () => {
+  const { mapBlips, nearestServices } = require("../src/lib/map-blips.ts");
+  const blips = mapBlips(require("../src/lib/community-map-data.json"));
+  const store = blips.find((blip) => blip.subcategory === "guns");
+  const near = nearestServices(store, blips);
+  assert.deepEqual(near.map(({ label }) => label), ["Gun store", "Mod shop", "Clothes", "Gas station"]);
+  for (const { blip, metres } of near) {
+    assert.notEqual(blip.id, store.id);
+    assert.ok(Math.abs(metres - Math.hypot(blip.x - store.x, blip.y - store.y) * (32768 / 1400)) <= 5.01);
+  }
+});

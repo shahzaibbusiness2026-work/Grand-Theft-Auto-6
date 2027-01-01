@@ -38,7 +38,7 @@ export function MapClient({ view, initialPlace, markers = [], embedded = false }
           </p>
         ) : view === "full" ? (
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Every gun store, mod shop, safehouse, bank, shop and garage in Leonida, on a map we drew ourselves. It stays sharp however far you zoom. Vehicles, weapons and collectibles from our guides have their own pins. All {named.length.toLocaleString("en-US")} named places have an icon; zoom in to see more, hide the kinds you do not need in the legend, or search by name.
+            Every gun store, mod shop, safehouse, bank, shop and garage in Leonida, on a map we drew ourselves. It stays sharp however far you zoom. Vehicles, weapons and collectibles from our guides have their own diamond pins that you can tick off as you find them. All {named.length.toLocaleString("en-US")} named places have an icon; zoom in to see more, hide the kinds you do not need in the legend, or search by name. Switch to Neon night to see the state after dark.
           </p>
         ) : view === "explore" ? (
           <p className="max-w-3xl text-sm text-muted-foreground">

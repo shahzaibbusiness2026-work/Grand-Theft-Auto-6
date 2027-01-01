@@ -12,36 +12,80 @@ def globals_():
     g=np.where(a<420,np.where(r<.45,1,np.where(r<.8,2,3)),np.where(q<.34,3,np.where(q<.6,4,np.where(q<.85,5,6)))).astype('uint8')
     # leftovers of piers, bridge sides and rails are not buildings
     er=cv2.erode(b,np.ones((5,5),'uint8')); core=np.bincount(lb[er>0],minlength=n); wet=cv2.dilate((cl==0).astype('uint8'),np.ones((9,9),'uint8')); wn=np.bincount(lb[(wet>0)&(b>0)],minlength=n)
-    g[a/np.maximum(w*h,1)<.2]=5   # raised rail tracks
+    g[(a/np.maximum(w*h,1)<.2)&(np.maximum(w,h)>150)]=7   # raised rail tracks
     g[(core<14)|(wn>a*.5)]=0; del er,wet
     down=((np.abs(cx-672)<26)&(np.abs(cy-690)<34))|((np.abs(cx-672)<20)&(np.abs(cy-645)<22)); beach=(cx>775)&(cx<796)&(cy>585)&(cy<700)
     ht=np.where(a<420,5,np.where(a<2200,9+8*r,9+4*r)); tall=(a>420)&(a<6500)
     ht=np.where(tall&down,22+34*r*r,ht); ht=np.where(tall&beach,16+22*r,ht); fill=a/np.maximum(w*h,1); ht=np.where(fill<.12,4,ht)
     g[0]=0;ht[0]=0; ht[g==0]=0
     o=np.memmap('bg.dat','uint8','w+',shape=(H,W)); q=np.memmap('bh.dat','uint8','w+',shape=(H,W))
-    for y in range(0,H,S): o[y:y+S]=g[lb[y:y+S]]; q[y:y+S]=ht.astype('uint8')[lb[y:y+S]]
+    import pickle; from square import square
+    polys=[]
+    def add(kind,m,high,x0,y0):
+        cs,hi=cv2.findContours(cv2.resize(m,None,fx=2,fy=2,interpolation=cv2.INTER_NEAREST),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
+        rings=[]
+        for c,hh in zip(cs,hi[0] if hi is not None else []):
+            if abs(cv2.contourArea(c))/4<(12 if hh[3]<0 else 60): continue
+            c=(c[:,0].astype('float32')+.5)/2
+            rr=cv2.approxPolyDP(c,.45,True)[:,0] if kind==7 else square(c)
+            if len(rr)>2: rings.append(np.asarray(rr)+[x0,y0])
+        if rings:
+            polys.append((kind,rings)); iv=[np.round(v).astype('int32') for v in rings]
+            cv2.fillPoly(o,iv,kind); cv2.fillPoly(q,iv,high)
+    for i in range(1,n):
+        if not g[i]: continue
+        x0,y0,w0,h0,_=st[i]; m=np.pad((lb[y0:y0+h0,x0:x0+w0]==i).astype('uint8'),1)
+        if g[i]!=7 and a[i]>150:   # cables, kerbs and jetties that touch a building are not part of it
+            k=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),'uint8'))
+            if k.sum()>.6*m.sum(): m=k
+        if g[i]==7:            # stations and blocks that touch the viaduct become buildings again
+            E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); mp=np.pad(m,20)
+            core=cv2.morphologyEx(mp,cv2.MORPH_OPEN,E(25)); wide=mp&cv2.dilate(core,E(5))
+            thin=((mp==1)&(wide==0)).astype('uint8'); thin=cv2.morphologyEx(mp&cv2.dilate(thin,E(21))&(1-cv2.erode(wide,E(9))),cv2.MORPH_CLOSE,E(9))
+            thin=(cv2.GaussianBlur(thin.astype('float32'),(0,0),3.2)>.5).astype('uint8')
+            nn,ll,ss,_=cv2.connectedComponentsWithStats(wide,connectivity=4)
+            parts=[(5,(ll==j).astype('uint8'),14) for j in range(1,nn) if ss[j,4]>150]
+            nn,ll,ss,_=cv2.connectedComponentsWithStats(thin,connectivity=8)
+            parts+=[(7,(ll==j).astype('uint8'),7) for j in range(1,nn) if max(ss[j,2],ss[j,3])>40]; off=21
+        else: parts=[(int(g[i]),m,int(ht[i]))]; off=1
+        for kind,m,high in parts: add(kind,m,high,x0-off,y0-off)
+    o.flush(); q.flush(); pickle.dump(polys,open('polys.pkl','wb')); print('footprints',len(polys))
     del lb,b
     wa=(cl==0).astype('uint8'); n,lb,st,_=cv2.connectedComponentsWithStats(wa,connectivity=4); sm=(st[:,4]<1300)&(st[:,4]>25); sm[0]=False
     p=np.memmap('pool.dat','uint8','w+',shape=(H,W))
     for y in range(0,H,S): p[y:y+S]=sm[lb[y:y+S]]
 def win(a,x,y,fill=0):
     o=np.full((S+2*B,S+2*B),fill,'uint8'); x=(x-X0)*S-B;y=(y-Y0)*S-B; a0,b0,a1,b1=max(x,0),max(y,0),min(x+S+2*B,W),min(y+S+2*B,H); o[b0-y:b1-y,a0-x:a1-x]=a[b0:b1,a0:a1]; return o
+_P=None
+def polys():
+    global _P
+    if _P is None:
+        import pickle; _P=pickle.load(open('polys.pkl','rb'))
+    return _P
 def job(a):
     import trace_ as T
     cv2.setNumThreads(1); x,y=a; f=f'../out/5/{x}-{y}.json'
     if not os.path.exists(f): return 0
     cl=win(mm('../cl.dat'),x,y); g=win(mm('bg.dat'),x,y); ht=win(mm('bh.dat'),x,y).astype('float32'); po=win(mm('pool.dat'),x,y)
     d=json.load(open(f)); o={k:d[k] for k in d if k in('land','sand','green','gdk','glt','rail','road','run','hwy')}
+    hw=cv2.morphologyEx((cl==7).astype('uint8'),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))&((cl>=6)&(cl<9)).astype('uint8'); hw=cv2.morphologyEx(hw,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))
+    hw=(cv2.GaussianBlur(hw.astype('float32'),(0,0),5)>.45)&(cl>=6)&(cl<9)
+    o.pop('hwy',None)
     P=lambda m,n,k:o.update({k:p}) if (p:=T.path(m.astype('float32'),n,B,S,curve=False)) else None
     # houses keep their traced corners
-    for i,k in((i,f'b{i}') for i in range(1,7)): P(g==i,'bld',k)
+    P(hw,'hwy','hwy'); ox,oy=(x-X0)*S,(y-Y0)*S; acc={}
+    for c,rings in polys():
+        q=rings[0]; 
+        if q[:,0].max()<ox-4 or q[:,0].min()>ox+S+4 or q[:,1].max()<oy-4 or q[:,1].min()>oy+S+4: continue
+        acc.setdefault('el' if c==7 else f'b{c}',[]).extend(T.ring(np.round((v-[ox,oy])*4).astype(int),False) for v in rings)
+    o.update({k:''.join(v) for k,v in acc.items()})
     # sun from the north-west: every roof throws a shadow as long as it is high
     s=np.zeros_like(ht); 
     for t in range(1,46):
         q=ht-t*1.0; 
         if q.max()<=0: break
         s[t:,t:]=np.maximum(s[t:,t:],q[:-t,:-t])
-    d2=json.load(open(f)); P((cl==5)&(g>0),'roof','roof')
+    d2=json.load(open(f)); P(cv2.morphologyEx(((cl==5)&(g>0)&(g<7)).astype('uint8'),cv2.MORPH_OPEN,np.ones((7,7),'uint8')),'bld','roof')
     P((s>0)&~((ht>=s)&(g>0)),'bld','sh')
     urban=cv2.blur(((cl>=2)&(cl!=3)).astype('float32'),(61,61)); P(po*(urban>.55)>0,'bld','po')
     rng=np.random.default_rng(x*1000+y); road=((cl>=6)&(cl<9)).astype('uint8'); dt=cv2.distanceTransform(road,cv2.DIST_L2,5); sm=cv2.GaussianBlur(dt,(0,0),2.2)

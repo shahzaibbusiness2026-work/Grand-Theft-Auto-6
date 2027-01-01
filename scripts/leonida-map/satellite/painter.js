@@ -19,10 +19,11 @@ function paintSatellite(ctx,W,H,view,tiles,A,opt={}){
  layer('po','#4fb9c6');
  layer('rail','#847a70');if(s>1.6)layer('rail',0,t=>inTile(t,()=>{ctx.lineWidth=.5*PX;ctx.strokeStyle='rgba(40,34,32,.6)';ctx.stroke(t.d.rail)}));
  if(s>1.2)layer('road',0,t=>inTile(t,()=>{ctx.lineWidth=2.6*PX;ctx.strokeStyle='rgba(186,181,170,.8)';ctx.stroke(t.d.road)}));
- layer('road',fill('road'));for(const[k,c]of[['hwy','rgba(158,152,140,.62)'],['run','rgba(34,36,40,.45)']])layer(k,0,t=>inTile(t,()=>{ctx.fillStyle=c;ctx.fill(t.d[k],'evenodd')}));
+ layer('road',fill('road'));for(const[k,c]of[['hwy','rgba(158,154,146,.40)'],['run','rgba(34,36,40,.45)']])layer(k,0,t=>inTile(t,()=>{ctx.fillStyle=c;ctx.fill(t.d[k],'evenodd')}));
  if(s>1.6)for(const t of tiles){const a=t.d.ln;if(!a)continue;at(t);ctx.fillStyle='rgba(240,232,196,.78)';for(let i=0;i<a.length;i+=3){const g=a[i+2]*Math.PI/256,c=Math.cos(g),q=Math.sin(g);ctx.save();ctx.translate(a[i],a[i+1]);ctx.rotate(g);ctx.fillRect(-6,-.35,12,.7);ctx.restore()}}
  if(s>.9)for(const t of tiles){const a=t.d.ca;if(!a)continue;at(t);for(let i=0;i<a.length;i+=4){ctx.save();ctx.translate(a[i],a[i+1]);ctx.rotate(a[i+2]*Math.PI/256);ctx.drawImage(A.cars,a[i+3]*48,0,48,28,-10.2,-5.2,22,12.8);ctx.restore()}}
  layer('sh','rgba(10,14,24,.46)',t=>inTile(t,()=>{ctx.fillStyle='rgba(10,14,24,.46)';ctx.fill(t.d.sh,'evenodd')}));
+ layer('el','#a8a49b');if(s>1)layer('el',0,t=>inTile(t,()=>{ctx.lineWidth=.9*PX;ctx.strokeStyle='rgba(52,50,50,.55)';ctx.stroke(t.d.el)}));
  for(const k of['b2','b3','b4','b5','b6'])layer(k,fill('roof'));layer('b1',fill('tile'));
  const tint=(k,c)=>layer(k,0,t=>inTile(t,()=>{ctx.fillStyle=c;ctx.fill(t.d[k],'evenodd')}));tint('b2','rgba(92,86,82,.46)');tint('b4','rgba(150,118,84,.30)');tint('b5','rgba(70,76,86,.34)');tint('b6','rgba(34,36,42,.58)');tint('roof','rgba(255,253,246,.16)');
  if(s>1){for(const k of['b1','b2','b3','b4','b5','b6'])layer(k,0,(t)=>inTile(t,()=>{ctx.lineWidth=.55*PX;ctx.strokeStyle='rgba(28,28,32,.42)';ctx.translate(.35*PX,.35*PX);ctx.stroke(t.d[k]);ctx.translate(-.7*PX,-.7*PX);ctx.strokeStyle='rgba(255,252,240,.5)';ctx.stroke(t.d[k])}))}

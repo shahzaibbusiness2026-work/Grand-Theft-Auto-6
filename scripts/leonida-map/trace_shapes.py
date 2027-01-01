@@ -61,7 +61,7 @@ def layers(cl,lum):
         a=cv2.GaussianBlur(lum*mask,(0,0),s); b=cv2.GaussianBlur(mask.astype('float32'),(0,0),s); return a/np.maximum(b,1e-3)
     wm=ground==0; wl=nb(cl==0,2.0); gm=ground==1; gl=nb(cl==1,3.0)
     out.update(deep=wm&(wl<138.5),shal=wm&(wl>148),land=~wm,sand=ground==3,green=gm,gdk=gm&(gl<137),glt=gm&(gl>151.5),
-      bld=(cl==4)|(cl==5),roof=cl==5,road=(cl>=6)&(cl<9),rail=cl==9,run=cl==8,hwy=cl==7)
+      bld=(cl==4)|(cl==5),roof=cl==5,road=(cl>=6)&(cl<9),rail=cl==9,run=cl==8,hwy=(cv2.morphologyEx((cl==7).astype('uint8'),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)))>0)&(cl>=6)&(cl<9))
     return out
 SETS=dict(land=[1,2,3,4,5,6,7,8],sand=[3],green=[1],bld=[4,5],roof=[5],road=[6,7,8],run=[8],hwy=[7])
 def soft(name,mask,D):
