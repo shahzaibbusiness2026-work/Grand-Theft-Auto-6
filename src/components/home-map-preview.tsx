@@ -9,7 +9,7 @@ const VIEWS = [
 
 /**
  * Homepage map: a picture that opens /map. The live map used to load here, with
- * its 6,545 locations (1.36 MB of JSON), which made the section slow to appear.
+ * its thousands of locations (1.36 MB of JSON), which made the section slow to appear.
  */
 export function HomeMapPreview() {
   return (
@@ -19,7 +19,7 @@ export function HomeMapPreview() {
         className="group relative block aspect-[4/5] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:aspect-[16/9] lg:aspect-[21/9]"
       >
         <Image
-          src="/maps/taish-leonida-v1/preview.webp"
+          src="/maps/taish-leonida-v2/preview.webp"
           alt="Map of Leonida with Vice City on the east coast"
           fill
           sizes="(min-width: 1280px) 1240px, 100vw"

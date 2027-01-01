@@ -64,8 +64,10 @@ const nextConfig = {
       // not just rows in a settings table.
       { source: "/old-map", destination: "/map", permanent: true },
       // Our own vector map replaced the picture tiles (1 Jan 2027). Only the two pictures had public links.
-      { source: "/maps/:old(gtadb-yanis17|gtadb-official-day)/overview.webp", destination: "/maps/taish-leonida-v1/overview.webp", permanent: true },
-      { source: "/maps/:old(gtadb-yanis17|gtadb-official-day)/preview.webp", destination: "/maps/taish-leonida-v1/preview.webp", permanent: true },
+      // Pages opened before the map was redrawn still ask for the first version.
+      { source: "/maps/taish-leonida-v1/:path*", destination: "/maps/taish-leonida-v2/:path*", permanent: false },
+      { source: "/maps/:old(gtadb-yanis17|gtadb-official-day)/overview.webp", destination: "/maps/taish-leonida-v2/overview.webp", permanent: true },
+      { source: "/maps/:old(gtadb-yanis17|gtadb-official-day)/preview.webp", destination: "/maps/taish-leonida-v2/preview.webp", permanent: true },
       { source: "/vehicle-list", destination: "/vehicles", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       { source: "/gta-6", destination: "/", permanent: true },
@@ -221,7 +223,7 @@ const nextConfig = {
       },
       {
         // The version is part of the path, so a file here never changes.
-        source: "/maps/taish-leonida-v1/:path*",
+        source: "/maps/taish-leonida-v2/:path*",
         headers: [
           {
             key: "Cache-Control",

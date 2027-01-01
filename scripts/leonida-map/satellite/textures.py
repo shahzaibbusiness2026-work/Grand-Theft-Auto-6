@@ -48,9 +48,9 @@ f=add(add(add(base('#7f7f52'),mid,(9,8,6)),low,(9,8,5)),fbm(.8,60,512,37),(8,8,6
 # sand
 rip=fbm(1.2,30,140,38,ax=.35); s=add(add(add(base('#dccba4'),mid,(5,5,5)),rip,(5,5,5)),grit,(6,6,6)); save('sand',s,66)
 # town ground: paving, lawns, yard trees
-pave=add(add(base('#9c978c'),mid,(9,9,9)),grit,(7,7,7)); joints=((np.arange(N)%64<2)[None,:]|(np.arange(N)%64<2)[:,None]).astype('float32'); pave=add(pave,joints,(-10,-10,-10))
-lawn=add(add(base('#66703f'),mid,(8,8,5)),grit,(7,7,5)); lm=cv2.GaussianBlur((fbm(2.0,4,28,51)>.42).astype('float32'),(0,0),1.0)[...,None]
-t=pave*(1-lm)+lawn*lm; save('town',trees(t,420,6,15,44,G,lm[...,0]>.4),72)
+pave=add(add(base('#98948a'),mid,(9,9,9)),grit,(7,7,7)); joints=((np.arange(N)%64<2)[None,:]|(np.arange(N)%64<2)[:,None]).astype('float32'); pave=add(pave,joints,(-10,-10,-10))
+lawn=add(add(base('#6d7350'),mid,(8,8,5)),grit,(7,7,5)); lm=(1/(1+np.exp(-(fbm(1.9,6,60,51)+.62*fbm(1.1,40,400,57)-.62)*3.2)))[...,None]
+t=pave*(1-lm)+lawn*lm; save('town',trees(t,420,6,15,44,G,lm[...,0]>.55),72)
 # asphalt
 a=add(add(base('#5f6063'),mid,(5,5,5)),grit,(6,6,6)); a=add(a,(np.abs(fbm(1.8,6,60,53))<.018).astype('float32'),(-14,-14,-14)); save('road',a,62)
 # flat roof with plant, vents and seams

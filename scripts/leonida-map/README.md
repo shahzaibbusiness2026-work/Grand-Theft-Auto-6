@@ -12,6 +12,7 @@ Needs `numpy opencv-python pillow contourpy`. Copy the `out/` tiles into a **new
 
 1. `textures.py` and `trees.py` generate the ground, roof, sea and tree pictures from noise.
 2. `detail.py g m t` works out buildings, shadows, trees, cars, lane marks and sea depth from the class map. One pixel is one metre.
+   `airport.py` adds the runway paint, apron and grass at Vice City International, which the source shows in one flat colour.
    `square.py` straightens the traced building outlines into clean footprints and keeps round ones round.
 3. `bake.cjs all` draws every square with `painter.js`, and `pictures.py` shrinks them into the zoomed-out levels.
    `src/lib/leonida-satellite.ts` is the same painter for the browser; change both together.

@@ -8,13 +8,13 @@
  */
 import levels from "./leonida-satellite-levels.json";
 
-const ROOT = "/maps/taish-leonida-v1/satellite";
+const ROOT = "/maps/taish-leonida-v2/satellite";
 /** Metres across the 1400-unit map canvas. */
 export const MAP_METRES = 32768;
 const TILE = 1024; // metres across one live tile
 const PX = 4; // path units per metre
 const LAND = { x: 4096, y: 4096, width: 17408, height: 22528 };
-const DEEP = "#11384e";
+const DEEP = "#0e364d";
 const GROUND = ["forest", "scrub", "field", "sand", "town", "road", "roof", "tile", "sea"] as const;
 type Ground = (typeof GROUND)[number];
 
@@ -193,7 +193,10 @@ function drawLive(frame: SatelliteFrame, tiles: Placed[], ground: Record<Ground,
   layer("sand", fill("sand"));
   layer("green", fill("scrub"));
   layer("glt", fill("field"));
+  layer("if", fill("field"));
   layer("gdk", fill("forest"));
+  layer("ap", fill("road"));
+  wash("ap", "rgba(208,205,197,.52)");
   if (s > 0.6)
     within("land", (path) => {
       ctx.lineWidth = 2.4 * PX;
@@ -230,6 +233,13 @@ function drawLive(frame: SatelliteFrame, tiles: Placed[], ground: Record<Ground,
   layer("road", fill("road"));
   wash("hwy", "rgba(158,154,146,.40)");
   wash("run", "rgba(34,36,40,.45)");
+  wash("rm", "rgba(240,240,234,.82)");
+  if (s > 1.6)
+    within("hwy", (path) => {
+      ctx.lineWidth = 0.5 * PX;
+      ctx.strokeStyle = "rgba(240,236,214,.34)";
+      ctx.stroke(path);
+    });
 
   const turned = (px: number, py: number, angle: number) => {
     const cos = Math.cos(angle) * unit, sin = Math.sin(angle) * unit;
@@ -342,7 +352,7 @@ function lightUp(frame: SatelliteFrame, tiles: Placed[]) {
   };
   for (const tile of tiles)
     clipped(tile, () => {
-      for (const [name, color] of [["road", "rgba(150,92,44,.30)"], ["hwy", "rgba(190,120,44,.30)"], ["po", "rgba(20,150,190,.42)"]] as const) {
+      for (const [name, color] of [["road", "rgba(150,92,44,.30)"], ["hwy", "rgba(190,120,44,.30)"], ["po", "rgba(20,150,190,.42)"], ["rm", "rgba(214,232,255,.75)"]] as const) {
         if (!tile.d[name]) continue;
         ctx.fillStyle = color;
         ctx.fill(tile.d[name], "evenodd");

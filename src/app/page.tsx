@@ -85,7 +85,7 @@ const STARTER_GUIDES = [
     href: "/map",
     title: "GTA 6 map guide",
     desc: "Find your bearings across Leonida and learn which map to use for your next waypoint.",
-    img: "/maps/taish-leonida-v1/overview.webp",
+    img: "/maps/taish-leonida-v2/overview.webp",
     tag: "Guide",
   },
   {

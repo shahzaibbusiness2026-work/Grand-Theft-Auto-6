@@ -16,7 +16,7 @@ if not (root/'src/lib/player-state.ts').is_file(): raise SystemExit('Run from th
 tiles_only=os.environ.get('MAP_IMPORT_TILES_ONLY')=='1'
 (root/'tmp').mkdir(exist_ok=True)
 # Change this pin only after checking the new artwork and right-side trim.
-sha='d9a123218243bbad5d963015d9d6d5a231fe5761'
+sha='2bee6faca036aea7dfc95e73bdd91b4d0276148e'
 base='https://raw.githubusercontent.com/rolux/gtadb.org/'+sha+'/'
 out=root/'.map-source/gtadb-official-day';out.mkdir(parents=True,exist_ok=True)
 if tiles_only:
@@ -33,6 +33,7 @@ else:
   address=row[0] if isinstance(row[0],str) else ''
   name=address.split(',')[0].strip();types=row[6] if isinstance(row[6],list) else []
   coordinates=row[1];pos=None
+  if name.startswith('_ '): address='?,'+name[2:]+','+address.split(',',1)[-1]; name='' # only a street is known
   if isinstance(coordinates,list) and len(coordinates)==2 and all(isinstance(n,(float,int)) and -16384<=n<=16384 for n in coordinates):
    pos={'top':round((16384-coordinates[1])/32768*100,6),'left':round((coordinates[0]+16384)/32768*100,6)}
   items.append({'id':'gtadb-'+key,'name':name if name and name!='?' else 'Unnamed '+(types[0] if types else 'landmark')+' ('+key+')','area':', '.join(p.strip() for p in address.split(',')[1:] if p.strip() and p.strip()!='?'),'types':types,'position':pos,'counterpart':row[3].split(',')[0] if isinstance(row[3],str) else '', 'reference':'https://map.gtadb.org/#VI,'+key})

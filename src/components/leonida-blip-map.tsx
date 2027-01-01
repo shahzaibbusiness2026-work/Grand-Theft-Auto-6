@@ -19,16 +19,19 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { applyCommunityOverrides } from "@/lib/community-map";
 import type { AdminMapMarker } from "@/lib/admin-store";
-import { ITEM_GROUPS, itemBlips, storeStock, type ItemBlip } from "@/lib/map-items";
-import { BLIP_GROUPS as PLACE_GROUPS, mapBlips, nearestServices, visibleBlips, type Blip } from "@/lib/map-blips";
+import { ITEM_GROUPS, findItemPin, itemBlips, storeStock, type ItemBlip } from "@/lib/map-items";
+import { BLIP_GROUPS as PLACE_GROUPS, mapBlips, nearestServices, placePins, visibleBlips, type Blip } from "@/lib/map-blips";
 import { keepMapVisible, mapFit, MAP_MAX_ZOOM, zoomAt } from "@/lib/map-explorer";
 import type { MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
 import { FALLBACK_SUBCATEGORY, PLACE_KINDS } from "@/lib/map-icons";
-import { LeonidaVectorMap, type MapPin } from "./leonida-vector-map";
-import { MapStyleSwitch, useMapStyle } from "./map-style-switch";
+import { LeonidaVectorMap, type MapBaseStyle, type MapPin } from "./leonida-vector-map";
+import { MapStyleSwitch } from "./map-style-switch";
 import { useFoundItems } from "./use-found-items";
 
 const BLIP = 26;
+/** Pins and their names are ready this far outside the frame, so nothing pops in at the edge of a drag. */
+const OFFSCREEN = 240;
+const HERE = { dx: 0, dy: 0 };
 const BLIP_GROUPS = [...Object.values(ITEM_GROUPS), ...PLACE_GROUPS];
 const ITEM_ICONS = { "item-vehicle": Car, "item-weapon": Crosshair, "item-collectible": Star } as const;
 const iconFor = (subcategory: string) =>
@@ -65,11 +68,14 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const [enabled, setEnabled] = useState(() => new Set(BLIP_GROUPS.filter((g) => g.defaultOn).map((g) => g.id)));
   const [legendOpen, setLegendOpen] = useState(true);
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<Blip | ItemBlip | undefined>(() => blips.find((b) => b.id === initialPlace));
+  const [selected, setSelected] = useState<Blip | ItemBlip | undefined>(() => {
+    const wanted = initialPlace?.startsWith("item-") ? findItemPin(initialPlace) : initialPlace;
+    return blips.find((b) => b.id === wanted);
+  });
   const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
   const [camera, setCamera] = useState<MapCamera>();
   const [fullscreen, setFullscreen] = useState(false);
-  const [mapStyle, setMapStyle] = useMapStyle();
+  const [mapStyle, setMapStyle] = useState<MapBaseStyle>("satellite"); // every visit opens on the satellite view
   const [found, toggleFound] = useFoundItems();
   const [hideFound, setHideFound] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
@@ -83,13 +89,17 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   const finds = useMemo(() => blips.filter((b): b is ItemBlip => "item" in b), [blips]);
   const foundCount = finds.filter((b) => found.has(b.item.id)).length;
   const nearby = useMemo(() => (selected ? nearestServices(selected, blips) : []), [selected, blips]);
+  const places = useMemo(() => placePins(active, BLIP + 2), [active]);
   const shown = useMemo(() => {
-    const list = visibleBlips(active, view, size, BLIP + 2);
+    const list = visibleBlips(active, places, view, size, OFFSCREEN);
     return selected && !list.some((b) => b.id === selected.id) ? [...list, selected] : list;
-  }, [active, view, size, selected]);
+  }, [active, places, view, size, selected]);
   const pins = useMemo(
-    () => shown.map(({ id, name, x, y }): MapPin => ({ id, name, x, y, box: [-BLIP / 2, -BLIP / 2, BLIP / 2, BLIP / 2] })),
-    [shown],
+    () => shown.map(({ id, name, x, y }): MapPin => {
+      const { dx, dy } = places.get(id) ?? HERE;
+      return { id, name, x, y, box: [dx - BLIP / 2, dy - BLIP / 2, dx + BLIP / 2, dy + BLIP / 2] };
+    }),
+    [shown, places],
   );
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -100,7 +110,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
   function focus(blip: Blip): MapCamera {
     const zoom = Math.max(fit.zoom, "item" in blip ? 26 : 12);
     const { x, y: middle } = center(size);
-    const y = size.width < 640 ? middle * 0.62 : middle;
+    const y = middle * 0.62; // the open card fills the lower half
     return keepMapVisible({ x: x - blip.x * zoom, y: y - blip.y * zoom, zoom }, size);
   }
 
@@ -220,7 +230,10 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             <LeonidaVectorMap zoom={view.zoom} pan={view} viewport={size} base={mapStyle} pins={pins} pinNames={view.zoom >= 9} />
           </div>
         )}
+        {/* One moving layer, so the pins travel with the map exactly. */}
+        <div className="pointer-events-none absolute left-0 top-0 z-10 will-change-transform" style={{ transform: `translate3d(${view.x}px, ${view.y}px, 0)` }}>
         {shown.map((blip) => {
+          const { dx, dy } = places.get(blip.id) ?? HERE;
           const isSelected = selected?.id === blip.id;
           return (
             <button
@@ -229,10 +242,10 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
               title={`${blip.name} · ${blip.subcategoryLabel}`}
               aria-label={`${blip.name}, ${blip.subcategoryLabel}${"item" in blip && found.has(blip.item.id) ? ", found" : ""}`}
               aria-pressed={isSelected}
-              className={`absolute rounded-[9px] transition-transform hover:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${isSelected ? "z-30 scale-125" : "z-10"}`}
+              className={`pointer-events-auto absolute rounded-[9px] transition-transform hover:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${isSelected ? "z-30 scale-125" : "z-10"}`}
               style={{
-                left: view.x + blip.x * view.zoom - BLIP / 2,
-                top: view.y + blip.y * view.zoom - BLIP / 2,
+                left: blip.x * view.zoom + dx - BLIP / 2,
+                top: blip.y * view.zoom + dy - BLIP / 2,
                 width: BLIP,
                 height: BLIP,
               }}
@@ -243,6 +256,7 @@ export function LeonidaBlipMap({ markers = [], initialPlace }: { markers?: Admin
             </button>
           );
         })}
+        </div>
       </div>
 
       {selected && selectedScreen && (

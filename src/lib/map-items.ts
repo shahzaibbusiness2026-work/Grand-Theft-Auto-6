@@ -30,18 +30,28 @@ export const ITEM_GROUPS: Record<MapItem["kind"], BlipGroup> = {
 const LABELS = { vehicle: "Vehicle", weapon: "Weapon", collectible: "Collectible" } as const;
 
 export type ItemBlip = Blip & { item: MapItem };
-export const itemPinId = (item: MapItem, index: number) => `item-${index}-${item.id.replace(/[^a-z0-9]+/gi, "-")}`;
+const slug = (text: string) => text.normalize("NFKD").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
+// Built from the find and its place, so a shared link still works after the map data is updated.
+export const itemPinId = (item: MapItem) => `item-${slug(item.id)}-${slug(item.at)}`;
+
+/** Opens older links too: they held a number (item-14-vehicles-buzzard), or a place that has since been renamed. */
+export function findItemPin(id: string): string | undefined {
+  const exact = mapItems.find((item) => itemPinId(item) === id);
+  const old = id.replace(/^item-(?:\d+-)?/, "");
+  const match = exact ?? mapItems.find((item) => slug(item.id) === old) ?? mapItems.find((item) => old.startsWith(`${slug(item.id)}-`) && !/^\d/.test(old.slice(slug(item.id).length + 1)));
+  return match && itemPinId(match);
+}
 
 /** Several finds can share one address. They fan out a few metres so each keeps its own pin. */
 export function itemBlips(): ItemBlip[] {
   const used = new Map<string, number>();
-  return mapItems.map((item, index) => {
+  return mapItems.map((item) => {
     const key = `${item.x}:${item.y}`;
     const turn = (used.get(key) ?? 0) + 1;
     used.set(key, turn);
     const reach = 0.42 * Math.sqrt(turn), angle = turn * 2.4;
     return {
-      id: itemPinId(item, index),
+      id: itemPinId(item),
       name: item.name.replace(/^[^:]+: /, ""),
       nameUnconfirmed: false,
       area: item.exact ? item.at : `near ${item.at}`,
@@ -58,6 +68,6 @@ export function itemBlips(): ItemBlip[] {
 
 /** Link from a vehicle or weapon page to its pin. */
 export function mapItemHref(href: string) {
-  const index = mapItems.findIndex((item) => item.href === href);
-  return index < 0 ? null : `/map?item=${itemPinId(mapItems[index], index)}`;
+  const item = mapItems.find((row) => row.href === href);
+  return item ? `/map?item=${itemPinId(item)}` : null;
 }

@@ -370,9 +370,9 @@ const NAMED_KINDS: (LocationSubcategory & { match: RegExp })[] = [
   { id: "sign", label: "Sign", icon: Signpost, tokens: [], match: /\b(?:sign|billboard|entrance|gate|guard ?(?:booth|house)|checkpoint)\b/i },
   { id: "news", label: "Media", icon: Newspaper, tokens: [], match: /\b(?:news|press|studios?|tv|television|broadcast\w*)\b/i },
   { id: "beach", label: "Beach", icon: Palmtree, tokens: [], match: /\b(?:beach access|beach|sandbars?|lifeguard tower)$/i },
-  { id: "water", label: "Water", icon: Waves, tokens: [], match: /\b(?:lake|river|creek|canal|bay|swamp|lagoon|reservoir|spring|pond|bight|sound|pool|falls)(?: \w+)?$/i },
-  { id: "hill", label: "Hill or mountain", icon: Mountain, tokens: [], match: /\b(?:mount|mountain|hill|peak|canyon|ridge|cave|quarry)\b/i },
-  { id: "park", label: "Park", icon: Trees, tokens: [], match: /\b(?:park|gardens?|playground|plaza|square|nature|preserve|orchard|farm|trail|campground|camp)\b/i },
+  { id: "water", label: "Water", icon: Waves, tokens: [], match: /(?<!\bon the )\b(?:lake|river|creek|canal|bay|swamp|lagoon|reservoir|spring|pond|bight|sound|pool|falls)$/i },
+  { id: "hill", label: "Hill or mountain", icon: Mountain, tokens: [], match: /^mount \w|\b(?:mountain|hill|peak|canyon|ridge|cave|quarry)$/i },
+  { id: "park", label: "Park", icon: Trees, tokens: [], match: /\b(?:park|gardens?|playground|square|nature|preserve|orchard|farm|trail|campground|camp)\b/i },
 ];
 /** Names that clearly belong to an existing kind. */
 const NAMED_TYPES: [RegExp, string][] = [
@@ -417,12 +417,49 @@ const NAMED_TYPES: [RegExp, string][] = [
   [/\b(?:club|arcade|bowling|casino|stadium|arena|oceanarium|speedway|raceway)\b/i, "leisure"],
   [/\b(?:key|island|islands|keys)$/i, "natural"],
 ];
+const ISLAND: LocationSubcategory = { id: "island", label: "Island or key", icon: Palmtree, tokens: [] };
+/** Names that say what a place is more surely than its listed type. In-game service tags still win. */
+const SURE_NAMES: [RegExp, string][] = [
+  [/\b(?:car park|parking (?:lot|garage))\b/i, "parking"],
+  [/\bsign$/i, "sign"],
+  [/\b(?:ammu.?nation|gun supply|gunsmith|firearms|outlet guns)\b/i, "guns"],
+  [/\b(?:sheriff(?:'s)?|police (?:station|department))\b/i, "police"],
+  [/\b(?:church|praise)\b/i, "church"],
+  [/\b(?:(?:radio|cell|water|watch|broadcast|radar) tower|radio mast|lighthouse|weather radar|radar (?:station|base))$/i, "mast"],
+  [/\b(?:substation|transformer station|power plant)\b/i, "utilities"],
+  [/^fleeca field$|\bopera house\b|\bamphitheater\b/i, "events"],
+  [/\bfood mart$/i, "convenience"],
+  [/\b(?:animal hospital|veterinary|dentistry)\b/i, "clinic"],
+  [/\bseashark\b|\bmarine repair\b/i, "boats"],
+  [/\bstrip club\b/i, "stripclub"],
+  [/\bbasketball courts?\b/i, "leisure"],
+  [/\b(?:food (?:market|store)|groceries)\b/i, "supermarket"],
+  [/\b(?:bean machine|coffee|caf[eé])\b/i, "cafe"],
+  [/\bnail bar\b/i, "hair"],
+  [/\btire co\b/i, "auto"],
+  [/\b(?:shopping plaza|minimall)\b/i, "retail"],
+  [/\b(?:foot|train )bridge$/i, "transportation"],
+  [/^lake\b|\S \b(?:lake|bayou|basin|pass)$/i, "water"],
+];
+const NATURE_NAMES: [RegExp, string][] = [
+  [/\b(?:mount|mountain|hills?|ridge|canyon)\b/i, "hill"],
+  [/\b(?:lake|river|creek|canal|bay|sound|inlet|straits|gulf|ocean|cove|reservoir|waterfall|swamp|bight)\b/i, "water"],
+  [/\b(?:keys?|islands?|sandbars|peninsula)\b/i, "island"],
+  [/\bpark\b/i, "park"],
+];
 const NAMED_PLACE: LocationSubcategory = { id: "building", label: "Named building or place", icon: Building, tokens: [] };
-export const PLACE_KINDS: LocationSubcategory[] = [...LOCATION_SUBCATEGORIES, ...NAMED_KINDS, NAMED_PLACE];
+export const PLACE_KINDS: LocationSubcategory[] = [...LOCATION_SUBCATEGORIES, ...NAMED_KINDS, ISLAND, NAMED_PLACE];
+const kindById = new Map(PLACE_KINDS.map((kind) => [kind.id, kind]));
 
-/** The best kind for a place: its own type first, then what its name says. */
-export function placeKind(name: string, types: string[]): LocationSubcategory {
+/** The best kind for a place: in-game service tags first, then a clear name, then the listed type. */
+export function placeKind(rawName: string, types: string[]): LocationSubcategory {
+  const name = rawName.replace(/^["“\s]+|["”?\s]+$/g, "");
   const typed = locationSubcategoryForTypes(types);
+  const service = types.some((type) => type.startsWith("#")) && !["landmark", "poi"].includes(typed.id);
+  const sure = SURE_NAMES.find(([match]) => match.test(name))?.[1]
+    ?? (typed.id === "natural" ? NATURE_NAMES.find(([match]) => match.test(name))?.[1] : undefined);
+  const coffee = sure === "cafe" && ["restaurant", "fastfood"].includes(typed.id);
+  if (sure && (!service || coffee) && typed.id !== "airport") return kindById.get(sure) ?? typed;
   const vague = ["poi", "public", "retail", "transportation", "leisure", "industrial"].includes(typed.id);
   if (!vague) return typed;
   const kind = NAMED_KINDS.find(({ match }) => match.test(name));

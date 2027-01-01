@@ -42,7 +42,7 @@ def globals_():
             E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); mp=np.pad(m,20)
             core=cv2.morphologyEx(mp,cv2.MORPH_OPEN,E(25)); wide=mp&cv2.dilate(core,E(5))
             thin=((mp==1)&(wide==0)).astype('uint8'); thin=cv2.morphologyEx(mp&cv2.dilate(thin,E(21))&(1-cv2.erode(wide,E(9))),cv2.MORPH_CLOSE,E(9))
-            thin=(cv2.GaussianBlur(thin.astype('float32'),(0,0),3.2)>.5).astype('uint8')
+            thin=(cv2.GaussianBlur(thin.astype('float32'),(0,0),5.5)>.47).astype('uint8')
             nn,ll,ss,_=cv2.connectedComponentsWithStats(wide,connectivity=4)
             parts=[(5,(ll==j).astype('uint8'),14) for j in range(1,nn) if ss[j,4]>150]
             nn,ll,ss,_=cv2.connectedComponentsWithStats(thin,connectivity=8)
@@ -51,7 +51,11 @@ def globals_():
         for kind,m,high in parts: add(kind,m,high,x0-off,y0-off)
     o.flush(); q.flush(); pickle.dump(polys,open('polys.pkl','wb')); print('footprints',len(polys))
     del lb,b
-    wa=(cl==0).astype('uint8'); n,lb,st,_=cv2.connectedComponentsWithStats(wa,connectivity=4); sm=(st[:,4]<1300)&(st[:,4]>25); sm[0]=False
+    wa=(cl==0).astype('uint8'); n,lb,st,_=cv2.connectedComponentsWithStats(wa,connectivity=4); sm=(st[:,4]<700)&(st[:,4]>25); sm[0]=False
+    # water seen between two halves of a bridge, or a ditch, is not a swimming pool
+    ring=(cv2.dilate(wa,np.ones((9,9),'uint8'))>0)&(wa==0); big=cv2.dilate(lb.astype('float32'),np.ones((9,9),'uint8')).astype('int32'); al=np.bincount(big[ring],minlength=n); rd=np.bincount(big[ring&(cl>=6)&(cl<9)],minlength=n)
+    sm&=(rd<al*.3)&(np.maximum(st[:,2],st[:,3])<60); del ring,big
+    from airport import make; pickle.dump(make(cl),open('marks.pkl','wb'))
     p=np.memmap('pool.dat','uint8','w+',shape=(H,W))
     for y in range(0,H,S): p[y:y+S]=sm[lb[y:y+S]]
 def win(a,x,y,fill=0):
@@ -79,6 +83,9 @@ def job(a):
         if q[:,0].max()<ox-4 or q[:,0].min()>ox+S+4 or q[:,1].max()<oy-4 or q[:,1].min()>oy+S+4: continue
         acc.setdefault('el' if c==7 else f'b{c}',[]).extend(T.ring(np.round((v-[ox,oy])*4).astype(int),False) for v in rings)
     o.update({k:''.join(v) for k,v in acc.items()})
+    zn=win(mm('zone.dat'),x,y); P((zn==1)&(cl!=0),'land','ap'); P((zn==2)&(cl==2),'land','if')
+    import pickle; rm=[T.ring(np.round((q-[ox,oy])*4).astype(int),False) for q in pickle.load(open('marks.pkl','rb')) if q[:,0].max()>ox and q[:,0].min()<ox+S and q[:,1].max()>oy and q[:,1].min()<oy+S]
+    if rm: o['rm']=''.join(rm)
     # sun from the north-west: every roof throws a shadow as long as it is high
     s=np.zeros_like(ht); 
     for t in range(1,46):
@@ -101,12 +108,12 @@ def job(a):
             if rng.random()<keep: r.append((X,Y))
         return r
     ang=lambda X,Y:int((np.arctan2(gx[Y,X],-gy[Y,X])%(np.pi))*256/np.pi)   # along the road
-    cars=pick((cl>=6)&(cl<8)&(dt>1.6)&(dt<4.4)&(mag>.5)&(cv2.blur((cl==3).astype('float32'),(61,61))<.25),15,.36)  # not on beach paths
+    cars=pick((cl>=6)&(cl<8)&(zn==0)&(dt>1.6)&(dt<4.4)&(mag>.5)&(cv2.blur((cl==3).astype('float32'),(61,61))<.25),15,.36)  # not on beach paths
     o['ca']=[int(v) for X,Y in cars for v in((X-B)*4,(Y-B)*4,ang(X,Y),rng.integers(0,10))]
     ridge=(dt>=3.4)&(dt<13)&(mag<.17)&(sm>=cv2.dilate(sm,np.ones((3,3)))*.985)
     Sxx,Syy,Sxy=[cv2.GaussianBlur(v,(0,0),3.5) for v in(gx*gx,gy*gy,gx*gy)]; th=.5*np.arctan2(2*Sxy,Sxx-Syy)+np.pi/2; coh=np.hypot(Sxx-Syy,2*Sxy)/(Sxx+Syy+1e-4)
-    o['ln']=[int(v) for X,Y in pick(ridge&(coh>.72),8,.95) for v in((X-B)*4,(Y-B)*4,(th[Y,X]%np.pi)*256/np.pi)]
-    out=cv2.distanceTransform(1-road,cv2.DIST_L2,5); free=((cl==2)|(cl==3)|(cl==1))&(cv2.blur((cl>0).astype('float32'),(41,41))>.62)
+    o['ln']=[int(v) for X,Y in pick((zn==0)&ridge&(coh>.72),8,.95) for v in((X-B)*4,(Y-B)*4,(th[Y,X]%np.pi)*256/np.pi)]
+    out=cv2.distanceTransform(1-road,cv2.DIST_L2,5); free=(zn==0)&((cl==2)|(cl==3)|(cl==1))&(cv2.blur((cl>0).astype('float32'),(41,41))>.62)
     tr=pick(free&(out>1.5)&(out<4.5)&(urban>.25),13,.42)+pick(free&(cl==2)&(out>5)&(cv2.distanceTransform((g==0).astype('uint8'),cv2.DIST_L2,5)>2),24,.4)
     beach=cv2.dilate((cl==3).astype('uint8'),np.ones((25,25),'uint8'))
     o['tr']=[int(v) for X,Y in tr for v in((X-B)*4,(Y-B)*4,rng.integers(0,8)+(8 if beach[Y,X] or rng.random()<.3 else 0))]
@@ -117,7 +124,7 @@ def macro():
     big=cv2.connectedComponentsWithStats(land,connectivity=8); d=cv2.distanceTransform(1-land,cv2.DIST_L2,5)*f
     wl=np.zeros((h,w),'float32')
     for y in range(0,H,S): wl[y//f:(y+S)//f]=cv2.resize(lum[y:y+S],(w,S//f),interpolation=cv2.INTER_AREA)
-    wm=c==0; wl=G(np.where(wm,wl,142),5)-142
+    wm=c==0; wl=G(np.where(wm,wl,142),13)-142
     r=np.random.default_rng(3); fb=lambda s,k:(lambda a:(a-a.mean())/a.std())(G(r.standard_normal((h,w)),s))
     n1,n2,n3=fb(4,0),fb(18,0),fb(60,0)
     R=np.zeros((h,w,4),'float32')
@@ -133,13 +140,13 @@ def macro():
     over((14,20,10),np.clip(-rel*.026,0,.62)); over((236,226,170),np.clip(rel*.013,0,.24))
     gg=G(g,1.5)*(~wm); over((120,104,58),gg*np.clip(n2*.09+n3*.07,0,.24)); over((30,48,22),gg*np.clip(-n2*.09-n3*.08,0,.26))
     u=G(c==2,2)*(~wm); over((60,56,50),u*np.clip(n1*.05+n2*.05,0,.16)); over((225,215,195),u*np.clip(-n1*.04-n2*.05,0,.14))
-    from PIL import Image; o=np.dstack([R[...,:3],R[...,3]*255]).clip(0,255).astype('uint8'); Image.fromarray(o,'RGBA').save('macro.webp',quality=72,method=6); print('macro',os.path.getsize('macro.webp')//1024)
+    from PIL import Image; o=np.dstack([R[...,:3],R[...,3]*255]).clip(0,255).astype('uint8'); Image.fromarray(o,'RGBA').save('macro.webp',quality=86,method=6); print('macro',os.path.getsize('macro.webp')//1024)
 if __name__=='__main__':
     if 'g' in sys.argv: globals_()
     if 'm' in sys.argv: macro()
     if 't' in sys.argv:
         A=[(x,y) for y in range(Y0,Y0+22) for x in range(X0,X0+17)]
-        if 'one' in sys.argv: A=[(18,14),(18,15),(15,15),(15,16),(9,9),(10,13)]
+        if 'one' in sys.argv: A=[(13,16),(14,16),(13,17),(14,17),(12,16),(12,17)]
         with Pool(2) as p: r=p.map(job,A,chunksize=2)
         print(len([v for v in r if v]),sum(r)/1e6,max(r))
     if 's' in sys.argv:   # tree sprites, 4 px per metre

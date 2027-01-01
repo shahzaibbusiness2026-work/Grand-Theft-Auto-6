@@ -18,8 +18,8 @@ import {
 import type { ExplorerMode, ExplorerPlace, MapCamera, MapPoint, MapSize } from "@/lib/map-explorer";
 import { explorerLocationSymbol, normalizeMapType } from "@/lib/map-icons";
 import { ROCKSTAR_LEONIDA_MAP_URL } from "@/lib/regions";
-import { LeonidaVectorMap, type MapPin } from "./leonida-vector-map";
-import { MapStyleSwitch, useMapStyle } from "./map-style-switch";
+import { LeonidaVectorMap, type MapBaseStyle, type MapPin } from "./leonida-vector-map";
+import { MapStyleSwitch } from "./map-style-switch";
 import styles from "./map-explorer.module.css";
 
 type Place = ExplorerPlace;
@@ -93,7 +93,7 @@ export function MapExplorerWorkspace({ initialPlace, places, mode = "explore" }:
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
-  const [mapStyle, setMapStyle] = useMapStyle();
+  const [mapStyle, setMapStyle] = useState<MapBaseStyle>("satellite");
   const resultsList = useRef<HTMLDivElement>(null);
   const measuredSize = useRef(size);
   const pointers = useRef(new Map<number, MapPoint>());

@@ -1,10 +1,11 @@
 import type { CommunityLandmark } from "./community-map";
+import { placePins, type PinPlace } from "./map-blips";
 import { ROCKSTAR_LEONIDA_MAP_URL } from "./regions";
 
 export const MAP_CANVAS = 1400;
 /** The map is made of vector shapes, so this limit is about usefulness, not sharpness. */
 export const MAP_MAX_ZOOM = 64;
-export const MAP_OVERVIEW = "/maps/taish-leonida-v1/overview.webp";
+export const MAP_OVERVIEW = "/maps/taish-leonida-v2/overview.webp";
 export const VICE_CITY_VIEWPORT = { x: 683, y: 663, width: 283, height: 274 };
 export type ExplorerMode = "explore" | "vice-city";
 
@@ -172,24 +173,33 @@ export function searchExplorerPlaces(places: ExplorerPlace[], query: string) {
   return [...byName, ...byContext];
 }
 
+const orders = new WeakMap<ExplorerPlace[], { gap: number; ordered: ExplorerPlace[]; placed: Map<string, PinPlace> }>();
+
+/** Pins for this zoom that are on screen. Which ones show depends on the zoom only, so dragging never swaps them. */
 export function explorerPins(places: ExplorerPlace[], view: MapCamera, size: MapSize, selected?: ExplorerPlace) {
-  const pins: ExplorerPlace[] = selected ? [selected] : [];
-  const separation = size.width < 600 ? 44 : 48;
-  // Featured places first, then in-game services (GTADB '#' tags such as
-  // #guns, #modshop, #safehouse), then other named landmarks.
-  const rank = (place: ExplorerPlace) => !place.id.startsWith("gtadb-") || place.preview ? 0
-    : place.types.some((type) => type.startsWith("#")) ? 1 : 2;
-  const ordered = places.map((place, index) => ({ place, index }))
-    .sort((a, b) => rank(a.place) - rank(b.place) || a.index - b.index)
-    .map(({ place }) => place);
-  for (const place of ordered) {
-    if (pins.length >= 36) break;
+  const gap = size.width < 600 ? 62 : 74;
+  let order = orders.get(places);
+  if (order?.gap !== gap) {
+    // Featured places first, then in-game services (GTADB '#' tags such as
+    // #guns, #modshop, #safehouse), then other named landmarks.
+    const rank = (place: ExplorerPlace) => !place.id.startsWith("gtadb-") || place.preview ? 0
+      : place.types.some((type) => type.startsWith("#")) ? 1 : 2;
+    const records = new Set<ExplorerPlace["record"]>();
+    const ordered = places.map((place, index) => ({ place, index }))
+      .sort((a, b) => rank(a.place) - rank(b.place) || a.index - b.index)
+      .map(({ place }) => place)
+      .filter(({ record }) => !records.has(record) && records.add(record));
+    order = { gap, ordered, placed: placePins(ordered, gap) };
+    orders.set(places, order);
+  }
+  const { ordered, placed } = order;
+  const shown = ordered.filter((place) => {
+    const spot = placed.get(place.id);
+    if (!spot || view.zoom < spot.zoom || spot.dx || spot.dy) return false;
     const x = view.x + place.x * view.zoom;
     const y = view.y + place.y * view.zoom;
-    if (x < 24 || y < 48 || x > size.width - 24 || y > size.height - 40) continue;
-    if (pins.some((pin) => pin.record === place.record ||
-        Math.hypot(place.x - pin.x, place.y - pin.y) * view.zoom < separation)) continue;
-    pins.push(place);
-  }
-  return pins;
+    if (x < -60 || y < -20 || x > size.width + 60 || y > size.height + 80) return false;
+    return !selected || (place.record !== selected.record && Math.hypot(place.x - selected.x, place.y - selected.y) * view.zoom >= 44);
+  });
+  return selected ? [selected, ...shown] : shown;
 }
