@@ -25,6 +25,8 @@ export function googleTagScript(measurementId: string) {
       gtag('consent', 'default', Object.assign({ analytics_storage: 'denied', region: ${JSON.stringify(ASK_FIRST)} }, off));
       gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, off));
     }
+    // The embedded map runs on other people's sites, so it never measures their visitors.
+    if (location.pathname.indexOf('/embed') === 0) window['ga-disable-' + ${JSON.stringify(measurementId)}] = true;
     gtag('js', new Date());
     gtag('config', ${JSON.stringify(measurementId)});
   `;

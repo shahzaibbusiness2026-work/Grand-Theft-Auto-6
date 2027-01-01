@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapEmbedCode } from "@/components/map-embed-code";
 
 const REGIONS = [
   { name: "Vice City", href: "/regions/vice-city", where: "South-east coast. Find the airport first, then follow the bridges to Vice Beach." },
@@ -55,6 +56,8 @@ export function MapGuide() {
         and look for Leonida Map &amp; Cover Art Poster. It shows the towns, roads and islands, but not shops
         or collectibles.
       </p>
+
+      <MapEmbedCode />
 
       <h2 className="mt-10">How big is the GTA 6 map?</h2>
       <p className="mt-3 leading-relaxed text-muted-foreground">

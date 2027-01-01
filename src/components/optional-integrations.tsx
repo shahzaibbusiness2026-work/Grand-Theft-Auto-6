@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CONSENT_KEY as KEY } from "@/lib/consent";
 
 const isPrivatePage = (path: string | null) =>
-  /^\/(admin|api|dashboard|login|signup|auth|unsubscribe|reset-password|forgot-password)(\/|$)/.test(path || "");
+  /^\/(admin|api|embed|dashboard|login|signup|auth|unsubscribe|reset-password|forgot-password)(\/|$)/.test(path || "");
 
 /** Saves the choice and applies it to Google Analytics straight away. */
 function saveChoice(value: "granted" | "declined") {
