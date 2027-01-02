@@ -145,6 +145,14 @@ export function correctPublishedGuideContent(slug: string, content: string) {
     return updateEditorialLinks([revision.content, ...kept].join("\n\n"));
   }
   if (slug === "heists-big-score-guide") return updateEditorialLinks(rebuildHeistsGuide(content));
+  if (slug === "gta-6-ultimate-edition-bonus-locations") {
+    // The Vintage Vice City Pack came with either edition, so it is not an Ultimate-only item.
+    return content
+      .replace("The Ultimate Edition also includes the Vintage Vice City Pack, which adds the '55 Vapid Stanier and extra outfits and a weapon pattern in Chapter 3.",
+        "The Vintage Vice City Pack, which adds the '55 Vapid Stanier, extra outfits and a weapon pattern in Chapter 3, is not an Ultimate-only item: either edition got it with a qualifying pre-order or purchase before 20 November 2026.")
+      .replace(/Yes [—–-] the Ultimate Edition includes the Vintage Vice City Pack, which is why .*?before 20 November 2026\./,
+        "Yes, but not only the Ultimate Edition. Standard and Ultimate both got it with a qualifying pre-order or purchase made before 20 November 2026, as [Rockstar Support explains](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions). It is in this guide because its items also arrive during the story, in Chapter 3.");
+  }
   if (slug === "gta-6-car-customization") {
     return content
       .replace(/the \[vehicle database\]\(\/vehicles\) ranks every car by its in-game tuning stats, and the \[fastest cars guide\]\((?:https:\/\/www\.taishgaming\.com)?\/guides\/fastest-cars-in-gta-6\) covers the top end\./,
