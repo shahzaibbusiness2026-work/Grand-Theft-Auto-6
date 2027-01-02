@@ -1,4 +1,5 @@
 import { ArticleExtras } from "@/components/article-extras";
+import { GUIDE_SEARCH, withQuickAnswers } from "@/lib/guide-search";
 import { searchTitle } from "@/lib/search-title";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
@@ -19,53 +20,9 @@ import { PlayerBookmarkButton } from "@/components/player-bookmark-button";
 
 export const revalidate = 3600;
 
-/* Short SERP titles for guides (≤45 chars so the rendered title stays
-   ≤60 after the layout appends " | Taish Gaming"). The guides table has
-   no seo_title column, so the full guide.title is the H1 and the OG title
-   — this map overrides only the <title> (and OG/Twitter titles) so the
-   on-page headings keep their full wording. Add a row here whenever a new
-   guide's title exceeds 45 characters. */
-// Shorter search descriptions where the CMS one is cut off (over 160 characters).
-const GUIDE_SEO_DESCRIPTIONS: Record<string, string> = {
-  "gta-6-free-unique-weapons-early":
-    "Free unique weapons you can get early in GTA 6, with locations and safe codes, including the Arras Bullhead speargun and La Polilla Negra KZ-59.",
-};
-
-const GUIDE_SEO_TITLES: Record<string, string> = {
-  "100-percent-completion-guide": "GTA 6 100% Completion Guide",
-  "all-main-characters-explained": "GTA 6 Story and Characters Explained",
-  "best-gta-6-settings-ps5": "Best GTA 6 Settings for PS5",
-  "best-gta-6-settings-ps5-pro": "GTA 6 PS5 Pro Settings Guide",
-  "best-gta-6-settings-xbox-series-x": "Best GTA 6 Settings for Xbox",
-  "best-weapons-tier-list": "GTA 6 Best Weapons Tier List (Ranked by Stats)",
-  "gta-6-beginners-guide": "GTA 6 Beginner’s Guide: What to Do First",
-  "gta-6-la-perle-trap-house": "GTA 6 La Perle Trap House Guide",
-  "gta-6-how-to-get-a-boat": "Can You Own a Boat in GTA 6? How to Get One",
-  "gta-6-best-pickup-trucks": "Best Pickup Trucks in GTA 6",
-  "gta-6-how-to-get-gloves": "How to Get Gloves in GTA 6 (Not in Stores)",
-  "gta-6-pet-cemetery-fortune-teller": "GTA 6 Pet Cemetery & Fortune Teller",
-  "gta-6-collectible-cards-hamlet": "GTA 6 Hamlet Collectible Cards",
-  "gta-6-collectible-cards-port-gellhorn": "GTA 6 Port Gellhorn Collectible Cards",
-  "gta-6-shotguns-guide": "GTA 6 Shotguns: All 30 Ranked & Locations",
-  "gta-6-weed-grow-guide": "GTA 6 Weed Grow Guide",
-  "gta-6-luxury-watch-locations": "GTA 6 Luxury Watch Locations",
-  "gta-6-secret-tattoo-locations": "GTA 6 Secret Tattoo Locations",
-  "gta-6-sound4sound-studio": "GTA 6 Sound4Sound Studio Guide",
-  "gta-6-trophy-list": "GTA 6 Trophy List: All 55 Trophies",
-  "gta-6-best-early-cars-steal-keep-guide": "GTA 6 Best Early Cars to Steal and Keep",
-  "gta-6-easter-eggs-found-first-24-hours": "GTA 6 Easter Egg Locations: 40+ Secrets",
-  "gta-6-planes-helicopters-locations": "GTA 6 Planes & Helicopters: Locations",
-  "gta-6-ps5-controls": "GTA 6 PS5 Controls: Button Guide",
-  "gta-6-stealth-guide": "How to Crouch in GTA 6: Stealth & Takedowns",
-  "gta-6-standard-vs-ultimate-edition": "GTA 6 Standard vs Ultimate Edition",
-  "gta-6-ultimate-edition-bonus-locations": "GTA 6 Ultimate Edition Bonus Locations",
-  "gta-6-xbox-controls": "GTA 6 Xbox Controls: Button Guide",
-  "heists-big-score-guide": "GTA 6 Heists & Robberies Guide",
-  "make-money-fast": "How to Make Money Fast in GTA 6: Best Methods",
-};
-
+// Search titles and descriptions live in lib/guide-search.
 function guideSeoTitle(guide: { slug?: string | null; title: string }) {
-  return GUIDE_SEO_TITLES[guide.slug ?? ""] ?? guide.title;
+  return GUIDE_SEARCH[guide.slug ?? ""]?.title ?? guide.title;
 }
 
 // Prerender guide pages at build (SSG + ISR) so they are served cached.
@@ -87,7 +44,7 @@ export async function generateMetadata({
   const guide = await getPublicGuideBySlug(slug);
   if (!guide) return { title: "Guide Not Found" };
   const seoTitle = guideSeoTitle(guide);
-  const description = (Object.hasOwn(GUIDE_SEO_DESCRIPTIONS, slug) ? GUIDE_SEO_DESCRIPTIONS[slug] : undefined) ?? (guide.description || undefined);
+  const description = GUIDE_SEARCH[slug]?.description ?? (guide.description || undefined);
   return {
     robots: hasGuideBody(guide)
       ? { index: true, follow: true, "max-image-preview": "large" }
@@ -98,14 +55,14 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       title: seoTitle,
-      description: guide.description || undefined,
+      description,
       url: `/guides/${guide.slug}`,
       images: guide.image ? [guide.image] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title: seoTitle,
-      description: guide.description || undefined,
+      description,
       images: guide.image ? [guide.image] : undefined,
     },
   };
@@ -133,7 +90,7 @@ export default async function GuideDetailPage({
     .filter((g) => g.slug !== guide.slug)
     .slice(0, 4);
   const ready = hasGuideBody(guide);
-  const body = articleBodyMarkdown(guide.content || "", guide.title);
+  const body = articleBodyMarkdown(withQuickAnswers(slug, guide.content || ""), guide.title);
   const headings = extractHeadings(body);
   const sections = headings.filter((heading) => heading.level === 2);
   const headingIds = new Map(headings.map(({ offset, id }) => [offset, id]));
