@@ -79,15 +79,7 @@ export const GUIDE_SEARCH: Record<string, GuideSearch> = {
   },
   "gta-6-stealth-guide": { title: "How to Crouch in GTA 6: Stealth & Takedowns" },
   "gta-6-trophy-list": { title: "GTA 6 Trophy List: All 55 Trophies" },
-  "gta-6-ultimate-edition-bonus-locations": {
-    title: "GTA 6 Ultimate Edition Bonuses: All Locations",
-    answers: [
-      {
-        question: "Is the Vintage Vice City Pack part of the GTA 6 Ultimate Edition?",
-        answer: "No. It was a pre-order bonus for both editions. The [Standard vs Ultimate guide](/guides/gta-6-standard-vs-ultimate-edition) shows what each one includes.",
-      },
-    ],
-  },
+  "gta-6-ultimate-edition-bonus-locations": { title: "GTA 6 Ultimate Edition Bonuses: All Locations" },
   "gta-6-weed-grow-guide": { title: "GTA 6 Weed Grow Guide" },
   "gta-6-xbox-controls": { title: "GTA 6 Xbox Controls: Button Guide" },
   "heists-big-score-guide": { title: "GTA 6 Heists & Robberies Guide" },
